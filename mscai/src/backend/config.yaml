@@ -1,0 +1,4 @@
+# UI proxy fallback; the VietLegal backend uses ../../vietlegal/config.yaml.
+app:
+  host: 127.0.0.1
+  port: 8023

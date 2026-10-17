@@ -1,0 +1,20 @@
+[project]
+name = "vietlegal"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pyarrow==26.0.0", "fastapi==0.143.2", "uvicorn==0.54.0", "pyyaml==6.0.3", "rank-bm25==0.2.2", "httpx==0.28.1", "psycopg[binary]==3.3.6", "qdrant-client==1.19.1", "numpy==2.5.4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["vietlegal*"]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+models = ["transformers>=5.2,<6", "sentence-transformers>=5.4.1,<6", "torch>=2.6", "underthesea>=9,<10", "datasets>=3,<5", "accelerate>=1,<2", "peft>=0.15", "trl>=0.16", "sentencepiece"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

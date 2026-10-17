@@ -1,0 +1,104 @@
+import pytest
+from fastapi.testclient import TestClient
+from vietlegal.pipeline import Pipeline
+from vietlegal.api import create_app
+
+ROWS=[dict(id='a', law_id='L1', law_name='Luật thương mại', doc_type='law', article='Điều 301',
+           article_title='Mức phạt vi phạm', content='Mức phạt hợp đồng thương mại không quá tám phần trăm giá trị phần nghĩa vụ hợp đồng bị vi phạm.',
+           source_url='https://example.org', source='phapdien', metadata={}),
+      dict(id='b', law_id='L2', law_name='Doanh nghiệp', doc_type='law', article='Điều 1',
+           article_title='Đăng ký', content='Doanh nghiệp đăng ký công ty.',source='phapdien',metadata={}),
+      dict(id='c', law_id='L3', law_name='Án lệ', doc_type='precedent',article='44/2021/AL',
+           article_title='Án lệ 44/2021/AL',content='Tranh chấp hợp đồng.',source='anle',metadata={})]
+
+
+def config():
+    return {'retrieval':{'mode':'bm25','tokenizer':'regex','candidate_k':15},
+            'generation':{'mode':'extractive','max_evidence_chars':2000},
+            'classifier':{'enabled':False}, 'reranker':{'enabled':False}, 'nli':{'enabled':False}}
+
+
+def test_scope_fallback_and_extract_only():
+    p=Pipeline(ROWS,config())
+    assert p.answer('Thời tiết hôm nay?')['status']=='out_of_scope'
+    result=p.answer('Mức phạt hợp đồng thương mại?')
+    assert result['status']=='evidence_only'
+    assert '[E1]' in result['answer']
+    assert result['audit']['l1']['passed']
+    assert result['audit']['l2']['status']=='disabled'
+
+
+def test_no_evidence_with_metadata_filter():
+    p=Pipeline(ROWS,config())
+    assert p.answer('Doanh nghiệp',filters={'law_id':'does-not-exist'})['status']=='no_evidence'
+
+
+def test_fake_citation_never_exposed():
+    p=Pipeline(ROWS,config(),generator=lambda q,e:'Sai [E999]')
+    result=p.answer('Mức phạt hợp đồng thương mại?')
+    assert result['status']=='citation_blocked'
+    assert '[E999]' not in result['answer']
+
+
+def test_model_error_fallback_is_honest():
+    def broken(q,e): raise ConnectionError('unavailable')
+    result=Pipeline(ROWS,config(),generator=broken).answer('Mức phạt hợp đồng thương mại?')
+    assert result['status']=='model_unavailable'
+    assert result['evidence']
+
+
+def test_api_validation_and_sse():
+    with TestClient(create_app(Pipeline(ROWS,config()))) as client:
+        assert client.get('/health').json()['record_count']==3
+        assert client.post('/api/v1/legal/chat',json={'message':'   '}).status_code==422
+        assert client.post('/api/v1/legal/chat',json={'message':'Doanh nghiệp','top_k':999}).status_code==422
+        res=client.post('/api/v1/legal/chat/stream',json={'message':'Mức phạt hợp đồng thương mại?'})
+        assert res.status_code==200
+        assert 'event: result' in res.text and 'event: done' in res.text
+        assert 'event: token' not in res.text
+
+
+def test_forbid_external_generation_endpoint():
+    c=config(); c['generation']={'mode':'ollama','base_url':'https://api.openai.com','model':'x'}
+    with pytest.raises(ValueError): Pipeline(ROWS,c)
+
+
+def test_classifier_low_confidence_uses_rules():
+    class LowConfidence:
+        def predict(self,*args): return {'label':'out_of_scope','confidence':0.2}
+    p=Pipeline(ROWS,config()); p.classifier=LowConfidence()
+    result=p.answer('Mức phạt hợp đồng thương mại?')
+    assert result['scope']=='commerce'
+    assert result['classifier']['mode']=='rule_fallback'
+
+
+def test_nli_failure_is_warning_not_crash():
+    class BrokenNLI:
+        def predict(self,*args): raise RuntimeError('model failed')
+    p=Pipeline(ROWS,config(),generator=lambda q,e:'Nội dung [E1].');p.nli=BrokenNLI()
+    result=p.answer('Mức phạt hợp đồng thương mại?')
+    assert result['status']=='answered'
+    assert result['audit']['l2']['status']=='unavailable'
+
+
+def test_nli_warning_does_not_block_answer():
+    class Contradiction:
+        def predict(self,*args): return {'label':'contradiction','confidence':0.9}
+    p=Pipeline(ROWS,config(),generator=lambda q,e:'Nội dung [E1].');p.nli=Contradiction()
+    result=p.answer('Mức phạt hợp đồng thương mại?')
+    assert result['status']=='answered'
+    assert result['audit']['l2']['status']=='warning'
+
+
+def test_exact_precedent_reference_is_not_split_into_generic_numbers():
+    decoy={**ROWS[0],'id':'decoy','content':'Tra cứu Án lệ 44/2021/AL ' * 20}
+    result=Pipeline(ROWS+[decoy],config()).answer('Tra cứu Án lệ 44/2021/AL')
+    assert list(result['evidence'].values())[0]['id']=='c'
+    assert all(r['law_id']=='L3' for r in result['evidence'].values())
+
+
+def test_classifier_runtime_error_falls_back():
+    class Broken:
+        def predict(self,*args): raise RuntimeError('failure')
+    p=Pipeline(ROWS,config()); p.classifier=Broken()
+    assert p.answer('Doanh nghiệp')['classifier']['mode']=='rule_fallback'

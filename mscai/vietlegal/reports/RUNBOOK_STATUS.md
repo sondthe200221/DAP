@@ -1,0 +1,38 @@
+# Trạng thái triển khai — 2026-10-16
+
+**Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
+
+Cập nhật đối chiếu nội dung: ETL mới xác minh `embedding_text_hash` bằng SHA-256 của văn bản UTF-8 gốc (32 ký tự hex đầu). Lần chạy riêng tại `data/hash-verified` nhận đủ 6.249 bản ghi pháp điển và 111 bản ghi nguồn tòa án, tổng 6.360; không còn dòng pháp điển bị cách ly. Baseline đang phục vụ và Qdrant vẫn là bản 6.323; chưa chuyển sang candidate. Xem `reports/hash_reconciliation.json`. Tính đúng nhãn án lệ là cổng thẩm định riêng, không được chứng minh bằng hash embedding.
+
+Cập nhật GPU: người dùng chọn hướng xem xét Colab/Kaggle vì laptop không có CUDA. Đã thêm notebook portable, checkpoint/resume và hai test cho cloud support. Notebook mới kiểm tra cú pháp, chưa train cloud. Chi tiết: `docs/CLOUD_TRAINING.md`.
+
+| Cổng | Đã có | Còn thiếu để đạt |
+|---|---|---|
+| Tuần 1: ETL/PostgreSQL/pilot | Profile toàn bộ shard, bộ lọc chủ đề đúng 12/34, 6.323 records, giữ vector gốc, cách ly 37 dòng, loader transaction, 30 câu pilot nháp | Docker/PostgreSQL chạy thật; thẩm định 9 nhãn án lệ và 30 câu pilot |
+| Tuần 2: Hybrid/dataset | Qdrant local đủ 6.323 điểm; test self-vector và metadata filter; BM25/RRF; dense gate; script compatibility; đánh giá kỹ thuật; script sinh đề xuất 4 loại | Revision embedding gốc, model local, test CPU compatibility; 3 baseline thật trên pilot reviewed; đủ 200/300/400/300 mẫu và review/quota trap |
+| Tuần 3: Train | CLI train PhoBERT 3 nhiệm vụ, QLoRA Qwen; cổng reviewed/split; log loss/metric/VRAM khi chạy | CUDA/weights/dataset reviewed; thực thi train; export GGUF; đo 4 model đồng thời; chưa kiểm thử integration training |
+| Tuần 4: Pipeline | Scope rules, model adapters, BM25/identifier lookup, evidence per request, L1 hard block, L2 advisory/error fallback, API/SSE | Model thật; latency đầy đủ với dense/Qwen/PhoBERT; kiểm thử mất mạng vật lý |
+| Tuần 5: UI/ablation | Trang Next.js /vietlegal, nguồn/excerpt, trạng thái, SSE; build thành công | QA trình duyệt trực quan, held-out 15 câu độc lập được khóa; ablation đúng tập/đúng models |
+| Tuần 6: Đóng gói | Dockerfile/Compose, setup Windows/Linux, README lệnh chạy trực tiếp | Docker Desktop đang lỗi; clean-machine test; weights công khai/model cards, demo video, báo cáo/slides cuối |
+
+## Kiểm chứng đã chạy
+
+- `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests -q -p no:cacheprovider --basetemp F:\DAP\.test-temp-hash`: **38 passed**, gồm hồi quy hash và cloud support; một cảnh báo deprecation TestClient/httpx.
+- Parse cú pháp 20 module Python: đạt. Việc này không chứng minh các dependency train hoặc model inference chạy được.
+- `npm run build`: thành công, route `/vietlegal` được tạo.
+- `reports/qdrant_smoke.json`: count 6.323, cả hai nguồn self-vector tìm thấy trong top10 và lọc nguồn đúng. Không phải kiểm chứng embedding câu hỏi.
+- `reports/runtime_smoke.json`: kiểm thử API trên corpus thật trước bản sửa exact-reference; lưu để thấy lỗi truy xuất án lệ ban đầu.
+- `reports/http_smoke.json` (khi lệnh hoàn tất): kiểm thử mới qua Next.js proxy với bản sửa exact-reference.
+- `R1_diagnostic_bm25.json`: phép đo 26 câu title-derived chưa review của phiên bản trước exact-reference. Recall@5/MRR@5 khoảng 0,9615; **không phải benchmark pháp lý hoặc ablation**. 4 câu ngoài phạm vi không đưa vào mẫu số retrieval.
+
+## Vấn đề môi trường
+
+Docker Desktop báo lỗi `initializing Inference manager ... dockerInference` khi được khởi động để thử PostgreSQL. Chưa xác định nguyên nhân gốc; không reset dữ liệu, không thay cấu hình Docker. Tiếp tục bằng Python/Node và Qdrant file local.
+
+Chưa phát hiện nvidia-smi/Ollama/checkpoint trong kiểm tra ban đầu; không suy ra rằng máy chắc chắn không có GPU. Cần xác định môi trường CUDA thực tế trước train.
+
+Review độc lập đã được yêu cầu theo skill nhưng agent bị giới hạn usage trước khi đọc mã. Không coi là đã có review độc lập. Các sửa cuối được tự kiểm tra bằng test hồi quy.
+
+## Quyết định giữ tính trung thực
+
+Không gán reviewed=true cho mẫu chưa thẩm định; không tạo số đo train/held-out giả; không gọi API offline sinh dữ liệu khi chưa có key/model đã chọn; không upload weights hay công bố repo. Không gán vector toàn văn cho các excerpt mới.

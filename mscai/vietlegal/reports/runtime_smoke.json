@@ -1,0 +1,179 @@
+{
+  "health": {
+    "status": "ok",
+    "record_count": 6323,
+    "retrieval_mode": "bm25",
+    "generation_mode": "extractive"
+  },
+  "cases": [
+    {
+      "question": "Mức phạt vi phạm hợp đồng thương mại là bao nhiêu?",
+      "status": "evidence_only",
+      "timings_ms": {
+        "scope": 0.02,
+        "retrieval": 364.39,
+        "generation": 7.68,
+        "audit": 0.84,
+        "total": 372.94
+      },
+      "sources": [
+        {
+          "id": "390385fc83bba691333de089ca08645e",
+          "title": "Điều 34.9.NĐ.2.78. Xử lý vi phạm hành chính trong thương mại điện tử"
+        },
+        {
+          "id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+          "title": "Điều 34.11.LQ.301. Mức phạt vi phạm"
+        },
+        {
+          "id": "104824bc62d9a41643236e489d103b40",
+          "title": "Điều 34.4.LQ.132. Xử lý vi phạm"
+        },
+        {
+          "id": "1d5215d30d768ea98c6599d3dc298f4a",
+          "title": "Điều 34.9.TT.15.21. Công bố danh sách các ứng dụng di động vi phạm quy định của pháp luật"
+        },
+        {
+          "id": "37e77f6583e9b0c951b4e15cc728fdb3",
+          "title": "Điều 34.11.NĐ.2.24. Hành vi vi phạm pháp luật trong hoạt động nhượng quyền thương mại"
+        }
+      ],
+      "audit": {
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "semantic_verified": false
+        },
+        "l2": {
+          "status": "disabled",
+          "confidence": null,
+          "claims": [],
+          "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
+        }
+      }
+    },
+    {
+      "question": "Doanh nghiệp đăng ký thành lập công ty thế nào?",
+      "status": "evidence_only",
+      "timings_ms": {
+        "scope": 0.03,
+        "retrieval": 74.95,
+        "generation": 107.48,
+        "audit": 0.13,
+        "total": 182.59
+      },
+      "sources": [
+        {
+          "id": "273cfc410cbdb354d7a098dff1ba7755",
+          "title": "Bản án 2/2024/KDTM-GĐT"
+        },
+        {
+          "id": "89e5da4366cbd15dfc087c080c3295be",
+          "title": "Điều 34.4.TT.18.6. Hồ sơ đăng ký công ty đại chúng"
+        },
+        {
+          "id": "088ab7a3d941e08535af7fb08a6eabb7",
+          "title": "Điều 34.4.TT.7.13. Chấm dứt quyền, nghĩa vụ của công ty quản lý quỹ đối với khách hàng ủy thác và thay thế công ty quản lý quỹ"
+        },
+        {
+          "id": "e2e4f675ac26e27c4f2ee1bfdac8caff",
+          "title": "Bản án 3/2024/KDTM-GĐT"
+        },
+        {
+          "id": "1d9a7440441001d1d1fbc626e0cf139f",
+          "title": "Điều 12.1.LQ.177. Công ty hợp danh"
+        }
+      ],
+      "audit": {
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "semantic_verified": false
+        },
+        "l2": {
+          "status": "disabled",
+          "confidence": null,
+          "claims": [],
+          "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
+        }
+      }
+    },
+    {
+      "question": "Tra cứu Án lệ 44/2021/AL",
+      "status": "evidence_only",
+      "timings_ms": {
+        "scope": 0.03,
+        "retrieval": 67.34,
+        "generation": 156.45,
+        "audit": 0.1,
+        "total": 223.93
+      },
+      "sources": [
+        {
+          "id": "027f04909a9be9c1126486ad5a37bf41",
+          "title": "Điều 34.4.NĐ.1.44. Điều kiện công ty đại chúng chào bán cổ phiếu riêng lẻ với giá thấp hơn mệnh giá"
+        },
+        {
+          "id": "94d5a8e2e0df76c8166b61cb0d0556c8",
+          "title": "Bản án 15/2021/KDTM-GĐT"
+        },
+        {
+          "id": "898a22a6ab572353738f13b9d6877fd6",
+          "title": "Điều 12.4.NĐ.3.44. Thông báo về việc thành lập doanh nghiệp của hợp tác xã, liên hiệp hợp tác xã"
+        },
+        {
+          "id": "bdba06b14700d2caec9f940357f71c58",
+          "title": "Bản án 30/2022/KDTM-PT"
+        },
+        {
+          "id": "f0c927c2e55576fcabe37d09c7078af3",
+          "title": "Điều 34.11.TT.8.6. Kiểm soát viên chính thị trường"
+        }
+      ],
+      "audit": {
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "semantic_verified": false
+        },
+        "l2": {
+          "status": "disabled",
+          "confidence": null,
+          "claims": [],
+          "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
+        }
+      }
+    },
+    {
+      "question": "Thời tiết ngày mai?",
+      "status": "out_of_scope",
+      "timings_ms": {
+        "scope": 0.03
+      },
+      "sources": [],
+      "audit": {}
+    }
+  ],
+  "legal_correctness_verified": false
+}

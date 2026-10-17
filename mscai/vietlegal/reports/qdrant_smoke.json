@@ -1,0 +1,19 @@
+{
+  "count": 6323,
+  "passed": true,
+  "checks": [
+    {
+      "source": "anle",
+      "record_id": "29e5882c5bac822c87af8e053092c581",
+      "self_in_top10": true,
+      "top_score": 1.0
+    },
+    {
+      "source": "phapdien",
+      "record_id": "d024b86ecdd4526b4e08702667d341a0",
+      "self_in_top10": true,
+      "top_score": 0.9999999999999994
+    }
+  ],
+  "query_embedding_compatibility_verified": false
+}

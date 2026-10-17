@@ -1,0 +1,55 @@
+{
+  "health": {
+    "status": "ok",
+    "record_count": 6323,
+    "retrieval_mode": "bm25",
+    "generation_mode": "extractive"
+  },
+  "ui_http_status": 200,
+  "cases": [
+    {
+      "question": "Tra cứu Án lệ 44/2021/AL",
+      "status": "evidence_only",
+      "http_ms": 130.47149999999874,
+      "sources": [
+        {
+          "id": "9b2cefc28f2afe1532eb3c3c801af187",
+          "article": "44/2021/AL"
+        }
+      ]
+    },
+    {
+      "question": "Mức phạt vi phạm hợp đồng thương mại là bao nhiêu?",
+      "status": "evidence_only",
+      "http_ms": 75.49610000000939,
+      "sources": [
+        {
+          "id": "390385fc83bba691333de089ca08645e",
+          "article": "Điều 34.9.NĐ.2.78"
+        },
+        {
+          "id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+          "article": "Điều 34.11.LQ.301"
+        },
+        {
+          "id": "104824bc62d9a41643236e489d103b40",
+          "article": "Điều 34.4.LQ.132"
+        },
+        {
+          "id": "1d5215d30d768ea98c6599d3dc298f4a",
+          "article": "Điều 34.9.TT.15.21"
+        },
+        {
+          "id": "37e77f6583e9b0c951b4e15cc728fdb3",
+          "article": "Điều 34.11.NĐ.2.24"
+        }
+      ]
+    },
+    {
+      "question": "Thời tiết ngày mai?",
+      "status": "out_of_scope",
+      "http_ms": 10.335400000030859,
+      "sources": []
+    }
+  ]
+}

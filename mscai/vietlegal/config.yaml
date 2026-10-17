@@ -1,0 +1,28 @@
+data:
+  records: data/processed/records.jsonl
+  manifest: data/processed/corpus_manifest.json
+retrieval:
+  mode: bm25
+  tokenizer: regex  # Switch to underthesea after installing optional models dependencies.
+  candidate_k: 15
+  rrf_k: 60
+  dense:
+    path: data/qdrant-v2
+    model_path: models/nemotron_embed
+    compatibility_report: reports/embedding_compat_check.json
+generation:
+  mode: extractive  # Explicit evidence-only baseline until Qwen weights are available.
+  base_url: http://127.0.0.1:11434
+  model: qwen2.5-vietlegal-7b-q8_0
+  max_evidence_chars: 1600
+  timeout_seconds: 120
+classifier:
+  enabled: false
+  model_path: models/phobert_classifier
+  confidence_threshold: 0.6
+reranker:
+  enabled: false
+  model_path: models/phobert_reranker
+nli:
+  enabled: false
+  model_path: models/phobert_nli
