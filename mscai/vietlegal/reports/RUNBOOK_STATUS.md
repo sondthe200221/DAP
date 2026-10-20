@@ -2,6 +2,17 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật 2026-10-19 (ưu tiên hơn các số liệu lịch sử bên dưới)
+
+**Đối chiếu án lệ đã thực hiện bởi AI:** `review/precedents-2026-10-19/ASSESSMENT.md` và `decisions.json` ghi 3 nhãn sai (44, bản 67 Đà Nẵng, 84), 5 bản khớp danh tính văn bản nguồn và 1 bản khớp sơ bộ (86). Đã kiểm tra hash nội dung của cả 9 hồ sơ trước khi lưu. Không còn chặn công việc để yêu cầu người dùng rà 9 nhãn. Cần thu thập riêng phần án lệ công bố và liên kết văn bản nguồn trước khi bật trả lời án lệ; chưa gán verified cho toàn bộ bản án nguồn. Đây là đánh giá AI có dẫn nguồn, không phải thẩm định con người hoặc xác nhận toàn văn/hiệu lực pháp lý.
+
+- Checkout đang phát triển: `F:\DAP\github-publish`. API TestClient đã chạy với corpus 6.360 bản ghi tại checkout này; không khẳng định server/UI đang chạy nền đã được khởi động lại.
+- 9 bản ghi `doc_type=precedent` chưa có `metadata.precedent_verification=verified` bị loại khỏi BM25, exact lookup và kết quả dense trước khi đưa vào trả lời. Dữ liệu gốc vẫn được giữ; còn 6.351 bản ghi đủ điều kiện tìm kiếm. Trạng thái verified chỉ dành cho nhãn đã được đối chiếu, không đặt hàng loạt để vượt cổng.
+- Hồ sơ thủ công: `review/precedents-2026-10-19/README.md`, toàn văn 9 case và `decisions.json`. Cổng án lệ trả HTTP 502 trong lần truy cập bằng công cụ. Hai nguồn khác tòa/ngày cùng gắn nhãn 67/2023/AL cần được đối chiếu; chưa kết luận nguồn nào là án lệ chính thức.
+- 41 kiểm thử đạt. `reports/runtime_smoke.json` là lần đo mới: hỏi Án lệ 44 trả no_evidence; thời tiết ngoài phạm vi; câu hỏi thương mại trả đoạn trích. BM25 còn xếp văn bản chưa sát nghĩa lên đầu; chưa đạt cổng chất lượng retrieval.
+- Qdrant cũ vẫn 6.323 điểm ở checkout gốc, không được ghép với manifest mới. Dense tiếp tục tắt. Chưa train GPU.
+- Chưa chuyển pilot nháp thành gold và chưa sinh dữ liệu train từ nhãn án lệ chưa xác minh. Người thẩm định cần ghi quyết định cùng nguồn chính thức trước khi tiếp tục phần dữ liệu án lệ.
+
 Cập nhật đối chiếu nội dung: ETL mới xác minh `embedding_text_hash` bằng SHA-256 của văn bản UTF-8 gốc (32 ký tự hex đầu). Lần chạy riêng tại `data/hash-verified` nhận đủ 6.249 bản ghi pháp điển và 111 bản ghi nguồn tòa án, tổng 6.360; không còn dòng pháp điển bị cách ly. Baseline đang phục vụ và Qdrant vẫn là bản 6.323; chưa chuyển sang candidate. Xem `reports/hash_reconciliation.json`. Tính đúng nhãn án lệ là cổng thẩm định riêng, không được chứng minh bằng hash embedding.
 
 Cập nhật GPU: người dùng chọn hướng xem xét Colab/Kaggle vì laptop không có CUDA. Đã thêm notebook portable, checkpoint/resume và hai test cho cloud support. Notebook mới kiểm tra cú pháp, chưa train cloud. Chi tiết: `docs/CLOUD_TRAINING.md`.

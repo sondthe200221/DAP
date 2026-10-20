@@ -8,9 +8,11 @@ from .local_models import LocalSequenceModel, OllamaGenerator
 
 def rule_scope(question):
     q=question.casefold()
-    for label, terms in [('precedent',['án lệ','bản án','/al']),
-                         ('business',['doanh nghiệp','công ty','cổ đông','vốn điều lệ','hợp tác xã']),
-                         ('commerce',['thương mại','hợp đồng','phạt vi phạm','đầu tư','chứng khoán'])]:
+    for label, terms in [
+        ('precedent',['án lệ','an le','bản án','ban an','/al']),
+        ('business',['doanh nghiệp','doanh nghiep','công ty','cong ty','cổ đông','co dong','vốn điều lệ','von dieu le','hợp tác xã','hop tac xa','thành lập','thanh lap','giám đốc','giam doc','doanh nhân','tnhh','cổ phần','co phan']),
+        ('commerce',['thương mại','thuong mai','hợp đồng','hop dong','phạt vi phạm','phat vi pham','đầu tư','dau tu','chứng khoán','chung khoan','mua bán','mua ban','hàng hóa','hang hoa','bồi thường','boi thuong','bất khả kháng','bat kha khang','giao hàng','chậm thanh toán']),
+        ('labor',['lao động','lao dong','nhân viên','nhan vien','sa thải','sa thai','nghỉ việc','nghi viec','tiền lương','tien luong','lương','luong','thử việc','thu viec','kỷ luật','ky luat','bảo hiểm','bao hiem','trợ cấp','tro cap','người lao động','nguoi lao dong','người sử dụng lao động','nguoi su dung lao dong','hợp đồng lao động','hop dong lao dong','tai nạn lao động','đình công','dinh cong','nghỉ phép','nghi phep','thôi việc','thoi viec','đuổi việc','duoi viec'])]:
         if any(term in q for term in terms): return label
     return 'out_of_scope'
 

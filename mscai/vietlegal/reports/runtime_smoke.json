@@ -1,7 +1,7 @@
 {
   "health": {
     "status": "ok",
-    "record_count": 6323,
+    "record_count": 6360,
     "retrieval_mode": "bm25",
     "generation_mode": "extractive"
   },
@@ -11,10 +11,10 @@
       "status": "evidence_only",
       "timings_ms": {
         "scope": 0.02,
-        "retrieval": 364.39,
-        "generation": 7.68,
-        "audit": 0.84,
-        "total": 372.94
+        "retrieval": 123.7,
+        "generation": 2.87,
+        "audit": 0.29,
+        "total": 126.89
       },
       "sources": [
         {
@@ -63,11 +63,11 @@
       "question": "Doanh nghiệp đăng ký thành lập công ty thế nào?",
       "status": "evidence_only",
       "timings_ms": {
-        "scope": 0.03,
-        "retrieval": 74.95,
-        "generation": 107.48,
-        "audit": 0.13,
-        "total": 182.59
+        "scope": 0.01,
+        "retrieval": 41.72,
+        "generation": 48.35,
+        "audit": 0.06,
+        "total": 90.15
       },
       "sources": [
         {
@@ -114,62 +114,19 @@
     },
     {
       "question": "Tra cứu Án lệ 44/2021/AL",
-      "status": "evidence_only",
+      "status": "no_evidence",
       "timings_ms": {
-        "scope": 0.03,
-        "retrieval": 67.34,
-        "generation": 156.45,
-        "audit": 0.1,
-        "total": 223.93
+        "scope": 0.01,
+        "retrieval": 1.94
       },
-      "sources": [
-        {
-          "id": "027f04909a9be9c1126486ad5a37bf41",
-          "title": "Điều 34.4.NĐ.1.44. Điều kiện công ty đại chúng chào bán cổ phiếu riêng lẻ với giá thấp hơn mệnh giá"
-        },
-        {
-          "id": "94d5a8e2e0df76c8166b61cb0d0556c8",
-          "title": "Bản án 15/2021/KDTM-GĐT"
-        },
-        {
-          "id": "898a22a6ab572353738f13b9d6877fd6",
-          "title": "Điều 12.4.NĐ.3.44. Thông báo về việc thành lập doanh nghiệp của hợp tác xã, liên hiệp hợp tác xã"
-        },
-        {
-          "id": "bdba06b14700d2caec9f940357f71c58",
-          "title": "Bản án 30/2022/KDTM-PT"
-        },
-        {
-          "id": "f0c927c2e55576fcabe37d09c7078af3",
-          "title": "Điều 34.11.TT.8.6. Kiểm soát viên chính thị trường"
-        }
-      ],
-      "audit": {
-        "l1": {
-          "passed": true,
-          "invalid": [],
-          "cited": [
-            "E1",
-            "E2",
-            "E3",
-            "E4",
-            "E5"
-          ],
-          "semantic_verified": false
-        },
-        "l2": {
-          "status": "disabled",
-          "confidence": null,
-          "claims": [],
-          "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
-        }
-      }
+      "sources": [],
+      "audit": {}
     },
     {
       "question": "Thời tiết ngày mai?",
       "status": "out_of_scope",
       "timings_ms": {
-        "scope": 0.03
+        "scope": 0.01
       },
       "sources": [],
       "audit": {}

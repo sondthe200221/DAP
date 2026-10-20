@@ -20,10 +20,9 @@ def key(source, row):
 
 def select_document(source, row):
     if source == 'phapdien':
-        # Actual supplied ontology: 12=business, 34=commerce. Runbook's 13/14
-        # correspond to education/transport in this dataset snapshot.
-        return str(row.get('topic_number')) in {'12', '34'} and bool(clean(row.get('content_text')))
-    return bool(clean(row.get('markdown'))) and (row.get('is_precedent') is True or row.get('category') == 'Commercial')
+        # 12=business, 34=commerce, 20=labor
+        return str(row.get('topic_number')) in {'12', '20', '34'} and bool(clean(row.get('content_text')))
+    return bool(clean(row.get('markdown'))) and (row.get('is_precedent') is True or row.get('category') in {'Commercial', 'Labor'})
 
 
 def canonical_record(source, row):

@@ -9,13 +9,35 @@ ROWS=[dict(id='a', law_id='L1', law_name='Luật thương mại', doc_type='law'
       dict(id='b', law_id='L2', law_name='Doanh nghiệp', doc_type='law', article='Điều 1',
            article_title='Đăng ký', content='Doanh nghiệp đăng ký công ty.',source='phapdien',metadata={}),
       dict(id='c', law_id='L3', law_name='Án lệ', doc_type='precedent',article='44/2021/AL',
-           article_title='Án lệ 44/2021/AL',content='Tranh chấp hợp đồng.',source='anle',metadata={})]
+           article_title='Án lệ 44/2021/AL',content='Tranh chấp hợp đồng.',source='anle',metadata={'precedent_verification':'verified'})]
 
 
 def config():
     return {'retrieval':{'mode':'bm25','tokenizer':'regex','candidate_k':15},
             'generation':{'mode':'extractive','max_evidence_chars':2000},
             'classifier':{'enabled':False}, 'reranker':{'enabled':False}, 'nli':{'enabled':False}}
+
+
+def test_unverified_precedent_never_used_as_evidence():
+    unverified={**ROWS[2], 'metadata': {}}
+    p=Pipeline([*ROWS[:2], unverified],config())
+    assert p.answer('Tra cứu án lệ 44/2021/AL')['status']=='no_evidence'
+    assert all(r['id'] != 'c' for r in p.search('Tranh chấp hợp đồng', 10))
+
+
+def test_dense_results_cannot_bypass_precedent_review():
+    class FakeDense:
+        def search(self, *args):
+            return [{**ROWS[2], 'metadata': {}, 'score': 1.0}]
+    p=Pipeline(ROWS,config())
+    p.dense=FakeDense()
+    p.mode='dense'
+    assert p.search('Tranh chấp hợp đồng', 5)==[]
+
+
+def test_all_precedents_pending_is_a_valid_empty_search():
+    p=Pipeline([{**ROWS[2], 'metadata': {}}],config())
+    assert p.search('Tranh chấp hợp đồng', 5)==[]
 
 
 def test_scope_fallback_and_extract_only():
