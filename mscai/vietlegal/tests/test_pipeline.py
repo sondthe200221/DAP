@@ -1,4 +1,6 @@
 import pytest
+import json
+from pathlib import Path
 from fastapi.testclient import TestClient
 from vietlegal.pipeline import Pipeline
 from vietlegal.api import create_app
@@ -23,6 +25,19 @@ def test_unverified_precedent_never_used_as_evidence():
     p=Pipeline([*ROWS[:2], unverified],config())
     assert p.answer('Tra cứu án lệ 44/2021/AL')['status']=='no_evidence'
     assert all(r['id'] != 'c' for r in p.search('Tranh chấp hợp đồng', 10))
+
+
+@pytest.mark.parametrize('number,file_name', [('44/2021/AL','44-2021-AL.json'),
+                                            ('67/2023/AL','67-2023-AL.json')])
+def test_official_excerpt_wins_over_mislabeled_source_decision(number,file_name):
+    official=json.loads((Path(__file__).parents[1]/'official'/file_name).read_text(encoding='utf-8'))
+    wrong={**ROWS[2], 'metadata': {}, 'id':'wrong-'+file_name, 'article':number,
+           'law_id':number, 'content':f'Án lệ {number} sai nhãn nguồn '*20}
+    p=Pipeline([official, wrong],config())
+    result=p.answer('Tra cứu Án lệ '+number)
+    assert result['status']=='evidence_only'
+    assert [r['id'] for r in result['evidence'].values()]==[official['id']]
+    assert result['evidence']['E1']['metadata']['content_scope']=='published_precedent_excerpt_only'
 
 
 def test_dense_results_cannot_bypass_precedent_review():

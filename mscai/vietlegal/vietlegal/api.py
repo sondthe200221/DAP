@@ -41,7 +41,18 @@ def load_pipeline():
     for field in ['path','model_path','compatibility_report']:
         config['retrieval']['dense'][field]=str((path.parent/config['retrieval']['dense'][field]).resolve())
     manifest=json.loads(Path(config['data']['manifest']).read_text())
-    return Pipeline(read_records(config['data']['records']),config,manifest=manifest)
+    records=read_records(config['data']['records'])
+    known={r['id'] for r in records}
+    for relative in config['data'].get('official_precedents',[]):
+        row=json.loads((path.parent/relative).read_text(encoding='utf-8'))
+        if row['id'] in known or row.get('doc_type')!='precedent':
+            raise ValueError('Invalid or duplicate official precedent record')
+        if (row.get('metadata',{}).get('precedent_verification')!='verified'
+                or row['metadata'].get('content_scope')!='published_precedent_excerpt_only'):
+            raise ValueError('Official precedent excerpt lacks verification metadata')
+        records.append(row)
+        known.add(row['id'])
+    return Pipeline(records,config,manifest=manifest)
 
 
 def compatible(result,request):

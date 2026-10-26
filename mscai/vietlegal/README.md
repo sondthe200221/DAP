@@ -7,14 +7,14 @@ Baseline đã triển khai: ETL hai dataset, BM25 + tra cứu chính xác mã á
 Terminal 1 (PowerShell):
 
 ```powershell
-Set-Location F:\DAP\r2ai-stage-1\mscai\vietlegal
+Set-Location F:\DAP\github-publish\mscai\vietlegal
 F:\DAP\.venv-vietlegal\Scripts\python.exe -m uvicorn vietlegal.api:app --host 127.0.0.1 --port 8023
 ```
 
 Terminal 2:
 
 ```powershell
-Set-Location F:\DAP\r2ai-stage-1\mscai\src\ui
+Set-Location F:\DAP\github-publish\mscai\src\ui
 $env:BACKEND_BASE_URL='http://127.0.0.1:8023'
 $env:NEXT_TELEMETRY_DISABLED='1'
 npm run dev
@@ -26,10 +26,10 @@ Chế độ mặc định hiển thị nguyên văn đoạn trích; chưa sinh k
 ## Dữ liệu thực tế và điều chỉnh runbook
 
 - Pháp điển: 65.967 dòng documents; 65.997 dòng embeddings. Chủ đề **12** là Doanh nghiệp/hợp tác xã, **34** là Thương mại/đầu tư/chứng khoán. Chủ đề 13/14 trong runbook tương ứng Giáo dục/Giao thông ở bản dữ liệu này.
-- Lọc 6.249 điều; nhận 6.212, cách ly 37 dòng có embedding mâu thuẫn. Không đoán vector để ghép.
+- Lọc và nhận 6.249 điều sau khi đối chiếu hash văn bản embedding; kết quả lần chạy cũ cách ly 37 dòng là lịch sử.
 - Án lệ/bản án: 1.844 dòng; nhận 111 dòng (102 Commercial không gắn nhãn án lệ, 9 dòng is_precedent).
-- 9 dòng is_precedent có 8 số án lệ khác nhau (67/2023/AL lặp). Nhãn 44/2021/AL cần đối chiếu với nội dung quyết định nguồn. Chưa xác thực nhãn pháp lý.
-- Tổng runtime: **6.323 bản ghi**. Vector float64 nguyên gốc nằm trong parquet đã lọc và loader PostgreSQL; Qdrant dùng biểu diễn vector phục vụ tìm kiếm của thư viện, không là bản sao lưu số học thay thế parquet.
+- 9 dòng is_precedent có 8 số án lệ khác nhau (67/2023/AL lặp). Các bản án nguồn này chưa được dùng như văn bản án lệ đã công bố. Runtime có riêng trích đoạn chính thức của Án lệ 44 và 67, được đối chiếu với PDF công bố và dẫn URL nguồn.
+- Tổng runtime: **6.362 bản ghi** (6.360 từ hai dataset và 2 trích đoạn án lệ chính thức). Qdrant cũ có 6.323 điểm, không tương thích manifest hiện hành. Vector gốc của corpus ở parquet đã lọc; không tạo vector giả cho hai trích đoạn mới.
 - Model dataset: `nvidia/Nemotron-3-Embed-8B-BF16`, 4096 chiều. Thiếu revision nguồn và chưa có đo tương thích query trên CPU. Dense bị chặn dù chỉ mục đã xây.
 
 ## Các lệnh có thể lặp lại
@@ -45,10 +45,10 @@ python scripts/build_vector_index.py --output data/qdrant-new
 $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
 python -m pytest -q -p no:cacheprovider
 python scripts/smoke_runtime.py
-python eval/run_retrieval_eval.py --questions eval/pilot_30_questions.draft.jsonl --allow-unreviewed --output reports/R1_diagnostic_bm25.json
+python eval/run_retrieval_eval.py --questions eval/pilot_30_questions.v4.draft.jsonl --allow-unreviewed --output reports/R1_pilot_v4_official44_67_diagnostic.json
 ```
 
-`eval/pilot_30_questions.draft.jsonl` là 30 **câu nháp**, 26 câu tra cứu dựa trên tiêu đề/ID và 4 câu ngoài phạm vi. Điểm của nó chỉ là smoke test kỹ thuật, không thay thế benchmark câu hỏi tự nhiên đã thẩm định. Chưa tạo held-out để tránh giả mạo bộ kiểm định độc lập.
+`eval/pilot_30_questions.v4.draft.jsonl` có 30 câu nháp, trong đó 25 câu có ID nguồn. `eval/heldout_15_questions.v3.draft.jsonl` có 15 câu nháp tách biệt, trong đó 13 câu có ID nguồn. Cả hai đều do AI soạn từ corpus, `reviewed=false`; điểm đo chỉ phục vụ chẩn đoán kỹ thuật, chưa phải benchmark pháp lý hoặc held-out gold.
 
 ## PostgreSQL / Docker (chưa xác minh chạy trên máy này)
 

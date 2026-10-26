@@ -4,6 +4,12 @@
 
 ## Cập nhật 2026-10-26
 
+- Đã nhập **trích đoạn án lệ được công bố** của 44/2021/AL (đoạn [2], Công báo Chính phủ, Quyết định 594/QĐ-CA) và 67/2023/AL (đoạn [2]–[4], PDF TAND tối cao, Quyết định 364/QĐ-CA). Văn bản được đối chiếu với trang PDF đã render; mỗi bản ghi có URL, trang và phạm vi nội dung. Đây không phải toàn văn án lệ hoặc toàn văn quyết định nguồn. Chín bản án nguồn gắn nhãn án lệ trong dataset vẫn bị chặn ở retrieval.
+- Runtime hiện có **6.362 bản ghi** (6.360 nguồn ETL + 2 trích đoạn chính thức). Smoke qua TestClient: tra mã án lệ 44/67 trả đúng ID trích đoạn chính thức; câu thương mại trả Điều 301 top 1; câu thời tiết ngoài phạm vi. 46 test đạt. Dense/QLoRA vẫn chưa bật.
+- `eval/pilot_30_questions.v4.draft.jsonl` và `eval/heldout_15_questions.v3.draft.jsonl` gán ID trích đoạn chính thức cho câu án lệ 44/67. Trên câu có nhãn, Recall@5 pilot = 25/25, heldout draft = 12/13. Cả hai tập `reviewed=false`, được soạn từ corpus nên chỉ là chẩn đoán, chưa đo độ chính xác pháp lý thực tế. Câu heldout-02 bị hụt top 5 cần phân tích sau khi có nhãn chuyên gia.
+
+### Lịch sử trước khi nhập trích đoạn chính thức
+
 - `review/precedents-2026-10-19/publication_catalog.json` ghi 8 số án lệ riêng, 6 liên kết tới bản án/quyết định nguồn trong corpus, 2 chưa có nguồn đúng. **Chưa nhập toàn văn án lệ công bố**; một bản án nguồn không đồng nghĩa toàn bộ nội dung là án lệ. Bản ghi 86 chỉ khớp sơ bộ qua nguồn thứ cấp.
 - `eval/pilot_30_questions.v2.draft.jsonl` và `eval/heldout_15_questions.v1.draft.jsonl` có 30/15 câu tách biệt. 24/12 câu luật trỏ tới ID nguồn. Câu án lệ 44 và 67 kỳ vọng no_evidence trong runtime hiện tại vì chưa nhập văn bản công bố. Cả hai tập đều **AI draft, reviewed=false**, chưa phải gold hoặc held-out đã khóa.
 - BM25 bổ sung độ phủ từ khóa trong tiêu đề điều luật. Trên 24 câu luật pilot draft, Recall@5 tăng từ 0,4167 lên 1,0; trên 12 câu luật ở tập draft tách riêng là 0,9167. Đây là chẩn đoán có nguy cơ lạc quan vì câu hỏi được soạn từ corpus, chưa chứng minh chất lượng thực tế.
@@ -55,3 +61,4 @@ Review độc lập đã được yêu cầu theo skill nhưng agent bị giới
 ## Quyết định giữ tính trung thực
 
 Không gán reviewed=true cho mẫu chưa thẩm định; không tạo số đo train/held-out giả; không gọi API offline sinh dữ liệu khi chưa có key/model đã chọn; không upload weights hay công bố repo. Không gán vector toàn văn cho các excerpt mới.
+

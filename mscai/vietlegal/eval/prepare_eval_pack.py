@@ -1,5 +1,6 @@
 """Make traceable evaluation drafts; human/expert gold must be separate."""
 import json
+import re
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -81,12 +82,19 @@ def build_pack(records):
             })
     for split, items in [('pilot', NEGATIVE_PILOT), ('heldout', NEGATIVE_HELDOUT)]:
         for question, scope in items:
+            precedent_number = re.search(r'\b\d+/\d{4}/AL\b', question)
+            official = next((r for r in records if r.get('doc_type') == 'precedent'
+                             and r.get('article') == precedent_number.group()
+                             and r.get('metadata', {}).get('precedent_verification') == 'verified'
+                             and r.get('metadata', {}).get('content_scope') == 'published_precedent_excerpt_only'), None) if precedent_number else None
             result[split].append({
                 'question': question, 'relevant_ids': [],
-                'expected_status': 'no_evidence' if scope == 'precedent' else 'out_of_scope',
+                'expected_status': 'evidence_only' if official else 'no_evidence' if scope == 'precedent' else 'out_of_scope',
                 'scope': scope, 'reviewed': False, 'reviewer': None,
                 'label_origin': 'AI draft grounded to corpus; not expert gold',
-                'review_note': ('Official precedent text absent from runtime corpus.' if scope == 'precedent' else ''),
+                'review_note': ('Official precedent text absent from runtime corpus.' if scope == 'precedent' and not official else ''),
+                **({'relevant_ids':[official['id']], 'source_url': official['source_url'],
+                    'reference_excerpt': official['content']} if official else {}),
             })
     for split, rows in result.items():
         for i, row in enumerate(rows, 1): row['id'] = f'{split}-{i:02}'
@@ -96,9 +104,12 @@ def build_pack(records):
 
 
 if __name__ == '__main__':
-    pilot, heldout = build_pack(read_records('data/processed/records.jsonl'))
-    for name, rows in [('pilot_30_questions.v2.draft.jsonl', pilot),
-                       ('heldout_15_questions.v1.draft.jsonl', heldout)]:
+    records=read_records('data/processed/records.jsonl')
+    records += [json.loads(path.read_text(encoding='utf-8'))
+                for path in sorted(Path('official').glob('*.json'))]
+    pilot, heldout = build_pack(records)
+    for name, rows in [('pilot_30_questions.v4.draft.jsonl', pilot),
+                       ('heldout_15_questions.v3.draft.jsonl', heldout)]:
         target = Path('eval') / name
         if target.exists(): raise FileExistsError(f'Refusing to overwrite {target}')
         target.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')

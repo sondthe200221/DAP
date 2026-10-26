@@ -5,7 +5,8 @@
     "publication_url": "https://congbao.chinhphu.vn/van-ban/quyet-dinh-so-594-qd-ca-36549/39421.htm",
     "source_record_id": null,
     "source_link_status": "mismatched_dataset_label",
-    "official_text_ingested": false
+    "official_text_ingested": false,
+    "official_excerpt_ingested": "official/44-2021-AL.json"
   },
   {
     "precedent_number": "53/2022/AL",
@@ -21,7 +22,8 @@
     "publication_url": "https://anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=%2FUCMServer%2FTAND315864",
     "source_record_id": "eda0cfa96a70f638f05d0eccc3bad667",
     "source_link_status": "identity_matched",
-    "official_text_ingested": false
+    "official_text_ingested": false,
+    "official_excerpt_ingested": "official/67-2023-AL.json"
   },
   {
     "precedent_number": "74/2025/AL",

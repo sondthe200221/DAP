@@ -1,6 +1,9 @@
 data:
   records: data/processed/records.jsonl
   manifest: data/processed/corpus_manifest.json
+  official_precedents:
+    - official/44-2021-AL.json
+    - official/67-2023-AL.json
 retrieval:
   mode: bm25
   tokenizer: regex  # Switch to underthesea after installing optional models dependencies.

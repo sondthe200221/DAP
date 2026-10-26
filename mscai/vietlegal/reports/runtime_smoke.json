@@ -1,7 +1,7 @@
 {
   "health": {
     "status": "ok",
-    "record_count": 6360,
+    "record_count": 6362,
     "retrieval_mode": "bm25",
     "generation_mode": "extractive"
   },
@@ -11,10 +11,10 @@
       "status": "evidence_only",
       "timings_ms": {
         "scope": 0.02,
-        "retrieval": 71.4,
-        "generation": 2.47,
+        "retrieval": 39.32,
+        "generation": 2.37,
         "audit": 0.22,
-        "total": 74.11
+        "total": 41.94
       },
       "sources": [
         {
@@ -64,10 +64,10 @@
       "status": "evidence_only",
       "timings_ms": {
         "scope": 0.01,
-        "retrieval": 35.16,
-        "generation": 2.06,
+        "retrieval": 34.95,
+        "generation": 2.02,
         "audit": 0.04,
-        "total": 37.28
+        "total": 37.02
       },
       "sources": [
         {
@@ -114,13 +114,69 @@
     },
     {
       "question": "Tra cứu Án lệ 44/2021/AL",
-      "status": "no_evidence",
+      "status": "evidence_only",
       "timings_ms": {
         "scope": 0.01,
-        "retrieval": 1.63
+        "retrieval": 1.85,
+        "generation": 0.02,
+        "audit": 0.02,
+        "total": 1.89
       },
-      "sources": [],
-      "audit": {}
+      "sources": [
+        {
+          "id": "official-precedent-44-2021-al",
+          "title": "Thời hiệu khởi kiện đối với yêu cầu phản tố"
+        }
+      ],
+      "audit": {
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "l2": {
+          "status": "disabled",
+          "confidence": null,
+          "claims": [],
+          "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
+        }
+      }
+    },
+    {
+      "question": "Án lệ 67/2023/AL có nội dung được công bố nào?",
+      "status": "evidence_only",
+      "timings_ms": {
+        "scope": 0.01,
+        "retrieval": 1.18,
+        "generation": 1.11,
+        "audit": 0.02,
+        "total": 2.32
+      },
+      "sources": [
+        {
+          "id": "official-precedent-67-2023-al",
+          "title": "Người được nhận hiện vật khi chia tài sản chung"
+        }
+      ],
+      "audit": {
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "l2": {
+          "status": "disabled",
+          "confidence": null,
+          "claims": [],
+          "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
+        }
+      }
     },
     {
       "question": "Thời tiết ngày mai?",

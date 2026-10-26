@@ -1,6 +1,6 @@
 import json
 from vietlegal.evaluation import validate_splits
-from eval.prepare_eval_pack import build_pack
+from eval.prepare_eval_pack import BUSINESS, COMMERCE, build_pack
 
 
 def test_pack_has_distinct_questions_and_no_false_precedent_gold():
@@ -22,3 +22,23 @@ def test_pack_has_distinct_questions_and_no_false_precedent_gold():
         elif row['relevant_ids']:
             assert len(row['relevant_ids']) == 1
             assert row['source_url'] == 'https://phapdien.moj.gov.vn'
+
+
+def test_pack_uses_only_verified_official_precedent_excerpts():
+    def law(article):
+        return {'id': article, 'article': article, 'source': 'phapdien',
+                'doc_type': 'law', 'content': article, 'source_url': 'https://phapdien.moj.gov.vn'}
+    records = [law(article) for _, article, _ in
+               BUSINESS + COMMERCE]
+    for number in ('44/2021/AL', '67/2023/AL'):
+            records.append({'id': 'official-' + number, 'source': 'official_court', 'article': number,
+                        'doc_type': 'precedent', 'content': 'Official excerpt',
+                        'source_url': 'https://anle.toaan.gov.vn',
+                        'metadata': {'precedent_verification': 'verified',
+                                     'content_scope': 'published_precedent_excerpt_only'}})
+    pilot, heldout = build_pack(records)
+    for row in pilot + heldout:
+        if '44/2021/AL' in row['question'] or '67/2023/AL' in row['question']:
+            number = '44/2021/AL' if '44/2021/AL' in row['question'] else '67/2023/AL'
+            assert row['relevant_ids'] == ['official-' + number]
+            assert row['expected_status'] == 'evidence_only'
