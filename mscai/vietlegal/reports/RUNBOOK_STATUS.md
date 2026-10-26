@@ -8,6 +8,7 @@
 - `eval/pilot_30_questions.v2.draft.jsonl` và `eval/heldout_15_questions.v1.draft.jsonl` có 30/15 câu tách biệt. 24/12 câu luật trỏ tới ID nguồn. Câu án lệ 44 và 67 kỳ vọng no_evidence trong runtime hiện tại vì chưa nhập văn bản công bố. Cả hai tập đều **AI draft, reviewed=false**, chưa phải gold hoặc held-out đã khóa.
 - BM25 bổ sung độ phủ từ khóa trong tiêu đề điều luật. Trên 24 câu luật pilot draft, Recall@5 tăng từ 0,4167 lên 1,0; trên 12 câu luật ở tập draft tách riêng là 0,9167. Đây là chẩn đoán có nguy cơ lạc quan vì câu hỏi được soạn từ corpus, chưa chứng minh chất lượng thực tế.
 - Runtime hiện có 6.360 bản ghi, 9 nguồn án lệ chưa thẩm định bị loại khỏi câu trả lời; dense vẫn khóa vì chưa xác minh tương thích model/index. Chưa train GPU.
+- Gọi toàn pipeline với cả 45 câu bản nháp: 0/45 trường hợp sai `expected_status` (evidence_only/no_evidence/out_of_scope). Phép kiểm này không đo độ đúng của nội dung trả lời; nhãn dự kiến cũng là AI draft.
 
 ## Cập nhật 2026-10-19 (ưu tiên hơn các số liệu lịch sử bên dưới)
 
