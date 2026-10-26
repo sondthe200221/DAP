@@ -1,0 +1,324 @@
+{
+  "mode": "bm25",
+  "exact_precedent_lookup": true,
+  "tokenizer": "regex",
+  "diagnostic_only": true,
+  "question_sha256": "412c0cf4362c301db9935440dec9b236fc4c2d2a95ca0abc2682f6f247b6492e",
+  "count": 24,
+  "recall_at_5": 0.4166666666666667,
+  "mrr_at_5": 0.23402777777777775,
+  "results": [
+    {
+      "id": "pilot-01",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 171.1293999999839,
+      "retrieved_ids": [
+        "061039ea2efee7f3a7aeb530acf1cb73",
+        "7bc75f6804218ab8b026ac7f2de5dd4d",
+        "554853e5420db276349e14a8e41c2898",
+        "189a0cdc1f2fc547acbee40339bac259",
+        "1f91bc8b7969dc401f4b5bf9b68fefe3"
+      ]
+    },
+    {
+      "id": "pilot-02",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 109.74340000001348,
+      "retrieved_ids": [
+        "3867c55c412b2ffed6375563a63a0bc0",
+        "08dfbaecd55590c11285120098a57bd5",
+        "5b2d74b2938ef26b3add5a0d39cf6684",
+        "5ffb8c75460af50994645442b5aaff5d",
+        "1eaccc75454853964b3fee8de48285cb"
+      ]
+    },
+    {
+      "id": "pilot-03",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 136.59549999999854,
+      "retrieved_ids": [
+        "f09875a7379813c12c6a37fbb0e972cc",
+        "76949705bbe1ce60b7c653aa1156fd91",
+        "d9e95c463683dae93411528988f8bca5",
+        "f49f72af45401f2e974638fb03769a68",
+        "ba5a81e0c78593e588618b1af85c05c1"
+      ]
+    },
+    {
+      "id": "pilot-04",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 102.50489999998535,
+      "retrieved_ids": [
+        "4b5d285ad05ee3c1b3029ee96daa584f",
+        "dc941c7b6cbf59b163196764ae598297",
+        "0f147a87f55679a883d21abce881f992",
+        "11aca6046372d2a47461a1b8712b9d23",
+        "8ddd449c1f25cbb317fc96cc9ed3d650"
+      ]
+    },
+    {
+      "id": "pilot-05",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 114.32870000004414,
+      "retrieved_ids": [
+        "5b4ad0faf546c4bbe166d93677619f18",
+        "89e5da4366cbd15dfc087c080c3295be",
+        "3f389a3140e0b26c98429e927edef39f",
+        "46a2424bc079b65b05708a640386282b",
+        "a031ce13ec5e3853ad0fccaadabc8a0b"
+      ]
+    },
+    {
+      "id": "pilot-06",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 102.72190000000592,
+      "retrieved_ids": [
+        "a031ce13ec5e3853ad0fccaadabc8a0b",
+        "b8797ff1f2f5e1d5b209916665ea1ae8",
+        "795aaba7f44b17e9ac0be1e3b90fdcd6",
+        "3c983f43cfe34a6849dafefe65f2fb78",
+        "507a062db9b906700fe46d05b5a65ecb"
+      ]
+    },
+    {
+      "id": "pilot-07",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 91.59350000004451,
+      "retrieved_ids": [
+        "6921c74cbafe4963413f429088cebd15",
+        "b2536e300d1924761e720b6d83fd8925",
+        "2b91e6f5145742762db13302ae582f1a",
+        "88943fe67c5619fb257b97bb7afc53e3",
+        "7ee7574a8552bd314e8944a327195bcb"
+      ]
+    },
+    {
+      "id": "pilot-08",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 117.9463999999939,
+      "retrieved_ids": [
+        "1d9a7440441001d1d1fbc626e0cf139f",
+        "add382069bd902998cc08bcbc7fba5bc",
+        "bb54104b0e4b84c8edf76144375d226a",
+        "b3adb287c21c2f5b0c3f8f7da1d2e20e",
+        "3c565579cd072896fdd970d541db42d7"
+      ]
+    },
+    {
+      "id": "pilot-09",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 150.6613000000243,
+      "retrieved_ids": [
+        "bb54104b0e4b84c8edf76144375d226a",
+        "11aca6046372d2a47461a1b8712b9d23",
+        "8f31bfb950588267827ea8b53b804c68",
+        "af2f48c03b686dbeea70ce0ca0eb9c74",
+        "9afceecec5e634a648c2f0e38618fd7f"
+      ]
+    },
+    {
+      "id": "pilot-10",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 164.78810000000976,
+      "retrieved_ids": [
+        "11dc137f4d8dad40adee8df7edcc72f2",
+        "1d9a7440441001d1d1fbc626e0cf139f",
+        "764c8b6a6188e4729626eaee51fadb09",
+        "3c565579cd072896fdd970d541db42d7",
+        "f42a58c2084600a0c73d1a1c1a6a3388"
+      ]
+    },
+    {
+      "id": "pilot-11",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 110.20400000001018,
+      "retrieved_ids": [
+        "9bf4ffbde2b886be762ea7ad1557a96c",
+        "15a878ac83f5213f98f77205acde3c93",
+        "11dc137f4d8dad40adee8df7edcc72f2",
+        "63b85f6e8908ad1b1698af30544a2ec9",
+        "e5ca19ddefeb89ac83faa445d4b80cd0"
+      ]
+    },
+    {
+      "id": "pilot-12",
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "latency_ms": 124.53250000004346,
+      "retrieved_ids": [
+        "bf0048477627e7b1104a9ea84849ec25",
+        "981e33db989486c21eea71811dbc7b9f",
+        "75b688f32e35b563a081f03b591ca449",
+        "2724e89532a8031e60c60931eacd2b97",
+        "d77dd35fa1e9e250c1a95eeea49c7928"
+      ]
+    },
+    {
+      "id": "pilot-13",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 137.19620000000532,
+      "retrieved_ids": [
+        "a2ce53712a6e37cede3fcc1df1f9f058",
+        "5f95d395cc5c83d0ef4bcb362a0854e7",
+        "fbff3c02bc8bb735aada97eef4b9fb7e",
+        "1411c397acad65565724227dd0728eb9",
+        "ef978be9270de1eea6883f2819e6865e"
+      ]
+    },
+    {
+      "id": "pilot-14",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 113.39070000002494,
+      "retrieved_ids": [
+        "247a1cb84f001156a1d78c7db9a6a5e9",
+        "fa42e39876be7241f082f08580c6dd51",
+        "6d209a61784246424e05782452b2f1a4",
+        "2b91e6f5145742762db13302ae582f1a",
+        "fbff3c02bc8bb735aada97eef4b9fb7e"
+      ]
+    },
+    {
+      "id": "pilot-15",
+      "recall": 1.0,
+      "mrr": 0.25,
+      "latency_ms": 101.4705000000049,
+      "retrieved_ids": [
+        "14260c95080446c2175f40bfc618ac93",
+        "c52fa479fc89158bdee000f8fc443c4e",
+        "fc3f74ad8f59304217edbc743140e4b6",
+        "283b761675a4426a50c2730c9021a30f",
+        "e0d61e15bc18594cae5e7365d7a31c49"
+      ]
+    },
+    {
+      "id": "pilot-16",
+      "recall": 1.0,
+      "mrr": 0.5,
+      "latency_ms": 84.28399999996827,
+      "retrieved_ids": [
+        "e0d61e15bc18594cae5e7365d7a31c49",
+        "5f95d395cc5c83d0ef4bcb362a0854e7",
+        "f09875a7379813c12c6a37fbb0e972cc",
+        "d9e95c463683dae93411528988f8bca5",
+        "731a900dbaf92858cb600be92528c2da"
+      ]
+    },
+    {
+      "id": "pilot-17",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 74.31000000002541,
+      "retrieved_ids": [
+        "e0d61e15bc18594cae5e7365d7a31c49",
+        "dce83e83bee34ccb9d932f8bff9b7dee",
+        "7a8a46f1353cfcd8a0f792795b5e8aff",
+        "c3810516b2bce82989097f76558c6f72",
+        "2c2a647dc99af0ae3763df2c4d01cba0"
+      ]
+    },
+    {
+      "id": "pilot-18",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 70.20560000000842,
+      "retrieved_ids": [
+        "b0966a2449199c30c1cfb3bc4557e95c",
+        "246d763f7789eff5f17e4129e236b2be",
+        "b7da45f62697da020f3d68db632c4a8c",
+        "fbff3c02bc8bb735aada97eef4b9fb7e",
+        "dbc4e0d4f6307eaf791c0c0feaf9900b"
+      ]
+    },
+    {
+      "id": "pilot-19",
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "latency_ms": 83.07400000001053,
+      "retrieved_ids": [
+        "5de8218a49f3136f6a643e61ae50f424",
+        "9f79c538574e66fa9f9c6324cd27c2c5",
+        "34649cbd9e01d7a8fecef45f2749a72d",
+        "e0d61e15bc18594cae5e7365d7a31c49",
+        "ab5aed438b6494d5e81aa087b4bc4627"
+      ]
+    },
+    {
+      "id": "pilot-20",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 54.95290000004616,
+      "retrieved_ids": [
+        "60f138529440213ee2d4f7259668dd48",
+        "f9c7a6fadb859fddbc492dcf5d20903a",
+        "8655899c7745926b17563648313febae",
+        "50a59a2fad7573ddb5308427e2d2aa99",
+        "7bc75f6804218ab8b026ac7f2de5dd4d"
+      ]
+    },
+    {
+      "id": "pilot-21",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 58.137600000009115,
+      "retrieved_ids": [
+        "ae5e4ca962980ebce76cd6e780b81df1",
+        "c8f353b9fc1ba5a554fdfc3e2e2ae9b8",
+        "e0d61e15bc18594cae5e7365d7a31c49",
+        "e187e9c9a608f8c5ff354ad653982cfc",
+        "58f7c6438e591a44b5bd051a4b5ec2f6"
+      ]
+    },
+    {
+      "id": "pilot-22",
+      "recall": 1.0,
+      "mrr": 0.5,
+      "latency_ms": 60.921699999994416,
+      "retrieved_ids": [
+        "3362efcfe744ed066456e876d867238a",
+        "b3233db2fd3b0fae8e31bbff3d7efed0",
+        "b70dac3841b515e04bfea953a089e515",
+        "b15f0c3e3c26e2c9f70076f1b68f7778",
+        "461b5a8c10c3bd2fedd38755947f6a39"
+      ]
+    },
+    {
+      "id": "pilot-23",
+      "recall": 1.0,
+      "mrr": 0.2,
+      "latency_ms": 79.78789999998526,
+      "retrieved_ids": [
+        "390385fc83bba691333de089ca08645e",
+        "37e77f6583e9b0c951b4e15cc728fdb3",
+        "e6d3aba2e49f973cc8aa12a7cd0b3bfe",
+        "eee5bab2e315d7bf279813cd61a6e285",
+        "b15f0c3e3c26e2c9f70076f1b68f7778"
+      ]
+    },
+    {
+      "id": "pilot-24",
+      "recall": 1.0,
+      "mrr": 0.5,
+      "latency_ms": 88.70080000002645,
+      "retrieved_ids": [
+        "60c6440bf68eae97b6beb292f2e85d58",
+        "a81b5bbd7482ded78185ee8498c7e22f",
+        "554853e5420db276349e14a8e41c2898",
+        "7e9998eecd8df78d3416afb6943c680f",
+        "b70dac3841b515e04bfea953a089e515"
+      ]
+    }
+  ]
+}

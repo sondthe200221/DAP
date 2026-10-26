@@ -2,6 +2,13 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật 2026-10-26
+
+- `review/precedents-2026-10-19/publication_catalog.json` ghi 8 số án lệ riêng, 6 liên kết tới bản án/quyết định nguồn trong corpus, 2 chưa có nguồn đúng. **Chưa nhập toàn văn án lệ công bố**; một bản án nguồn không đồng nghĩa toàn bộ nội dung là án lệ. Bản ghi 86 chỉ khớp sơ bộ qua nguồn thứ cấp.
+- `eval/pilot_30_questions.v2.draft.jsonl` và `eval/heldout_15_questions.v1.draft.jsonl` có 30/15 câu tách biệt. 24/12 câu luật trỏ tới ID nguồn. Câu án lệ 44 và 67 kỳ vọng no_evidence trong runtime hiện tại vì chưa nhập văn bản công bố. Cả hai tập đều **AI draft, reviewed=false**, chưa phải gold hoặc held-out đã khóa.
+- BM25 bổ sung độ phủ từ khóa trong tiêu đề điều luật. Trên 24 câu luật pilot draft, Recall@5 tăng từ 0,4167 lên 1,0; trên 12 câu luật ở tập draft tách riêng là 0,9167. Đây là chẩn đoán có nguy cơ lạc quan vì câu hỏi được soạn từ corpus, chưa chứng minh chất lượng thực tế.
+- Runtime hiện có 6.360 bản ghi, 9 nguồn án lệ chưa thẩm định bị loại khỏi câu trả lời; dense vẫn khóa vì chưa xác minh tương thích model/index. Chưa train GPU.
+
 ## Cập nhật 2026-10-19 (ưu tiên hơn các số liệu lịch sử bên dưới)
 
 **Đối chiếu án lệ đã thực hiện bởi AI:** `review/precedents-2026-10-19/ASSESSMENT.md` và `decisions.json` ghi 3 nhãn sai (44, bản 67 Đà Nẵng, 84), 5 bản khớp danh tính văn bản nguồn và 1 bản khớp sơ bộ (86). Đã kiểm tra hash nội dung của cả 9 hồ sơ trước khi lưu. Không còn chặn công việc để yêu cầu người dùng rà 9 nhãn. Cần thu thập riêng phần án lệ công bố và liên kết văn bản nguồn trước khi bật trả lời án lệ; chưa gán verified cho toàn bộ bản án nguồn. Đây là đánh giá AI có dẫn nguồn, không phải thẩm định con người hoặc xác nhận toàn văn/hiệu lực pháp lý.

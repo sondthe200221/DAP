@@ -6,6 +6,11 @@ from .retrieval import BM25Retriever, DenseRetriever, rrf, tokenize, matches
 from .local_models import LocalSequenceModel, OllamaGenerator
 
 
+def eligible_evidence(row):
+    return (row.get('doc_type') != 'precedent'
+            or row.get('metadata', {}).get('precedent_verification') == 'verified')
+
+
 def rule_scope(question):
     q=question.casefold()
     for label, terms in [
@@ -33,7 +38,7 @@ def excerpt(content, question, budget):
 class Pipeline:
     def __init__(self, records, config, generator=None, manifest=None):
         self.records=records; self.config=config
-        self.bm25=BM25Retriever(records,config['retrieval'].get('tokenizer','regex'))
+        self.bm25=BM25Retriever([r for r in records if eligible_evidence(r)],config['retrieval'].get('tokenizer','regex'))
         self.mode=config['retrieval'].get('mode','bm25')
         if self.mode not in {'bm25','dense','hybrid'}: raise ValueError('Invalid retrieval mode')
         self.dense=DenseRetriever(records,config['retrieval']['dense'],manifest or {}) if self.mode!='bm25' else None
@@ -51,13 +56,14 @@ class Pipeline:
         if precedent_refs:
             # Structured identifiers must not dissolve into generic year/number tokens.
             exact=[r for r in self.records if r.get('doc_type')=='precedent'
-                   and r.get('article','').upper() in precedent_refs and matches(r,filters)]
+                   and eligible_evidence(r) and r.get('article','').upper() in precedent_refs and matches(r,filters)]
             return [{**r,'score':1.0,'retrieval_source':'exact_reference'}
                     for r in sorted(exact,key=lambda r:r['id'])[:top_k]]
         k=self.config['retrieval'].get('candidate_k',15)
         k=max(k,top_k)
         sparse=self.bm25.search(question,k,filters) if self.mode!='dense' else []
         dense=self.dense.search(question,k,filters) if self.dense else []
+        dense=[r for r in dense if eligible_evidence(r)]
         results=rrf([sparse,dense],self.config['retrieval'].get('rrf_k',60),k) if self.mode=='hybrid' else (dense if self.mode=='dense' else sparse)
         if self.reranker:
             results=[{**r,'rerank_score':self.reranker.predict(question,excerpt(r['content'],question,1600)[0])['score']} for r in results]

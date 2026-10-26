@@ -29,16 +29,26 @@ class BM25Retriever:
         self.tokenizer = tokenizer
         tokens = [tokenize(' '.join(str(r.get(k) or '') for k in ('law_name','article','article_title','content')), tokenizer) for r in records]
         self.index = BM25Okapi(tokens) if tokens and any(tokens) else None
+        self.title_tokens = [set(tokenize(str(r.get('article_title') or ''), tokenizer))
+                             - {'điều'} for r in records]
 
     def search(self, question, top_k=5, filters=None):
         if top_k < 1 or top_k > 100:
             raise ValueError('top_k must be between 1 and 100')
         if self.index is None:
             return []
-        scores = self.index.get_scores(tokenize(question, self.tokenizer))
-        eligible = [i for i,r in enumerate(self.records) if matches(r, filters) and scores[i] > 0]
-        eligible.sort(key=lambda i: (-scores[i], self.records[i]['id']))
-        return [{**self.records[i], 'score':float(scores[i]), 'retrieval_source':'bm25'} for i in eligible[:top_k]]
+        query = tokenize(question, self.tokenizer)
+        scores = self.index.get_scores(query)
+        query_terms = set(query) - {'điều'}
+        # A concise article heading should not lose to a long judgment that
+        # happens to repeat the query many times. Keep BM25 as the recall arm.
+        title_coverage = [len(query_terms & title) / len(title) if title else 0
+                          for title in self.title_tokens]
+        ranked = [float(score) / 10 + 5 * coverage
+                  for score, coverage in zip(scores, title_coverage)]
+        eligible = [i for i,r in enumerate(self.records) if matches(r, filters) and ranked[i] > 0]
+        eligible.sort(key=lambda i: (-ranked[i], self.records[i]['id']))
+        return [{**self.records[i], 'score':ranked[i], 'retrieval_source':'bm25'} for i in eligible[:top_k]]
 
 
 def rrf(branches, k=60, top_k=5):

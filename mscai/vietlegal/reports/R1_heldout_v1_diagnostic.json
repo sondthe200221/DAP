@@ -1,0 +1,168 @@
+{
+  "mode": "bm25",
+  "exact_precedent_lookup": true,
+  "tokenizer": "regex",
+  "diagnostic_only": true,
+  "question_sha256": "742a0d16bd12a3e64ed7ab22e10e7a2d0c468f4f02996851e0ffaeda1da698dd",
+  "count": 12,
+  "recall_at_5": 0.9166666666666666,
+  "mrr_at_5": 0.9166666666666666,
+  "results": [
+    {
+      "id": "heldout-01",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 37.5402999999892,
+      "retrieved_ids": [
+        "c40b5ede54889e8c05c4ebb6cf724b04",
+        "5327dfb4bac5949cf7a2d31d96c7b2fc",
+        "d8026734a4e4dfb7b09308682cd5a4aa",
+        "f5a469bb41bd5d99adcbb08d4c44158e",
+        "1411c397acad65565724227dd0728eb9"
+      ]
+    },
+    {
+      "id": "heldout-02",
+      "recall": 0.0,
+      "mrr": 0.0,
+      "latency_ms": 46.476700000027904,
+      "retrieved_ids": [
+        "0743fdbafc65bd03334ae451850b65d4",
+        "99e0a2f8d9859315d7abf93e51f362e4",
+        "3adce7a3b51d9385fc5b24cd295e88e2",
+        "8db818adf858ee14591ff2e7d16044f7",
+        "1081a31efe18eb5403e277ab8ca19ca7"
+      ]
+    },
+    {
+      "id": "heldout-03",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 36.75369999996292,
+      "retrieved_ids": [
+        "c273f9b8d830735c417441a046e4ba0b",
+        "80d21818595789aafe8b9b8be9f8cb7f",
+        "bccda7e1d5d7483beb64bc09824195bf",
+        "68cd61b83f7b1d3f5244efb85545e6ea",
+        "59172c957150cd708703954183863e7c"
+      ]
+    },
+    {
+      "id": "heldout-04",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 44.57519999999704,
+      "retrieved_ids": [
+        "444d5bcd67fedee924808dcbb41f0a71",
+        "3e09255728e9896c0db08bb58b7f5538",
+        "80d21818595789aafe8b9b8be9f8cb7f",
+        "5100ec8d620b909a40760cd62ff0a3dc",
+        "4485bbb7560889037724c94741bcccf2"
+      ]
+    },
+    {
+      "id": "heldout-05",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 39.391299999977036,
+      "retrieved_ids": [
+        "503ef1c6a53a94745b7252e04c63ccc0",
+        "4ac1dd72e9bd81a8b5f903ed4836391e",
+        "aa53e0bb830b45511c435b56ea7a7bae",
+        "2930d0c1b7d2d095955b0a61c59b702c",
+        "2686079418b2fa1e86fce4a8f3565a55"
+      ]
+    },
+    {
+      "id": "heldout-06",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 45.821300000000065,
+      "retrieved_ids": [
+        "bf0048477627e7b1104a9ea84849ec25",
+        "7679d6b3a486fe1f5c94da013ad9cf0c",
+        "75b5c490068fde847b75b455e89d3368",
+        "f313867f1bef7990befde917bc0abec0",
+        "6808495989fe13c005ed96ef918230e5"
+      ]
+    },
+    {
+      "id": "heldout-07",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 48.34049999999479,
+      "retrieved_ids": [
+        "c2acf08727c64c6ff5dbf7963ad730e4",
+        "e3ee013a10a5174b6cbc5b4a45d1f054",
+        "e5d4d1d33c9c647b3e8bcc94f4c82738",
+        "c6c8b207498aded2b0e8d6e6d19a5852",
+        "da2080bd4aff03144b1f87d07ed93f6f"
+      ]
+    },
+    {
+      "id": "heldout-08",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 86.52250000000095,
+      "retrieved_ids": [
+        "f422480879607b92e0d2bfc2b354ca97",
+        "daba08aae168585ae9452c0a90e71f32",
+        "50a59a2fad7573ddb5308427e2d2aa99",
+        "114e94359613379dd0b3eb7367ec608e",
+        "6a2bb2db1f4175eded3eddaf9e27f68e"
+      ]
+    },
+    {
+      "id": "heldout-09",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 34.66489999999567,
+      "retrieved_ids": [
+        "e83162665621256bd37e1f5a720bc5b8",
+        "395fde1ce09b031250011d45aa5e8f76",
+        "b4c193468d2945cc28be945c4ffd7f6d",
+        "67b73e7d2859956d1ff891d9b0f44886",
+        "cd4fe8a496ccc9c030b0c8bbea654c3a"
+      ]
+    },
+    {
+      "id": "heldout-10",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 51.58099999999877,
+      "retrieved_ids": [
+        "3362efcfe744ed066456e876d867238a",
+        "d894a614ec54885448e32d0241948a6b",
+        "a81b5bbd7482ded78185ee8498c7e22f",
+        "30520dbac8bb0dc63ae4efb54f4ea17d",
+        "b70dac3841b515e04bfea953a089e515"
+      ]
+    },
+    {
+      "id": "heldout-11",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 37.5210999999922,
+      "retrieved_ids": [
+        "b9da2ef3169e37d1dbca0739beee6dcf",
+        "fe836bd5d1a788ae3bbf63542d2eb5e5",
+        "e7bfe9c81bbef6683ef06328a3ad9b12",
+        "48a4493e7316485f4879e2a1689a253a",
+        "30520dbac8bb0dc63ae4efb54f4ea17d"
+      ]
+    },
+    {
+      "id": "heldout-12",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 38.15639999999121,
+      "retrieved_ids": [
+        "de202dba9543afdf9f6bdc76d8ab4fc0",
+        "ea64de3edb76d67827b58e3f775fe6de",
+        "34378fc3a2ba08405acc93a8ae970578",
+        "af3d31fc3ab9a548374cf9db5ef0e057",
+        "a8ce59dcfc5b7206541b40fcf5d9fa26"
+      ]
+    }
+  ]
+}

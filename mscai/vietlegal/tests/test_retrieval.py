@@ -18,6 +18,16 @@ def test_filter_before_topk_and_zero_match():
     assert engine.search('zzzzzz', 5) == []
 
 
+def test_article_title_outweighs_repeated_terms_in_long_body():
+    rows = [
+        {'id':'target','article_title':'Mức phạt vi phạm', 'content':'Giới hạn mức phạt.', 'doc_type':'law'},
+        {'id':'noise','article_title':'Xử lý vi phạm hành chính',
+         'content':'Mức phạt vi phạm hợp đồng thương mại. '*80, 'doc_type':'law'},
+        {'id':'other','article_title':'Đăng ký doanh nghiệp', 'content':'Thủ tục đăng ký.', 'doc_type':'law'},
+    ]
+    assert BM25Retriever(rows).search('Mức phạt vi phạm hợp đồng thương mại',1)[0]['id']=='target'
+
+
 def test_rrf_uses_rank_and_deduplicates_each_branch():
     ranked = rrf([[{'id':'a','score':100}, {'id':'a'}, {'id':'b'}], [{'id':'b'}, {'id':'a'}]])
     assert len(ranked) == 2

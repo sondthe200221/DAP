@@ -11,31 +11,31 @@
       "status": "evidence_only",
       "timings_ms": {
         "scope": 0.02,
-        "retrieval": 123.7,
-        "generation": 2.87,
-        "audit": 0.29,
-        "total": 126.89
+        "retrieval": 71.4,
+        "generation": 2.47,
+        "audit": 0.22,
+        "total": 74.11
       },
       "sources": [
         {
-          "id": "390385fc83bba691333de089ca08645e",
-          "title": "Điều 34.9.NĐ.2.78. Xử lý vi phạm hành chính trong thương mại điện tử"
-        },
-        {
           "id": "b15f0c3e3c26e2c9f70076f1b68f7778",
           "title": "Điều 34.11.LQ.301. Mức phạt vi phạm"
+        },
+        {
+          "id": "b3233db2fd3b0fae8e31bbff3d7efed0",
+          "title": "Điều 34.11.LQ.300. Phạt vi phạm"
+        },
+        {
+          "id": "390385fc83bba691333de089ca08645e",
+          "title": "Điều 34.9.NĐ.2.78. Xử lý vi phạm hành chính trong thương mại điện tử"
         },
         {
           "id": "104824bc62d9a41643236e489d103b40",
           "title": "Điều 34.4.LQ.132. Xử lý vi phạm"
         },
         {
-          "id": "1d5215d30d768ea98c6599d3dc298f4a",
-          "title": "Điều 34.9.TT.15.21. Công bố danh sách các ứng dụng di động vi phạm quy định của pháp luật"
-        },
-        {
-          "id": "37e77f6583e9b0c951b4e15cc728fdb3",
-          "title": "Điều 34.11.NĐ.2.24. Hành vi vi phạm pháp luật trong hoạt động nhượng quyền thương mại"
+          "id": "30520dbac8bb0dc63ae4efb54f4ea17d",
+          "title": "Điều 34.11.LQ.321. Hình thức xử lý vi phạm pháp luật về thương mại"
         }
       ],
       "audit": {
@@ -64,31 +64,31 @@
       "status": "evidence_only",
       "timings_ms": {
         "scope": 0.01,
-        "retrieval": 41.72,
-        "generation": 48.35,
-        "audit": 0.06,
-        "total": 90.15
+        "retrieval": 35.16,
+        "generation": 2.06,
+        "audit": 0.04,
+        "total": 37.28
       },
       "sources": [
         {
-          "id": "273cfc410cbdb354d7a098dff1ba7755",
-          "title": "Bản án 2/2024/KDTM-GĐT"
+          "id": "da354163e1ee6938d077bf4c8af76afa",
+          "title": "Điều 34.4.LQ.71. Đăng ký doanh nghiệp, đăng ký kinh doanh"
+        },
+        {
+          "id": "0743fdbafc65bd03334ae451850b65d4",
+          "title": "Điều 12.1.LQ.75. Góp vốn thành lập công ty"
+        },
+        {
+          "id": "49d84b7f291cd62e89c7ca7df99357db",
+          "title": "Điều 12.1.LQ.32. Công bố nội dung đăng ký doanh nghiệp"
         },
         {
           "id": "89e5da4366cbd15dfc087c080c3295be",
           "title": "Điều 34.4.TT.18.6. Hồ sơ đăng ký công ty đại chúng"
         },
         {
-          "id": "088ab7a3d941e08535af7fb08a6eabb7",
-          "title": "Điều 34.4.TT.7.13. Chấm dứt quyền, nghĩa vụ của công ty quản lý quỹ đối với khách hàng ủy thác và thay thế công ty quản lý quỹ"
-        },
-        {
-          "id": "e2e4f675ac26e27c4f2ee1bfdac8caff",
-          "title": "Bản án 3/2024/KDTM-GĐT"
-        },
-        {
-          "id": "1d9a7440441001d1d1fbc626e0cf139f",
-          "title": "Điều 12.1.LQ.177. Công ty hợp danh"
+          "id": "a309bdbd1b0ed1a5b35b337ed2fe9769",
+          "title": "Điều 12.1.NĐ.10.22. Hồ sơ đăng ký doanh nghiệp đối với công ty hợp danh"
         }
       ],
       "audit": {
@@ -117,7 +117,7 @@
       "status": "no_evidence",
       "timings_ms": {
         "scope": 0.01,
-        "retrieval": 1.94
+        "retrieval": 1.63
       },
       "sources": [],
       "audit": {}
@@ -126,7 +126,7 @@
       "question": "Thời tiết ngày mai?",
       "status": "out_of_scope",
       "timings_ms": {
-        "scope": 0.01
+        "scope": 0.02
       },
       "sources": [],
       "audit": {}

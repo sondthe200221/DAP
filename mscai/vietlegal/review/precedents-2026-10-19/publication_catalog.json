@@ -1,0 +1,66 @@
+[
+  {
+    "precedent_number": "44/2021/AL",
+    "topic": "Thời hiệu khởi kiện đối với yêu cầu phản tố",
+    "publication_url": "https://pbgdpl.gov.vn/SMPT_Publishing_UC/TinTuc/PrintTL.aspx?ItemID=2694&idb=1&l=%2Fnoidung%2Ftintuc%2FLists%2FNghiencuutraodoi",
+    "source_record_id": null,
+    "source_link_status": "mismatched_dataset_label",
+    "official_text_ingested": false
+  },
+  {
+    "precedent_number": "53/2022/AL",
+    "topic": "Hủy việc kết hôn trái pháp luật",
+    "publication_url": "https://ducdong.ductho.hatinh.gov.vn/DucDong/pages/2023-01-07/Thong-tin-Van-ban-co-hieu-luc-thang-11-nam-2022-464746.aspx",
+    "source_record_id": "b2fc0eb1284ef1930cc34dd98b70b4e5",
+    "source_link_status": "identity_matched",
+    "official_text_ingested": false
+  },
+  {
+    "precedent_number": "67/2023/AL",
+    "topic": "Người được nhận hiện vật khi chia tài sản chung",
+    "publication_url": "https://anle.toaan.gov.vn/webcenter/ShowProperty?nodeId=%2FUCMServer%2FTAND315864",
+    "source_record_id": "eda0cfa96a70f638f05d0eccc3bad667",
+    "source_link_status": "identity_matched",
+    "official_text_ingested": false
+  },
+  {
+    "precedent_number": "74/2025/AL",
+    "topic": "Trộm cắp tài sản của mình đang bị tạm giữ",
+    "publication_url": "https://vplsdms.vn/upload/post/339a_2025_QD_CA.pdf",
+    "source_record_id": "9d64645765a931d95358ea9d67f358e5",
+    "source_link_status": "identity_matched_from_republished_pdf",
+    "official_text_ingested": false
+  },
+  {
+    "precedent_number": "82/2025/AL",
+    "topic": "Tài sản chung của vợ chồng trước khi đăng ký kết hôn",
+    "publication_url": "https://vplsdms.vn/upload/post/339a_2025_QD_CA.pdf",
+    "source_record_id": "ec36f87775a8ff5c632e910d773b5ac3",
+    "source_link_status": "identity_matched_from_republished_pdf",
+    "official_text_ingested": false
+  },
+  {
+    "precedent_number": "84/2026/AL",
+    "topic": "Chấm dứt nuôi con nuôi khi người nhận nuôi là người độc thân chết",
+    "publication_url": "https://vks.angiang.gov.vn/trang/TinTuc/210/5290/Gioi-thieu-08-an-le-moi-ap-dung-tu-ngay-01-7-2026.html",
+    "source_record_id": null,
+    "source_link_status": "mismatched_dataset_label",
+    "official_text_ingested": false
+  },
+  {
+    "precedent_number": "86/2026/AL",
+    "topic": "Sự kiện pháp lý để xem xét kháng nghị tái thẩm",
+    "publication_url": "https://vks.angiang.gov.vn/trang/TinTuc/210/5290/Gioi-thieu-08-an-le-moi-ap-dung-tu-ngay-01-7-2026.html",
+    "source_record_id": "6fb35a02b25124d9f5ac2a5c8a4dbba1",
+    "source_link_status": "provisional_secondary_identity_match",
+    "official_text_ingested": false
+  },
+  {
+    "precedent_number": "87/2026/AL",
+    "topic": "Thứ tự ưu tiên thanh toán khi xử lý tài sản bảo đảm",
+    "publication_url": "https://cdn.thuvienphapluat.vn/uploads/DanLuat-BanAn/2026/6/%C3%81n%20l%E1%BB%87%2087.pdf",
+    "source_record_id": "c7a7a67e5cd6092376fc52cb791fd3c3",
+    "source_link_status": "identity_matched_from_republished_pdf",
+    "official_text_ingested": false
+  }
+]

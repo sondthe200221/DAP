@@ -1,5 +1,7 @@
 # DAP - VietLegal AI: Trợ lý Cố vấn & Tra cứu Pháp lý Doanh nghiệp
 
+**Trạng thái kiểm chứng mới nhất (26/10/2026):** [báo cáo triển khai](mscai/vietlegal/reports/RUNBOOK_STATUS.md). Hai bộ câu hỏi 30/15 hiện là bản nháp AI; model GPU và chất lượng pháp lý chưa được kiểm chứng.
+
 VietLegal AI là hệ thống Local Legal RAG (Retrieval-Augmented Generation) chuyên biệt cho pháp lý doanh nghiệp, vận hành cục bộ (Air-Gapped) dựa trên dữ liệu chuẩn từ **Cổng Pháp điển Điện tử (Bộ Tư pháp)** và **Cổng Án lệ (Tòa án Nhân dân Tối cao)**.
 
 ---
