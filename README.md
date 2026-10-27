@@ -10,16 +10,17 @@ VietLegal AI là baseline Local Legal RAG (Retrieval-Augmented Generation) cho t
 
 ## 🎯 Phạm vi Nghiệp vụ Hỗ trợ
 
-Runtime hiện có **6.362 bản ghi**: 6.360 bản ghi từ hai dataset và hai trích đoạn án lệ công bố. Phạm vi đã triển khai tập trung vào:
+Runtime hiện có **7.777 bản ghi**: 7.775 bản ghi từ hai dataset và hai trích đoạn án lệ công bố. Trong đó 7.768 bản ghi đủ điều kiện tìm kiếm, còn 9 bản án gắn nhãn án lệ chưa xác minh bị chặn. Phạm vi hiện tại gồm:
 1. **Pháp luật Doanh nghiệp**: Luật Doanh nghiệp 2020, điều lệ, quản trị công ty, cổ đông, vốn, giải thể.
 2. **Pháp luật Thương mại**: Luật Thương mại 2005, hợp đồng thương mại, phạt vi phạm (Điều 301), bồi thường thiệt hại (Điều 302), miễn trách nhiệm bất khả kháng (Điều 294).
-3. **Án lệ & bản án nguồn**: Trích đoạn chính thức của Án lệ 44/2021/AL và 67/2023/AL. Chín bản án nguồn bị gắn nhãn án lệ trong dataset chưa được xác minh là toàn văn án lệ nên không được dùng làm chứng cứ án lệ.
+3. **Lao động**: các văn bản thuộc chủ đề 20 và bản án nguồn liên quan trong hai dataset.
+4. **Án lệ & bản án nguồn**: Trích đoạn chính thức của Án lệ 44/2021/AL và 67/2023/AL. Chín bản án nguồn bị gắn nhãn án lệ trong dataset chưa được xác minh là toàn văn án lệ nên không được dùng làm chứng cứ án lệ.
 
 ---
 
 ## 🚀 Trạng thái & Cập nhật Kỹ thuật Mới nhất
 
-* **Corpus runtime (6.362 bản ghi)**: ETL hiện lọc chủ đề 12 (doanh nghiệp) và 34 (thương mại), cộng hai trích đoạn án lệ chính thức. Chủ đề 20 (lao động) chưa có trong corpus phục vụ.
+* **Corpus runtime (7.777 bản ghi)**: ETL lọc chủ đề 12 (doanh nghiệp), 34 (thương mại), 20 (lao động), bản án liên quan và hai trích đoạn án lệ chính thức. Bản trước khi mở rộng được lưu riêng trên máy.
 * **Giao diện Web Hiện đại**:
   * Mở khóa thanh cuộn ngoài toàn trang (Native Full-Page Scroll), loại bỏ giới hạn khung chật hẹp.
   * Thẻ căn cứ pháp lý trải rộng thoáng đãng, font chữ chuẩn 15px, khoảng cách dòng 1.85 dễ đọc.
@@ -60,5 +61,7 @@ Máy mới cần Python 3.12, uv, Node.js và hai thư mục dataset trước kh
 .\mscai\vietlegal\setup.ps1 -DatasetRoot F:\DAP
 .\Start-VietLegal.ps1
 ```
+
+Setup kiểm tra checksum và số bản ghi khi đã có corpus; nếu chưa có, dữ liệu được xử lý trong thư mục tạm và chỉ đưa vào sử dụng sau khi kiểm tra. Dataset gốc không bị sửa. Corpus và các thư mục dataset lớn không nằm trong GitHub, nên máy khác cần có hai bộ dữ liệu trước khi chạy setup lần đầu.
 
 Lịch sử tra cứu chỉ lưu trong trình duyệt này (tối đa 20 lượt). Giao diện hỗ trợ đọc toàn bộ bản ghi, mở văn bản gốc, sao chép và tải kết quả có nguồn. Mặc định trả đoạn trích; chưa tổng hợp bằng Qwen. Log khởi động nằm ở `mscai/vietlegal/data/runtime/`.

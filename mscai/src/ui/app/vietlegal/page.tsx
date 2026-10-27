@@ -70,7 +70,7 @@ export default function VietLegal() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState<string>("all"); // 'all' or specific evidence id
-  const [runtime, setRuntime] = useState<{ searchable_record_count: number; generation_mode: string } | null>(null);
+  const [runtime, setRuntime] = useState<{ searchable_record_count: number; generation_mode: string; scope: string[] } | null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [notice, setNotice] = useState("");
   const [fullText, setFullText] = useState<Record<string, string>>({});
@@ -273,7 +273,7 @@ export default function VietLegal() {
                   <h1 style={{ fontSize: 20, fontWeight: 800, letterSpacing: -0.5, margin: 0 }}>VietLegal AI</h1>
                   <span style={{ fontSize: 11, background: "#0284c7", color: "#fff", padding: "2px 8px", borderRadius: 12, fontWeight: 700 }}>TRA CỨU LOCAL</span>
                 </div>
-                <p style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>Tra cứu pháp lý Doanh nghiệp, Thương mại & Án lệ</p>
+                <p style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>Tra cứu pháp lý Doanh nghiệp, Thương mại{runtime?.scope.includes('labor') ? ', Lao động' : ''} & Án lệ</p>
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#10b981", background: "#064e3b40", padding: "6px 14px", borderRadius: 20, border: "1px solid #05966950" }}>
@@ -335,7 +335,7 @@ export default function VietLegal() {
                 <span style={{ fontSize: 12, color: "#9ca3af", display: "flex", alignItems: "center", gap: 4, fontWeight: 600 }}>
                   <Sparkles size={13} color="#f59e0b" /> Gợi ý tình huống:
                 </span>
-                {SUGGESTIONS.map((s, idx) => (
+                {[...SUGGESTIONS, ...(runtime?.scope.includes('labor') ? [{ label: 'Kỷ luật sa thải', query: 'Doanh nghiệp sa thải người lao động khi nào?' }] : [])].map((s, idx) => (
                   <button
                     type="button"
                     key={idx}
@@ -449,7 +449,8 @@ export default function VietLegal() {
                   <div>
                     <h3 style={{ margin: "0 0 8px", fontSize: 17, fontWeight: 700, color: "#f4f4f5" }}>Câu hỏi ngoài phạm vi nghiệp vụ</h3>
                     <p style={{ margin: 0, fontSize: 14.5, color: "#a1a1aa", lineHeight: 1.7 }}>
-                      Dữ liệu hiện phục vụ <b>doanh nghiệp, thương mại và các án lệ đã xác minh</b>. Pháp luật lao động chưa được đưa vào dữ liệu phục vụ.
+                      Dữ liệu hiện phục vụ <b>doanh nghiệp, thương mại{runtime?.scope.includes('labor') ? ', lao động' : ''} và các án lệ đã xác minh</b>.
+                      {!runtime?.scope.includes('labor') && ' Pháp luật lao động chưa được đưa vào dữ liệu phục vụ.'}
                     </p>
                   </div>
                 </div>

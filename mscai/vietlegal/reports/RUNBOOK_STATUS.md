@@ -4,8 +4,10 @@
 
 ## Cập nhật 2026-10-27 — ưu tiên sản phẩm
 
+- Kiểm tra cài đặt với dataset thực cho thấy ETL hiện tạo 7.775 bản ghi: 7.656 điều (chủ đề 12, 20, 34) và 119 bản án nguồn. Bản cũ 6.360 thiếu 1.407 điều lao động và 8 bản án lao động. Candidate giữ đủ 6.360 ID cũ; bốn câu kiểm tra truy xuất cùng hai câu án lệ chính thức đạt. Chi tiết `reports/corpus_candidate_20261027.json`; đây là chẩn đoán kỹ thuật, không phải benchmark pháp lý. Bản cũ được giữ ở `data/processed-before-20261027` trên máy; candidate đã chuyển sang `data/processed`.
+- Khi corpus có chủ đề 20, hệ thống mở phạm vi lao động; với corpus cũ không có chủ đề này, câu hỏi lao động được từ chối. Setup kiểm tra hash/số lượng và chỉ xuất corpus mới hoàn chỉnh, không ghi đè corpus hiện có. Đã chạy `setup.ps1` tạo `.venv`, cài dependencies và xác nhận corpus; 54 kiểm thử Python đạt trong môi trường mới. Chưa xác nhận cài đặt trên một máy khác.
 - Đã có launcher một lệnh cho backend và UI, kiểm tra điều kiện đầu vào/cổng, build UI khi nguồn thay đổi, chạy Next standalone và dừng các tiến trình do launcher tạo. Xem `Start-VietLegal.ps1` ở gốc repository.
-- UI đọc số nguồn thực tế, cho phép xem toàn bộ bản ghi, mở nguồn gốc, lưu 20 lượt trong trình duyệt, sao chép hoặc tải kết quả kèm nguồn. Các trạng thái không có nguồn, ngoài phạm vi và không thể sinh câu trả lời được phân biệt. Pháp luật lao động chưa được nhập nên câu hỏi lao động được từ chối ở chế độ hiện tại.
+- UI đọc số nguồn thực tế, cho phép xem toàn bộ bản ghi, mở nguồn gốc, lưu 20 lượt trong trình duyệt, sao chép hoặc tải kết quả kèm nguồn. Các trạng thái không có nguồn, ngoài phạm vi và không thể sinh câu trả lời được phân biệt.
 - Kiểm thử production qua HTTP thật qua proxy, SSE, truy xuất nguồn và 5 tình huống đạt; 49 kiểm thử Python đạt. Kiểm tra trình duyệt: tra Điều 301, mở toàn bộ nguồn, lưu/khôi phục lịch sử và bố cục rộng 390px. Kết quả máy đọc được tại `reports/product_smoke.json`. Kiểm thử này không chứng minh độ đúng pháp lý hoặc chất lượng mô hình.
 - Theo yêu cầu người dùng, đã dừng tải Qwen/Ollama và hoãn huấn luyện model. Runtime vẫn ở chế độ trích nguồn BM25; phần trả lời tổng hợp, đánh giá chất lượng độc lập và cài đặt trên máy sạch còn phải làm. Xem `docs/PRODUCT_DELIVERY.md`.
 

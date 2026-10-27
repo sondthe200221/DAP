@@ -87,7 +87,7 @@ def smoke(base_url):
             ('Tra cứu Án lệ 44/2021/AL', 'evidence_only'),
             ('Tra cứu Án lệ 99/2099/AL', 'no_evidence'),
             ('Thời tiết ngày mai?', 'out_of_scope'),
-            ('Công ty sa thải người lao động có đúng không?', 'out_of_scope'),
+            ('Công ty sa thải người lao động có đúng không?', 'evidence_only' if 'labor' in status['scope'] else 'out_of_scope'),
         ]:
             response = client.post('/backend-api/api/v1/legal/chat', json={'message': question})
             response.raise_for_status(); answer = response.json()['answer']

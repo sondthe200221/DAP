@@ -11,14 +11,20 @@ def eligible_evidence(row):
             or row.get('metadata', {}).get('precedent_verification') == 'verified')
 
 
-def rule_scope(question):
+def is_labor_question(question):
     q=question.casefold()
-    # The serving corpus excludes labor law (topic 20). A generic "contract"
-    # or "company" token must not route employment questions to commercial law.
-    if not re.search(r'\b\d{1,3}/\d{4}/al\b', q) and any(term in q for term in
-        ['lao động','lao dong','sa thải','sa thai','tiền lương','tien luong',
-         'thử việc','thu viec','nghỉ phép','nghi phep','thôi việc','thoi viec']):
-        return 'out_of_scope'
+    return not any(term in q for term in ['án lệ','an le','bản án','ban an','/al']) and any(term in q for term in
+        ['lao động','lao dong','sa thải','sa thai','nhân viên','nhan vien',
+         'tiền lương','tien luong','thử việc','thu viec','nghỉ việc','nghi viec',
+         'nghỉ phép','nghi phep','thôi việc','thoi viec'])
+
+
+def rule_scope(question, labor_available=False):
+    q=question.casefold()
+    # Some older corpora lack topic 20. Avoid routing employment questions to
+    # commercial law merely because they contain "contract" or "company".
+    if is_labor_question(question):
+        return 'labor' if labor_available else 'out_of_scope'
     for label, terms in [
         ('precedent',['án lệ','an le','bản án','ban an','/al']),
         ('business',['doanh nghiệp','doanh nghiep','công ty','cong ty','cổ đông','co dong','vốn điều lệ','von dieu le','hợp tác xã','hop tac xa','thành lập','thanh lap','giám đốc','giam doc','doanh nhân','tnhh','cổ phần','co phan']),
@@ -43,6 +49,7 @@ def excerpt(content, question, budget):
 class Pipeline:
     def __init__(self, records, config, generator=None, manifest=None):
         self.records=records; self.config=config
+        self.has_labor=any(r.get('doc_type')=='law' and str(r.get('metadata',{}).get('topic_number'))=='20' for r in records)
         self.bm25=BM25Retriever([r for r in records if eligible_evidence(r)],config['retrieval'].get('tokenizer','regex'))
         self.mode=config['retrieval'].get('mode','bm25')
         if self.mode not in {'bm25','dense','hybrid'}: raise ValueError('Invalid retrieval mode')
@@ -81,8 +88,8 @@ class Pipeline:
             nonlocal previous
             now=perf_counter(); timings[name]=round((now-previous)*1000,2); previous=now
             if progress: progress({'stage':name,'status':'completed','message':name,'elapsed_ms':timings[name]})
-        scope=rule_scope(question); classifier_status='rule_fallback'; confidence=None
-        if self.classifier:
+        scope=rule_scope(question,self.has_labor); classifier_status='rule_fallback'; confidence=None
+        if self.classifier and not is_labor_question(question):
             try:
                 prediction=self.classifier.predict(question); confidence=prediction['confidence']
                 if confidence>=self.config['classifier'].get('confidence_threshold',0.6):
@@ -93,7 +100,8 @@ class Pipeline:
         result={'question':question,'answer':'','status':'','scope':scope,'evidence':{},
                 'audit':{},'timings_ms':timings,'classifier':{'mode':classifier_status,'confidence':confidence}}
         if scope=='out_of_scope':
-            result.update(status='out_of_scope',answer='Câu hỏi nằm ngoài phạm vi doanh nghiệp, thương mại và án lệ của hệ thống.')
+            domains='doanh nghiệp, thương mại, lao động và án lệ' if self.has_labor else 'doanh nghiệp, thương mại và án lệ'
+            result.update(status='out_of_scope',answer=f'Câu hỏi nằm ngoài phạm vi {domains} của hệ thống.')
             return result
         hits=self.search(question,top_k,filters); stage('retrieval')
         evidence={}

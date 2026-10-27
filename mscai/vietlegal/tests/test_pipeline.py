@@ -113,6 +113,18 @@ def test_missing_labor_corpus_does_not_return_commercial_contract_evidence(quest
     assert answer['status']=='out_of_scope' and not answer['evidence']
 
 
+def test_labor_scope_is_enabled_only_when_topic_20_is_in_the_corpus():
+    labor={**ROWS[0], 'id':'labor-125', 'article_title':'Áp dụng hình thức xử lý kỷ luật sa thải',
+           'content':'Người lao động bị xử lý kỷ luật sa thải trong các trường hợp theo quy định.',
+           'metadata':{'topic_number':20}}
+    pipeline=Pipeline([*ROWS,labor],config())
+    answer=pipeline.answer('Công ty sa thải người lao động khi nào?')
+    assert answer['scope']=='labor' and answer['status']=='evidence_only'
+    assert answer['evidence']['E1']['id']=='labor-125'
+    with TestClient(create_app(pipeline)) as client:
+        assert 'labor' in client.get('/api/v1/legal/status').json()['scope']
+
+
 def test_forbid_external_generation_endpoint():
     c=config(); c['generation']={'mode':'ollama','base_url':'https://api.openai.com','model':'x'}
     with pytest.raises(ValueError): Pipeline(ROWS,c)

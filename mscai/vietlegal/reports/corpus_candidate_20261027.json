@@ -1,0 +1,32 @@
+{
+  "current_records": 6360,
+  "candidate_records": 7775,
+  "retained_current_ids": 6360,
+  "new_ids": 1415,
+  "candidate_sha256": "26e1cd6e986baa47c7e9247704f5de4187273109c01a2c60d590ef07135ff36d",
+  "regressions": [
+    {
+      "question": "Mức phạt vi phạm hợp đồng thương mại tối đa là bao nhiêu?",
+      "expected_article": "Điều 34.11.LQ.301",
+      "top_article": "Điều 34.11.LQ.301"
+    },
+    {
+      "question": "Doanh nghiệp sa thải người lao động khi nào?",
+      "expected_article": "Điều 20.2.LQ.125",
+      "top_article": "Điều 20.2.LQ.125"
+    },
+    {
+      "question": "Người lao động đơn phương chấm dứt hợp đồng cần báo trước bao lâu?",
+      "expected_article": "Điều 20.2.LQ.35",
+      "top_article": "Điều 20.2.LQ.35"
+    },
+    {
+      "question": "Thời gian thử việc tối đa bao lâu?",
+      "expected_article": "Điều 20.2.LQ.25",
+      "top_article": "Điều 20.2.LQ.25"
+    }
+  ],
+  "official_precedent_lookups": "passed",
+  "legal_correctness_verified": false,
+  "diagnostic_only": true
+}
