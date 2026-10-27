@@ -2,6 +2,8 @@
 
 **Trạng thái kiểm chứng mới nhất (26/10/2026):** [báo cáo triển khai](mscai/vietlegal/reports/RUNBOOK_STATUS.md). Hai bộ câu hỏi 30/15 hiện là bản nháp AI; model GPU và chất lượng pháp lý chưa được kiểm chứng.
 
+**Ưu tiên hiện tại:** hoàn thiện ứng dụng tra cứu, hoãn tải/chạy Qwen và huấn luyện theo yêu cầu người dùng. [Các mốc bàn giao sản phẩm](mscai/vietlegal/docs/PRODUCT_DELIVERY.md).
+
 VietLegal AI là baseline Local Legal RAG (Retrieval-Augmented Generation) cho tra cứu pháp lý doanh nghiệp và thương mại. Runtime hiện đọc dữ liệu đã xử lý từ **Cổng Pháp điển Điện tử (Bộ Tư pháp)** và các bản án nguồn; hai trích đoạn án lệ được đối chiếu riêng với văn bản công bố chính thức.
 
 ---
@@ -39,18 +41,24 @@ Runtime hiện có **6.362 bản ghi**: 6.360 bản ghi từ hai dataset và hai
 
 ## ⚡ Hướng dẫn Chạy Thử Local
 
-### 1. Khởi động Backend API (Cổng 8023)
+### Khởi động cả ứng dụng bằng một lệnh
 ```powershell
-cd mscai/vietlegal
-python -m uvicorn vietlegal.api:create_app --factory --port 8023
+.\Start-VietLegal.ps1
 ```
 
-### 2. Khởi động Giao diện Next.js (Cổng 5173)
+Hoặc bấm đúp `Start-VietLegal.cmd`. Lần đầu tự build giao diện. Trình duyệt mở trang VietLegal; `Ctrl+C` trong cửa sổ khởi động sẽ dừng các dịch vụ của lượt chạy này. Backend/UI chỉ lắng nghe trên máy local. Không tải hoặc chạy model.
+
+Nếu cổng mặc định đang được ứng dụng khác dùng:
+
 ```powershell
-cd mscai/src/ui
-npm install
-npm run dev
-# Hoặc chạy bản production đã tối ưu: npm run build && npm run start
+.\Start-VietLegal.ps1 -BackendPort 8123 -UiPort 5273
 ```
 
-👉 Mở trình duyệt tại: **`http://localhost:5173/vietlegal`**
+Máy mới cần Python 3.12, uv, Node.js và hai thư mục dataset trước khi chạy setup:
+
+```powershell
+.\mscai\vietlegal\setup.ps1 -DatasetRoot F:\DAP
+.\Start-VietLegal.ps1
+```
+
+Lịch sử tra cứu chỉ lưu trong trình duyệt này (tối đa 20 lượt). Giao diện hỗ trợ đọc toàn bộ bản ghi, mở văn bản gốc, sao chép và tải kết quả có nguồn. Mặc định trả đoạn trích; chưa tổng hợp bằng Qwen. Log khởi động nằm ở `mscai/vietlegal/data/runtime/`.

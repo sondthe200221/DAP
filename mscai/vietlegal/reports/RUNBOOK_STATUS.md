@@ -2,6 +2,13 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật 2026-10-27 — ưu tiên sản phẩm
+
+- Đã có launcher một lệnh cho backend và UI, kiểm tra điều kiện đầu vào/cổng, build UI khi nguồn thay đổi, chạy Next standalone và dừng các tiến trình do launcher tạo. Xem `Start-VietLegal.ps1` ở gốc repository.
+- UI đọc số nguồn thực tế, cho phép xem toàn bộ bản ghi, mở nguồn gốc, lưu 20 lượt trong trình duyệt, sao chép hoặc tải kết quả kèm nguồn. Các trạng thái không có nguồn, ngoài phạm vi và không thể sinh câu trả lời được phân biệt. Pháp luật lao động chưa được nhập nên câu hỏi lao động được từ chối ở chế độ hiện tại.
+- Kiểm thử production qua HTTP thật qua proxy, SSE, truy xuất nguồn và 5 tình huống đạt; 49 kiểm thử Python đạt. Kiểm tra trình duyệt: tra Điều 301, mở toàn bộ nguồn, lưu/khôi phục lịch sử và bố cục rộng 390px. Kết quả máy đọc được tại `reports/product_smoke.json`. Kiểm thử này không chứng minh độ đúng pháp lý hoặc chất lượng mô hình.
+- Theo yêu cầu người dùng, đã dừng tải Qwen/Ollama và hoãn huấn luyện model. Runtime vẫn ở chế độ trích nguồn BM25; phần trả lời tổng hợp, đánh giá chất lượng độc lập và cài đặt trên máy sạch còn phải làm. Xem `docs/PRODUCT_DELIVERY.md`.
+
 ## Cập nhật 2026-10-26
 
 - Đã nhập **trích đoạn án lệ được công bố** của 44/2021/AL (đoạn [2], Công báo Chính phủ, Quyết định 594/QĐ-CA) và 67/2023/AL (đoạn [2]–[4], PDF TAND tối cao, Quyết định 364/QĐ-CA). Văn bản được đối chiếu với trang PDF đã render; mỗi bản ghi có URL, trang và phạm vi nội dung. Đây không phải toàn văn án lệ hoặc toàn văn quyết định nguồn. Chín bản án nguồn gắn nhãn án lệ trong dataset vẫn bị chặn ở retrieval.

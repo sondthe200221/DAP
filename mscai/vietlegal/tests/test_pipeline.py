@@ -95,6 +95,24 @@ def test_api_validation_and_sse():
         assert 'event: token' not in res.text
 
 
+def test_runtime_status_and_source_detail_exclude_unverified_precedent():
+    unverified={**ROWS[2], 'metadata':{}}
+    with TestClient(create_app(Pipeline([*ROWS[:2],unverified],config()))) as client:
+        status=client.get('/api/v1/legal/status').json()
+        assert status['record_count']==3 and status['searchable_record_count']==2
+        assert status['generation_mode']=='extractive' and status['generation_model'] is None
+        assert client.get('/api/v1/legal/records/a').json()['content']==ROWS[0]['content']
+        assert client.get('/api/v1/legal/records/c').status_code==404
+        assert client.get('/api/v1/legal/records/missing').status_code==404
+
+
+@pytest.mark.parametrize('question', ['Công ty sa thải nhân viên được không?',
+                                     'Bồi thường hợp đồng lao động thế nào?'])
+def test_missing_labor_corpus_does_not_return_commercial_contract_evidence(question):
+    answer=Pipeline(ROWS,config()).answer(question)
+    assert answer['status']=='out_of_scope' and not answer['evidence']
+
+
 def test_forbid_external_generation_endpoint():
     c=config(); c['generation']={'mode':'ollama','base_url':'https://api.openai.com','model':'x'}
     with pytest.raises(ValueError): Pipeline(ROWS,c)

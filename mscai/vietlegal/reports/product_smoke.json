@@ -1,0 +1,53 @@
+{
+  "status": {
+    "status": "ok",
+    "record_count": 6362,
+    "searchable_record_count": 6353,
+    "sources": {
+      "anle": 102,
+      "official_court": 1,
+      "official_gazette": 1,
+      "phapdien": 6249
+    },
+    "retrieval_mode": "bm25",
+    "generation_mode": "extractive",
+    "generation_model": null,
+    "nli_enabled": false,
+    "scope": [
+      "business",
+      "commerce",
+      "precedent"
+    ]
+  },
+  "transport": "real HTTP through Next.js proxy",
+  "checks": [
+    {
+      "question": "Mức phạt vi phạm hợp đồng thương mại tối đa là bao nhiêu?",
+      "expected": "evidence_only",
+      "actual": "evidence_only"
+    },
+    {
+      "question": "Tra cứu Án lệ 44/2021/AL",
+      "expected": "evidence_only",
+      "actual": "evidence_only"
+    },
+    {
+      "question": "Tra cứu Án lệ 99/2099/AL",
+      "expected": "no_evidence",
+      "actual": "no_evidence"
+    },
+    {
+      "question": "Thời tiết ngày mai?",
+      "expected": "out_of_scope",
+      "actual": "out_of_scope"
+    },
+    {
+      "question": "Công ty sa thải người lao động có đúng không?",
+      "expected": "out_of_scope",
+      "actual": "out_of_scope"
+    }
+  ],
+  "sse": "passed",
+  "source_detail": "passed",
+  "model_execution_tested": false
+}

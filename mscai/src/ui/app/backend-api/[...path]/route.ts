@@ -12,13 +12,6 @@ async function backendBaseUrl() {
     }
     return target.origin;
   }
-  if (process.env.BACKEND_BASE_URL) {
-    const target = new URL(process.env.BACKEND_BASE_URL);
-    if (target.protocol !== "http:" || !["127.0.0.1", "localhost", "backend"].includes(target.hostname)) {
-      throw new Error("BACKEND_BASE_URL phải trỏ tới backend local");
-    }
-    return target.origin;
-  }
   const candidates = [
     process.env.BACKEND_CONFIG_PATH,
     path.resolve(process.cwd(), "../backend/config.yaml"),
@@ -47,6 +40,7 @@ async function proxy(request: Request, params: { path: string[] }) {
     headers.delete("content-length");
 
     const response = await fetch(target, {
+      signal: request.signal,
       method: request.method,
       headers,
       body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,

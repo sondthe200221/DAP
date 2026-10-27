@@ -2,11 +2,11 @@ import asyncio
 import json
 import os
 from pathlib import Path
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 import yaml
-from .pipeline import Pipeline
+from .pipeline import Pipeline, eligible_evidence
 from .retrieval import read_records
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -77,6 +77,25 @@ def create_app(pipeline=None):
         p=engine()
         return {'status':'ok','record_count':len(p.records),'retrieval_mode':p.mode,
                 'generation_mode':p.config['generation']['mode']}
+
+    @app.get('/api/v1/legal/status')
+    def runtime_status():
+        p=engine()
+        eligible=[r for r in p.records if eligible_evidence(r)]
+        return {'status':'ok', 'record_count':len(p.records),
+                'searchable_record_count':len(eligible),
+                'sources':{source:sum(r.get('source')==source for r in eligible)
+                           for source in sorted({r.get('source','unknown') for r in eligible})},
+                'retrieval_mode':p.mode, 'generation_mode':p.config['generation']['mode'],
+                'generation_model':p.config['generation'].get('model') if p.generator else None,
+                'nli_enabled':p.nli is not None,
+                'scope':['business','commerce','precedent']}
+
+    @app.get('/api/v1/legal/records/{record_id}')
+    def record_detail(record_id:str):
+        record=next((r for r in engine().records if r['id']==record_id and eligible_evidence(r)),None)
+        if record is None: raise HTTPException(status_code=404, detail='Không tìm thấy nguồn phù hợp.')
+        return record
 
     @app.get('/api/v1/legal/config')
     def runtime_config():

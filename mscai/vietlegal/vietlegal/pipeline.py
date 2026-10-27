@@ -13,11 +13,16 @@ def eligible_evidence(row):
 
 def rule_scope(question):
     q=question.casefold()
+    # The serving corpus excludes labor law (topic 20). A generic "contract"
+    # or "company" token must not route employment questions to commercial law.
+    if not re.search(r'\b\d{1,3}/\d{4}/al\b', q) and any(term in q for term in
+        ['lao động','lao dong','sa thải','sa thai','tiền lương','tien luong',
+         'thử việc','thu viec','nghỉ phép','nghi phep','thôi việc','thoi viec']):
+        return 'out_of_scope'
     for label, terms in [
         ('precedent',['án lệ','an le','bản án','ban an','/al']),
         ('business',['doanh nghiệp','doanh nghiep','công ty','cong ty','cổ đông','co dong','vốn điều lệ','von dieu le','hợp tác xã','hop tac xa','thành lập','thanh lap','giám đốc','giam doc','doanh nhân','tnhh','cổ phần','co phan']),
-        ('commerce',['thương mại','thuong mai','hợp đồng','hop dong','phạt vi phạm','phat vi pham','đầu tư','dau tu','chứng khoán','chung khoan','mua bán','mua ban','hàng hóa','hang hoa','bồi thường','boi thuong','bất khả kháng','bat kha khang','giao hàng','chậm thanh toán']),
-        ('labor',['lao động','lao dong','nhân viên','nhan vien','sa thải','sa thai','nghỉ việc','nghi viec','tiền lương','tien luong','lương','luong','thử việc','thu viec','kỷ luật','ky luat','bảo hiểm','bao hiem','trợ cấp','tro cap','người lao động','nguoi lao dong','người sử dụng lao động','nguoi su dung lao dong','hợp đồng lao động','hop dong lao dong','tai nạn lao động','đình công','dinh cong','nghỉ phép','nghi phep','thôi việc','thoi viec','đuổi việc','duoi viec'])]:
+        ('commerce',['thương mại','thuong mai','hợp đồng','hop dong','phạt vi phạm','phat vi pham','đầu tư','dau tu','chứng khoán','chung khoan','mua bán','mua ban','hàng hóa','hang hoa','bồi thường','boi thuong','bất khả kháng','bat kha khang','giao hàng','chậm thanh toán'])]:
         if any(term in q for term in terms): return label
     return 'out_of_scope'
 
