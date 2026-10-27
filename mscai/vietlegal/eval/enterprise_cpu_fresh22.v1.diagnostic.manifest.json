@@ -1,0 +1,15 @@
+{
+  "cases": 22,
+  "question_sha256": "e8e6ffe1587fe88b6b64d9d9e46568716d306eeb0e1bfbaae747d1c0d8629834",
+  "corpus_sha256": "4250d11dda2f5a6355a24a7275203d769ebfb30335678e9e10fd890721c6acd4",
+  "official_laws_sha256": "be1dd1b6d4ded8379a04076a915c22f0b360e81c8767b3f3a41a61da37d59256",
+  "independent_expert_review": false,
+  "source_ids_disjoint_from_previous_88": true,
+  "frozen_before_cpu_profile_selection": true,
+  "purpose": "Run only after selecting a profile on known diagnostics; record failures without tuning this version",
+  "limitations": [
+    "AI source-conditioned questions",
+    "One selected source per question, not exhaustive labels",
+    "Not independent legal-expert gold"
+  ]
+}

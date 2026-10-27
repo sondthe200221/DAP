@@ -14,7 +14,7 @@ Cập nhật 26/10/2026 theo yêu cầu của người dùng: hoàn thiện ứn
 
 ## Mốc 2 — Chất lượng tìm kiếm và câu trả lời
 
-Đã có đường cơ sở 68 tình huống và bản sửa tiếng Việt: [kết quả trước/sau](../reports/VIETNAMESE_RETRIEVAL_IMPROVEMENT.md). Luồng thực tế tìm được điều tham chiếu tăng từ 29/52 lên 36/52; không dấu/viết tắt từ 3/12 lên 9/12. Bộ bổ sung có nguồn khác đạt 11/12 so với 6/12 trước sửa. Đây là các bộ chẩn đoán/hồi quy do AI soạn, chưa là kiểm định pháp lý độc lập. Còn phải cải thiện xếp hạng, nhiều nguồn hợp lệ và đủ ngữ cảnh.
+Đã hoàn tất nâng cấp tìm kiếm CPU ở mức kỹ thuật có đo đối chứng: [ưu tiên 2](../reports/PRIORITY2_CPU_RETRIEVAL.md). Runtime dùng hybrid + MiniLM reranker; bộ chính tăng 36/52 → 41/52, bổ sung 11/12 → 12/12; fresh 12/16 giữ nguyên và MRR tăng. Vẫn cần đánh giá pháp lý độc lập, gán nhãn nhiều nguồn hợp lệ và hoàn thiện trả lời tổng hợp.
 
 
 - Đánh giá câu hỏi tình huống tự nhiên, mã điều luật, thiếu dữ kiện, nguồn không liên quan; tách bộ kiểm định khỏi câu đã dùng sửa thuật toán.

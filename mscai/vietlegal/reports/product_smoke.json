@@ -10,9 +10,20 @@
       "official_gazette_law": 1407,
       "phapdien": 65538
     },
-    "retrieval_mode": "bm25",
+    "retrieval_mode": "cpu_hybrid",
     "generation_mode": "extractive",
     "tokenizer": "vietnamese",
+    "semantic_index": {
+      "model_id": "minishlab/potion-multilingual-128M",
+      "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+      "dimension": 256,
+      "passages": 192022
+    },
+    "cpu_reranker": {
+      "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "candidate_k": 16,
+      "accented_only": true
+    },
     "generation_model": null,
     "nli_enabled": false,
     "scope": [

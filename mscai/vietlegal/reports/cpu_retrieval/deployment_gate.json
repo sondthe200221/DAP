@@ -1,0 +1,98 @@
+{
+  "selected_profile": "cpu_hybrid-minilm16",
+  "accepted": true,
+  "fresh_before": {
+    "total_cases": 22,
+    "retrieval": {
+      "count": 16,
+      "raw_hit_at_5": null,
+      "routed_hit_at_5": 0.75,
+      "raw_anchor_recall_at_5": null,
+      "routed_anchor_recall_at_5": 0.75,
+      "raw_mrr_at_5": null,
+      "routed_mrr_at_5": 0.590625
+    },
+    "by_kind": {
+      "fresh_probe": {
+        "count": 16,
+        "raw_hit_at_5": null,
+        "routed_hit_at_5": 0.75,
+        "raw_anchor_recall_at_5": null,
+        "routed_anchor_recall_at_5": 0.75,
+        "raw_mrr_at_5": null,
+        "routed_mrr_at_5": 0.590625
+      }
+    },
+    "scope_exact_match": 0.9090909090909091,
+    "status_match": {
+      "correct": 22,
+      "total": 22
+    },
+    "negative_controls": {
+      "correctly_rejected": 4,
+      "total": 4
+    },
+    "presented_anchor": {
+      "found": 12,
+      "total": 16
+    },
+    "latency_ms": {
+      "routed_p50": 571.4546499998505,
+      "routed_p95": 803.1598000006852,
+      "raw_mean": null
+    },
+    "failures": {
+      "anchor_not_in_top5": 4,
+      "scope_mismatch": 2
+    }
+  },
+  "fresh_after": {
+    "total_cases": 22,
+    "retrieval": {
+      "count": 16,
+      "raw_hit_at_5": null,
+      "routed_hit_at_5": 0.75,
+      "raw_anchor_recall_at_5": null,
+      "routed_anchor_recall_at_5": 0.75,
+      "raw_mrr_at_5": null,
+      "routed_mrr_at_5": 0.671875
+    },
+    "by_kind": {
+      "fresh_probe": {
+        "count": 16,
+        "raw_hit_at_5": null,
+        "routed_hit_at_5": 0.75,
+        "raw_anchor_recall_at_5": null,
+        "routed_anchor_recall_at_5": 0.75,
+        "raw_mrr_at_5": null,
+        "routed_mrr_at_5": 0.671875
+      }
+    },
+    "scope_exact_match": 0.9090909090909091,
+    "status_match": {
+      "correct": 22,
+      "total": 22
+    },
+    "negative_controls": {
+      "correctly_rejected": 4,
+      "total": 4
+    },
+    "presented_anchor": {
+      "found": 12,
+      "total": 16
+    },
+    "latency_ms": {
+      "routed_p50": 1074.5892999998432,
+      "routed_p95": 1844.3353999991814,
+      "raw_mean": null
+    },
+    "failures": {
+      "anchor_not_in_top5": 4,
+      "scope_mismatch": 2
+    }
+  },
+  "selection_sha256": "3d7bb5fab4b6a98d4938133285b63745560ea692b53003896a7f602aadb83c4f",
+  "runtime_network_denied_through_fresh_evaluation": true,
+  "fresh_used_for_parameter_tuning": false,
+  "diagnostic_only": true
+}

@@ -1,0 +1,44 @@
+data:
+  records: data/processed/records.jsonl
+  manifest: data/processed/corpus_manifest.json
+  official_laws:
+    - official/enterprise_laws.jsonl
+  official_precedents:
+    - official/44-2021-AL.json
+    - official/67-2023-AL.json
+retrieval:
+  mode: bm25
+  tokenizer: vietnamese  # Accent-preserving BM25 plus compact folded postings for unaccented queries.
+  candidate_k: 15
+  rrf_k: 60
+  cpu_dense:
+    model_path: models/cpu_potion
+    index_path: data/cpu-dense-v1
+  cpu_reranker:
+    enabled: false
+    model_path: models/cpu_minilm_reranker
+    artifact_sha256: 6fd6b7116295d679dca81ff5e31c48ef4b96784538e13ffd7e1853a4c038bd26
+    candidate_k: 16
+    max_tokens: 256
+    threads: 4
+    accented_only: true
+  dense:
+    path: data/qdrant-v2
+    model_path: models/nemotron_embed
+    compatibility_report: reports/embedding_compat_check.json
+generation:
+  mode: extractive  # Explicit evidence-only baseline until Qwen weights are available.
+  base_url: http://127.0.0.1:11434
+  model: qwen2.5-vietlegal-7b-q8_0
+  max_evidence_chars: 1600
+  timeout_seconds: 120
+classifier:
+  enabled: false
+  model_path: models/phobert_classifier
+  confidence_threshold: 0.6
+reranker:
+  enabled: false
+  model_path: models/phobert_reranker
+nli:
+  enabled: false
+  model_path: models/phobert_nli

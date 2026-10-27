@@ -12,8 +12,17 @@ if (-not (Test-Path -LiteralPath '.venv/Scripts/python.exe')) {
 }
 uv pip install --python .venv/Scripts/python.exe -r pyproject.toml --extra test
 if ($LASTEXITCODE -ne 0) { throw 'dependencies failed' }
+$cpuNeeded = & .venv/Scripts/python.exe -c "import yaml; r=yaml.safe_load(open('config.yaml',encoding='utf-8'))['retrieval']; print(int(r['mode'] in ('cpu_dense','cpu_hybrid') or r.get('cpu_reranker',{}).get('enabled',False)))"
+if ($cpuNeeded -eq '1') {
+    uv pip install --python .venv/Scripts/python.exe -r pyproject.toml --extra test --extra cpu-retrieval
+    if ($LASTEXITCODE -ne 0) { throw 'CPU retrieval dependencies failed' }
+}
 & .venv/Scripts/python.exe scripts/prepare_corpus.py --dataset-root $DatasetRoot
 if ($LASTEXITCODE -ne 0) { throw 'ETL failed' }
+if ($cpuNeeded -eq '1') {
+    & .venv/Scripts/python.exe scripts/ensure_cpu_assets.py
+    if ($LASTEXITCODE -ne 0) { throw 'CPU assets failed verification; existing index was preserved. See error above.' }
+}
 $uiDirectory = Join-Path $PSScriptRoot '..\src\ui'
 Push-Location $uiDirectory
 try {

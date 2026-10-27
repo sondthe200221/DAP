@@ -1,0 +1,21 @@
+{
+  "retrieval_config_matches_measured_profile": true,
+  "pipeline_code_matches_measured_profile": true,
+  "mode": "cpu_hybrid",
+  "semantic_index": {
+    "model_id": "minishlab/potion-multilingual-128M",
+    "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+    "dimension": 256,
+    "passages": 192022
+  },
+  "cpu_reranker": {
+    "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "candidate_k": 16,
+    "accented_only": true
+  },
+  "index_manifest_sha256": "06e74ff5fd5dcec2d21fcc753907749c8842e59ac2cd859dd8279b4a6e9a7b9e",
+  "semantic_module_sha256": "5ae06b46a1ec4a8084c72f175b69111c3938147fd4adb9a2bf3876b4375d33a5",
+  "reranker_module_sha256": "8c921ca034729ed0d2bd9bcab0fb961562129f02aeff81e27ef7fd253c739414",
+  "natural_question_top1": "Điều 34.11.LQ.306",
+  "transport": "HTTP through production Next.js proxy"
+}

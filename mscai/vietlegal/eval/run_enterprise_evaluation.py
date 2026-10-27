@@ -43,11 +43,12 @@ def validate_suite(path,rows,records):
 def summarize(results):
  scored=[r for r in results if r['relevant_ids']]
  def group(rows):
-  return {'count':len(rows),'raw_hit_at_5':sum(r['raw']['recall']>0 for r in rows)/len(rows),
+  raw=[r for r in rows if r['raw'] is not None]
+  return {'count':len(rows),'raw_hit_at_5':sum(r['raw']['recall']>0 for r in raw)/len(raw) if raw else None,
    'routed_hit_at_5':sum(r['routed']['recall']>0 for r in rows)/len(rows),
-   'raw_anchor_recall_at_5':statistics.mean(r['raw']['recall'] for r in rows),
+   'raw_anchor_recall_at_5':statistics.mean(r['raw']['recall'] for r in raw) if raw else None,
    'routed_anchor_recall_at_5':statistics.mean(r['routed']['recall'] for r in rows),
-   'raw_mrr_at_5':statistics.mean(r['raw']['mrr'] for r in rows),
+   'raw_mrr_at_5':statistics.mean(r['raw']['mrr'] for r in raw) if raw else None,
    'routed_mrr_at_5':statistics.mean(r['routed']['mrr'] for r in rows)}
  kinds={kind:group([r for r in scored if r['kind']==kind]) for kind in sorted({r['kind'] for r in scored})}
  checked_status=[r for r in results if r['expected_status'] is not None]
@@ -60,27 +61,27 @@ def summarize(results):
  'negative_controls':{'correctly_rejected':sum(r['status']=='out_of_scope' for r in negatives),'total':len(negatives)},
  'presented_anchor':{'found':sum(r['presented_anchor'] for r in anchors),'total':len(anchors)},
  'latency_ms':{'routed_p50':statistics.median(latency),'routed_p95':latency[min(len(latency)-1,int(.95*len(latency)))],
- 'raw_mean':statistics.mean(r['raw_latency_ms'] for r in results)},
+ 'raw_mean':statistics.mean(r['raw_latency_ms'] for r in results if r['raw_latency_ms'] is not None) if any(r['raw_latency_ms'] is not None for r in results) else None},
  'failures':dict(Counter(issue for r in results for issue in r['issues']))}
 
 
-def run(path,output):
+def run(path,output,engine=None,measure_raw=True):
  if output.exists():raise FileExistsError('Result exists; choose a new --output to preserve the baseline')
- start=perf_counter();engine=load_pipeline();startup=1000*(perf_counter()-start)
+ start=perf_counter();engine=engine or load_pipeline();startup=1000*(perf_counter()-start)
  cases=read_records(path);manifest=validate_suite(path,cases,engine.records)
  results=[]
  for c in cases:
-  start=perf_counter();raw=engine.search(c['question'],5,c['filters']);raw_ms=1000*(perf_counter()-start)
+  start=perf_counter();raw=engine.search(c['question'],5,c['filters']) if measure_raw else [];raw_ms=1000*(perf_counter()-start) if measure_raw else None
   start=perf_counter();answer=engine.answer(c['question'],5,c['filters']);routed_ms=1000*(perf_counter()-start)
   hits=list(answer['evidence'].values());relevant=set(c['relevant_ids'])
-  raw_metrics=metrics([r['id'] for r in raw],relevant) if relevant else None
+  raw_metrics=metrics([r['id'] for r in raw],relevant) if relevant and measure_raw else None
   routed_metrics=metrics([r['id'] for r in hits],relevant) if relevant else None
   presented=any(r['id'] in relevant and fold(c.get('support_anchor','')) in fold(r['excerpt']) for r in hits) if c.get('support_anchor') else None
   issues=[]
   if answer['scope']!=c['scope']:issues.append('scope_mismatch')
   if c['expected_status'] and answer['status']!=c['expected_status']:issues.append('status_mismatch')
   if relevant and not routed_metrics['recall']:
-   issues.append('routing_lost_anchor' if raw_metrics['recall'] else 'anchor_not_in_top5')
+   issues.append('routing_lost_anchor' if raw_metrics and raw_metrics['recall'] else 'anchor_not_in_top5')
   if relevant and routed_metrics['recall'] and presented is False:issues.append('support_anchor_not_in_excerpt')
   if c['kind']=='negative_control' and hits:issues.append('nonlegal_question_received_evidence')
   def concise(rows):return [{'id':r['id'],'title':r['article_title'],'law_name':r['law_name'],'source_url':r.get('source_url')} for r in rows]
@@ -93,7 +94,8 @@ def run(path,output):
  result={'suite':str(path.relative_to(ROOT)),'suite_manifest':manifest,'config_sha256':file_hash(ROOT/'config.yaml'),
   'retrieval_code_sha256':file_hash(ROOT/'vietlegal/retrieval.py'),'pipeline_code_sha256':file_hash(ROOT/'vietlegal/pipeline.py'),
   'domains_code_sha256':file_hash(ROOT/'vietlegal/domains.py'),'tokenizer':engine.config['retrieval'].get('tokenizer'),
-  'record_count':len(engine.records),'mode':engine.mode,'startup_ms':startup,'top_k':5,'independent_legal_gold':False,
+  'retrieval_config':engine.config['retrieval'],
+  'record_count':len(engine.records),'mode':engine.mode,'startup_ms':startup,'raw_search_measured':measure_raw,'top_k':5,'independent_legal_gold':False,
   'diagnostic_only':True,'legal_validity_verified':False,'label_coverage':'Selected source anchors, not exhaustive relevant-document judgments',
   'summary':summarize(results),'results':results}
  output.parent.mkdir(parents=True,exist_ok=True)
@@ -104,4 +106,5 @@ if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--questions',type=Path,default=ROOT/'eval/enterprise_68.v2.diagnostic.jsonl')
  p.add_argument('--output',type=Path,default=ROOT/'reports/enterprise_evaluation_v2_latest.json')
- a=p.parse_args();run(a.questions.resolve(),a.output.resolve())
+ p.add_argument('--skip-raw',action='store_true',help='Measure the user-facing pipeline only; raw metrics remain null')
+ a=p.parse_args();run(a.questions.resolve(),a.output.resolve(),measure_raw=not a.skip_raw)

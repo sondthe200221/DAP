@@ -7,10 +7,21 @@ data:
     - official/44-2021-AL.json
     - official/67-2023-AL.json
 retrieval:
-  mode: bm25
+  mode: cpu_hybrid
   tokenizer: vietnamese  # Accent-preserving BM25 plus compact folded postings for unaccented queries.
-  candidate_k: 15
-  rrf_k: 60
+  candidate_k: 60
+  rrf_k: 10
+  cpu_dense:
+    model_path: models/cpu_potion
+    index_path: data/cpu-dense-v1
+  cpu_reranker:
+    enabled: true
+    model_path: models/cpu_minilm_reranker
+    artifact_sha256: 6fd6b7116295d679dca81ff5e31c48ef4b96784538e13ffd7e1853a4c038bd26
+    candidate_k: 16
+    max_tokens: 256
+    threads: 4
+    accented_only: true
   dense:
     path: data/qdrant-v2
     model_path: models/nemotron_embed

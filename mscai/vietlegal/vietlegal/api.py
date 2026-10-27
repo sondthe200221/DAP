@@ -34,7 +34,7 @@ class ChatRequest(BaseModel):
         return value
 
 
-def load_pipeline():
+def load_snapshot():
     path=Path(os.environ.get('VIETLEGAL_CONFIG',ROOT/'config.yaml')).resolve()
     config=yaml.safe_load(path.read_text(encoding='utf-8'))
     for group,fields in [('data',['records','manifest']),('classifier',['model_path']),('reranker',['model_path']),('nli',['model_path'])]:
@@ -42,6 +42,11 @@ def load_pipeline():
             config[group][field]=str((path.parent/config[group][field]).resolve())
     for field in ['path','model_path','compatibility_report']:
         config['retrieval']['dense'][field]=str((path.parent/config['retrieval']['dense'][field]).resolve())
+    for field in ('model_path','index_path'):
+        if field in config['retrieval'].get('cpu_dense',{}):
+            config['retrieval']['cpu_dense'][field]=str((path.parent/config['retrieval']['cpu_dense'][field]).resolve())
+    if config['retrieval'].get('cpu_reranker',{}).get('model_path'):
+        config['retrieval']['cpu_reranker']['model_path']=str((path.parent/config['retrieval']['cpu_reranker']['model_path']).resolve())
     manifest=json.loads(Path(config['data']['manifest']).read_text())
     records=read_records(config['data']['records'])
     known={r['id'] for r in records}
@@ -58,6 +63,11 @@ def load_pipeline():
         for row in read_official_laws(path.parent/relative):
             if row['id'] in known: raise ValueError('Duplicate official law ID')
             records.append(row); known.add(row['id'])
+    return records,config,manifest
+
+
+def load_pipeline():
+    records,config,manifest=load_snapshot()
     return Pipeline(records,config,manifest=manifest)
 
 
@@ -97,6 +107,12 @@ def create_app(pipeline=None):
                            for source in sorted({r.get('source','unknown') for r in eligible})},
                 'retrieval_mode':p.mode, 'generation_mode':p.config['generation']['mode'],
                 'tokenizer':p.config['retrieval'].get('tokenizer','regex'),
+                'semantic_index':{'model_id':p.cpu_dense.manifest['model_id'],
+                                  'revision':p.cpu_dense.manifest['revision'],
+                                  'dimension':256,'passages':len(p.cpu_dense.passages)} if p.cpu_dense else None,
+                'cpu_reranker':{'model_id':'cross-encoder/mmarco-mMiniLMv2-L12-H384-v1',
+                                'candidate_k':p.cpu_reranker.candidate_k,
+                                'accented_only':p.cpu_reranker.accented_only} if p.cpu_reranker else None,
                 'generation_model':p.config['generation'].get('model') if p.generator else None,
                 'nli_enabled':p.nli is not None,
                 'scope':['precedent']+[area['key'] for area in p.coverage if area['available']],

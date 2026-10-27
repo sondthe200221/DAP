@@ -1,0 +1,247 @@
+{
+  "profiles": [
+    {
+      "profile": "bm25-minilm16",
+      "mode": "bm25",
+      "suite": "main68",
+      "summary": {
+        "total_cases": 68,
+        "retrieval": {
+          "count": 52,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 0.8076923076923077,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 0.8076923076923077,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.6791666666666667
+        },
+        "by_kind": {
+          "natural": {
+            "count": 38,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.8157894736842105,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.8157894736842105,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.6706140350877193
+          },
+          "unaccented_or_acronym": {
+            "count": 12,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.75,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.75,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.6527777777777778
+          },
+          "verified_precedent": {
+            "count": 2,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 1.0,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 1.0,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 1.0
+          }
+        },
+        "scope_exact_match": 1.0,
+        "status_match": {
+          "correct": 64,
+          "total": 64
+        },
+        "negative_controls": {
+          "correctly_rejected": 5,
+          "total": 5
+        },
+        "presented_anchor": {
+          "found": 39,
+          "total": 50
+        },
+        "latency_ms": {
+          "routed_p50": 2046.460499999739,
+          "routed_p95": 3680.8320000000094,
+          "raw_mean": null
+        },
+        "failures": {
+          "anchor_not_in_top5": 10,
+          "support_anchor_not_in_excerpt": 1
+        }
+      },
+      "report": "reports\\cpu_retrieval\\bm25-minilm16-main68.json"
+    },
+    {
+      "profile": "bm25-minilm16",
+      "mode": "bm25",
+      "suite": "followup20",
+      "summary": {
+        "total_cases": 20,
+        "retrieval": {
+          "count": 12,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 0.9166666666666666,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 0.9166666666666666,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.725
+        },
+        "by_kind": {
+          "supplementary": {
+            "count": 12,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.9166666666666666,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.9166666666666666,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.725
+          }
+        },
+        "scope_exact_match": 1.0,
+        "status_match": {
+          "correct": 20,
+          "total": 20
+        },
+        "negative_controls": {
+          "correctly_rejected": 3,
+          "total": 3
+        },
+        "presented_anchor": {
+          "found": 11,
+          "total": 12
+        },
+        "latency_ms": {
+          "routed_p50": 366.1074499998449,
+          "routed_p95": 2275.9015000001455,
+          "raw_mean": null
+        },
+        "failures": {
+          "anchor_not_in_top5": 1
+        }
+      },
+      "report": "reports\\cpu_retrieval\\bm25-minilm16-followup20.json"
+    },
+    {
+      "profile": "cpu_hybrid-minilm16",
+      "mode": "cpu_hybrid",
+      "suite": "main68",
+      "summary": {
+        "total_cases": 68,
+        "retrieval": {
+          "count": 52,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 0.7884615384615384,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 0.7884615384615384,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.6791666666666667
+        },
+        "by_kind": {
+          "natural": {
+            "count": 38,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.7894736842105263,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.7894736842105263,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.6706140350877193
+          },
+          "unaccented_or_acronym": {
+            "count": 12,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.75,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.75,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.6527777777777778
+          },
+          "verified_precedent": {
+            "count": 2,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 1.0,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 1.0,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 1.0
+          }
+        },
+        "scope_exact_match": 1.0,
+        "status_match": {
+          "correct": 64,
+          "total": 64
+        },
+        "negative_controls": {
+          "correctly_rejected": 5,
+          "total": 5
+        },
+        "presented_anchor": {
+          "found": 38,
+          "total": 50
+        },
+        "latency_ms": {
+          "routed_p50": 1781.436900000017,
+          "routed_p95": 2092.0891000000665,
+          "raw_mean": null
+        },
+        "failures": {
+          "anchor_not_in_top5": 11,
+          "support_anchor_not_in_excerpt": 1
+        }
+      },
+      "report": "reports\\cpu_retrieval\\cpu_hybrid-minilm16-main68.json"
+    },
+    {
+      "profile": "cpu_hybrid-minilm16",
+      "mode": "cpu_hybrid",
+      "suite": "followup20",
+      "summary": {
+        "total_cases": 20,
+        "retrieval": {
+          "count": 12,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 1.0,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 1.0,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.7944444444444444
+        },
+        "by_kind": {
+          "supplementary": {
+            "count": 12,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 1.0,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 1.0,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.7944444444444444
+          }
+        },
+        "scope_exact_match": 1.0,
+        "status_match": {
+          "correct": 20,
+          "total": 20
+        },
+        "negative_controls": {
+          "correctly_rejected": 3,
+          "total": 3
+        },
+        "presented_anchor": {
+          "found": 12,
+          "total": 12
+        },
+        "latency_ms": {
+          "routed_p50": 371.5769000000364,
+          "routed_p95": 2206.3413999999284,
+          "raw_mean": null
+        },
+        "failures": {}
+      },
+      "report": "reports\\cpu_retrieval\\cpu_hybrid-minilm16-followup20.json"
+    }
+  ],
+  "shared_startup_seconds": 38.987382199999956,
+  "runtime_network_denied_initialization": "passed",
+  "raw_search_measured": false,
+  "fresh22_not_used_for_selection": true,
+  "reranker_context_tokens": 256,
+  "reranker_candidates": 16,
+  "diagnostic_only": true
+}

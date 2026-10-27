@@ -1,0 +1,1321 @@
+{
+  "suite": "eval\\enterprise_cpu_fresh22.v1.diagnostic.jsonl",
+  "suite_manifest": {
+    "cases": 22,
+    "question_sha256": "e8e6ffe1587fe88b6b64d9d9e46568716d306eeb0e1bfbaae747d1c0d8629834",
+    "corpus_sha256": "4250d11dda2f5a6355a24a7275203d769ebfb30335678e9e10fd890721c6acd4",
+    "official_laws_sha256": "be1dd1b6d4ded8379a04076a915c22f0b360e81c8767b3f3a41a61da37d59256",
+    "independent_expert_review": false,
+    "source_ids_disjoint_from_previous_88": true,
+    "frozen_before_cpu_profile_selection": true,
+    "purpose": "Run only after selecting a profile on known diagnostics; record failures without tuning this version",
+    "limitations": [
+      "AI source-conditioned questions",
+      "One selected source per question, not exhaustive labels",
+      "Not independent legal-expert gold"
+    ]
+  },
+  "config_sha256": "ed2ba49e8b39828c24d0b9e5c8d1cf3e7434d79a1233a274d083f0fbddc173e4",
+  "retrieval_code_sha256": "b3a6508370cce608c33ff0a07245458493422dfb40ff51ef15371bf37cef97f4",
+  "pipeline_code_sha256": "4fb8b92d3baab7f8ec23691bb0bba60d03878b0c18bae15efe1ea5ed78df1a3b",
+  "domains_code_sha256": "b08a1732f0a2423804609b421c4371f836455f6659ed7b620edfb6490bc0c5f6",
+  "tokenizer": "vietnamese",
+  "retrieval_config": {
+    "mode": "bm25",
+    "tokenizer": "vietnamese",
+    "candidate_k": 60,
+    "rrf_k": 10,
+    "cpu_dense": {
+      "model_path": "F:\\DAP\\github-publish\\mscai\\vietlegal\\models\\cpu_potion",
+      "index_path": "F:\\DAP\\github-publish\\mscai\\vietlegal\\data\\cpu-dense-v1"
+    },
+    "cpu_reranker": {
+      "enabled": false,
+      "model_path": "F:\\DAP\\github-publish\\mscai\\vietlegal\\models\\cpu_minilm_reranker",
+      "artifact_sha256": "6fd6b7116295d679dca81ff5e31c48ef4b96784538e13ffd7e1853a4c038bd26",
+      "candidate_k": 16,
+      "max_tokens": 256,
+      "threads": 4,
+      "accented_only": true
+    },
+    "dense": {
+      "path": "F:\\DAP\\github-publish\\mscai\\vietlegal\\data\\qdrant-v2",
+      "model_path": "F:\\DAP\\github-publish\\mscai\\vietlegal\\models\\nemotron_embed",
+      "compatibility_report": "F:\\DAP\\github-publish\\mscai\\vietlegal\\reports\\embedding_compat_check.json"
+    }
+  },
+  "record_count": 68791,
+  "mode": "bm25",
+  "startup_ms": 0.001100000190490391,
+  "raw_search_measured": false,
+  "top_k": 5,
+  "independent_legal_gold": false,
+  "diagnostic_only": true,
+  "legal_validity_verified": false,
+  "label_coverage": "Selected source anchors, not exhaustive relevant-document judgments",
+  "summary": {
+    "total_cases": 22,
+    "retrieval": {
+      "count": 16,
+      "raw_hit_at_5": null,
+      "routed_hit_at_5": 0.75,
+      "raw_anchor_recall_at_5": null,
+      "routed_anchor_recall_at_5": 0.75,
+      "raw_mrr_at_5": null,
+      "routed_mrr_at_5": 0.590625
+    },
+    "by_kind": {
+      "fresh_probe": {
+        "count": 16,
+        "raw_hit_at_5": null,
+        "routed_hit_at_5": 0.75,
+        "raw_anchor_recall_at_5": null,
+        "routed_anchor_recall_at_5": 0.75,
+        "raw_mrr_at_5": null,
+        "routed_mrr_at_5": 0.590625
+      }
+    },
+    "scope_exact_match": 0.9090909090909091,
+    "status_match": {
+      "correct": 22,
+      "total": 22
+    },
+    "negative_controls": {
+      "correctly_rejected": 4,
+      "total": 4
+    },
+    "presented_anchor": {
+      "found": 12,
+      "total": 16
+    },
+    "latency_ms": {
+      "routed_p50": 571.4546499998505,
+      "routed_p95": 803.1598000006852,
+      "raw_mean": null
+    },
+    "failures": {
+      "anchor_not_in_top5": 4,
+      "scope_mismatch": 2
+    }
+  },
+  "results": [
+    {
+      "id": "cpu-fresh-01",
+      "question": "Nhan vien thu viec dat yeu cau thi cong ty phai thong bao va lam gi tiep?",
+      "kind": "fresh_probe",
+      "expected_scope": "labor",
+      "scope": "labor",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "023f849b439fd15ad597f5321e256189"
+      ],
+      "references": [
+        {
+          "id": "023f849b439fd15ad597f5321e256189",
+          "article": "Điều 20.2.LQ.27",
+          "title": "Điều 20.2.LQ.27. Kết thúc thời gian thử việc",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=2efd8c6f-509f-4207-84b6-6b22ff780f2a&mapc=1#200020000000000030000010000000000000000002700000000000000000",
+          "content_sha256": "7955ce29885b785ebd8471fe6bbeba520b25124557a8d61420fb9efc4babf7b0",
+          "reference_excerpt": "1. Khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động.\nTrường hợp thử việc đạt yêu cầu thì người sử dụng lao động tiếp tục thực hiện hợp đồng lao động đã giao kết đối với trường hợp thỏa thuận thử việc trong hợp đồng lao động hoặc phải giao kết hợp đồng lao động đối với trường hợp giao kết hợp đồng thử việc.\nTrường hợp thử việc không đạt yêu cầu thì chấm dứt hợp đồng lao động đã giao kết hoặc hợp đồng thử việc.\n2. Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc hoặc hợp đồng lao động đã giao kết mà không cần báo trước và không phải bồi thường."
+        }
+      ],
+      "support_anchor": "thông báo kết quả",
+      "raw": null,
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "a268f3024f0e77e0d55bc0c965b7bbb3",
+          "title": "Điều 20.4.NĐ.5.4. Thông báo dự án, hoạt động thực hiện chính sách việc làm công",
+          "law_name": "(Điều 4 Nghị định số 61/2015/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/09/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=916a0b51-9d2e-4256-be6e-14c2e4b059ae&mapc=1#20004000000000002000000300000000000000000180000000000000000000402551200610000400"
+        },
+        {
+          "id": "08151ecb59122fb77602e4204c8e69a3",
+          "title": "Điều 20.4.TT.10.7. Báo cáo thực hiện chính sách việc làm công",
+          "law_name": "(Điều 7 Thông tư số 11/2017/TT-BLĐTBXH, có hiệu lực thi hành kể từ ngày 15/06/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=916a0b51-9d2e-4256-be6e-14c2e4b059ae&mapc=1#2000400000000000200000030000000000000000018000000000000000000040255120061000090000802616300110000700"
+        },
+        {
+          "id": "46d017aab7867210d39a8377a3b68946",
+          "title": "Điều 20.2.LQ.202. Quyết định đình công và thông báo thời điểm bắt đầu đình công",
+          "law_name": "(Điều 202 Bộ luật số 45/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=2efd8c6f-509f-4207-84b6-6b22ff780f2a&mapc=1#200020000000000140000050000000000000000020200000000000000000"
+        },
+        {
+          "id": "1aa8852c145e69d609c8fbcd6ad640eb",
+          "title": "Điều 20.4.LQ.52. Thông báo về việc tìm kiếm việc làm",
+          "law_name": "(Điều 52 Luật số 38/2013/QH13, có hiệu lực thi hành kể từ ngày 01/01/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=916a0b51-9d2e-4256-be6e-14c2e4b059ae&mapc=1#200040000000000060000003000000000000000005200000000000000000"
+        },
+        {
+          "id": "3041783ba5ec193ecae8c138e9c46824",
+          "title": "Điều 20.2.LQ.205. Thông báo quyết định đóng cửa tạm thời nơi làm việc",
+          "law_name": "(Điều 205 Bộ luật số 45/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=2efd8c6f-509f-4207-84b6-6b22ff780f2a&mapc=1#200020000000000140000050000000000000000020500000000000000000"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 350.696099999368,
+      "issues": [
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-02",
+      "question": "Mức phạt vi phạm thuế đối với tổ chức và cá nhân khác nhau theo nguyên tắc nào?",
+      "kind": "fresh_probe",
+      "expected_scope": "tax",
+      "scope": "tax",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "e066f7f0c6178d86c3e070183817be30"
+      ],
+      "references": [
+        {
+          "id": "e066f7f0c6178d86c3e070183817be30",
+          "article": "Điều 33.4.LQ.136",
+          "title": "Điều 33.4.LQ.136. Nguyên tắc xử phạt vi phạm hành chính về quản lý thuế",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7aa2408a-41e6-4271-99e4-7b85a55ba7d6&mapc=1#330040000000000150000010000000000000000013600000000000000000",
+          "content_sha256": "197a9e589d7facc557c6d2a3ec054104a7005dc8358bea3842b345995e9e8a0a",
+          "reference_excerpt": "1. Việc xử phạt vi phạm hành chính về quản lý thuế được thực hiện theo quy định của pháp luật về quản lý thuế và pháp luật về xử lý vi phạm hành chính.\n2. Vi phạm hành chính về sử dụng hóa đơn không hợp pháp, sử dụng không hợp pháp hóa đơn hoặc sử dụng hóa đơn không đúng quy định dẫn đến thiếu thuế, trốn thuế thì không xử phạt vi phạm hành chính về hóa đơn mà bị xử phạt vi phạm hành chính về quản lý thuế.\n3. Mức phạt tiền tối đa đối với hành vi khai sai dẫn đến thiếu số tiền thuế phải nộp hoặc tăng số tiền thuế được miễn, giảm, hoàn, không thu, hành vi trốn thuế thực hiện theo quy định của Luật này.\n4. Đối với cùng một hành vi vi phạm hành chính về quản lý thuế thì mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân, trừ mức phạt tiền đối với hành vi khai sai dẫn đến thiếu số tiền thuế phải nộp hoặc tăng số tiền thuế được miễn, giảm, hoàn, không thu, hành vi trốn thuế.\n5. Trường hợp người nộp thuế bị ấn định thuế theo quy định tại Điều 50 và Điều 52 của Luật này thì tùy theo tính chất, mức độ của hành vi vi phạm có thể bị xử phạt vi phạm hành chính về quản lý thuế theo quy định của Luật này.\n6. Người có thẩm quyền đang thi hành công vụ phát hiện hành vi vi phạm "
+        }
+      ],
+      "support_anchor": "xử phạt",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "e066f7f0c6178d86c3e070183817be30",
+          "title": "Điều 33.4.LQ.136. Nguyên tắc xử phạt vi phạm hành chính về quản lý thuế",
+          "law_name": "(Điều 136 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7aa2408a-41e6-4271-99e4-7b85a55ba7d6&mapc=1#330040000000000150000010000000000000000013600000000000000000"
+        },
+        {
+          "id": "f92812ac37232ab2f7998cb631865fdc",
+          "title": "Điều 33.4.LQ.5. Nguyên tắc quản lý thuế",
+          "law_name": "(Điều 5 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7aa2408a-41e6-4271-99e4-7b85a55ba7d6&mapc=1#3300400000000000100000500000000000000000"
+        },
+        {
+          "id": "bef800154f07b72234eccea7e72511bc",
+          "title": "Điều 33.1.TL.2.1. Phạm vi và đối tượng áp dụng",
+          "law_name": "(Điều 1 Thông tư liên tịch số 212/2013/TTLT-BTC-BQP Hướng dẫn về việc thu nộp thuế thu nhập cá nhân đối với sỹ quan, quân nhân chuyên nghiệp, cán bộ, công chức, viên chức và nhân viên hưởng lương thuộc Bộ Quốc phòng ngày 30/12/2013 của Bộ Quốc phòng và Bộ Tài chính, có hiệu lực thi hành kể từ ngày 12/02/2014)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=ab116df3-d3ed-4a95-95bf-0d6b8962e724&mapc=1#330010000000000010000001000000000000000000802495602120000100"
+        },
+        {
+          "id": "4513df602ddf53e837f096a8848adce3",
+          "title": "Điều 33.1.TT.3.1. Người nộp thuế và phạm vi áp dụng",
+          "law_name": "(Điều 1 Thông tư số 128/2014/TT-BTC Hướng dẫn về việc giảm thuế thu nhập cá nhân đối với cá nhân làm việc tại Khu kinh tế ngày 05/09/2014 của Bộ Tài chính, có hiệu lực thi hành kể từ ngày 20/10/2014)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=ab116df3-d3ed-4a95-95bf-0d6b8962e724&mapc=1#330010000000000010000002000000000000000000802520501280000100"
+        },
+        {
+          "id": "43efb370370c14362055c5a8fe49061b",
+          "title": "Điều 33.1.TL.1.1. Phạm vi điều chỉnh",
+          "law_name": "(Điều 1 Thông tư liên tịch số 206/2013/TTLT-BTC-BCA Hướng dẫn về việc thu, nộp thuế thu nhập cá nhân đối với sỹ quan, hạ sỹ quan, công chức, viên chức và nhân viên hưởng lương trong Công an nhân dân ngày 25/12/2013 của Bộ Tài chính và Bộ Công an, có hiệu lực thi hành kể từ ngày 07/02/2014)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=ab116df3-d3ed-4a95-95bf-0d6b8962e724&mapc=1#330010000000000010000001000000000000000000802495102060000100"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 694.24379999964,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-03",
+      "question": "Thành viên công ty TNHH phải góp vốn và chịu trách nhiệm về khoản nợ công ty thế nào?",
+      "kind": "fresh_probe",
+      "expected_scope": "business",
+      "scope": "public_assets",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "ac9aed78ab93487f7584df3883348fcd"
+      ],
+      "references": [
+        {
+          "id": "ac9aed78ab93487f7584df3883348fcd",
+          "article": "Điều 12.1.LQ.50",
+          "title": "Điều 12.1.LQ.50. Nghĩa vụ của thành viên Hội đồng thành viên",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000030000010000000000000000005000000000000000000",
+          "content_sha256": "11f193e2fb9414d19906028fb6c2ec898b312d2dd7540c7d5895b8be686097f8",
+          "reference_excerpt": "1. Góp đủ, đúng hạn số vốn đã cam kết, chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của công ty trong phạm vi số vốn đã góp vào công ty, trừ trường hợp quy định tại khoản 2 và khoản 4 Điều 47 của Luật này.\n2. Không được rút vốn đã góp ra khỏi công ty dưới mọi hình thức, trừ trường hợp quy định tại các điều 51, 52, 53 và 68 của Luật này.\n3. Tuân thủ Điều lệ công ty.\n4. Chấp hành nghị quyết, quyết định của Hội đồng thành viên.\n5. Chịu trách nhiệm cá nhân khi nhân danh công ty để thực hiện các hành vi sau đây:\na) Vi phạm pháp luật;\nb) Tiến hành kinh doanh hoặc giao dịch khác không nhằm phục vụ lợi ích của công ty và gây thiệt hại cho người khác;\nc) Thanh toán khoản nợ chưa đến hạn trước nguy cơ tài chính có thể xảy ra đối với công ty.\n6. Nghĩa vụ khác theo quy định của Luật này."
+        }
+      ],
+      "support_anchor": "Góp đủ",
+      "raw": null,
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "ee08ef2cc0fb046abd732f8bd5bce2d5",
+          "title": "Điều 28.2.NĐ.1.63. Trách nhiệm của công ty mẹ",
+          "law_name": "(Điều 63 Nghị định số 91/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f601c67b-6eec-4cc8-9f5a-848dcd4e2329&mapc=1#280020000000000060000480000000000000000000402659500910006300"
+        },
+        {
+          "id": "48557aebb2dd89ad2e7ed8c4da6e1147",
+          "title": "Điều 28.2.NĐ.1.39. Chế độ báo cáo",
+          "law_name": "(Điều 39 Nghị định số 91/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f601c67b-6eec-4cc8-9f5a-848dcd4e2329&mapc=1#280020000000000060000470000000000000000000402659500910003900"
+        },
+        {
+          "id": "3a0e0b3ba9f471b0ee6fda5a8eadfd86",
+          "title": "Điều 28.2.NĐ.1.35. Chuyển nhượng, chuyển giao cổ phần, vốn góp",
+          "law_name": "(Điều 35 Nghị định số 91/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f601c67b-6eec-4cc8-9f5a-848dcd4e2329&mapc=1#280020000000000060000460000000000000000000402659500910003500"
+        },
+        {
+          "id": "6e9d5c22e1dc0e89e50a0f5bc77c723e",
+          "title": "Điều 28.2.NĐ.1.41. Đảm bảo trả nợ vay, nợ trái phiếu doanh nghiệp",
+          "law_name": "(Điều 41 Nghị định số 91/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f601c67b-6eec-4cc8-9f5a-848dcd4e2329&mapc=1#280020000000000060000470000000000000000000402659500910004100"
+        },
+        {
+          "id": "8e68ac95afec887dc610473fb5b28765",
+          "title": "Điều 28.2.TT.11.6. Tiêu chuẩn làm thành viên giao dịch",
+          "law_name": "(Điều 6 Thông tư số 30/2019/TT-BTC, có hiệu lực thi hành kể từ ngày 15/07/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f601c67b-6eec-4cc8-9f5a-848dcd4e2329&mapc=1#28002000000000004000027000000000000000000040265990095000130000802693100300000600"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 803.1598000006852,
+      "issues": [
+        "scope_mismatch",
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-04",
+      "question": "Trong trường hợp nào bên vi phạm hợp đồng thương mại được miễn trách nhiệm?",
+      "kind": "fresh_probe",
+      "expected_scope": "commerce",
+      "scope": "commerce",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "ae5e4ca962980ebce76cd6e780b81df1"
+      ],
+      "references": [
+        {
+          "id": "ae5e4ca962980ebce76cd6e780b81df1",
+          "article": "Điều 34.11.LQ.294",
+          "title": "Điều 34.11.LQ.294. Các trường hợp miễn trách nhiệm đối với hành vi vi phạm",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000029400000000000000000",
+          "content_sha256": "39014a3e63d0b14fd7bd3c31f1f9318f61994abcbcca02e2a8cddc688bf1f4df",
+          "reference_excerpt": "1. Bên vi phạm hợp đồng được miễn trách nhiệm trong các trường hợp sau đây:\na) Xảy ra trường hợp miễn trách nhiệm mà các bên đã thỏa thuận;\nb) Xảy ra sự kiện bất khả kháng;\nc) Hành vi vi phạm của một bên hoàn toàn do lỗi của bên kia;\nd) Hành vi vi phạm của một bên do thực hiện quyết định của cơ quan quản lý nhà nước có thẩm quyền mà các bên không thể biết được vào thời điểm giao kết hợp đồng.\n2. Bên vi phạm hợp đồng có nghĩa vụ chứng minh các trường hợp miễn trách nhiệm."
+        }
+      ],
+      "support_anchor": "miễn trách nhiệm",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "ae5e4ca962980ebce76cd6e780b81df1",
+          "title": "Điều 34.11.LQ.294. Các trường hợp miễn trách nhiệm đối với hành vi vi phạm",
+          "law_name": "(Điều 294 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000029400000000000000000"
+        },
+        {
+          "id": "b3bf8b29050308dcd32f275092a0ae68",
+          "title": "Điều 64. Loại hợp đồng",
+          "law_name": "Luật Đấu thầu — bản hợp nhất 74/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-74-vbhn-vpqh-469204/63778.htm"
+        },
+        {
+          "id": "50a59a2fad7573ddb5308427e2d2aa99",
+          "title": "Điều 34.11.NĐ.2.16. Đơn phương chấm dứt hợp đồng nhượng quyền thương mại",
+          "law_name": "(Điều 16 Nghị định số 35/2006/NĐ-CP, có hiệu lực thi hành kể từ ngày 26/04/2006)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#34011000000000006000008000000000000000002850000000000000000000402212500350001600"
+        },
+        {
+          "id": "c8f353b9fc1ba5a554fdfc3e2e2ae9b8",
+          "title": "Điều 34.11.LQ.295. Thông báo và xác nhận trường hợp miễn trách nhiệm",
+          "law_name": "(Điều 295 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000029500000000000000000"
+        },
+        {
+          "id": "6ea0b8890762626be801098a76eb719e",
+          "title": "Điều 34.3.NĐ.4.10. Quy định về việc bên liên quan không hợp tác trong vụ việc phòng vệ thương mại",
+          "law_name": "(Điều 10 Nghị định số 10/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 15/01/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a5dd4141-f13c-40f3-802d-a6175684bb0a&mapc=1#34003000000000004000001000000000000000000670000000000000000000402643300100001000"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 626.7464999991716,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-05",
+      "question": "Mot ben bao lanh cho doi tac thi khi nao phai thuc hien nghia vu thay?",
+      "kind": "fresh_probe",
+      "expected_scope": "civil",
+      "scope": "civil",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "55eb91c2c4c32fedf1deab307fd3a5f5"
+      ],
+      "references": [
+        {
+          "id": "55eb91c2c4c32fedf1deab307fd3a5f5",
+          "article": "Điều 9.1.LQ.335",
+          "title": "Điều 9.1.LQ.335. Bảo lãnh",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000033500000000000000000",
+          "content_sha256": "a3641dc4e1d7062354b6115590325c61b70ceb546e77288d9e7944691e1a4fcc",
+          "reference_excerpt": "1. Bảo lãnh là việc người thứ ba (sau đây gọi là bên bảo lãnh) cam kết với bên có quyền (sau đây gọi là bên nhận bảo lãnh) sẽ thực hiện nghĩa vụ thay cho bên có nghĩa vụ (sau đây gọi là bên được bảo lãnh), nếu khi đến thời hạn thực hiện nghĩa vụ mà bên được bảo lãnh không thực hiện hoặc thực hiện không đúng nghĩa vụ.\n2. Các bên có thể thỏa thuận về việc bên bảo lãnh chỉ phải thực hiện nghĩa vụ thay cho bên được bảo lãnh trong trường hợp bên được bảo lãnh không có khả năng thực hiện nghĩa vụ bảo lãnh."
+        }
+      ],
+      "support_anchor": "người thứ ba",
+      "raw": null,
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "9387127a47ec0aec82cd363905e0cbaa",
+          "title": "Điều 9.1.LQ.341. Miễn việc thực hiện nghĩa vụ bảo lãnh",
+          "law_name": "(Điều 341 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000034100000000000000000"
+        },
+        {
+          "id": "c0f40557f1905dce1d51fa2891996e31",
+          "title": "Điều 9.3.NĐ.44. Thực hiện nghĩa vụ bảo lãnh",
+          "law_name": "(Điều 44 Nghị định số 21/2021/NĐ-CP, có hiệu lực thi hành kể từ ngày 15/05/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=9fbd9627-0235-4d28-92c7-e4b4c6e96577&mapc=1#09003000000000003000001000000000000000000070000000000000000004400000000000000000"
+        },
+        {
+          "id": "2f94709ef7d1b711c89ef1ff8e681925",
+          "title": "Điều 9.1.LQ.288. Thực hiện nghĩa vụ liên đới",
+          "law_name": "(Điều 288 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000002000000000000000028800000000000000000"
+        },
+        {
+          "id": "38f5898b7d959f042bdb2b162fd9e321",
+          "title": "Điều 9.1.LQ.338. Nhiều người cùng bảo lãnh",
+          "law_name": "(Điều 338 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000033800000000000000000"
+        },
+        {
+          "id": "b8996910530c49d93975411f92febc23",
+          "title": "Điều 9.1.LQ.277. Địa điểm thực hiện nghĩa vụ",
+          "law_name": "(Điều 277 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000002000000000000000027700000000000000000"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 231.7110000003595,
+      "issues": [
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-06",
+      "question": "Doanh nghiệp cần nộp tờ khai và hồ sơ hải quan hàng nhập trong thời hạn nào?",
+      "kind": "fresh_probe",
+      "expected_scope": "customs",
+      "scope": "customs",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "7266f7372b8d0b34eaed9b3b891a008b"
+      ],
+      "references": [
+        {
+          "id": "7266f7372b8d0b34eaed9b3b891a008b",
+          "article": "Điều 26.2.LQ.25",
+          "title": "Điều 26.2.LQ.25. Thời hạn nộp hồ sơ hải quan",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#260020000000000030000010000000000000000002500000000000000000",
+          "content_sha256": "c0467742033a39c092fbb39567d3bbae62266ef22b9ca2d365248ee1aec347c2",
+          "reference_excerpt": "1. Thời hạn nộp tờ khai hải quan được quy định như sau:\na) Đối với hàng hóa xuất khẩu, nộp sau khi đã tập kết hàng hóa tại địa điểm người khai hải quan thông báo và chậm nhất là 04 giờ trước khi phương tiện vận tải xuất cảnh; đối với hàng hóa xuất khẩu gửi bằng dịch vụ chuyển phát nhanh thì chậm nhất là 02 giờ trước khi phương tiện vận tải xuất cảnh;\nb) Đối với hàng hóa nhập khẩu, nộp trước ngày hàng hóa đến cửa khẩu hoặc trong thời hạn 30 ngày kể từ ngày hàng hóa đến cửa khẩu;\nc) Thời hạn nộp tờ khai hải quan đối với phương tiện vận tải thực hiện theo quy định tại khoản 2 Điều 69 của Luật này.\n2. Tờ khai hải quan có giá trị làm thủ tục hải quan trong thời hạn 15 ngày kể từ ngày đăng ký.\n3. Thời hạn nộp chứng từ có liên quan thuộc hồ sơ hải quan được quy định như sau:\na) Trường hợp khai hải quan điện tử, khi cơ quan hải quan tiến hành kiểm tra hồ sơ hải quan, kiểm tra thực tế hàng hóa, người khai hải quan nộp các chứng từ giấy thuộc hồ sơ hải quan, trừ những chứng từ đã có trong hệ thống thông tin một cửa quốc gia;\nb) Trường hợp khai tờ khai hải quan giấy, người khai hải quan phải nộp hoặc xuất trình chứng từ có liên quan khi đăng ký tờ khai hải quan."
+        }
+      ],
+      "support_anchor": "Thời hạn nộp tờ khai",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "7266f7372b8d0b34eaed9b3b891a008b",
+          "title": "Điều 26.2.LQ.25. Thời hạn nộp hồ sơ hải quan",
+          "law_name": "(Điều 25 Luật số 54/2014/QH13, có hiệu lực thi hành kể từ ngày 01/01/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#260020000000000030000010000000000000000002500000000000000000"
+        },
+        {
+          "id": "72cf6a84f742f92022373925493becfd",
+          "title": "Điều 26.2.TT.19.7. Hồ sơ hải quan",
+          "law_name": "(Điều 7 Thông tư số 69/2016/TT-BTC, có hiệu lực thi hành kể từ ngày 20/07/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#26002000000000003000001000000000000000000240000000000000000000802581400695500700"
+        },
+        {
+          "id": "edd123788c655755c8e0700db76e0f8d",
+          "title": "Điều 26.2.TT.9.16. Hồ sơ hải quan",
+          "law_name": "(Điều 16 Thông tư số 38/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 01/04/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#26002000000000003000001000000000000000000240000000000000000000802540600385501600"
+        },
+        {
+          "id": "386a0d0e95554fa4c651e28a6416c058",
+          "title": "Điều 26.2.TT.9.20. Khai bổ sung hồ sơ hải quan",
+          "law_name": "( Điều 20 Thông tư số 38/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 01/04/2015, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Thông tư số 39/2018/TT-BTC có hiệu lực thi hành kể từ ngày 05/06/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#2600200000000000300000100000000000000000029000000000000000000040253430008000250000802540600385502000"
+        },
+        {
+          "id": "242a5ea97532cc93611d122e6707d45c",
+          "title": "Điều 33.4.LQ.44. Thời hạn nộp hồ sơ khai thuế",
+          "law_name": "(Điều 44 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7aa2408a-41e6-4271-99e4-7b85a55ba7d6&mapc=1#3300400000000000400004400000000000000000"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 751.3190999998187,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-07",
+      "question": "Tẩy xóa hay khai man chứng từ kế toán của công ty có thuộc hành vi bị nghiêm cấm không?",
+      "kind": "fresh_probe",
+      "expected_scope": "accounting",
+      "scope": "accounting",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "830a9a02fc20f051e74ce0eb7f8b4a58"
+      ],
+      "references": [
+        {
+          "id": "830a9a02fc20f051e74ce0eb7f8b4a58",
+          "article": "Điều 17.1.LQ.13",
+          "title": "Điều 17.1.LQ.13. Các hành vi bị nghiêm cấm",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#1700100000000000100001300000000000000000",
+          "content_sha256": "3cf2f0a89df41b92bd5a311d8a1fea735851a65e7fabc3d10ad41c41ef8486f2",
+          "reference_excerpt": "1. Giả mạo, khai man hoặc thỏa thuận, ép buộc người khác giả mạo, khai man, tẩy xóa chứng từ kế toán hoặc tài liệu kế toán khác.\n2. Cố ý, thỏa thuận hoặc ép buộc người khác cung cấp, xác nhận thông tin, số liệu kế toán sai sự thật.\n3. Để ngoài sổ kế toán tài sản, nợ phải trả của đơn vị kế toán hoặc có liên quan đến đơn vị kế toán.\n4. Hủy bỏ hoặc cố ý làm hư hỏng tài liệu kế toán trước khi kết thúc thời hạn lưu trữ quy định tại Điều 41 của Luật này.\n5. Ban hành, công bố chuẩn mực kế toán, chế độ kế toán không đúng thẩm quyền.\n6. Mua chuộc, đe dọa, trù dập, ép buộc người làm kế toán thực hiện công việc kế toán không đúng với quy định của Luật này.\n7. Người có trách nhiệm quản lý, điều hành đơn vị kế toán kiêm làm kế toán, thủ kho, thủ quỹ, trừ doanh nghiệp tư nhân và công ty trách nhiệm hữu hạn do một cá nhân làm chủ sở hữu.\n8. Bố trí hoặc thuê người làm kế toán, người làm kế toán trưởng không đủ tiêu chuẩn, điều kiện quy định tại Điều 51 và Điều 54 của Luật này.\n9. Thuê, mượn, cho thuê, cho mượn chứng chỉ kế toán viên, Giấy chứng nhận đăng ký hành nghề dịch vụ kế toán dưới mọi hình thức.\n10. Lập hai hệ thống sổ kế toán tài chính trở lên hoặc cung cấp, công bố các báo cáo tài chính c"
+        }
+      ],
+      "support_anchor": "tẩy xóa",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "830a9a02fc20f051e74ce0eb7f8b4a58",
+          "title": "Điều 17.1.LQ.13. Các hành vi bị nghiêm cấm",
+          "law_name": "(Điều 13 Luật số 88/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#1700100000000000100001300000000000000000"
+        },
+        {
+          "id": "638ff8ee290c0aec5645c53c0b6165c1",
+          "title": "Điều 17.2.LQ.13. Các hành vi bị nghiêm cấm",
+          "law_name": "(Điều 13 Luật số 67/2011/QH12, có hiệu lực thi hành kể từ ngày 01/01/2012)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=1261f60d-7916-4275-a63d-da426d1a955d&mapc=1#1700200000000000100001300000000000000000"
+        },
+        {
+          "id": "6f90e3ce909f540908830654f0c6b290",
+          "title": "Điều 17.3.LQ.8. Các hành vi bị nghiêm cấm",
+          "law_name": "( Điều 8 Luật số 81/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2016, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Luật số 55/2019/QH14 có hiệu lực thi hành kể từ ngày 01/07/2020)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=4f1e7688-a75f-471f-b053-75eab7c11188&mapc=1#1700300000000000100000800000000000000000"
+        },
+        {
+          "id": "7d657375848793ace874d74b10e57aae",
+          "title": "Điều 17.1.TT.24.5. Lập chứng từ kế toán",
+          "law_name": "(Điều 5 Thông tư số 210/2014/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#170010000000000055000240000000000000000000802532102105500500"
+        },
+        {
+          "id": "c39359b464db78f0427c4d47d6dd4ebe",
+          "title": "Điều 17.1.TT.29.85. Lập và ký chứng từ kế toán",
+          "law_name": "(Điều 85 Thông tư số 133/2016/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#170010000000000055000290000000000000000000802592601335508500"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 729.8474999997779,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-08",
+      "question": "Cơ sở sản xuất thực phẩm cần đáp ứng điều kiện nào để được cấp giấy chứng nhận an toàn thực phẩm?",
+      "kind": "fresh_probe",
+      "expected_scope": "health",
+      "scope": "health",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "b5dcd7ca6f29806ccf5c4117822da8a6"
+      ],
+      "references": [
+        {
+          "id": "b5dcd7ca6f29806ccf5c4117822da8a6",
+          "article": "Điều 45.1.LQ.34",
+          "title": "Điều 45.1.LQ.34. Đối tượng, điều kiện cấp, thu hồi Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0cf69ad9-6f29-4ee4-8e16-2c3aa65c3a52&mapc=1#4500100000000000500003400000000000000000",
+          "content_sha256": "d4ce1754576a1497d414a1fc689ef077a2f9f7eec6320069b403a69bb9e92079",
+          "reference_excerpt": "1. Cơ sở được cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm khi có đủ các điều kiện sau đây:\na) Có đủ điều kiện bảo đảm an toàn thực phẩm phù hợp với từng loại hình sản xuất, kinh doanh thực phẩm theo quy định tại Chương IV của Luật này;\nb) Có đăng ký ngành, nghề kinh doanh thực phẩm trong Giấy chứng nhận đăng ký kinh doanh\n2. Tổ chức, cá nhân bị thu hồi Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm khi không đủ điều kiện quy định tại khoản 1 Điều này\n3. Chính phủ quy định cụ thể đối tượng không thuộc diện cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm"
+        }
+      ],
+      "support_anchor": "Giấy chứng nhận",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 0.2
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "28130c34a067ea4410766be4e119397f",
+          "title": "Điều 45.1.NĐ.6.11. Cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm",
+          "law_name": "(Điều 11 Nghị định số 15/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 02/02/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0cf69ad9-6f29-4ee4-8e16-2c3aa65c3a52&mapc=1#450010000000000050000340000000000000000000402645100150001100"
+        },
+        {
+          "id": "8a089a9508e46f9a7917979c76e8dcd9",
+          "title": "Điều 45.1.NĐ.6.12. Cơ sở không thuộc diện cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm",
+          "law_name": "(Điều 12 Nghị định số 15/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 02/02/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0cf69ad9-6f29-4ee4-8e16-2c3aa65c3a52&mapc=1#450010000000000050000340000000000000000000402645100150001200"
+        },
+        {
+          "id": "b6a9fbf41f9b227bf09dd3091bc33961",
+          "title": "Điều 45.1.TT.66.10. Hồ sơ đề nghị cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm",
+          "law_name": "(Điều 10 Thông tư số 57/2015/TT-BCT, có hiệu lực thi hành kể từ ngày 15/04/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0cf69ad9-6f29-4ee4-8e16-2c3aa65c3a52&mapc=1#45001000000000004000001000000000000000000220000000000000000000802568700570001000"
+        },
+        {
+          "id": "19f39e63dd7241e0a7311dd279c14f43",
+          "title": "Điều 45.1.LQ.36. Hồ sơ, trình tự, thủ tục cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm",
+          "law_name": "(Điều 36 Luật số 55/2010/QH12, có hiệu lực thi hành kể từ ngày 01/07/2011)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0cf69ad9-6f29-4ee4-8e16-2c3aa65c3a52&mapc=1#4500100000000000500003600000000000000000"
+        },
+        {
+          "id": "b5dcd7ca6f29806ccf5c4117822da8a6",
+          "title": "Điều 45.1.LQ.34. Đối tượng, điều kiện cấp, thu hồi Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm",
+          "law_name": "(Điều 34 Luật số 55/2010/QH12, có hiệu lực thi hành kể từ ngày 01/07/2011)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0cf69ad9-6f29-4ee4-8e16-2c3aa65c3a52&mapc=1#4500100000000000500003400000000000000000"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 778.0523000001267,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-09",
+      "question": "Bang doc quyen sang che cua cong ty co hieu luc bao nhieu nam ke tu luc nop don?",
+      "kind": "fresh_probe",
+      "expected_scope": "ip",
+      "scope": "ip",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "0597b789a2c3a8250bb993e93ffb0d9d"
+      ],
+      "references": [
+        {
+          "id": "0597b789a2c3a8250bb993e93ffb0d9d",
+          "article": "Điều 93",
+          "title": "Điều 93. Hiệu lực của văn bằng bảo hộ",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm",
+          "content_sha256": "086ef9b1838ec9852a822b98520c9431033ec6129c4ae0122d19f0e7378d8399",
+          "reference_excerpt": "Điều 93. Hiệu lực của văn bằng bảo hộ\n1. Văn bằng bảo hộ có hiệu lực trên toàn lãnh thổ Việt Nam.\n2. Bằng độc quyền sáng chế có hiệu lực từ ngày cấp và kéo dài đến hết hai mươi năm kể từ ngày nộp đơn.\n3. Bằng độc quyền giải pháp hữu ích có hiệu lực từ ngày cấp và kéo dài đến hết mười năm kể từ ngày nộp đơn.\n4. Bằng độc quyền kiểu dáng công nghiệp có hiệu lực từ ngày cấp và kéo dài đến hết năm năm kể từ ngày nộp đơn, có thể gia hạn hai lần liên tiếp, mỗi lần năm năm.\n5. Giấy chứng nhận đăng ký thiết kế bố trí mạch tích hợp bán dẫn có hiệu lực từ ngày cấp và chấm dứt vào ngày sớm nhất trong số những ngày sau đây:\na) Kết thúc mười năm kể từ ngày nộp đơn;\nb) Kết thúc mười năm kể từ ngày thiết kế bố trí được người có quyền đăng ký hoặc người được người đó cho phép khai thác thương mại lần đầu tiên tại bất kỳ nơi nào trên thế giới;\nc) Kết thúc mười lăm năm kể từ ngày tạo ra thiết kế bố trí.\n6. Giấy chứng nhận đăng ký nhãn hiệu có hiệu lực từ ngày cấp đến hết mười năm kể từ ngày nộp đơn, có thể gia hạn nhiều lần liên tiếp, mỗi lần mười năm.\n7. Giấy chứng nhận đăng ký chỉ dẫn địa lý có hiệu lực vô thời hạn kể từ ngày cấp.\n8. Đăng ký quốc tế nhãn hiệu theo Nghị định thư và Thỏa ước Madrid v"
+        }
+      ],
+      "support_anchor": "hai mươi năm",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "0597b789a2c3a8250bb993e93ffb0d9d",
+          "title": "Điều 93. Hiệu lực của văn bằng bảo hộ",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "9efcd6f5fe82f444179ae33f7d4411f6",
+          "title": "Điều 96. Hủy bỏ hiệu lực văn bằng bảo hộ",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "b42848459ece2434549c4cb8698a745e",
+          "title": "Điều 95. Chấm dứt hiệu lực văn bằng bảo hộ",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "d31fca93d2300070cc4b744941e79acf",
+          "title": "Điều 60. Tính mới của sáng chế",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "972db9696bcac65f05e7999d412c0424",
+          "title": "Điều 94. Duy trì, gia hạn hiệu lực văn bằng bảo hộ",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 259.4601999999213,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-10",
+      "question": "Công ty đang sử dụng đất phải tuân thủ những nghĩa vụ chung nào về mục đích và ranh giới?",
+      "kind": "fresh_probe",
+      "expected_scope": "land",
+      "scope": "business",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "26821aacad6ed0cd205e4d9f8530e6bb"
+      ],
+      "references": [
+        {
+          "id": "26821aacad6ed0cd205e4d9f8530e6bb",
+          "article": "Điều 31",
+          "title": "Điều 31. Nghĩa vụ chung của người sử dụng đất",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-44-vbhn-vpqh-469129/63476.htm",
+          "content_sha256": "5973103343976a21e0fa14c2e7601b561b11a5fc70de1f22cf0c8fd053393079",
+          "reference_excerpt": "Điều 31. Nghĩa vụ chung của người sử dụng đất\n1. Sử dụng đất đúng mục đích, đúng ranh giới thửa đất, đúng quy định về sử dụng độ sâu trong lòng đất và chiều cao trên không, bảo vệ các công trình công cộng trong lòng đất và tuân thủ quy định khác của pháp luật có liên quan.\n2. Thực hiện kê khai đăng ký đất đai; thực hiện đầy đủ thủ tục khi chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế, tặng cho quyền sử dụng đất, thế chấp, góp vốn bằng quyền sử dụng đất theo quy định của pháp luật.\n3. Thực hiện nghĩa vụ tài chính về đất đai theo quy định của pháp luật.\n4. Thực hiện biện pháp bảo vệ đất; xử lý, cải tạo và phục hồi đất đối với khu vực đất bị ô nhiễm, thoái hóa do mình gây ra.\n5. Tuân thủ quy định về bảo vệ môi trường, không làm tổn hại đến tài sản và lợi ích hợp pháp của người sử dụng đất có liên quan.\n6. Tuân thủ quy định của pháp luật về việc tìm thấy vật trong lòng đất.\n7. Bàn giao lại đất khi Nhà nước có quyết định thu hồi đất theo quy định của pháp luật.\nMục 2\nQUYỀN VÀ NGHĨA VỤ CỦA TỔ CHỨC TRONG NƯỚC, TỔ CHỨC\nTÔN GIÁO, TỔ CHỨC TÔN GIÁO TRỰC THUỘC SỬ DỤNG ĐẤT"
+        }
+      ],
+      "support_anchor": "đúng mục đích",
+      "raw": null,
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "51cf3ece60bdbea43b20b5654a6ea5f0",
+          "title": "Điều 12.1.NĐ.2.13. Rà soát, đo đạc, lập bản đồ; lập, điều chỉnh, phê duyệt phương án sử dụng đất",
+          "law_name": "(Điều 13 Nghị định số 118/2014/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/02/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000040000880000000000000000000402530801180001300"
+        },
+        {
+          "id": "5bfa268364abe239a3535f79f4de4ce7",
+          "title": "Điều 12.1.NĐ.1.21. Nghĩa vụ của Tổng công ty",
+          "law_name": "(Điều 21 Nghị định số 151/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 20/12/2013)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000080001940000000000000000000402489701510002100"
+        },
+        {
+          "id": "873c76d1c3085019e8edd8c2f27f817d",
+          "title": "Điều 12.1.NĐ.2.16. Đất công ty đang cho thuê, cho mượn; đang bị lấn, chiếm, tranh chấp; đất liên doanh, liên kết, hợp tác đầu tư",
+          "law_name": "(Điều 16 Nghị định số 118/2014/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/02/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000040000880000000000000000000402530801180001600"
+        },
+        {
+          "id": "503ef1c6a53a94745b7252e04c63ccc0",
+          "title": "Điều 12.1.LQ.77. Nghĩa vụ của chủ sở hữu công ty",
+          "law_name": "(Điều 77 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000030000020000000000000000007700000000000000000"
+        },
+        {
+          "id": "6559ee00eb37d7164895dbdd3c666501",
+          "title": "Điều 12.1.NĐ.2.15. Thu hồi và bàn giao đất về địa phương",
+          "law_name": "(Điều 15 Nghị định số 118/2014/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/02/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000040000880000000000000000000402530801180001500"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 713.5003000003053,
+      "issues": [
+        "scope_mismatch",
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-11",
+      "question": "Chủ nợ nào có quyền yêu cầu áp dụng thủ tục phá sản doanh nghiệp?",
+      "kind": "fresh_probe",
+      "expected_scope": "bankruptcy",
+      "scope": "bankruptcy",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "e45d14f36796a22a9c34abd219685d7b"
+      ],
+      "references": [
+        {
+          "id": "e45d14f36796a22a9c34abd219685d7b",
+          "article": "Điều 38",
+          "title": "Điều 38. Người có quyền, nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm",
+          "content_sha256": "ea0d8a455de044a8058c3f760b33ae858546ddb3e138781a8ca6423c10b3eff4",
+          "reference_excerpt": "Điều 38. Người có quyền, nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản\n1. Người có quyền nộp đơn yêu cầu áp dụng thủ tục phá sản khi doanh nghiệp, hợp tác xã mất khả năng thanh toán bao gồm:\na) Chủ nợ không có bảo đảm, chủ nợ có bảo đảm một phần;\nb) Người lao động, công đoàn có quyền nộp đơn yêu cầu áp dụng thủ tục phá sản khi hết thời hạn 06 tháng kể từ ngày phải thực hiện nghĩa vụ trả lương, các khoản nợ khác đến hạn đối với người lao động mà doanh nghiệp, hợp tác xã không thực hiện nghĩa vụ thanh toán;\nc) Cổ đông, nhóm cổ đông sở hữu từ 20% số cổ phần phổ thông trở lên hoặc tỷ lệ nhỏ hơn trong trường hợp Điều lệ công ty quy định;\nd) Thành viên, nhóm thành viên sở hữu từ 65% tổng số vốn điều lệ của công ty trách nhiệm hữu hạn hai thành viên trở lên hoặc tỷ lệ nhỏ hơn trong trường hợp Điều lệ công ty quy định;\nđ) Thành viên hợp tác xã hoặc người đại diện theo pháp luật của hợp tác xã thành viên của liên hiệp hợp tác xã.\n2. Những người sau đây có nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản khi doanh nghiệp, hợp tác xã mất khả năng thanh toán, trừ trường hợp đã nộp đơn yêu cầu áp dụng thủ tục phục hồi:\na) Người đại diện theo pháp luật của doanh nghiệp, hợp tác xã;\nb) Hội đồn"
+        }
+      ],
+      "support_anchor": "Chủ nợ",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "e45d14f36796a22a9c34abd219685d7b",
+          "title": "Điều 38. Người có quyền, nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản",
+          "law_name": "Luật Phục hồi, phá sản 142/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm"
+        },
+        {
+          "id": "d1b4bc3e6f0a635f008818892002d3c6",
+          "title": "Điều 39. Xử lý, thụ lý đơn yêu cầu áp dụng thủ tục phá sản",
+          "law_name": "Luật Phục hồi, phá sản 142/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm"
+        },
+        {
+          "id": "49abdc8d4e73f580bdc3ccc739ead332",
+          "title": "Điều 70. Áp dụng thủ tục phá sản rút gọn",
+          "law_name": "Luật Phục hồi, phá sản 142/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm"
+        },
+        {
+          "id": "6bcfac730beebafad200947a8f1ba226",
+          "title": "Điều 72. Thủ tục phá sản tổ chức tín dụng",
+          "law_name": "Luật Phục hồi, phá sản 142/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm"
+        },
+        {
+          "id": "0d8b4e0074d64bfdf1ff39f8369205b2",
+          "title": "Điều 71. Trình tự, thủ tục phá sản rút gọn",
+          "law_name": "Luật Phục hồi, phá sản 142/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 628.1781999996383,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-12",
+      "question": "Doanh nghiep de nghi cap giay phep xay dung co quyen yeu cau co quan cap phep lam gi?",
+      "kind": "fresh_probe",
+      "expected_scope": "construction",
+      "scope": "construction",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "2571a4cb8af470945d68b9d900ee9778"
+      ],
+      "references": [
+        {
+          "id": "2571a4cb8af470945d68b9d900ee9778",
+          "article": "Điều 46",
+          "title": "Điều 46. Quyền và trách nhiệm của tổ chức, cá nhân đề nghị cấp giấy phép xây dựng",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm",
+          "content_sha256": "d0b51c23cd52a014e665a7f97fe7aa517584e6f5f0717cec9475c72926ea0460",
+          "reference_excerpt": "Điều 46. Quyền và trách nhiệm của tổ chức, cá nhân đề nghị cấp giấy phép xây dựng\n1. Tổ chức, cá nhân đề nghị cấp giấy phép xây dựng có các quyền sau đây:\na) Yêu cầu cơ quan có thẩm quyền cấp giấy phép xây dựng giải thích, hướng dẫn và thực hiện đúng các quy định về cấp giấy phép xây dựng;\nb) Khiếu nại, khởi kiện, tố cáo tổ chức, cá nhân có hành vi vi phạm pháp luật trong việc cấp giấy phép xây dựng;\nc) Khởi công xây dựng công trình theo quy định của Luật này.\n2. Tổ chức, cá nhân đề nghị cấp giấy phép xây dựng có trách nhiệm sau đây:\na) Nộp đầy đủ hồ sơ và chịu trách nhiệm về tính chính xác, trung thực của nội dung hồ sơ đề nghị cấp giấy phép xây dựng;\nb) Bảo đảm tính hợp lệ về quyền sử dụng đất, quyền sở hữu công trình trên đất đối với nội dung đề nghị cấp phép xây dựng;\nc) Nộp lệ phí cấp phép xây dựng theo quy định;\nd) Thông báo khởi công xây dựng theo quy định tại điểm đ khoản 1 Điều 48 của Luật này;\nđ) Thực hiện đúng nội dung của giấy phép xây dựng."
+        }
+      ],
+      "support_anchor": "Quyền và trách nhiệm",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 0.25
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "86b77e3115f5fc945f9a07b737f7a66e",
+          "title": "Điều 44. Cấp giấy phép xây dựng",
+          "law_name": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm"
+        },
+        {
+          "id": "d72e8e29650f381ef0235d8ee71d7ee3",
+          "title": "Điều 45. Quyền và trách nhiệm của cơ quan có thẩm quyền cấp giấy phép xây dựng; trách nhiệm của cơ quan, tổ chức liên quan đến cấp giấy phép xây dựng",
+          "law_name": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm"
+        },
+        {
+          "id": "f282716f33646a12cad7d9d2f03cb181",
+          "title": "Điều 43. Quy định chung về cấp giấy phép xây dựng",
+          "law_name": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm"
+        },
+        {
+          "id": "2571a4cb8af470945d68b9d900ee9778",
+          "title": "Điều 46. Quyền và trách nhiệm của tổ chức, cá nhân đề nghị cấp giấy phép xây dựng",
+          "law_name": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm"
+        },
+        {
+          "id": "fa4744bcbf453c81603bb9acd00983b3",
+          "title": "Điều 47. Quản lý trật tự xây dựng",
+          "law_name": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 232.12659999990137,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-13",
+      "question": "Giấy phép môi trường của cơ sở phải thể hiện những nội dung cấp phép nào?",
+      "kind": "fresh_probe",
+      "expected_scope": "environment_permits",
+      "scope": "environment_permits",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "d1900ed59195c6192623f00db57997d8"
+      ],
+      "references": [
+        {
+          "id": "d1900ed59195c6192623f00db57997d8",
+          "article": "Điều 40",
+          "title": "Điều 40. Nội dung giấy phép môi trường",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm",
+          "content_sha256": "a4615d3e7fb28fddb76beef5d4c4c11c850d6c45125bce88adac64eb078739e1",
+          "reference_excerpt": "Điều 40. Nội dung giấy phép môi trường\n1. Nội dung giấy phép môi trường gồm thông tin chung về dự án đầu tư, cơ sở, khu sản xuất kinh doanh, dịch vụ tập trung, cụm công nghiệp; nội dung cấp phép môi trường; yêu cầu về bảo vệ môi trường; thời hạn của giấy phép môi trường; nội dung khác (nếu có).\n2. Nội dung cấp phép môi trường bao gồm:\na) Nguồn phát sinh nước thải; lưu lượng xả nước thải tối đa; dòng nước thải; các chất ô nhiễm và giá trị giới hạn của các chất ô nhiễm theo dòng nước thải; vị trí, phương thức xả nước thải và nguồn tiếp nhận nước thải;\nb) Nguồn phát sinh khí thải; lưu lượng xả khí thải tối đa; dòng khí thải; các chất ô nhiễm và giá trị giới hạn của các chất ô nhiễm theo dòng khí thải; vị trí, phương thức xả khí thải;\nc) Nguồn phát sinh và giá trị giới hạn đối với tiếng ồn, độ rung;\nd) Công trình, hệ thống thiết bị xử lý chất thải nguy hại; mã chất thải nguy hại và khối lượng được phép xử lý, số lượng trạm trung chuyển chất thải nguy hại, địa bàn hoạt động đối với dự án đầu tư, cơ sở thực hiện dịch vụ xử lý chất thải nguy hại;\nđ) Loại, khối lượng phế liệu được phép nhập khẩu đối với dự án đầu tư, cơ sở có nhập khẩu phế liệu từ nước ngoài làm nguyên liệu sản xuất.\n3. Yê"
+        }
+      ],
+      "support_anchor": "Nội dung giấy phép",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "d1900ed59195c6192623f00db57997d8",
+          "title": "Điều 40. Nội dung giấy phép môi trường",
+          "law_name": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm"
+        },
+        {
+          "id": "c795e9eec9cafbaafde71f56a26cf465",
+          "title": "Điều 48. Trách nhiệm của cơ quan cấp giấy phép môi trường",
+          "law_name": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm"
+        },
+        {
+          "id": "582a2628dfa7877201b4b4dfc222699c",
+          "title": "Điều 43. Thẩm định cấp giấy phép môi trường",
+          "law_name": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm"
+        },
+        {
+          "id": "31f5f45ee1595b0b6977d771e1116720",
+          "title": "Điều 41. Thẩm quyền cấp giấy phép môi trường",
+          "law_name": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm"
+        },
+        {
+          "id": "862bc398a94669d5e1d9d26b2f7022c7",
+          "title": "Điều 47. Quyền, nghĩa vụ của chủ dự án đầu tư, cơ sở được cấp giấy phép môi trường",
+          "law_name": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 647.1141000001808,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-14",
+      "question": "Nguoi lao dong phai dong BHXH bat buoc theo muc va phuong thuc nao?",
+      "kind": "fresh_probe",
+      "expected_scope": "social_insurance",
+      "scope": "social_insurance",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "c2eea681d31f5f52aa57028d9a00d6d6"
+      ],
+      "references": [
+        {
+          "id": "c2eea681d31f5f52aa57028d9a00d6d6",
+          "article": "Điều 33",
+          "title": "Điều 33. Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm",
+          "content_sha256": "e2ce88c4ccd3eb20feb8b8b8a28da0f86edc2506b9ba2fe57e0b79471f2198bf",
+          "reference_excerpt": "Điều 33. Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động\n1. Mức đóng và phương thức đóng của đối tượng quy định tại các điểm a, b, c, d, i, k và l khoản 1 và khoản 2 Điều 2 của Luật này được quy định như sau:\na) Mức đóng hằng tháng bằng 8% tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc vào quỹ hưu trí và tử tuất;\nb) Đóng cho cơ quan bảo hiểm xã hội theo phương thức đóng hằng tháng.\nTrường hợp đối tượng quy định tại điểm a khoản 1 Điều 2 của Luật này hưởng tiền lương theo sản phẩm, theo khoán tại doanh nghiệp, tổ hợp tác, hợp tác xã, liên hiệp hợp tác xã, hộ kinh doanh hoạt động trong lĩnh vực nông nghiệp, lâm nghiệp, ngư nghiệp, diêm nghiệp thì đóng theo phương thức đóng hằng tháng, 03 tháng hoặc 06 tháng một lần.\n2. Mức đóng, phương thức và thời hạn đóng của đối tượng quy định tại điểm g khoản 1 Điều 2 của Luật này được quy định như sau:\na) Mức đóng hằng tháng bằng 22% tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc vào quỹ hưu trí và tử tuất;\nb) Đóng cho cơ quan bảo hiểm xã hội theo phương thức đóng 03 tháng, 06 tháng, 12 tháng một lần hoặc đóng trước một lần cho khoảng thời gian của hợp đồng người lao động Việt Nam đi làm việc ở nước n"
+        }
+      ],
+      "support_anchor": "Mức đóng",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "c2eea681d31f5f52aa57028d9a00d6d6",
+          "title": "Điều 33. Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động",
+          "law_name": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm"
+        },
+        {
+          "id": "e1c1f1a19aa4b525448d94ae53c3bcc2",
+          "title": "Điều 34. Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người sử dụng lao động",
+          "law_name": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm"
+        },
+        {
+          "id": "65e394bd2a9db9105090146d3dfaaaef",
+          "title": "Điều 37. Tạm dừng đóng bảo hiểm xã hội bắt buộc",
+          "law_name": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm"
+        },
+        {
+          "id": "63c484ec268e9b817ba738feb47697c1",
+          "title": "Điều 31. Căn cứ đóng bảo hiểm xã hội",
+          "law_name": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm"
+        },
+        {
+          "id": "363a8fffed329e18c6f5d0fbe26797a2",
+          "title": "Điều 5. Nguyên tắc bảo hiểm xã hội",
+          "law_name": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 274.27850000003673,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-15",
+      "question": "Công ty có nhà ở kết hợp sản xuất kinh doanh có thuộc đối tượng kiểm tra về phòng cháy chữa cháy không?",
+      "kind": "fresh_probe",
+      "expected_scope": "fire_safety",
+      "scope": "fire_safety",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "0c377e0c9072cdff41047b04c609fb44"
+      ],
+      "references": [
+        {
+          "id": "0c377e0c9072cdff41047b04c609fb44",
+          "article": "Điều 11",
+          "title": "Điều 11. Kiểm tra về phòng cháy, chữa cháy",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm",
+          "content_sha256": "2314e8b2049e222baca227d22164f0c5310084ec7453ec5f231ca503734daa7c",
+          "reference_excerpt": "Điều 11. Kiểm tra về phòng cháy, chữa cháy\n1. Đối tượng kiểm tra về phòng cháy, chữa cháy bao gồm:\na) Cơ sở quy định tại khoản 7 Điều 2 của Luật này;\nb) Nhà ở, nhà ở kết hợp sản xuất, kinh doanh;\nc) Phương tiện giao thông quy định tại khoản 10 Điều 2 của Luật này;\nd) Công trình xây dựng trong quá trình thi công.\n2. Nội dung kiểm tra về phòng cháy, chữa cháy bao gồm:\na) Việc thực hiện trách nhiệm phòng cháy, chữa cháy, cứu nạn, cứu hộ của người đứng đầu cơ sở, chủ hộ gia đình, chủ phương tiện giao thông theo quy định;\nb) Việc bảo đảm và duy trì điều kiện an toàn về phòng cháy và chữa cháy đối với công trình xây dựng trong quá trình thi công, nhà ở, nhà ở kết hợp sản xuất, kinh doanh, phương tiện giao thông, cơ sở theo quy định tại các điều 19, 20, 21, 22 và 23 của Luật này; việc thực hiện, duy trì giải pháp kỹ thuật về phòng cháy và chữa cháy đối với các cơ sở quy định tại khoản 6 Điều 55 của Luật này.\n3. Thẩm quyền kiểm tra về phòng cháy, chữa cháy được quy định như sau:\na) Người đứng đầu cơ sở, chủ hộ gia đình, chủ phương tiện giao thông, chủ đầu tư tự tổ chức kiểm tra về phòng cháy, chữa cháy;\nb) Ủy ban nhân dân cấp xã, cơ quan Công an, cơ quan chuyên môn về xây dựng, cơ quan đăn"
+        }
+      ],
+      "support_anchor": "Nhà ở",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 0.5
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "aca9553d3ee5ba9e9b8e07266039fc2f",
+          "title": "Điều 21. Phòng cháy đối với nhà ở kết hợp sản xuất, kinh doanh",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "0c377e0c9072cdff41047b04c609fb44",
+          "title": "Điều 11. Kiểm tra về phòng cháy, chữa cháy",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "e88abf3e96fec6ed420bee982f4c74e9",
+          "title": "Điều 20. Phòng cháy đối với nhà ở",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "c10b8133dc06344bc23c60961eb68c9b",
+          "title": "Điều 18. Nghiệm thu, kiểm tra công tác nghiệm thu về phòng cháy và chữa cháy",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "cf113468af773dafb4915eda34edc600",
+          "title": "Điều 13. Hợp tác quốc tế về phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 837.7824999997756,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-16",
+      "question": "Trường hợp nào doanh nghiệp được xử lý dữ liệu cá nhân mà không cần chủ thể đồng ý?",
+      "kind": "fresh_probe",
+      "expected_scope": "personal_data",
+      "scope": "personal_data",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "68193aba177807f424dd5cad97ef8ba7"
+      ],
+      "references": [
+        {
+          "id": "68193aba177807f424dd5cad97ef8ba7",
+          "article": "Điều 19",
+          "title": "Điều 19. Xử lý dữ liệu cá nhân trong trường hợp không cần sự đồ ng ý của",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm",
+          "content_sha256": "7fce4fca38571e2063b073db0873f1dfe7a971d2f0f957c2eea22763930b0321",
+          "reference_excerpt": "Điều 19. Xử lý dữ liệu cá nhân trong trường hợp không cần sự đồ ng ý của\nchủ thể dữ liệu cá nhân\n1. Các trường hợp xử lý dữ liệu cá nhân không cần sự đồng ý của chủ thể dữ\nliệu cá nhân bao gồm:\na) Để bảo vệ tính mạng, sức khỏe , danh dự, nhân phẩm, quyền, lợ i ích hợp\npháp của chủ thể dữ liệu cá nhân hoặc người khác trong trường h ợp cấp bách; bảo\nvệ quyền hoặc lợi ích chính đáng của mình, của người khác hoặc lợi ích của Nhà\nnước, của cơ quan tổ chức một cách cần thiết trước hành vi xâm phạm lợi ích nói\ntrên. Bên kiểm soát dữ liệu cá nhân, bên xử lý dữ liệu cá nhân, bên kiểm soát và xử\nlý dữ liệu cá nhân, bên thứ ba có trách nhiệm chứng minh trường hợp này;\nb) Để giải quyết tình trạng khẩn cấp; nguy cơ đe dọa an ninh qu ốc gia nhưng\nchưa đến mức ban bố tình trạng khẩn cấp; phòng, chống bạo loạn, khủng bố,\nphòng, chống tội phạm và vi phạm pháp luật;\nc) Phục vụ hoạt động của cơ qua n nhà nước, hoạt động quản lý nh à nước theo\nquy định của pháp luật;\nd) Thực hiện thỏa thuận của chủ th ể dữ liệu cá nhân với cơ quan , tổ chức, cá\nnhân có liên quan theo quy định của pháp luật;\nđ) Trường hợp khác theo quy định của pháp luật.\n2. Cơ quan, tổ chức, cá nhân có liên quan phải thiết lập cơ chế "
+        }
+      ],
+      "support_anchor": "Các trường hợp",
+      "raw": null,
+      "routed": {
+        "recall": 1.0,
+        "mrr": 0.5
+      },
+      "presented_anchor": true,
+      "raw_hits": [],
+      "routed_hits": [
+        {
+          "id": "c5f72eb8d17e940551ef73a76abbff77",
+          "title": "Điều 9. Sự đồng ý của chủ thể dữ liệu cá nhân",
+          "law_name": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm"
+        },
+        {
+          "id": "68193aba177807f424dd5cad97ef8ba7",
+          "title": "Điều 19. Xử lý dữ liệu cá nhân trong trường hợp không cần sự đồ ng ý của",
+          "law_name": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm"
+        },
+        {
+          "id": "edbd71293da033060258ae81538ccf96",
+          "title": "Điều 17. Chuyển giao dữ liệu cá nhân",
+          "law_name": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm"
+        },
+        {
+          "id": "0c4442f73ebbf5d7970087a5ae665bbc",
+          "title": "Điều 16. Công khai dữ liệu cá nhân",
+          "law_name": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm"
+        },
+        {
+          "id": "b40f70b3ddd24048ffe50c4b35faf218",
+          "title": "Điều 15. Cung cấp dữ liệu cá nhân",
+          "law_name": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm"
+        }
+      ],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 713.1330000001981,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-17",
+      "question": "Công ty muốn dự báo thời tiết cho chuyến picnic, mai có mưa không?",
+      "kind": "negative_control",
+      "expected_scope": "out_of_scope",
+      "scope": "out_of_scope",
+      "expected_status": "out_of_scope",
+      "status": "out_of_scope",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [],
+      "routed_hits": [],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 0.03960000049119117,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-18",
+      "question": "Giám đốc cần công thức nấu món ăn cho gia đình.",
+      "kind": "negative_control",
+      "expected_scope": "out_of_scope",
+      "scope": "out_of_scope",
+      "expected_status": "out_of_scope",
+      "status": "out_of_scope",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [],
+      "routed_hits": [],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 0.028199999178468715,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-19",
+      "question": "Viết một bài thơ vui cho công ty.",
+      "kind": "negative_control",
+      "expected_scope": "out_of_scope",
+      "scope": "out_of_scope",
+      "expected_status": "out_of_scope",
+      "status": "out_of_scope",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [],
+      "routed_hits": [],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 0.021500000002561137,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-20",
+      "question": "Ai thắng trong kết quả bóng đá hôm qua?",
+      "kind": "negative_control",
+      "expected_scope": "out_of_scope",
+      "scope": "out_of_scope",
+      "expected_status": "out_of_scope",
+      "status": "out_of_scope",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [],
+      "routed_hits": [],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 0.020199999198666774,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-21",
+      "question": "Thời gian kết thúc thử việc của nhân viên cần thông báo ra sao?",
+      "kind": "empty_filter",
+      "expected_scope": "labor",
+      "scope": "labor",
+      "expected_status": "no_evidence",
+      "status": "no_evidence",
+      "filters": {
+        "law_id": "CPU-FRESH-MISSING"
+      },
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [],
+      "routed_hits": [],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 516.1628000005294,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "cpu-fresh-22",
+      "question": "Giấy phép môi trường gồm nội dung gì?",
+      "kind": "empty_filter",
+      "expected_scope": "environment_permits",
+      "scope": "environment_permits",
+      "expected_status": "no_evidence",
+      "status": "no_evidence",
+      "filters": {
+        "law_id": "CPU-FRESH-MISSING"
+      },
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [],
+      "routed_hits": [],
+      "raw_latency_ms": null,
+      "routed_latency_ms": 374.5790000002671,
+      "issues": [],
+      "missing_facts": null
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # VietLegal — profile triển khai local trong mscai
 
-Baseline đã triển khai: ETL hai dataset, BM25 + tra cứu chính xác mã án lệ, API/SSE, kiểm tra trích dẫn L1, giao diện Next.js `/vietlegal`. Có mã tích hợp Qdrant/dense, PhoBERT classifier/reranker/NLI, Ollama Qwen và các script chuẩn bị/train dữ liệu, nhưng **chưa huấn luyện hoặc xác minh chất lượng các model này**.
+Đã triển khai: ETL hai dataset, hybrid BM25 + dense CPU + MiniLM reranker và tra cứu chính xác mã án lệ, API/SSE, kiểm tra trích dẫn L1, giao diện Next.js `/vietlegal`. Nhánh Nemotron/Qdrant cũ còn bị chặn do thiếu provenance; PhoBERT/NLI và Qwen chưa bật hoặc huấn luyện. Các model CPU được dùng có sẵn, đã đo retrieval trên dữ liệu thử, chưa được kiểm định pháp lý độc lập.
 
 ## Chạy ngay trên máy hiện tại, không cần Docker
 
@@ -30,7 +30,7 @@ Chế độ mặc định hiển thị nguyên văn đoạn trích; chưa sinh k
 - Thêm **1.407 điều từ 12 văn bản nền Công báo**; danh mục `official/enterprise_sources.json`, manifest và SHA256 đi kèm JSONL. Đây là nội dung theo bản công bố, chưa xác minh toàn bộ sửa đổi/hiệu lực; DOCX không nhập chú thích cuối trang và phụ lục. Muốn nhập lại: cài extra `ingest`, chạy `python scripts/import_official_laws.py`.
 - Hai trích đoạn án lệ chính thức giữ nguyên. Chín bản án gắn nhãn án lệ chưa xác minh vẫn bị chặn.
 - Tổng runtime **68.791 bản ghi**, **68.782 đủ điều kiện tìm kiếm**. 38 nhóm có nguồn, một số chỉ có nguồn nền. Xem `reports/coverage_after_enterprise_expansion.md` và bảng độ phủ trên giao diện. Chỉ mục dense cũ không tương thích; không tạo vector giả cho điều luật bổ sung.
-- Model dataset: `nvidia/Nemotron-3-Embed-8B-BF16`, 4096 chiều. Thiếu revision nguồn và chưa có đo tương thích query trên CPU. Dense bị chặn dù chỉ mục đã xây.
+- Model dataset: `nvidia/Nemotron-3-Embed-8B-BF16`, 4096 chiều. Thiếu revision nguồn và chưa có đo tương thích query trên CPU. Điều này chặn nhánh Nemotron cũ; chỉ mục CPU 256-D mới độc lập và đã được kiểm tra.
 
 ## Các lệnh có thể lặp lại
 
@@ -104,3 +104,11 @@ Mặc định `retrieval.tokenizer: vietnamese`: giữ nhánh có dấu và thê
 [Kết quả trước/sau](reports/VIETNAMESE_RETRIEVAL_IMPROVEMENT.md): điều tham chiếu trong top 5 tăng 29/52 → 36/52; không dấu/viết tắt 3/12 → 9/12. Bộ bổ sung 6/12 → 11/12. Đây là bộ hồi quy đã dùng phân tích, không phải điểm đúng pháp luật hoặc held-out độc lập. Có 134 kiểm thử kỹ thuật đạt.
 
 Kết quả gốc được giữ nguyên; chọn tên đầu ra mới khi đo lại để tránh ghi đè baseline. Phần cải thiện này chưa bật dense/hybrid, reranker hoặc model sinh.
+
+## Ưu tiên 2 — hybrid và reranker trên CPU
+
+Mặc định hiện dùng `cpu_hybrid`: BM25 + chỉ mục Potion multilingual 256-D riêng + RRF10 + MiniLM INT8 xét lại 16 ứng viên. Truy vấn không dấu ưu tiên nhánh BM25 đã chuẩn hóa. Không tải/chạy Qwen hoặc huấn luyện.
+
+[Kết quả và giới hạn](reports/PRIORITY2_CPU_RETRIEVAL.md): bộ chính 36/52 → 41/52, bổ sung 11/12 → 12/12; fresh 12/16 giữ nguyên, MRR 0,591 → 0,672. Các bộ do AI soạn/đối chiếu, không phải gold pháp lý độc lập. Xây index một lần khoảng 467 giây trên máy hiện tại; runtime không gọi mạng.
+
+Setup đọc cấu hình để cài extra `cpu-retrieval` và chuẩn bị model/chỉ mục. Nếu muốn giữ BM25 không cần model, chọn `config.bm25.yaml` qua `Start-VietLegal.ps1 -Config`. Model và index không nằm trong Git, được tải/xây lúc cài đặt; dữ liệu gốc và chỉ mục cũ được giữ nguyên.

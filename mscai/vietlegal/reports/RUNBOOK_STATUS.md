@@ -2,6 +2,14 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật 2026-10-27 — ưu tiên 2, hybrid và reranker CPU
+
+- Đã xây chỉ mục độc lập 192.022 đoạn / 68.782 bản ghi eligible bằng Potion multilingual 256 chiều, khóa revision/hash và vị trí nguồn; không dùng lại vector Nemotron 4096-D. Runtime chặn network trong lúc nạp model/chạy bộ fresh đã kiểm tra: đạt.
+- Đo BM25, dense CPU, RRF 60/10, BM25+MiniLM và hybrid+MiniLM. Chọn cpu_hybrid RRF10 + MiniLM INT8 (16 ứng viên, 256 token, 4 luồng), còn truy vấn không dấu ưu tiên nhánh BM25 đã chuẩn hóa. BGE INT8 quá chậm, dense/RRF đơn thuần không giữ đủ chất lượng nên không chọn.
+- Bộ chính 36/52 → 41/52, MRR 0,569 → 0,679; bổ sung 11/12 → 12/12. Có một hồi quy về chủ trương đầu tư; giữ 35/36 ca dương tính cũ. 22 probe fresh khóa trước chọn: Hit@5 12/16 giữ nguyên, MRR 0,591 → 0,672; còn hai ca nhận diện sai. Chưa là gold chuyên gia hoặc tỷ lệ đúng pháp luật.
+- Cấu hình mới đã chạy local, HTTP/proxy/SSE/source-detail/6 tình huống đạt. Đã thêm cài đặt tài sản CPU theo cấu hình và file dự phòng config.bm25.yaml. Chưa kiểm chứng clean-machine/Linux. Báo cáo: PRIORITY2_CPU_RETRIEVAL.md; kết quả máy đọc tại cpu_retrieval/.
+- 150 kiểm thử kỹ thuật đạt. Qwen, NLI, huấn luyện/fine-tune vẫn hoãn; chế độ trả lời vẫn extractive.
+
 ## Cập nhật 2026-10-27 — sửa nhận diện và tìm kiếm tiếng Việt
 
 - Đã triển khai tokenizer `vietnamese`: giữ BM25 có dấu, thêm postings bỏ dấu gọn cho câu không dấu, mở rộng viết tắt theo ranh giới từ. Không sửa nội dung nguồn hoặc gán vector mới. Trích đoạn giữ nguyên văn và offset.

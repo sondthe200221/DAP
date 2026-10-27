@@ -1,6 +1,7 @@
 """Supervise the local backend and UI; never stop processes we did not start."""
 import argparse
 import hashlib
+from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
@@ -31,6 +32,18 @@ def preflight(config_path):
     for field in ('records', 'manifest'):
         if not (config_path.parent / config['data'][field]).is_file():
             raise RuntimeError('Corpus missing. Run setup.ps1 -DatasetRoot <folder containing both datasets>.')
+    retrieval=config['retrieval']
+    cpu_needed=retrieval['mode'] in {'cpu_dense','cpu_hybrid'} or retrieval.get('cpu_reranker',{}).get('enabled')
+    if cpu_needed and find_spec('fastembed') is None:
+        raise RuntimeError('CPU retrieval dependency missing. Run setup.ps1 to install the cpu-retrieval extra.')
+    assets=[]
+    if retrieval['mode'] in {'cpu_dense','cpu_hybrid'}:
+        assets += [Path(retrieval['cpu_dense']['model_path'])/'artifact_manifest.json',
+                   Path(retrieval['cpu_dense']['index_path'])/'index_manifest.json']
+    if retrieval.get('cpu_reranker',{}).get('enabled'):
+        assets.append(Path(retrieval['cpu_reranker']['model_path'])/'artifact_manifest.json')
+    if any(not (config_path.parent/asset).is_file() for asset in assets):
+        raise RuntimeError('CPU model/index missing. Run setup.ps1; assets are prepared once before local-only runtime.')
     node = shutil.which('node')
     if not node:
         raise RuntimeError('Node.js is missing. Install Node.js LTS, then reopen the terminal.')

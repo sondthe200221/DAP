@@ -5,6 +5,8 @@ from .audit import audit_citations, audit_claims
 from .retrieval import BM25Retriever, DenseRetriever, rrf, tokenize, matches
 from .local_models import LocalSequenceModel, OllamaGenerator
 from .domains import BY_KEY, detect_domain, domain_coverage, fold, clearly_nonlegal
+from .cpu_dense import CpuDenseRetriever
+from .cpu_reranker import CpuCrossEncoder
 
 
 def eligible_evidence(row):
@@ -69,8 +71,10 @@ class Pipeline:
                      if r.get('doc_type')=='law' and str(r.get('metadata',{}).get('topic_number','')).isdigit()}
         self.bm25=BM25Retriever([r for r in records if eligible_evidence(r)],config['retrieval'].get('tokenizer','regex'))
         self.mode=config['retrieval'].get('mode','bm25')
-        if self.mode not in {'bm25','dense','hybrid'}: raise ValueError('Invalid retrieval mode')
-        self.dense=DenseRetriever(records,config['retrieval']['dense'],manifest or {}) if self.mode!='bm25' else None
+        if self.mode not in {'bm25','dense','hybrid','cpu_dense','cpu_hybrid'}: raise ValueError('Invalid retrieval mode')
+        self.dense=DenseRetriever(records,config['retrieval']['dense'],manifest or {}) if self.mode in {'dense','hybrid'} else None
+        self.cpu_dense=CpuDenseRetriever(records,config['retrieval']['cpu_dense']) if self.mode in {'cpu_dense','cpu_hybrid'} else None
+        self.cpu_reranker=CpuCrossEncoder(config['retrieval']['cpu_reranker']) if config['retrieval'].get('cpu_reranker',{}).get('enabled') else None
         self.classifier=self._model('classifier'); self.reranker=self._model('reranker'); self.nli=self._model('nli')
         mode=config['generation'].get('mode','extractive')
         if mode not in {'extractive','ollama'}: raise ValueError('Invalid generation mode')
@@ -90,10 +94,17 @@ class Pipeline:
                     for r in sorted(exact,key=lambda r:r['id'])[:top_k]]
         k=self.config['retrieval'].get('candidate_k',15)
         k=max(k,top_k)
-        sparse=self.bm25.search(question,k,filters) if self.mode!='dense' else []
-        dense=self.dense.search(question,k,filters) if self.dense else []
+        if self.cpu_reranker and not self.cpu_reranker.applies(question):
+            return self.bm25.search(question,top_k,filters)
+        if self.cpu_reranker:k=max(k,self.cpu_reranker.candidate_k)
+        sparse=self.bm25.search(question,k,filters) if self.mode not in {'dense','cpu_dense'} else []
+        dense=self.dense.search(question,k,filters) if self.dense else self.cpu_dense.search(question,k,filters) if self.cpu_dense else []
         dense=[r for r in dense if eligible_evidence(r)]
-        results=rrf([sparse,dense],self.config['retrieval'].get('rrf_k',60),k) if self.mode=='hybrid' else (dense if self.mode=='dense' else sparse)
+        results=rrf([sparse,dense],self.config['retrieval'].get('rrf_k',60),k) if self.mode in {'hybrid','cpu_hybrid'} else (dense if self.mode in {'dense','cpu_dense'} else sparse)
+        if self.cpu_reranker:
+            candidates=results[:self.cpu_reranker.candidate_k]
+            texts=[r.get('article_title','')+'\n'+excerpt(r['content'],question,1400)[0] for r in candidates]
+            results=self.cpu_reranker.rerank(question,candidates,texts)
         if self.reranker:
             results=[{**r,'rerank_score':self.reranker.predict(question,excerpt(r['content'],question,1600)[0])['score']} for r in results]
             results.sort(key=lambda r:(-r['rerank_score'],r['id']))

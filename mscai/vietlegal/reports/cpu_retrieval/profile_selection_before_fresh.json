@@ -1,0 +1,138 @@
+{
+  "selected_profile": "cpu_hybrid-minilm16",
+  "profiles": [
+    {
+      "profile": "bm25",
+      "main_hits": 36,
+      "followup_hits": 11,
+      "main_mrr": 0.5685897435897436,
+      "followup_mrr": 0.7666666666666667,
+      "positive_retention": 1.0,
+      "lost_ids": [],
+      "p95_ms": 883.8332000000264,
+      "eligible": true,
+      "rejection_reasons": []
+    },
+    {
+      "profile": "cpu_dense",
+      "main_hits": 19,
+      "followup_hits": 5,
+      "main_mrr": 0.2705128205128205,
+      "followup_mrr": 0.35,
+      "positive_retention": 0.4444444444444444,
+      "lost_ids": [
+        "enterprise-v1-005",
+        "enterprise-v1-007",
+        "enterprise-v1-008",
+        "enterprise-v1-010",
+        "enterprise-v1-020",
+        "enterprise-v1-031",
+        "enterprise-v1-032",
+        "enterprise-v1-033",
+        "enterprise-v1-035",
+        "enterprise-v1-036",
+        "enterprise-v1-037",
+        "enterprise-v1-040",
+        "enterprise-v1-041",
+        "enterprise-v1-042",
+        "enterprise-v1-043",
+        "enterprise-v1-045",
+        "enterprise-v1-047",
+        "enterprise-v1-048",
+        "enterprise-v1-049",
+        "enterprise-v1-050"
+      ],
+      "p95_ms": 291.8885999997656,
+      "eligible": false,
+      "rejection_reasons": [
+        "main hit count below baseline",
+        "followup hit count below baseline",
+        "lost more than 10% baseline positives",
+        "main MRR below baseline"
+      ]
+    },
+    {
+      "profile": "cpu_hybrid-rrf60",
+      "main_hits": 32,
+      "followup_hits": 10,
+      "main_mrr": 0.4041666666666667,
+      "followup_mrr": 0.5236111111111111,
+      "positive_retention": 0.75,
+      "lost_ids": [
+        "enterprise-v1-005",
+        "enterprise-v1-010",
+        "enterprise-v1-031",
+        "enterprise-v1-032",
+        "enterprise-v1-036",
+        "enterprise-v1-042",
+        "enterprise-v1-043",
+        "enterprise-v1-049",
+        "enterprise-v1-050"
+      ],
+      "p95_ms": 1056.789000000208,
+      "eligible": false,
+      "rejection_reasons": [
+        "main hit count below baseline",
+        "followup hit count below baseline",
+        "lost more than 10% baseline positives",
+        "main MRR below baseline"
+      ]
+    },
+    {
+      "profile": "cpu_hybrid-rrf10",
+      "main_hits": 37,
+      "followup_hits": 11,
+      "main_mrr": 0.4567307692307692,
+      "followup_mrr": 0.6694444444444444,
+      "positive_retention": 0.9166666666666666,
+      "lost_ids": [
+        "enterprise-v1-010",
+        "enterprise-v1-036",
+        "enterprise-v1-042"
+      ],
+      "p95_ms": 1640.120499999739,
+      "eligible": false,
+      "rejection_reasons": [
+        "main MRR below baseline"
+      ]
+    },
+    {
+      "profile": "bm25-minilm16",
+      "main_hits": 42,
+      "followup_hits": 11,
+      "main_mrr": 0.6791666666666667,
+      "followup_mrr": 0.725,
+      "positive_retention": 0.9722222222222222,
+      "lost_ids": [
+        "enterprise-v1-010"
+      ],
+      "p95_ms": 3680.8320000000094,
+      "eligible": false,
+      "rejection_reasons": [
+        "p95 exceeds 2.5 seconds"
+      ]
+    },
+    {
+      "profile": "cpu_hybrid-minilm16",
+      "main_hits": 41,
+      "followup_hits": 12,
+      "main_mrr": 0.6791666666666667,
+      "followup_mrr": 0.7944444444444444,
+      "positive_retention": 0.9722222222222222,
+      "lost_ids": [
+        "enterprise-v1-005"
+      ],
+      "p95_ms": 2206.3413999999284,
+      "eligible": true,
+      "rejection_reasons": []
+    }
+  ],
+  "fresh_evaluation_not_yet_run": true,
+  "fresh_question_sha256": "e8e6ffe1587fe88b6b64d9d9e46568716d306eeb0e1bfbaae747d1c0d8629834",
+  "fresh_acceptance_gate": {
+    "no_drop_in_selected_anchor_hits": true,
+    "negative_and_empty_filter_controls_must_pass": true
+  },
+  "training_performed": false,
+  "independent_expert_gold": false
+}
