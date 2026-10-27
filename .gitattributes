@@ -1,0 +1,4 @@
+# Preserve exact bytes for corpus and evaluation artifacts checked with SHA256.
+mscai/vietlegal/official/enterprise_laws.jsonl -text
+mscai/vietlegal/eval/enterprise_*.diagnostic.jsonl -text
+mscai/vietlegal/eval/enterprise_*.diagnostic.sha256 -text
