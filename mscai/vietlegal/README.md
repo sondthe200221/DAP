@@ -86,3 +86,13 @@ Classifier rule-based chỉ nhận một tập từ khóa; có thể từ chối
 GraphRAG, multi-hop và self-correction chưa bật: đây là hướng phát triển từ PDF, không thuộc baseline kiến trúc runbook đang kiểm chứng.
 
 Không có upload dữ liệu/model hoặc gọi API sinh dữ liệu nào được thực hiện trong lần triển khai này. Chưa có train weights, benchmark held-out, ablation, video demo hoặc phát hành HuggingFace.
+
+## Đánh giá tìm kiếm corpus mở rộng
+
+[Báo cáo 68 tình huống](reports/ENTERPRISE_EVALUATION_V2.md) đo cả tìm kiếm trực tiếp và luồng nhận diện/lọc/trích nguồn thực tế. Pipeline tìm được điều tham chiếu ở 29/52 câu (55,8%); không dấu/viết tắt 3/12. Đây là kiểm tra nguồn do AI thực hiện, chưa là độ chính xác pháp lý. Xem [hồ sơ đối chiếu nguồn](eval/ENTERPRISE_SOURCE_REVIEW_V2.md).
+
+```powershell
+.venv/Scripts/python.exe eval/run_enterprise_evaluation.py
+```
+
+Bộ v2 được khóa trước khi đo; trình chạy từ chối tệp câu hỏi/corpus/nguồn bị thay đổi. V1 bị loại trước đánh giá do lỗi neo nhãn, lưu để truy vết. Muốn thay nhãn cần tạo phiên bản mới. Bộ v2 đã công khai để phân tích lỗi, không được coi là held-out độc lập khi dùng sửa thuật toán.

@@ -14,6 +14,9 @@ Cập nhật 26/10/2026 theo yêu cầu của người dùng: hoàn thiện ứn
 
 ## Mốc 2 — Chất lượng tìm kiếm và câu trả lời
 
+Đã có đường cơ sở 68 tình huống trên corpus mở rộng: [báo cáo đánh giá](../reports/ENTERPRISE_EVALUATION_V2.md). Luồng thực tế tìm được điều tham chiếu ở 29/52 câu; còn lỗi không dấu, nhận diện và xếp hạng. Bộ đo do AI soạn/đối chiếu, chưa là bộ kiểm định pháp lý độc lập. Chưa nâng cấp thuật toán sau phép đo này.
+
+
 - Đánh giá câu hỏi tình huống tự nhiên, mã điều luật, thiếu dữ kiện, nguồn không liên quan; tách bộ kiểm định khỏi câu đã dùng sửa thuật toán.
 - Khi phần model được tiếp tục: chạy baseline model gốc trước, đo tốc độ/chất lượng thực tế; dùng model embedding phù hợp hoặc xác minh Nemotron cũ, không ghép vector khác không gian.
 - Bật hybrid/reranker/sinh câu trả lời sau khi có số đo; kiểm tra câu trả lời có được nội dung nguồn hỗ trợ hay chỉ có mã trích dẫn hợp lệ.

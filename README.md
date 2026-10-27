@@ -2,6 +2,8 @@
 
 **Trạng thái kiểm chứng mới nhất (27/10/2026):** [báo cáo triển khai](mscai/vietlegal/reports/RUNBOOK_STATUS.md). Hai bộ câu hỏi 30/15 hiện là bản nháp AI; model GPU và chất lượng pháp lý chưa được kiểm chứng.
 
+**Đánh giá chất lượng tìm kiếm mới nhất:** [68 tình huống trên corpus mở rộng](mscai/vietlegal/reports/ENTERPRISE_EVALUATION_V2.md). Luồng thực tế tìm được điều tham chiếu ở 29/52 câu; còn yếu với câu không dấu và một số cách diễn đạt tự nhiên. Đây là đo chẩn đoán bằng nhãn AI đối chiếu nguồn, chưa là độ chính xác pháp lý.
+
 **Ưu tiên hiện tại:** hoàn thiện ứng dụng tra cứu, hoãn tải/chạy Qwen và huấn luyện theo yêu cầu người dùng. [Các mốc bàn giao sản phẩm](mscai/vietlegal/docs/PRODUCT_DELIVERY.md).
 
 VietLegal AI là baseline Local Legal RAG (Retrieval-Augmented Generation) cho tra cứu pháp lý doanh nghiệp và thương mại. Runtime hiện đọc dữ liệu đã xử lý từ **Cổng Pháp điển Điện tử (Bộ Tư pháp)** và các bản án nguồn; hai trích đoạn án lệ được đối chiếu riêng với văn bản công bố chính thức.

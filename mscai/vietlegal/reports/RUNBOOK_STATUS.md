@@ -2,6 +2,13 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật 2026-10-27 — đánh giá tìm kiếm trên corpus mở rộng
+
+- Đã thực hiện bước 1 với 68 tình huống, trong đó 52 câu có điều tham chiếu được chọn/đối chiếu nội dung bằng AI trước khi đo. Bộ v2 khóa SHA256; reviewed=false, chưa là gold pháp lý độc lập. Có hồ sơ nguồn nguyên văn và kiểm tra hash corpus/nguồn.
+- Raw Hit@5 24/52 (46,2%); toàn pipeline 29/52 (55,8%). Câu tự nhiên 24/38 (63,2%); không dấu/viết tắt 3/12 (25%); án lệ chính thức 2/2. Đây là mức tìm được điều đã chọn, không phải tỷ lệ trả lời đúng pháp luật; nguồn hợp lệ thay thế chưa được gán nhãn đầy đủ.
+- Hai câu ngoài pháp lý có công ty/giám đốc nhận nguồn sai phạm vi; ba mã án lệ vắng và bốn bộ lọc trống trả đúng no_evidence. Ghi nhận lỗi nhận diện đấu thầu/vận tải, nhập nhằng thue và xếp hạng nguồn.
+- Chưa sửa thuật toán để giữ đường cơ sở trước nâng cấp. Báo cáo `ENTERPRISE_EVALUATION_V2.md`, kết quả JSON và hồ sơ `../eval/ENTERPRISE_SOURCE_REVIEW_V2.md`. 111 kiểm thử Python đạt; ứng dụng đang chạy giữ nguyên phiên bản.
+
 ## Cập nhật 2026-10-27 — mở rộng pháp lý doanh nghiệp
 
 - Trước mở rộng: 4 nhóm có nguồn, 22 nhóm có trong dataset nhưng chưa nhập, 12 nhóm thiếu đề mục chuyên ngành. Báo cáo kiểm kê trước/sau nằm cùng thư mục.
