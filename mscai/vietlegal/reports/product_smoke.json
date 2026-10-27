@@ -12,6 +12,7 @@
     },
     "retrieval_mode": "bm25",
     "generation_mode": "extractive",
+    "tokenizer": "vietnamese",
     "generation_model": null,
     "nli_enabled": false,
     "scope": [
@@ -656,7 +657,7 @@
         "required_subjects": [],
         "available": true,
         "status": "partial",
-        "note": "Vận tải đường bộ được kiểm tra riêng vì nguồn chưa có đề mục đường bộ."
+        "note": "Vận tải đường bộ được kiểm tra riêng theo nguồn luật đường bộ bổ sung."
       },
       {
         "key": "industry",

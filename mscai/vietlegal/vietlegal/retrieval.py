@@ -1,12 +1,24 @@
 """Rank-based fusion and local retrieval with explicit embedding provenance."""
 from collections import defaultdict
+from array import array
 import json
+import math
 from pathlib import Path
 import re
 import unicodedata
 
 import numpy as np
 from rank_bm25 import BM25Okapi
+from .domains import fold
+
+ALIASES={'bhxh':'bao hiem xa hoi','bhyt':'bao hiem y te',
+         'pccc':'phong chay chua chay','tnhh':'trach nhiem huu han',
+         'gtgt':'gia tri gia tang','vat':'gia tri gia tang',
+         'tndn':'thu nhap doanh nghiep','tncn':'thu nhap ca nhan'}
+VI_ALIASES={'bhxh':'bảo hiểm xã hội','bhyt':'bảo hiểm y tế',
+            'pccc':'phòng cháy chữa cháy','tnhh':'trách nhiệm hữu hạn',
+            'gtgt':'giá trị gia tăng','vat':'giá trị gia tăng',
+            'tndn':'thu nhập doanh nghiệp','tncn':'thu nhập cá nhân'}
 
 
 def tokenize(text, tokenizer='regex'):
@@ -14,6 +26,13 @@ def tokenize(text, tokenizer='regex'):
     if tokenizer == 'underthesea':
         from underthesea import word_tokenize
         return word_tokenize(text)
+    if tokenizer == 'regex_fold':
+        # Expand acronyms before folding: Vietnamese "vật" must not become VAT.
+        text=re.sub(r'\b(?:'+ '|'.join(ALIASES)+r')\b',lambda m:ALIASES[m[0]],text)
+        return re.findall(r'\w+',fold(text))
+    if tokenizer == 'vietnamese':
+        text=re.sub(r'\b(?:'+'|'.join(VI_ALIASES)+r')\b',lambda m:VI_ALIASES[m[0]],text)
+        return re.findall(r'\w+',text)
     if tokenizer != 'regex':
         raise ValueError('Unknown tokenizer')
     return re.findall(r'\w+', text)
@@ -29,27 +48,64 @@ def matches(row, filters):
     return True
 
 
+class FoldedPostings:
+    """Compact accent-folded BM25 postings derived from the original term counts."""
+    def __init__(self,index):
+        normalized={term:tokenize(term,'regex_fold') for term in index.idf}
+        postings={}; lengths=[]
+        for doc_id,frequencies in enumerate(index.doc_freqs):
+            merged=defaultdict(int)
+            for term,count in frequencies.items():
+                for normalized_term in normalized[term]: merged[normalized_term]+=count
+            lengths.append(sum(merged.values()))
+            for term,count in merged.items():
+                if term not in postings: postings[term]=(array('I'),array('I'))
+                ids,counts=postings[term]
+                ids.append(doc_id); counts.append(count)
+        self.size=index.corpus_size
+        self.postings={term:(np.frombuffer(ids,dtype=np.uint32),np.frombuffer(counts,dtype=np.uint32))
+                       for term,(ids,counts) in postings.items()}
+        self.idf={term:math.log(self.size-len(ids)+.5)-math.log(len(ids)+.5)
+                  for term,(ids,_) in self.postings.items()}
+        average=sum(self.idf.values())/len(self.idf)
+        self.idf={term:value if value>=0 else .25*average for term,value in self.idf.items()}
+        lengths=np.asarray(lengths)
+        self.norm=1.5*(1-.75+.75*lengths/lengths.mean())
+
+    def get_scores(self,query):
+        scores=np.zeros(self.size)
+        for term in query:
+            if term not in self.postings: continue
+            ids,counts=self.postings[term]
+            scores[ids]+=self.idf[term]*(counts*2.5/(counts+self.norm[ids]))
+        return scores
+
+
 class BM25Retriever:
     def __init__(self, records, tokenizer='regex'):
         self.records = records
         self.tokenizer = tokenizer
-        tokens = [tokenize(' '.join(str(r.get(k) or '') for k in ('law_name','article','article_title','content')), tokenizer) for r in records]
+        index_tokenizer='regex' if tokenizer=='vietnamese' else tokenizer
+        tokens = [tokenize(' '.join(str(r.get(k) or '') for k in ('law_name','article','article_title','content')), index_tokenizer) for r in records]
         self.index = BM25Okapi(tokens) if tokens and any(tokens) else None
-        self.title_tokens = [set(tokenize(str(r.get('article_title') or ''), tokenizer))
+        self.folded=FoldedPostings(self.index) if self.index and tokenizer=='vietnamese' else None
+        self.title_tokens = [set(tokenize(str(r.get('article_title') or ''), index_tokenizer))
                              - {'điều'} for r in records]
+        self.folded_titles=[set(tokenize(str(r.get('article_title') or ''),'regex_fold'))-{'dieu'} for r in records] if self.folded else None
 
     def search(self, question, top_k=5, filters=None):
         if top_k < 1 or top_k > 100:
             raise ValueError('top_k must be between 1 and 100')
         if self.index is None:
             return []
-        query = tokenize(question, self.tokenizer)
-        scores = self.index.get_scores(query)
-        query_terms = set(query) - {'điều'}
+        use_fold=self.folded is not None and question.casefold()==fold(question)
+        query = tokenize(question, 'regex_fold' if use_fold else self.tokenizer)
+        scores = (self.folded if use_fold else self.index).get_scores(query)
+        query_terms = set(query) - {'điều','dieu'}
         # A concise article heading should not lose to a long judgment that
         # happens to repeat the query many times. Keep BM25 as the recall arm.
         title_coverage = [len(query_terms & title) / len(title) if title else 0
-                          for title in self.title_tokens]
+                          for title in (self.folded_titles if use_fold else self.title_tokens)]
         ranked = [float(score) / 10 + 5 * coverage
                   for score, coverage in zip(scores, title_coverage)]
         eligible = [i for i,r in enumerate(self.records) if matches(r, filters) and ranked[i] > 0]

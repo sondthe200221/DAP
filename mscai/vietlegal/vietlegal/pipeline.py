@@ -4,7 +4,7 @@ from time import perf_counter
 from .audit import audit_citations, audit_claims
 from .retrieval import BM25Retriever, DenseRetriever, rrf, tokenize, matches
 from .local_models import LocalSequenceModel, OllamaGenerator
-from .domains import BY_KEY, detect_domain, domain_coverage
+from .domains import BY_KEY, detect_domain, domain_coverage, fold, clearly_nonlegal
 
 
 def eligible_evidence(row):
@@ -26,8 +26,11 @@ def is_tax_question(question):
         return False
     if re.search(r'\b(?:thuế|vat|gtgt|tndn|tncn)\b|hóa đơn|hoá đơn|hoa don|lệ phí|le phi|phi mon bai',q):
         return True
-    # Unaccented "thue" can also mean rent; retain that commercial meaning.
-    return bool(re.search(r'\bthue\b',q)) and not bool(re.search(r'\b(?:cho thue|thue nha|thue xe|thue nhan vien|thue dat|thue tai san|thue kho|thue van phong|thue mat bang|thue lao dong)\b',q))
+    if 'thuê' in q: return False
+    # Bare unaccented "thue" is ambiguous. Require a tax operation or tax name.
+    normalized=fold(q)
+    return bool(re.search(r'\b(?:khai(?: sai| khong| man)?|nop|tron|no|khau tru|hoan|mien|giam|tinh|quyet toan) thue\b'
+                         r'|\bthue (?:thu nhap|gia tri gia tang|xuat khau|nhap khau|tieu thu|mon bai)\b',normalized))
 
 
 def rule_scope(question):
@@ -36,6 +39,7 @@ def rule_scope(question):
     # a legal question into an out-of-scope question.
     if any(term in q for term in ['án lệ','an le','bản án','ban an','/al']):
         return 'precedent'
+    if clearly_nonlegal(question): return 'out_of_scope'
     if is_tax_question(question):
         return 'tax'
     return detect_domain(question,exclude=('tax',))
@@ -43,10 +47,10 @@ def rule_scope(question):
 
 def excerpt(content, question, budget):
     if len(content)<=budget: return content, 0, len(content)
-    words=set(tokenize(question))
+    words=set(tokenize(question,'regex_fold'))
     # Select a contiguous original window. It is an excerpt, not a re-embedded chunk.
     starts=[0]+[m.end() for m in re.finditer(r'\n\s*\n|(?<=[.!?])\s+',content)]
-    best=max(starts,key=lambda i: len(words & set(tokenize(content[i:i+budget]))))
+    best=max(starts,key=lambda i: len(words & set(tokenize(content[i:i+budget],'regex_fold'))))
     end=min(len(content),best+budget)
     if end<len(content):
         boundary=content.rfind(' ',best,end)

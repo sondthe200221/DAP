@@ -56,3 +56,10 @@ def test_summary_separates_controls_and_missing_facts_from_retrieval_denominator
  assert result['retrieval']['raw_hit_at_5']==1 and result['retrieval']['routed_hit_at_5']==0
  assert result['status_match']=={'correct':2,'total':2}
  assert result['negative_controls']=={'correctly_rejected':1,'total':1}
+
+def test_runner_does_not_overwrite_a_baseline(tmp_path):
+ from eval.run_enterprise_evaluation import run
+ result=tmp_path/'baseline.json';result.write_text('preserve me')
+ with pytest.raises(FileExistsError,match='choose a new'):
+  run(tmp_path/'unused_questions.jsonl',result)
+ assert result.read_text()=='preserve me'

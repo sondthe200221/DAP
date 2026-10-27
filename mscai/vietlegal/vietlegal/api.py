@@ -96,6 +96,7 @@ def create_app(pipeline=None):
                 'sources':{source:sum(r.get('source')==source for r in eligible)
                            for source in sorted({r.get('source','unknown') for r in eligible})},
                 'retrieval_mode':p.mode, 'generation_mode':p.config['generation']['mode'],
+                'tokenizer':p.config['retrieval'].get('tokenizer','regex'),
                 'generation_model':p.config['generation'].get('model') if p.generator else None,
                 'nli_enabled':p.nli is not None,
                 'scope':['precedent']+[area['key'] for area in p.coverage if area['available']],

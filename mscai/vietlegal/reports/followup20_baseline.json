@@ -1,0 +1,1837 @@
+{
+  "suite": "eval\\enterprise_followup20.v1.diagnostic.jsonl",
+  "suite_manifest": {
+    "cases": 20,
+    "question_sha256": "ba654df6c6d22a9d165b9883ba840c9a9a8ba95682b7620e9c0609b31eb0bd99",
+    "corpus_sha256": "4250d11dda2f5a6355a24a7275203d769ebfb30335678e9e10fd890721c6acd4",
+    "official_laws_sha256": "be1dd1b6d4ded8379a04076a915c22f0b360e81c8767b3f3a41a61da37d59256",
+    "independent_expert_review": false,
+    "frozen_before_implementation": true,
+    "reference_ids_disjoint_from_enterprise68": true,
+    "limitations": [
+      "AI authored with access to source articles",
+      "Twelve selected anchors, not exhaustive relevant-source labels",
+      "Supplementary set not an independent expert heldout"
+    ]
+  },
+  "config_sha256": "48a9a24add31c2da5bf72a6874de8b8ce8c103e7378a7a54a13252340206dfd8",
+  "retrieval_code_sha256": "89c6ece965c4aa01bdff7d362a9efdbb1da0b02dba56c3098ba8c9f969d981f9",
+  "pipeline_code_sha256": "42f94580114c948861ac14e73e96124e7288e33e90c6a6dfad8bc5769bee508c",
+  "record_count": 68791,
+  "mode": "bm25",
+  "startup_ms": 27594.21349999957,
+  "top_k": 5,
+  "independent_legal_gold": false,
+  "diagnostic_only": true,
+  "legal_validity_verified": false,
+  "label_coverage": "Selected source anchors, not exhaustive relevant-document judgments",
+  "summary": {
+    "total_cases": 20,
+    "retrieval": {
+      "count": 12,
+      "raw_hit_at_5": 0.4166666666666667,
+      "routed_hit_at_5": 0.5,
+      "raw_anchor_recall_at_5": 0.4166666666666667,
+      "routed_anchor_recall_at_5": 0.5,
+      "raw_mrr_at_5": 0.4166666666666667,
+      "routed_mrr_at_5": 0.4444444444444444
+    },
+    "by_kind": {
+      "supplementary": {
+        "count": 12,
+        "raw_hit_at_5": 0.4166666666666667,
+        "routed_hit_at_5": 0.5,
+        "raw_anchor_recall_at_5": 0.4166666666666667,
+        "routed_anchor_recall_at_5": 0.5,
+        "raw_mrr_at_5": 0.4166666666666667,
+        "routed_mrr_at_5": 0.4444444444444444
+      }
+    },
+    "scope_exact_match": 0.75,
+    "status_match": {
+      "correct": 16,
+      "total": 20
+    },
+    "negative_controls": {
+      "correctly_rejected": 0,
+      "total": 3
+    },
+    "presented_anchor": {
+      "found": 6,
+      "total": 12
+    },
+    "latency_ms": {
+      "routed_p50": 469.025800000054,
+      "routed_p95": 705.8004000000437,
+      "raw_mean": 492.4508549998791
+    },
+    "failures": {
+      "anchor_not_in_top5": 6,
+      "scope_mismatch": 5,
+      "status_mismatch": 4,
+      "nonlegal_question_received_evidence": 3
+    }
+  },
+  "results": [
+    {
+      "id": "followup-01",
+      "question": "Nhan vien lam them gio vao ngay nghi le thi tinh luong nhu the nao?",
+      "kind": "supplementary",
+      "expected_scope": "labor",
+      "scope": "labor",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "381e9ac0fa0af9fb20cc2422331e3e4a"
+      ],
+      "references": [
+        {
+          "id": "381e9ac0fa0af9fb20cc2422331e3e4a",
+          "article": "Điều 20.2.LQ.98",
+          "title": "Điều 20.2.LQ.98. Tiền lương làm thêm giờ, làm việc vào ban đêm",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=2efd8c6f-509f-4207-84b6-6b22ff780f2a&mapc=1#2000200000000000600009800000000000000000",
+          "content_sha256": "2c7701701b06c0c11025ca1efa60cabc7408b51a4160ffca24ec838e7e469e06",
+          "reference_excerpt": "1. Người lao động làm thêm giờ được trả lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc đang làm như sau:\na) Vào ngày thường, ít nhất bằng 150%;\nb) Vào ngày nghỉ hằng tuần, ít nhất bằng 200%;\nc) Vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày.\n2. Người lao động làm việc vào ban đêm thì được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc của ngày làm việc bình thường.\n3. Người lao động làm thêm giờ vào ban đêm thì ngoài việc trả lương theo quy định tại khoản 1 và khoản 2 Điều này, người lao động còn được trả thêm 20% tiền lương tính theo đơn giá tiền lương hoặc tiền lương theo công việc làm vào ban ngày của ngày làm việc bình thường hoặc của ngày nghỉ hằng tuần hoặc của ngày nghỉ lễ, tết.\n4. Chính phủ quy định chi tiết Điều này."
+        }
+      ],
+      "support_anchor": "300%",
+      "raw": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [
+        {
+          "id": "e4b36c931e914e33f75ffa653fa3cc54",
+          "title": "Điều 4.1.TT.4.25. Biểu mẫu kèm theo",
+          "law_name": "( Điều 25 Thông tư số 06/2017/TT-BTP, có hiệu lực thi hành kể từ ngày 01/07/2017, có nội dung được sửa đổi, có nội dung bị bãi bỏ bởi Điều 6 Thông tư số 03/2024/TT-BTP có hiệu lực thi hành kể từ ngày 15/05/2024)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=e7b9346d-dea5-49c5-a166-bd41599dd9e7&mapc=1#040010000000000070000770000000000000000000802618900067002500"
+        },
+        {
+          "id": "3d3a2597dfc4cc02193c33409b4bc8b1",
+          "title": "Điều 19.4.TT.4.30. Hồ sơ đề nghị chứng nhận, cấp thẻ kiểm định viên đo lường",
+          "law_name": "(Điều 30 Thông tư số 24/2013/TT-BKHCN, có hiệu lực thi hành kể từ ngày 15/11/2013)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=41685e38-e7ab-4c85-a35e-fb1557319a78&mapc=1#190040000000000040000210000000000000000000802486500240003000"
+        },
+        {
+          "id": "1f9d551e1b510c8c43ae53143fc4c467",
+          "title": "Điều 21.2.TT.7.8. Trách nhiệm và quyền hạn của ủy viên phản biện",
+          "law_name": "(Điều 8 Thông tư số 50/2016/TT-BTNMT, có hiệu lực thi hành kể từ ngày 01/06/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=ff7a2466-8f89-4d2b-9031-b99e8ca02a4a&mapc=1#2100200000000000400000010000000000000000037000000000000000000040249080160000080000802605200500000800"
+        },
+        {
+          "id": "01a72e34a2eac10f06d68bd006b13ce7",
+          "title": "Điều 16.1.NĐ.1.6. Phụ lục",
+          "law_name": "(Điều 6 Nghị định số 19/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 02/02/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=bcc2a59a-ccbe-4739-afd4-f45811a15122&mapc=1#16001000000000002000020000000000000000002480000000000000000000402645100190000600"
+        },
+        {
+          "id": "cfb31b6506ba3f4e2bb8e4c717ce5888",
+          "title": "Điều 31.1.TT.53.11. Biểu mẫu quản lý hồ sơ viên chức",
+          "law_name": "(Điều 11 Thông tư số 07/2019/TT-BNV, có hiệu lực thi hành kể từ ngày 15/07/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=13bbc44f-b9ad-49f2-b66b-65da10d2dd34&mapc=1#31001000000000003500010000000000000000000015000000000000000000802693500070001100"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "20fc33f17574ddbb164927fc760f2e68",
+          "title": "Điều 20.2.NĐ.4.31. Điều khoản thi hành",
+          "law_name": "(Điều 3 Nghị định số 70/2023/NĐ-CP Sửa đổi, bổ sung một số điều của Nghị định số 152/2020/NĐ-CP ngày 30 tháng 12 năm 2020 của Chính phủ quy định về người lao động nước ngoài làm việc tại Việt Nam và tuyển dụng, quản lý người lao động Việt Nam làm việc cho tổ chức, cá nhân nước ngoài tại Việt Nam ngày 18/09/2023 của Chính phủ, có hiệu lực thi hành kể từ ngày 18/09/2023 )",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=2efd8c6f-509f-4207-84b6-6b22ff780f2a&mapc=1#2000200000000001700022040275130152000310"
+        },
+        {
+          "id": "d84b4457ce2450660207281010a9ca85",
+          "title": "Điều 20.4.TT.3.7. Người lao động không có nhu cầu hưởng trợ cấp thất nghiệp",
+          "law_name": "(Điều 7 Thông tư số 28/2015/TT-BLĐTBXH, có hiệu lực thi hành kể từ ngày 15/09/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=916a0b51-9d2e-4256-be6e-14c2e4b059ae&mapc=1#20004000000000006000000300000000000000000520000000000000000000802553400280000700"
+        },
+        {
+          "id": "ee33550b5529914abe46601eb699b17a",
+          "title": "Điều 20.2.NĐ.4.30. Trách nhiệm thi hành",
+          "law_name": "( Điều 30 Nghị định số 152/2020/NĐ-CP, có hiệu lực thi hành kể từ ngày 15/02/2021, có nội dung được bổ sung, có nội dung được sửa đổi, có nội dung bị bãi bỏ bởi Điều 72 Nghị định số 35/2022/NĐ-CP có hiệu lực thi hành kể từ ngày 15/07/2022; Điều 1 Nghị định số 70/2023/NĐ-CP có hiệu lực thi hành kể từ ngày 18/09/2023)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=2efd8c6f-509f-4207-84b6-6b22ff780f2a&mapc=1#2000200000000001700022040275130152000300"
+        },
+        {
+          "id": "94345018ca441b141b94e02e61163be6",
+          "title": "Điều 20.5.TT.54.20. Điều khoản thi hành",
+          "law_name": "(Điều 3 Thông tư số 12/2020/TT-BCT Sửa đổi, bổ sung, bãi bỏ một số điều của Thông tư số 09/2017/TT-BCT ngày 13 tháng 7 năm 2017 của Bộ trưởng Bộ Công Thương quy định hoạt động kiểm định kỹ thuật an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương và một số quy trình kiểm định ban hành kèm theo Thông tư số 10/2017/TT-BCT ngày 26 tháng 7 năm 2017 của Bộ trưởng Bộ Công Thương ban hành quy trình kiểm định kỹ thuật an toàn lao động đối với máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn lao động thuộc thẩm quyền quản lý của Bộ Công Thương ngày 18/06/2020 của Bộ công thương, có hiệu lực thi hành kể từ ngày 03/08/2020 )",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=b10e4fa0-bfe1-42c1-8ff0-0af74ec834ed&mapc=1#2000500000000000700009380262470009000200"
+        },
+        {
+          "id": "70e265a0e9f1b524cd168fe79e79fe79",
+          "title": "Điều 20.3.LQ.73. Hiệu lực thi hành",
+          "law_name": "(Điều 73 Luật số 69/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2022)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=70094636-89bd-45c5-90d2-14e1c13e8621&mapc=1#2000300000000000800007300000000000000000"
+        }
+      ],
+      "raw_latency_ms": 483.0111000001125,
+      "routed_latency_ms": 452.0554999999149,
+      "issues": [
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-02",
+      "question": "Khách mua hàng trả chậm tiền thì công ty bán có được đòi thêm lãi không?",
+      "kind": "supplementary",
+      "expected_scope": "commerce",
+      "scope": "construction",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "e83162665621256bd37e1f5a720bc5b8"
+      ],
+      "references": [
+        {
+          "id": "e83162665621256bd37e1f5a720bc5b8",
+          "article": "Điều 34.11.LQ.306",
+          "title": "Điều 34.11.LQ.306. Quyền yêu cầu tiền lãi do chậm thanh toán",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030600000000000000000",
+          "content_sha256": "bc57573b944be383ed303cfc6b46372b72d32b715250cd9970d0dcea5d498b1b",
+          "reference_excerpt": "Trường hợp bên vi phạm hợp đồng chậm thanh toán tiền hàng hay chậm thanh toán thù lao dịch vụ và các chi phí hợp lý khác thì bên bị vi phạm hợp đồng có quyền yêu cầu trả tiền lãi trên số tiền chậm trả đó theo lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác."
+        }
+      ],
+      "support_anchor": "tiền lãi",
+      "raw": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [
+        {
+          "id": "7b9f824846bbb76af478e832002f09d9",
+          "title": "Điều 17.1.TT.22.18. Tài khoản 131 - Phải thu của khách hàng",
+          "law_name": "(Điều 18 Thông tư số 200/2014/TT-BTC, có hiệu lực thi hành kể từ ngày 05/02/2015, có nội dung được sửa đổi, bổ sung theo quy định tại khoản 4 Điều 1 Thông tư số 53/2016/TT-BTC, có hiệu lực thi hành kể từ ngày 21/6/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#170010000000000055000230000000000000000000802531302005501800"
+        },
+        {
+          "id": "a95fc5b45f3a82c626781bb727455cac",
+          "title": "Điều 34.4.TT.12.17. Quản lý tiền của khách hàng",
+          "law_name": "(Điều 17 Thông tư số 121/2020/TT-BTC, có hiệu lực thi hành kể từ ngày 15/02/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#340040000000000060000720000000000000000000802751401210001700"
+        },
+        {
+          "id": "d490a8ccd10e8a00bd6356475fa37a68",
+          "title": "Điều 28.2.TT.10.23. Thanh toán tiền mua trái phiếu và lãi phạt chậm thanh toán tiền mua trái phiếu",
+          "law_name": "(Điều 23 Thông tư số 111/2018/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f601c67b-6eec-4cc8-9f5a-848dcd4e2329&mapc=1#28002000000000004000027000000000000000000040265990095000080000802673701110002300"
+        },
+        {
+          "id": "913b98c7d86c71749f20b6273f02a8c9",
+          "title": "Điều 17.1.TT.23.73. Lập báo cáo các chỉ tiêu luồng tiền từ hoạt động kinh doanh theo phương pháp gián tiếp",
+          "law_name": "(Điều 73 Thông tư số 202/2014/TT-BTC, có hiệu lực thi hành kể từ ngày 05/02/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#17001000000000002000000300000000000000000290000000000000000000802531302025507300"
+        },
+        {
+          "id": "83cf5c00ae9a73c9cda735cd284cf9f9",
+          "title": "Điều 12.1.TT.5.17. Quản lý, sử dụng tiền thu từ giải thể công ty",
+          "law_name": "(Điều 17 Thông tư số 129/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 15/10/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000040000880000000000000000000802555801290001700"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "07cf364ca2e4647577f70627cda39799",
+          "title": "Điều 18. Quyền của bên bán, cho thuê, cho thuê mua nhà ở, công trình xây",
+          "law_name": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-06-vbhn-vpqh-44399.htm"
+        },
+        {
+          "id": "26b246effbe68f078d18679509df83f0",
+          "title": "Điều 25. Thanh toán trong mua bán, thuê mua nhà ở, c ông trình xây dựng",
+          "law_name": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-06-vbhn-vpqh-44399.htm"
+        },
+        {
+          "id": "72071d0ead73b05a762b7316b265ec0e",
+          "title": "Điều 19. Nghĩa vụ của bên bán, cho thuê, cho thuê mua nhà ở, công trì nh",
+          "law_name": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-06-vbhn-vpqh-44399.htm"
+        },
+        {
+          "id": "2b547620b74fece1da0e0a3a21ec6743",
+          "title": "Điều 49. Chuyển nhượng hợp đồng mua bán, thuê mua nhà ở, công trình",
+          "law_name": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-06-vbhn-vpqh-44399.htm"
+        },
+        {
+          "id": "98777b43a9da12dd2de6928d411ed92f",
+          "title": "Điều 14. Điều kiện của nhà ở, công trình xây dựng có sẵn đưa vào kinh doanh",
+          "law_name": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-06-vbhn-vpqh-44399.htm"
+        }
+      ],
+      "raw_latency_ms": 509.257499999876,
+      "routed_latency_ms": 486.6312000003745,
+      "issues": [
+        "scope_mismatch",
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-03",
+      "question": "Khong thuc hien nghia vu do bat kha khang co phai chiu trach nhiem dan su?",
+      "kind": "supplementary",
+      "expected_scope": "civil",
+      "scope": "civil",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "6a987fb8bd4655c1ce8bb63bf9f388cb"
+      ],
+      "references": [
+        {
+          "id": "6a987fb8bd4655c1ce8bb63bf9f388cb",
+          "article": "Điều 9.1.LQ.351",
+          "title": "Điều 9.1.LQ.351. Trách nhiệm dân sự do vi phạm nghĩa vụ",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000004000000000000000035100000000000000000",
+          "content_sha256": "c9b9c9085b15617eb1e0d654f3f6107a0ac88b2a9585a90f2efddd96cab6346e",
+          "reference_excerpt": "1. Bên có nghĩa vụ mà vi phạm nghĩa vụ thì phải chịu trách nhiệm dân sự đối với bên có quyền.\nVi phạm nghĩa vụ là việc bên có nghĩa vụ không thực hiện nghĩa vụ đúng thời hạn, thực hiện không đầy đủ nghĩa vụ hoặc thực hiện không đúng nội dung của nghĩa vụ.\n2. Trường hợp bên có nghĩa vụ không thực hiện đúng nghĩa vụ do sự kiện bất khả kháng thì không phải chịu trách nhiệm dân sự, trừ trường hợp có thoả thuận khác hoặc pháp luật có quy định khác.\n3. Bên có nghĩa vụ không phải chịu trách nhiệm dân sự nếu chứng minh được nghĩa vụ không thực hiện được là hoàn toàn do lỗi của bên có quyền."
+        }
+      ],
+      "support_anchor": "bất khả kháng",
+      "raw": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [
+        {
+          "id": "1f2f7a17172962ffa05a1f7f73aad771",
+          "title": "Điều 39.13.TT.55.3. Mẫu biên bản và quyết định xử phạt vi phạm hành chính trong lĩnh vực hàng không dân dụng",
+          "law_name": "(Điều 3 Thông tư số 34/2018/TT-BGTVT, có hiệu lực thi hành kể từ ngày 15/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=9d9a7001-0799-4bd8-8c31-964f9a7b9603&mapc=1#3901300000000000200000040000000000000000002400000000000000000040267520162000370000802656600341500300"
+        },
+        {
+          "id": "19202c60c23ed7e37fa7882f9976267c",
+          "title": "Điều 27.4.TT.14.2. Các loại báo cáovề quản lý tổng hợp tài nguyên và bảo vệ môi trường biển và hải đảo",
+          "law_name": "(Điều 2 Thông tư số 10 /2016/TT-BTNMT, có hiệu lực thi hành kể từ ngày 01/07/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=ae3606a8-ef39-4d23-a46e-becbc1f86038&mapc=1#270040000000000090000770000000000000000000802582400100000200"
+        },
+        {
+          "id": "bb3eb41c8350ac46652cc391300d0da7",
+          "title": "Điều 37.8.TT.1.3. Biểu mẫu ban hành kèm Thông tư",
+          "law_name": "(Điều 3 Thông tư số 04/2018/TT-BTP, có hiệu lực thi hành kể từ ngày 01/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6d281129-df44-468d-91ef-0e75fa435310&mapc=1#370080000000000080000730000000000000000000802655500040000300"
+        },
+        {
+          "id": "30aa3e1038e25b66721cea12bcdf071d",
+          "title": "Điều 14.3.QĐ.4.1.",
+          "law_name": "(Điều 1 Quyết định số 18/2005/QĐ-BGTVT Ban hành Quy định trách nhiệm và hình thức xử lý vi phạm trong công tác đào tạo, thi, kiểm tra, cấp, đổi bằng, chứng chỉ chuyên môn thuyền viên, người lái phương tiện thủy nội địa ngày 24/03/2005 của Bộ Giao thông vận tải, có hiệu lực thi hành kể từ ngày 21/04/2005)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=024d0bdb-4439-40e4-90ae-f3525f58351b&mapc=1#140030000000000040000310000000000000000000802175300180000100"
+        },
+        {
+          "id": "0ffa4599999f9f0b3ee4da6a640bdd11",
+          "title": "Điều 4.3.TT.21.3. Chế độ bồi dưỡng, số người tham gia, thời gian thực hiện giám định đối với từng loại việc giám định",
+          "law_name": "(Điều 3 Thông tư số 31/2015/TT-BYT, có hiệu lực thi hành kể từ ngày 01/12/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=fed3bc5b-86a8-41a4-a1b6-2a47e30c77d1&mapc=1#040030000000000075000004000000000000000000802560900310000300"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "041a966480a68778ce6be6b15fe52d22",
+          "title": "Điều 9.1.LQ.361. Thiệt hại do vi phạm nghĩa vụ",
+          "law_name": "(Điều 361 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000004000000000000000036100000000000000000"
+        },
+        {
+          "id": "2d7aa93a5dd53eabf136964a5bdce542",
+          "title": "Điều 9.1.LQ.591. Thiệt hại do tính mạng bị xâm phạm",
+          "law_name": "(Điều 591 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000002000000000000000000002000000000000000059100000000000000000"
+        },
+        {
+          "id": "2bd1f6759eba83c2f913b09ae491734a",
+          "title": "Điều 9.1.LQ.589. Thiệt hại do tài sản bị xâm phạm",
+          "law_name": "(Điều 589 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000002000000000000000000002000000000000000058900000000000000000"
+        },
+        {
+          "id": "080aac4340ab1b1648ff635bbc0ba4a2",
+          "title": "Điều 9.1.LQ.590. Thiệt hại do sức khoẻ bị xâm phạm",
+          "law_name": "(Điều 590 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000002000000000000000000002000000000000000059000000000000000000"
+        },
+        {
+          "id": "288fe6e8c3f2a2b1351dd7803a53356c",
+          "title": "Điều 9.1.LQ.438. Trách nhiệm do giao vật không đồng bộ",
+          "law_name": "(Điều 438 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001600000000000000000001000000000000000043800000000000000000"
+        }
+      ],
+      "raw_latency_ms": 443.97829999979876,
+      "routed_latency_ms": 476.6798000000563,
+      "issues": [
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-04",
+      "question": "Cửa hàng bán hàng nhưng không xuất hóa đơn thì có thuộc hành vi trốn thuế không?",
+      "kind": "supplementary",
+      "expected_scope": "tax",
+      "scope": "tax",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "544cfe04525caf80dd5f08f237b0ac92"
+      ],
+      "references": [
+        {
+          "id": "544cfe04525caf80dd5f08f237b0ac92",
+          "article": "Điều 33.4.LQ.143",
+          "title": "Điều 33.4.LQ.143. Hành vi trốn thuế",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7aa2408a-41e6-4271-99e4-7b85a55ba7d6&mapc=1#330040000000000150000020000000000000000014300000000000000000",
+          "content_sha256": "96fa4fc3988195a0c034af634923b84a958f6d6ed094ed261dc78fc833352c0f",
+          "reference_excerpt": "1. Không nộp hồ sơ đăng ký thuế; không nộp hồ sơ khai thuế; nộp hồ sơ khai thuế sau 90 ngày kể từ ngày hết thời hạn nộp hồ sơ khai thuế hoặc ngày hết thời hạn gia hạn nộp hồ sơ khai thuế theo quy định của Luật này.\n2. Không ghi chép trong sổ kế toán các khoản thu liên quan đến việc xác định số tiền thuế phải nộp.\n3. Không xuất hóa đơn khi bán hàng hóa, dịch vụ theo quy định của pháp luật hoặc ghi giá trị trên hóa đơn bán hàng thấp hơn giá trị thanh toán thực tế của hàng hóa, dịch vụ đã bán.\n4. Sử dụng hóa đơn, chứng từ không hợp pháp, sử dụng không hợp pháp hóa đơn để hạch toán hàng hóa, nguyên liệu đầu vào trong hoạt động phát sinh nghĩa vụ thuế làm giảm số tiền thuế phải nộp hoặc làm tăng số tiền thuế được miễn, số tiền thuế được giảm hoặc tăng số tiền thuế được khấu trừ, số tiền thuế được hoàn, số tiền thuế không phải nộp.\n5. Sử dụng chứng từ, tài liệu không phản ánh đúng bản chất giao dịch hoặc giá trị giao dịch thực tế để xác định sai số tiền thuế phải nộp, số tiền thuế được miễn,"
+        }
+      ],
+      "support_anchor": "Không xuất hóa đơn",
+      "raw": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [
+        {
+          "id": "544cfe04525caf80dd5f08f237b0ac92",
+          "title": "Điều 33.4.LQ.143. Hành vi trốn thuế",
+          "law_name": "(Điều 143 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7aa2408a-41e6-4271-99e4-7b85a55ba7d6&mapc=1#330040000000000150000020000000000000000014300000000000000000"
+        },
+        {
+          "id": "eedcaff1749938afaaf87a9171b42f65",
+          "title": "Điều 39.13.NĐ.87.17. Xử phạt hành vi trốn thuế",
+          "law_name": "(Điều 17 Nghị định số 125/2020/NĐ-CP, có hiệu lực thi hành kể từ ngày 05/12/2020)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=9d9a7001-0799-4bd8-8c31-964f9a7b9603&mapc=1#39013000000000002000000400000000000000000018000000000000000000402744101250001700"
+        },
+        {
+          "id": "f81eb702fe14c4be42e2739c13dcd45d",
+          "title": "Điều 26.2.NĐ.10.6. Hàng hóa bán tại cửa hàng miễn thuế",
+          "law_name": "(Điều 6 Nghị định số 100/2020/NĐ-CP, có hiệu lực thi hành kể từ ngày 15/10/2020)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#26002000000000003000003000000000000000000470000000000000000000402738901000000600"
+        },
+        {
+          "id": "ae3d6cba38c2515f3472dfaed4d5b3ae",
+          "title": "Điều 16.1.LQ.200. Tội trốn thuế",
+          "law_name": "( Điều 200 Bộ luật số 100/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2018, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Luật số 12/2017/QH14 có hiệu lực thi hành kể từ ngày 01/01/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=bcc2a59a-ccbe-4739-afd4-f45811a15122&mapc=1#16001000000000002000018000000000000000000020000000000000000020000000000000000000"
+        },
+        {
+          "id": "a44e4c0a96e198df097f4b6734fe85ae",
+          "title": "Điều 39.13.NĐ.16.13. Xử phạt đối với hành vi trốn thuế, gian lận thuế",
+          "law_name": "( Điều 13 Nghị định số 127/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 15/12/2013, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Nghị định số 45/2016/NĐ-CP có hiệu lực thi hành kể từ ngày 01/08/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=9d9a7001-0799-4bd8-8c31-964f9a7b9603&mapc=1#39013000000000002000000400000000000000000017000000000000000000402488001270001300"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "544cfe04525caf80dd5f08f237b0ac92",
+          "title": "Điều 33.4.LQ.143. Hành vi trốn thuế",
+          "law_name": "(Điều 143 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7aa2408a-41e6-4271-99e4-7b85a55ba7d6&mapc=1#330040000000000150000020000000000000000014300000000000000000"
+        },
+        {
+          "id": "24f592676dd262058c62d0abfb8db50e",
+          "title": "Điều 33.4.NĐ.1.13. Áp dụng hóa đơn điện tử khi bán hàng hóa, cung cấp dịch vụ",
+          "law_name": "(Điều 13 Nghị định số 123/2020/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2022)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7aa2408a-41e6-4271-99e4-7b85a55ba7d6&mapc=1#330040000000000100000910000000000000000000402744101230001300"
+        },
+        {
+          "id": "04c73ae2dbf0481bc81fe73ffc68b53e",
+          "title": "Điều 33.13.NĐ.3.34. Hoàn thuế đối với hàng hóa nhập khẩu phải tái xuất",
+          "law_name": "(Điều 34 Nghị định số 134/2016/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/09/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=4b478410-d0e7-4487-9d32-889cd067b4fb&mapc=1#330130000000000040000190000000000000000000402593201340003400"
+        },
+        {
+          "id": "0ef6bfa74c1332a1b04d7d1354d7aa54",
+          "title": "Điều 33.13.NĐ.3.33. Hoàn thuế đối với hàng hóa xuất khẩu phải tái nhập",
+          "law_name": "(Điều 33 Nghị định số 134/2016/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/09/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=4b478410-d0e7-4487-9d32-889cd067b4fb&mapc=1#330130000000000040000190000000000000000000402593201340003300"
+        },
+        {
+          "id": "a5c84eadfdfb04fdb6338d57054d1ba2",
+          "title": "Điều 33.4.NĐ.1.19. Xử lý hóa đơn có sai sót",
+          "law_name": "(Điều 19 Nghị định số 123/2020/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2022)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7aa2408a-41e6-4271-99e4-7b85a55ba7d6&mapc=1#330040000000000100000920000000000000000000402744101230001900"
+        }
+      ],
+      "raw_latency_ms": 540.3891000005387,
+      "routed_latency_ms": 532.1700999993482,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-05",
+      "question": "Chung tu va tai lieu ke toan cua cong ty phai luu tru bao lau?",
+      "kind": "supplementary",
+      "expected_scope": "accounting",
+      "scope": "accounting",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "3180a19f50ed550ffe056d11b82b16c3"
+      ],
+      "references": [
+        {
+          "id": "3180a19f50ed550ffe056d11b82b16c3",
+          "article": "Điều 17.1.LQ.41",
+          "title": "Điều 17.1.LQ.41. Bảo quản, lưu trữ tài liệu kế toán",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#170010000000000020000005000000000000000004100000000000000000",
+          "content_sha256": "67804dcae5a0d17b78a598636d9c7d3c63c8a5cd98dfaadf09bcb07f1f573d1a",
+          "reference_excerpt": "1. Tài liệu kế toán phải được đơn vị kế toán bảo quản đầy đủ, an toàn trong quá trình sử dụng và lưu trữ.\n2. Trường hợp tài liệu kế toán bị tạm giữ, bị tịch thu thì phải có biên bản kèm theo bản sao chụp tài liệu kế toán đó; nếu tài liệu kế toán bị mất hoặc bị hủy hoại thì phải có biên bản kèm theo bản sao chụp tài liệu hoặc bản xác nhận.\n3. Tài liệu kế toán phải đưa vào lưu trữ trong thời hạn 12 tháng, kể từ ngày kết thúc kỳ kế toán năm hoặc kết thúc công việc kế toán.\n4. Người đại diện theo pháp luật của đơn vị kế toán chịu trách nhiệm tổ chức bảo quản, lưu trữ tài liệu kế toán.\n5. Tài liệu kế toán phải được lưu trữ theo thời hạn sau đây:\na) Ít nhất là 05 năm đối với tài liệu kế toán dùng cho quản lý, điều hành của đơn vị kế toán, gồm cả chứng từ kế toán không sử dụng trực tiếp để ghi sổ kế toán và lập báo cáo tài chính;\nb) Ít nhất là 10 năm đối với chứng từ kế toán sử dụng trực tiếp để ghi sổ kế toán và lập báo cáo tài chính, sổ kế toán và báo cáo tài chính năm, trừ trường hợp pháp "
+        }
+      ],
+      "support_anchor": "lưu trữ",
+      "raw": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [
+        {
+          "id": "776e45e33f61733bc5100480894284ef",
+          "title": "Điều 7.5.TT.2.19. Hồ sơ quyết toán",
+          "law_name": "(Điều 19 Thông tư số 36/2013/TT-BCT, có hiệu lực thi hành kể từ ngày 10/02/2014)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=19cf24e0-40e1-4a77-b7d6-977575e0e5f2&mapc=1#070050000000000040000140000000000000000000802495300360001900"
+        },
+        {
+          "id": "8677939ab6b487c3fa9445d5de67f4cf",
+          "title": "Điều 33.3.TT.98.5. Mức thu phí",
+          "law_name": "(Điều 5 Thông tư số 275/2016/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f607aadf-fb26-4b0e-bc95-276da24e5b5d&mapc=1#33003000000000005500000700000000000000000016000000000000000000802600602755500500"
+        },
+        {
+          "id": "32b198d351a728704a2039b9a1e1e920",
+          "title": "Điều 15.4.TT.1.3. Ban hành biểu mẫu và mẫu sổ lý lịch tư pháp",
+          "law_name": "( Điều 3 Thông tư số 13/2011/TT-BTP, có hiệu lực thi hành kể từ ngày 12/08/2011, có nội dung được sửa đổi bởi Điều 1 Thông tư số 16/2013/TT-BTP có hiệu lực thi hành kể từ ngày 10/01/2014)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a2284f91-14b5-47f5-b05d-51bf84d8a561&mapc=1#150040000000000010000090000000000000000000802403900130000300"
+        },
+        {
+          "id": "35e4488973ecadbcf0ac5b2e2581fba2",
+          "title": "Điều 22.4.QĐ.33.1.",
+          "law_name": "(Điều 1 Quyết định số 1789/2005/QĐ-NHNN Về việc ban hành Chế độ chứng từ kế toán ngân hàng ngày 12/12/2005 của Ngân hàng Nhà nước, có hiệu lực thi hành kể từ ngày 07/01/2006)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3fc237d4-1e47-4b5e-a651-aa7e2002bc48&mapc=1#220040000000000040000460000000000000000000802201617890000100"
+        },
+        {
+          "id": "fe028d4d7179d6b44eaea6bc0e447083",
+          "title": "Điều 41.5.LQ.50. Xếp hạng cơ sở lưu trú du lịch",
+          "law_name": "(Điều 50 Luật số 09/2017/QH14, có hiệu lực thi hành kể từ ngày 01/01/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=26f7a2a3-4962-4fda-852b-49da69886c12&mapc=1#410050000000000050000003000000000000000005000000000000000000"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "a1bbc028e1488b1abd590eb8eb094d35",
+          "title": "Điều 17.1.TT.9.1. QUY ĐỊNH CHUNG",
+          "law_name": "(Điều 1 Thông tư số 168/2009/TT-BTC Hướng dẫn kế toán áp dụng đối với Công ty xổ số kiến thiết ngày 19/08/2009 của Bộ Tài chính, có hiệu lực thi hành kể từ ngày 01/01/2010 )",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#170010000000000055000110000000000000000000802336201685500100"
+        },
+        {
+          "id": "916950a125bc767308ec46ef3ddcf39e",
+          "title": "Điều 17.1.TT.8.1. QUY ĐỊNH CHUNG",
+          "law_name": "(Điều 1 Thông tư số 106/2008/TT-BTC Hướng dẫn kế toán khi chuyển doanh nghiệp 100% vốn nhà nước thành Công ty cổ phần ngày 17/11/2008 của Bộ Tài chính, có hiệu lực thi hành kể từ ngày 20/12/2008 )",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#170010000000000055000100000000000000000000802308701065500100"
+        },
+        {
+          "id": "67fa9d1d5e960db2c527301d512b9401",
+          "title": "Điều 17.1.TT.14.8. Kế toán chi phí trực tiếp chung",
+          "law_name": "(Điều 8 Thông tư số 125/2011/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2012)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#170010000000000055000150000000000000000000802410901255500800"
+        },
+        {
+          "id": "fc61c3f48dc19cc2d4b084d2a0a7d1be",
+          "title": "Điều 17.1.TT.24.13. Quy định chung",
+          "law_name": "(Điều 13 Thông tư số 210/2014/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#170010000000000055000240000000000000000000802532102105501300"
+        },
+        {
+          "id": "d10b0be4d6071dc7a857b0d2c1fa0ee9",
+          "title": "Điều 17.1.TT.7.1. QUY ĐỊNH CHUNG",
+          "law_name": "(Điều 1 Thông tư số 161/2007/TT-BTC Hướng dẫn thực hiện mười sáu (16) chuẩn mực kế toán ban hành theo Quyết định số 149/2001/QĐ-BTC ngày 31/12/2001, Quyết định 165/2002/QĐ-BTC ngày 31/12/2002 và Quyết định số 234/2003/QĐ-BTC ngày 30/12/2003 của Bộ trưởng Bộ Tài chính ngày 31/12/2007 của Bộ Tài chính, có hiệu lực thi hành kể từ ngày 02/02/2008 )",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f5a43ce4-3b6e-4fc6-8c1e-eb7222d51d27&mapc=1#170010000000000010000070000000000000000000802276501615500100"
+        }
+      ],
+      "raw_latency_ms": 410.36389999953826,
+      "routed_latency_ms": 440.60149999950227,
+      "issues": [
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-06",
+      "question": "Công ty thuê thiết kế nhãn hiệu chỉ gồm tên gọi thông thường của sản phẩm; có vấn đề về khả năng phân biệt không?",
+      "kind": "supplementary",
+      "expected_scope": "ip",
+      "scope": "ip",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "293e35d43b9a07deaaa91f0edb80b5aa"
+      ],
+      "references": [
+        {
+          "id": "293e35d43b9a07deaaa91f0edb80b5aa",
+          "article": "Điều 74",
+          "title": "Điều 74. Khả năng phân biệt của nhãn hiệu",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm",
+          "content_sha256": "39eea361d214db277a132091725b35976f0d6c3bfc38c6eef9785ddf8363ffb3",
+          "reference_excerpt": "Điều 74. Khả năng phân biệt của nhãn hiệu\n1. Nhãn hiệu được coi là có khả năng phân biệt nếu được tạo thành từ một hoặc một số yếu tố dễ nhận biết, dễ ghi nhớ hoặc từ nhiều yếu tố kết hợp thành một tổng thể dễ nhận biết, dễ ghi nhớ và không thuộc các trường hợp quy định tại khoản 2 Điều này.\n2. Nhãn hiệu bị coi là không có khả năng phân biệt nếu nhãn hiệu đó là dấu hiệu thuộc một trong các trường hợp sau đây:\na) Hình và hình hình học đơn giản, chữ số, chữ cái, chữ thuộc ngôn ngữ không thông dụng, trừ trường hợp các dấu hiệu này đã được sử dụng và thừa nhận rộng rãi với danh nghĩa một nhãn hiệu trước ngày nộp đơn;\nb) Dấu hiệu, biểu tượng quy ước, hình vẽ, tên gọi thông thường của hàng hóa, dịch vụ bằng bất kỳ ngôn ngữ nào, hình dạng thông thường của hàng hóa hoặc một phần của hàng hóa, hình dạng thông thường của bao bì hoặc vật chứa hàng hóa đã được sử dụng thường xuyên và thừa nhận rộng rãi trước ngày nộp đơn;\nc) Dấu hiệu chỉ thời gian, địa điểm, phương pháp sản xuất, chủng loại, số lư"
+        }
+      ],
+      "support_anchor": "Khả năng phân biệt",
+      "raw": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [
+        {
+          "id": "293e35d43b9a07deaaa91f0edb80b5aa",
+          "title": "Điều 74. Khả năng phân biệt của nhãn hiệu",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "a0feb6efad130d55b4cd5898edc5acb3",
+          "title": "Điều 78. Khả năng phân biệt của tên thương mại",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "62911facfc92aacca829255bb94f2baf",
+          "title": "Điều 25.12.NĐ.2.5. Khung trình độ kỹ năng nghề của công nhân quốc phòng",
+          "law_name": "(Điều 5 Nghị định số 83/2016/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=fa959814-d73c-4253-8857-795185e44d16&mapc=1#25012000000000003000000100000000000000000290000000000000000000402587000830000500"
+        },
+        {
+          "id": "bbe01b9eead9069cb8611a5f94027cb6",
+          "title": "Điều 7.7.NĐ.2.11. Phân loại nhãn năng lượng",
+          "law_name": "(Điều 11 Nghị định số 30/2026/NĐ-CP, có hiệu lực thi hành kể từ ngày 21/01/2026)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=913b88fd-89da-4fc5-8268-477ae6d71bac&mapc=1#0700700000000000900001100000000000000000"
+        },
+        {
+          "id": "083c869cdc281d25ed8f7d23952f0e76",
+          "title": "Điều 45.1.TL.5.6. Tên sản phẩm",
+          "law_name": "(Điều 6 Thông tư liên tịch số 34/2014/TTLT-BYT-BNNPTNT-BCT, có hiệu lực thi hành kể từ ngày 19/12/2014)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0cf69ad9-6f29-4ee4-8e16-2c3aa65c3a52&mapc=1#45001000000000007000044000000000000000000040264510015000240000802525700340000600"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "293e35d43b9a07deaaa91f0edb80b5aa",
+          "title": "Điều 74. Khả năng phân biệt của nhãn hiệu",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "a0feb6efad130d55b4cd5898edc5acb3",
+          "title": "Điều 78. Khả năng phân biệt của tên thương mại",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "1597235fd55a46821e9866e7076243df",
+          "title": "Điều 4. Giải thích từ ngữ",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "70a22e20e890daf712a4ca7cb5e8c7e8",
+          "title": "Điều 163. Tên của giống cây trồng",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        },
+        {
+          "id": "e4221cb15027c6d46b6843af7caefaf1",
+          "title": "Điều 129. Hành vi xâm phạm quyền đối với nhãn hiệu, tên thương mại và chỉ dẫn địa lý",
+          "law_name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+        }
+      ],
+      "raw_latency_ms": 725.1083999999537,
+      "routed_latency_ms": 705.8004000000437,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-07",
+      "question": "Khach hang muon rut lai su dong y xu ly du lieu ca nhan thi can hinh thuc gi?",
+      "kind": "supplementary",
+      "expected_scope": "personal_data",
+      "scope": "personal_data",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "946f8d00a3ca1c6cdbc2b2c3166c684a"
+      ],
+      "references": [
+        {
+          "id": "946f8d00a3ca1c6cdbc2b2c3166c684a",
+          "article": "Điều 10",
+          "title": "Điều 10. Yêu cầu rút lại sự đồng ý, yêu cầu hạn chế xử lý dữ liệu cá nhân",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm",
+          "content_sha256": "d44d3a11f08c4c3ffaf160ec61165159d848dd69540a3c086b4e138e013df597",
+          "reference_excerpt": "Điều 10. Yêu cầu rút lại sự đồng ý, yêu cầu hạn chế xử lý dữ liệu cá nhân\n1. Chủ thể dữ liệu cá nhân có quyền yêu cầu rút lại sự đồng ý c ho phép xử lý\ndữ liệu cá nhân, yêu cầu hạn chế xử lý dữ liệu cá nhân của mình khi có nghi ngờ\nphạm vi, mục đích xử lý dữ liệu cá nhân hoặc tính chính xác của dữ liệu cá nhân,\ntrừ trường hợp quy định tại Điều 19 của Luật này hoặc trường hợ p pháp luật có\nquy định khác.\n2. Yêu cầu rút lại sự đồng ý, yêu cầu hạn chế xử lý dữ liệu cá nhân của chủ thể\ndữ liệu cá nhân phải được thể hiệ n bằng văn bản, bao gồm cả dạn g điện tử hoặc\nđịnh dạng kiểm chứng được và được gửi cho bên kiểm soát dữ liệu cá nhân, bên\nkiểm soát và xử lý dữ liệu cá nhân. Yêu cầu rút lại sự đồng ý, yêu cầu hạn chế xử\nlý dữ liệu cá nhân của chủ thể dữ liệu cá nhân được thực hiện t heo quy định của\npháp luật và theo thỏa thuận giữa các bên.\n3. Bên kiểm soát dữ liệu cá nhân, bên kiểm soát và xử lý dữ liệ u cá nhân tiếp\nnhận, thực hiện và yêu cầu bên xử lý dữ liệu cá nhân thực hiện yêu cầu "
+        }
+      ],
+      "support_anchor": "rút lại sự đồng ý",
+      "raw": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [
+        {
+          "id": "19202c60c23ed7e37fa7882f9976267c",
+          "title": "Điều 27.4.TT.14.2. Các loại báo cáovề quản lý tổng hợp tài nguyên và bảo vệ môi trường biển và hải đảo",
+          "law_name": "(Điều 2 Thông tư số 10 /2016/TT-BTNMT, có hiệu lực thi hành kể từ ngày 01/07/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=ae3606a8-ef39-4d23-a46e-becbc1f86038&mapc=1#270040000000000090000770000000000000000000802582400100000200"
+        },
+        {
+          "id": "1f2f7a17172962ffa05a1f7f73aad771",
+          "title": "Điều 39.13.TT.55.3. Mẫu biên bản và quyết định xử phạt vi phạm hành chính trong lĩnh vực hàng không dân dụng",
+          "law_name": "(Điều 3 Thông tư số 34/2018/TT-BGTVT, có hiệu lực thi hành kể từ ngày 15/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=9d9a7001-0799-4bd8-8c31-964f9a7b9603&mapc=1#3901300000000000200000040000000000000000002400000000000000000040267520162000370000802656600341500300"
+        },
+        {
+          "id": "d0da6c14c1e29fb34360c42d1247fd74",
+          "title": "Điều 19.2.NĐ.2.16. Hồ sơ dự án khuyến nông trung ương",
+          "law_name": "(Điều 16 Nghị định số 83/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 10/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=22643fdd-9668-4407-968a-ceac2101f1a0&mapc=1#19002000000000004000004000000000000000000520000000000000000000402656200830001600"
+        },
+        {
+          "id": "9b6ad241ddcf41120160c8c2ece4a5fc",
+          "title": "Điều 19.2.TT.11.13. Thực hiện chế độ thông tin, báo cáo hoạt động",
+          "law_name": "(Điều 13 Thông tư số 07/2021/TT-BKHCN, có hiệu lực thi hành kể từ ngày 01/11/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=22643fdd-9668-4407-968a-ceac2101f1a0&mapc=1#1900200000000000400000100000000000000000038000000000000000000050275430004000010000802774600070001300"
+        },
+        {
+          "id": "30aa3e1038e25b66721cea12bcdf071d",
+          "title": "Điều 14.3.QĐ.4.1.",
+          "law_name": "(Điều 1 Quyết định số 18/2005/QĐ-BGTVT Ban hành Quy định trách nhiệm và hình thức xử lý vi phạm trong công tác đào tạo, thi, kiểm tra, cấp, đổi bằng, chứng chỉ chuyên môn thuyền viên, người lái phương tiện thủy nội địa ngày 24/03/2005 của Bộ Giao thông vận tải, có hiệu lực thi hành kể từ ngày 21/04/2005)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=024d0bdb-4439-40e4-90ae-f3525f58351b&mapc=1#140030000000000040000310000000000000000000802175300180000100"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "475ecf8a7d17e0969176a71f4eead86b",
+          "title": "Điều 3.3.NĐ.4.45. Hiệu lực thi hành",
+          "law_name": "(Điều 45 Nghị định số 72/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/09/2013)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7812bcbd-b493-41bd-9787-2589fde15e8f&mapc=1#0300300000000000600007940247880072000450"
+        },
+        {
+          "id": "50956ef6b4388aa289b3c773404aab1e",
+          "title": "Điều 38. Hiệu lực thi hành",
+          "law_name": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm"
+        },
+        {
+          "id": "9bb7b8f385ae31fd5284f1ad594e2322",
+          "title": "Điều 3.5.TT.15.2. Giải thích từ ngữ",
+          "law_name": "( Điều 2 Thông tư số 46/2016/TT-BTTTT, có hiệu lực thi hành kể từ ngày 14/02/2017, có nội dung được sửa đổi bởi Điều 1 Thông tư số 18/2018/TT-BTTTT có hiệu lực thi hành kể từ ngày 12/02/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=29b3d08e-82e7-404c-8607-26db1a607f84&mapc=1#0300500000000000100000380260480046000020"
+        },
+        {
+          "id": "4bcf646e3b9cbafa5716caaa3cb15713",
+          "title": "Điều 3.5.QĐ.3.3. Điều khoản thi hành",
+          "law_name": "(Điều 3 Quyết định số 02/2017/QĐ-TTg Sửa đổi, bổ sung Quy hoạch phổ tần số vô tuyến điện quốc gia ban hành kèm theo Quyết định số 71/2013/QĐ-TTg ngày 21 tháng 11 năm 2013 của Thủ tướng Chính phủ ngày 17/01/2017 của Thủ tướng Chính phủ, có hiệu lực thi hành kể từ ngày 05/03/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=29b3d08e-82e7-404c-8607-26db1a607f84&mapc=1#0300500000000000800004950249170071000090"
+        },
+        {
+          "id": "f6c8cb6963f0eec8c25423a0dd2b0c64",
+          "title": "Điều 3.3.TT.8.8. Điều khoản thi hành",
+          "law_name": "(Điều 8 Thông tư số 03/2013/TT-BTTTT, có hiệu lực thi hành kể từ ngày 15/03/2013)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7812bcbd-b493-41bd-9787-2589fde15e8f&mapc=1#0300300000000000600007980246140003000080"
+        }
+      ],
+      "raw_latency_ms": 580.1819999996951,
+      "routed_latency_ms": 549.6124000001146,
+      "issues": [
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-08",
+      "question": "Nhân viên phát hiện cháy ở công ty phải tham gia chữa cháy trong phạm vi nào?",
+      "kind": "supplementary",
+      "expected_scope": "fire_safety",
+      "scope": "fire_safety",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "791781835801dbb6349531a1e67dbff7"
+      ],
+      "references": [
+        {
+          "id": "791781835801dbb6349531a1e67dbff7",
+          "article": "Điều 25",
+          "title": "Điều 25. Trách nhiệm chữa cháy",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm",
+          "content_sha256": "e38cff4467020508bc978cef4a818353e5d6f14e5115acc544d3af3894096a9e",
+          "reference_excerpt": "Điều 25. Trách nhiệm chữa cháy\n1. Người phát hiện cháy, cơ quan, tổ chức, hộ gia đình, cá nhân gần nơi xảy ra cháy có trách nhiệm tham gia chữa cháy trong điều kiện, khả năng cho phép.\n2. Người đứng đầu cơ quan, tổ chức, Trưởng thôn, Tổ trưởng tổ dân phố, Chủ tịch Ủy ban nhân dân cấp xã trở lên có trách nhiệm tổ chức chữa cháy thuộc phạm vi quản lý; huy động lực lượng, người, phương tiện, tài sản theo thẩm quyền tham gia chữa cháy theo đề nghị của người chỉ huy chữa cháy.\n3. Cơ quan y tế, điện lực, cấp nước, môi trường đô thị, giao thông và cơ quan, tổ chức, đoàn thể khác có liên quan có trách nhiệm phối hợp tham gia chữa cháy ngay khi có yêu cầu của lực lượng Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ có thẩm quyền hoặc người chỉ huy chữa cháy; điều động người và phương tiện thuộc phạm vi quản lý đến nơi xảy ra cháy để tham gia, hỗ trợ chữa cháy khi được huy động.\n4. Lực lượng phòng cháy, chữa cháy và cứu nạn, cứu hộ khi nhận được tin báo cháy thuộc phạm vi quản lý hoặc nhận đư"
+        }
+      ],
+      "support_anchor": "Người phát hiện cháy",
+      "raw": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [
+        {
+          "id": "791781835801dbb6349531a1e67dbff7",
+          "title": "Điều 25. Trách nhiệm chữa cháy",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "4b9d1aa8dda35f1392bd66f3432a77d4",
+          "title": "Điều 8. Trách nhiệm của cơ quan, tổ chức, hộ gia đình, cá nhân trong hoạt động phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "0c377e0c9072cdff41047b04c609fb44",
+          "title": "Điều 11. Kiểm tra về phòng cháy, chữa cháy",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "a904bff54ff2ca30f2ec02a8b9757007",
+          "title": "Điều 44.13.TT.7.3. Mục đích thực hiện dân chủ trong công tác phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+          "law_name": "(Điều 3 Thông tư số 18/2020/TT-BCA, có hiệu lực thi hành kể từ ngày 06/04/2020)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f9c15fe6-0ef1-4870-959e-d0cf1a2deb41&mapc=1#440130000000000010000030000000000000000000802719900180000300"
+        },
+        {
+          "id": "3189ed8ae52f4acac00f11b97c490a47",
+          "title": "Điều 26. Huy động lực lượng, người, phương tiện, tài sản tham gia chữa cháy",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "791781835801dbb6349531a1e67dbff7",
+          "title": "Điều 25. Trách nhiệm chữa cháy",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "4b9d1aa8dda35f1392bd66f3432a77d4",
+          "title": "Điều 8. Trách nhiệm của cơ quan, tổ chức, hộ gia đình, cá nhân trong hoạt động phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "0c377e0c9072cdff41047b04c609fb44",
+          "title": "Điều 11. Kiểm tra về phòng cháy, chữa cháy",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "3189ed8ae52f4acac00f11b97c490a47",
+          "title": "Điều 26. Huy động lực lượng, người, phương tiện, tài sản tham gia chữa cháy",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        },
+        {
+          "id": "7d637b88801d6ff6b1383d41039926ec",
+          "title": "Điều 5. Nguyên tắc phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+          "law_name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+        }
+      ],
+      "raw_latency_ms": 568.1405000004816,
+      "routed_latency_ms": 571.3481000002503,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-09",
+      "question": "Nha xe cho khach bang o to co duoc tu choi nguoi gay roi tren xe khong?",
+      "kind": "supplementary",
+      "expected_scope": "road_transport",
+      "scope": "out_of_scope",
+      "expected_status": "evidence_only",
+      "status": "out_of_scope",
+      "filters": {},
+      "relevant_ids": [
+        "a1eab6be3e53ab4520e8a6418a1a43f1"
+      ],
+      "references": [
+        {
+          "id": "a1eab6be3e53ab4520e8a6418a1a43f1",
+          "article": "Điều 58",
+          "title": "Điều 58. Quyền và nghĩa vụ của đơn vị kinh doanh vận tải hành khách bằng xe ô tô",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-144-2026-vbhn-lq-vpqh-470557/68753.htm",
+          "content_sha256": "16bfd18c0510d987c8f1c52e467cbd984cb6fc6952385f4d2ce169e1548549c2",
+          "reference_excerpt": "Điều 58. Quyền và nghĩa vụ của đơn vị kinh doanh vận tải hành khách bằng xe ô tô\n1. Đơn vị kinh doanh vận tải hành khách bằng xe ô tô có các quyền sau đây:\na) Thu tiền vận tải;\nb) Từ chối vận tải hành khách có hành vi gây rối trật tự công cộng trên xe ô tô, cản trở hoạt động của đơn vị kinh doanh vận tải hành khách bằng xe ô tô, ảnh hưởng đến tính mạng, sức khoẻ, tài sản của người khác, gian lận vé;\nc) Quyết định các chính sách ưu đãi để phục vụ khách hàng và mở rộng thị trường kinh doanh.\n2. Đơn vị kinh doanh vận tải hành khách bằng xe ô tô có các nghĩa vụ sau đây:\na) Chấp hành và thực hiện đầy đủ quy định về kinh doanh, điều kiện kinh doanh vận tải bằng xe ô tô, cam kết về chất lượng vận tải, hợp đồng vận tải;\nb) Mua bảo hiểm cho hành khách; phí bảo hiểm được tính vào giá vé, giá trị hợp đồng vận tải;\nc) Thực hiện kê khai giá theo quy định của pháp luật về giá; cung cấp vé, chứng từ thu tiền vận tải;\nd) Bồi thường thiệt hại do người lao động, người đại diện của đơn vị kinh doanh vận "
+        }
+      ],
+      "support_anchor": "Từ chối vận tải hành khách",
+      "raw": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "routed": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "presented_anchor": false,
+      "raw_hits": [
+        {
+          "id": "d8c0456f7a5cecb97873ffb8f4af93d0",
+          "title": "Điều 45.5.QĐ.4.1.",
+          "law_name": "(Điều 1 Quyết định số 06/2008/QĐ-BYT Về việc ban hành Quy định tổ chức và hoạt động của Hội đồng tư vấn lấy, ghép bộ phận cơ thể không tái sinh ở người sống ngày 14/02/2008 của Bộ Y tế, có hiệu lực thi hành kể từ ngày 21/03/2008)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0abd54e4-923f-48a3-9f22-b9672dcf4185&mapc=1#45005000000000002000000200000000000000000150000000000000000000802281000060000100"
+        },
+        {
+          "id": "2103704df852b9189d17ea65ebccd254",
+          "title": "Điều 45.5.TT.1.1.",
+          "law_name": "(Điều 1 Thông tư số 28/2012/TT-BYT Quy định “Danh mục bệnh mà người mắc bệnh đó không được lấy mô, bộ phận cơ thể để ghép cho người bệnh” ngày 04/12/2012 của Bộ Y tế, có hiệu lực thi hành kể từ ngày 01/01/2013)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0abd54e4-923f-48a3-9f22-b9672dcf4185&mapc=1#45005000000000002000000200000000000000000140000000000000000000802456500280000100"
+        },
+        {
+          "id": "1f2f7a17172962ffa05a1f7f73aad771",
+          "title": "Điều 39.13.TT.55.3. Mẫu biên bản và quyết định xử phạt vi phạm hành chính trong lĩnh vực hàng không dân dụng",
+          "law_name": "(Điều 3 Thông tư số 34/2018/TT-BGTVT, có hiệu lực thi hành kể từ ngày 15/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=9d9a7001-0799-4bd8-8c31-964f9a7b9603&mapc=1#3901300000000000200000040000000000000000002400000000000000000040267520162000370000802656600341500300"
+        },
+        {
+          "id": "09f9c9c04122a75feb02aa4fd6314d55",
+          "title": "Điều 33.3.TT.111.9. Trả lại hoặc bù trừ phí đã nộp",
+          "law_name": "(Điều 9 Thông tư số 293/2016/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f607aadf-fb26-4b0e-bc95-276da24e5b5d&mapc=1#33003000000000005500000500000000000000000011000000000000000000802600702930000900"
+        },
+        {
+          "id": "307e20e5229de121a96bba0f3c8f0f51",
+          "title": "Điều 34.3.QĐ.6.3. Giải thích từ ngữ",
+          "law_name": "(Điều 3 Quyết định số 20/2024/QĐ-TTg, có hiệu lực thi hành kể từ ngày 06/01/2025)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a5dd4141-f13c-40f3-802d-a6175684bb0a&mapc=1#3400300000000000100000350289350020000030"
+        }
+      ],
+      "routed_hits": [],
+      "raw_latency_ms": 497.2154999995837,
+      "routed_latency_ms": 3.1608999997843057,
+      "issues": [
+        "scope_mismatch",
+        "status_mismatch",
+        "anchor_not_in_top5"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-10",
+      "question": "Dự án thuộc diện chấp thuận chủ trương đầu tư thì cơ quan nào có thẩm quyền quyết định?",
+      "kind": "supplementary",
+      "expected_scope": "investment",
+      "scope": "investment",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "34d40a6cc3c7e9d85819391e8b128e10"
+      ],
+      "references": [
+        {
+          "id": "34d40a6cc3c7e9d85819391e8b128e10",
+          "article": "Điều 25",
+          "title": "Điều 25. Thẩm quyền chấp thuận chủ trương đầu tư",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm",
+          "content_sha256": "3f73bbd5fd5278252bae48d28bdfd1f519b6872a83e6af23ef2952b5d9ae7e4f",
+          "reference_excerpt": "Điều 25. Thẩm quyền chấp thuận chủ trương đầu tư\n1. Quốc hội chấp thuận chủ trương đầu tư đối với dự án đầu tư quy định tại khoản 20 Điều 24 của Luật này.\n2. Trừ trường hợp quy định tại khoản 1 Điều này, Thủ tướng Chính phủ chấp thuận chủ trương đầu tư đối với các dự án đầu tư sau đây:\na) Dự án đầu tư quy định tại các khoản 1, 2, 4, 6, 7 và 19 Điều 24 của Luật này;\nb) Dự án đầu tư quy định tại khoản 3 Điều 24 của Luật này có yêu cầu di dân tái định cư từ 20.000 người trở lên ở miền núi, từ 50.000 người trở lên ở vùng khác;\nc) Dự án đầu tư quy định tại khoản 5 Điều 24 của Luật này phù hợp với quy định của pháp luật về di sản văn hóa không phân biệt quy mô diện tích đất, dân số thuộc phạm vi khu vực bảo vệ I của di tích được cấp có thẩm quyền công nhận là di tích quốc gia đặc biệt thuộc Danh mục di sản thế giới.\n3. Trừ các dự án đầu tư quy định tại khoản 1 và khoản 2 Điều này, Chủ tịch Ủy ban nhân dân cấp tỉnh chấp thuận chủ trương đầu tư đối với các dự án đầu tư sau đây:\na) Dự án đầu tư"
+        }
+      ],
+      "support_anchor": "Thẩm quyền",
+      "raw": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [
+        {
+          "id": "34d40a6cc3c7e9d85819391e8b128e10",
+          "title": "Điều 25. Thẩm quyền chấp thuận chủ trương đầu tư",
+          "law_name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+        },
+        {
+          "id": "03478caa2b8e636d1a4d4d403f177e43",
+          "title": "Điều 33. Điều chỉnh dự án đầu tư",
+          "law_name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+        },
+        {
+          "id": "bdfadba55e2989520cbd412798b56b87",
+          "title": "Điều 24. Dự án thuộc diện chấp thuận chủ trương đầu tư",
+          "law_name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+        },
+        {
+          "id": "cc5ca48a423d458df47ff9f67e93592d",
+          "title": "Điều 9. Chủ đầu tư",
+          "law_name": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm"
+        },
+        {
+          "id": "894783d68fa03648d0768f3d4620ad56",
+          "title": "Điều 23. Lựa chọn nhà đầu tư thực hiện dự án đầu tư",
+          "law_name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "34d40a6cc3c7e9d85819391e8b128e10",
+          "title": "Điều 25. Thẩm quyền chấp thuận chủ trương đầu tư",
+          "law_name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+        },
+        {
+          "id": "03478caa2b8e636d1a4d4d403f177e43",
+          "title": "Điều 33. Điều chỉnh dự án đầu tư",
+          "law_name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+        },
+        {
+          "id": "bdfadba55e2989520cbd412798b56b87",
+          "title": "Điều 24. Dự án thuộc diện chấp thuận chủ trương đầu tư",
+          "law_name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+        },
+        {
+          "id": "894783d68fa03648d0768f3d4620ad56",
+          "title": "Điều 23. Lựa chọn nhà đầu tư thực hiện dự án đầu tư",
+          "law_name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+        },
+        {
+          "id": "abb06c6980af489eade3e29efdcefa5d",
+          "title": "Điều 36. Chấm dứt hoạt động của dự án đầu tư",
+          "law_name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+        }
+      ],
+      "raw_latency_ms": 636.6214999998192,
+      "routed_latency_ms": 628.4339000003456,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-11",
+      "question": "Doanh nghiep khai hai quan bang giay hay dien tu theo nguyen tac nao?",
+      "kind": "supplementary",
+      "expected_scope": "customs",
+      "scope": "customs",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "ab8a1b94db8d6335b2dba4ffc1bdb669"
+      ],
+      "references": [
+        {
+          "id": "ab8a1b94db8d6335b2dba4ffc1bdb669",
+          "article": "Điều 26.2.LQ.29",
+          "title": "Điều 26.2.LQ.29. Khai hải quan",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#260020000000000030000010000000000000000002900000000000000000",
+          "content_sha256": "9b55f24547e7519020820d08a998873b3e6200be81c899198eb385d5de593412",
+          "reference_excerpt": "1. Người khai hải quan phải khai đầy đủ, chính xác, rõ ràng các tiêu chí thông tin tờ khai hải quan.\n2. Khai hải quan được thực hiện theo phương thức điện tử, trừ trường hợp người khai hải quan được khai trên tờ khai hải quan giấy theo quy định của Chính phủ.\n3. Tờ khai hải quan đã đăng ký có giá trị làm thủ tục hải quan. Chính sách quản lý hàng hóa, chính sách thuế đối với hàng hóa xuất khẩu, nhập khẩu được áp dụng tại thời điểm đăng ký tờ khai hải quan, trừ trường hợp pháp luật về thuế xuất khẩu, thuế nhập khẩu có quy định khác.\n4. Người khai hải quan xác định có sai sót trong việc khai hải quan được thực hiện khai bổ sung trong các trường hợp sau đây:\na) Đối với hàng hóa đang làm thủ tục hải quan: trước thời điểm cơ quan hải quan thông báo việc kiểm tra trực tiếp hồ sơ hải quan;\nb) Đối với hàng hóa đã được thông quan: trong thời hạn 60 ngày kể từ ngày thông quan và trước thời điểm cơ quan hải quan quyết định kiểm tra sau thông quan, thanh tra, trừ trường hợp nội dung khai bổ sung li"
+        }
+      ],
+      "support_anchor": "phương thức điện tử",
+      "raw": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "routed": {
+        "recall": 1.0,
+        "mrr": 0.3333333333333333
+      },
+      "presented_anchor": true,
+      "raw_hits": [
+        {
+          "id": "e4b36c931e914e33f75ffa653fa3cc54",
+          "title": "Điều 4.1.TT.4.25. Biểu mẫu kèm theo",
+          "law_name": "( Điều 25 Thông tư số 06/2017/TT-BTP, có hiệu lực thi hành kể từ ngày 01/07/2017, có nội dung được sửa đổi, có nội dung bị bãi bỏ bởi Điều 6 Thông tư số 03/2024/TT-BTP có hiệu lực thi hành kể từ ngày 15/05/2024)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=e7b9346d-dea5-49c5-a166-bd41599dd9e7&mapc=1#040010000000000070000770000000000000000000802618900067002500"
+        },
+        {
+          "id": "40d3c1f33a67ea3f60a246c81f41366f",
+          "title": "Điều 14.3.TT.45.8. Kiểm tra, giám sát, nghiệm thu công trình",
+          "law_name": "(Điều 8 Thông tư số 33/2019/TT-BGTVT, có hiệu lực thi hành kể từ ngày 01/11/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=024d0bdb-4439-40e4-90ae-f3525f58351b&mapc=1#14003000000000002000011000000000000000000040267500159000120000802703200330000800"
+        },
+        {
+          "id": "43c6ae83d52b350d6b93a414e38983ff",
+          "title": "Điều 33.3.NĐ.5.8. Kê khai, thẩm định tờ khai và nộp phí",
+          "law_name": "(Điều 8 Nghị định số 154/2016/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f607aadf-fb26-4b0e-bc95-276da24e5b5d&mapc=1#33003000000000005500000900000000000000000001000000000000000000402600801540000800"
+        },
+        {
+          "id": "b2592ea16bd5cdeeff5433969105c19d",
+          "title": "Điều 33.7.QĐ.7.1.",
+          "law_name": "(Điều 1 Quyết định số 23/2011/QĐ-TTg Về việc phê duyệt hạng đất tính thuế sử dụng đất nông nghiệp tại tỉnh Đắk Lắk ngày 15/04/2011 của Thủ tướng Chính phủ, có hiệu lực thi hành kể từ ngày 01/06/2011)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=74578908-a474-48ba-a2e1-488ce45475aa&mapc=1#33007000000000002000008000000000000000000040175850073000070000502396600230000100"
+        },
+        {
+          "id": "52445ae21e515c2cd2becc31d8b7d9c2",
+          "title": "Điều 30.4.TT.2.1.",
+          "law_name": "(Điều 1 Thông tư số 08/2022/TT-BTP Ban hành Quy tắc đạo đức nghề nghiệp Thừa phát lại ngày 01/11/2022 của Bộ Tư pháp, có hiệu lực thi hành kể từ ngày 22/12/2022 )",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=47d2af30-c19b-4481-a0e1-47045635b0a3&mapc=1#300040000000000050000660000000000000000000802818400080000100"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "43c6ae83d52b350d6b93a414e38983ff",
+          "title": "Điều 33.3.NĐ.5.8. Kê khai, thẩm định tờ khai và nộp phí",
+          "law_name": "(Điều 8 Nghị định số 154/2016/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f607aadf-fb26-4b0e-bc95-276da24e5b5d&mapc=1#33003000000000005500000900000000000000000001000000000000000000402600801540000800"
+        },
+        {
+          "id": "b2592ea16bd5cdeeff5433969105c19d",
+          "title": "Điều 33.7.QĐ.7.1.",
+          "law_name": "(Điều 1 Quyết định số 23/2011/QĐ-TTg Về việc phê duyệt hạng đất tính thuế sử dụng đất nông nghiệp tại tỉnh Đắk Lắk ngày 15/04/2011 của Thủ tướng Chính phủ, có hiệu lực thi hành kể từ ngày 01/06/2011)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=74578908-a474-48ba-a2e1-488ce45475aa&mapc=1#33007000000000002000008000000000000000000040175850073000070000502396600230000100"
+        },
+        {
+          "id": "ab8a1b94db8d6335b2dba4ffc1bdb669",
+          "title": "Điều 26.2.LQ.29. Khai hải quan",
+          "law_name": "(Điều 29 Luật số 54/2014/QH13, có hiệu lực thi hành kể từ ngày 01/01/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#260020000000000030000010000000000000000002900000000000000000"
+        },
+        {
+          "id": "52d117cdc846b43680eb0b1bf0e316e7",
+          "title": "Điều 26.2.NĐ.3.25. Khai hải quan",
+          "law_name": "( Điều 25 Nghị định số 08/2015/NĐ-CP, có hiệu lực thi hành kể từ ngày 15/03/2015, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Nghị định số 59/2018/NĐ-CP có hiệu lực thi hành kể từ ngày 05/06/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#26002000000000003000001000000000000000000290000000000000000000402534300080002500"
+        },
+        {
+          "id": "adecc0142d1bbce55098dd857c5d9c70",
+          "title": "Điều 26.2.TT.17.4. Khai hải quan.",
+          "law_name": "( Điều 4 Thông tư số 191/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2016, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 2 Thông tư số 56/2019/TT-BTC có hiệu lực thi hành kể từ ngày 15/10/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=db2f0e24-579c-40dc-ba36-8a3f27dddffb&mapc=1#26002000000000003000003000000000000000000520000000000000000000802565001915500400"
+        }
+      ],
+      "raw_latency_ms": 466.36970000054134,
+      "routed_latency_ms": 475.85350000008475,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-12",
+      "question": "Công ty thắng kiện được yêu cầu thi hành án trong thời hạn mấy năm?",
+      "kind": "supplementary",
+      "expected_scope": "enforcement",
+      "scope": "enforcement",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [
+        "a0481ce39fe6efb48fe93298825080ce"
+      ],
+      "references": [
+        {
+          "id": "a0481ce39fe6efb48fe93298825080ce",
+          "article": "Điều 30.2.LQ.30",
+          "title": "Điều 30.2.LQ.30. Thời hiệu yêu cầu thi hành án",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7434b4be-95be-4913-b9a4-7d67671c4466&mapc=1#3000200000000000300003000000000000000000",
+          "content_sha256": "b7b166c1e8b3d6b426f25e3e01d63af133cc719e1efb94aeccfa0f678f44b323",
+          "reference_excerpt": "1. Trong thời hạn 05 năm, kể từ ngày bản án, quyết định có hiệu lực pháp luật, người được thi hành án, người phải thi hành án có quyền yêu cầu cơ quan thi hành án dân sự có thẩm quyền ra quyết định thi hành án.\nTrường hợp thời hạn thực hiện nghĩa vụ được ấn định trong bản án, quyết định thì thời hạn 05 năm được tính từ ngày nghĩa vụ đến hạn.\nĐối với bản án, quyết định thi hành theo định kỳ thì thời hạn 05 năm được áp dụng cho từng định kỳ, kể từ ngày nghĩa vụ đến hạn.\n2. Đối với các trường hợp hoãn, tạm đình chỉ thi hành án theo quy định của Luật này thì thời gian hoãn, tạm đình chỉ không tính vào thời hiệu yêu cầu thi hành án, trừ trường hợp người được thi hành án đồng ý cho người phải thi hành án hoãn thi hành án.\n3. Trường hợp người yêu cầu thi hành án chứng minh được do trở ngại khách quan hoặc do sự kiện bất khả kháng mà không thể yêu cầu thi hành án đúng thời hạn thì thời gian có trở ngại khách quan hoặc sự kiện bất khả kháng không tính vào thời hiệu yêu cầu thi hành án."
+        }
+      ],
+      "support_anchor": "05 năm",
+      "raw": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "routed": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "presented_anchor": true,
+      "raw_hits": [
+        {
+          "id": "a0481ce39fe6efb48fe93298825080ce",
+          "title": "Điều 30.2.LQ.30. Thời hiệu yêu cầu thi hành án",
+          "law_name": "(Điều 30 Luật số 26/2008/QH12, có hiệu lực thi hành kể từ ngày 01/07/2009)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7434b4be-95be-4913-b9a4-7d67671c4466&mapc=1#3000200000000000300003000000000000000000"
+        },
+        {
+          "id": "1493528bf1c84864b657457acc103b97",
+          "title": "Điều 30.2.NĐ.1.4. Thời hiệu yêu cầu thi hành án",
+          "law_name": "( Điều 4 Nghị định số 62/2015/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/09/2015, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Nghị định số 33/2020/NĐ-CP có hiệu lực thi hành kể từ ngày 01/05/2020; Điều 1 Nghị định số 152/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2025)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7434b4be-95be-4913-b9a4-7d67671c4466&mapc=1#300020000000000030000300000000000000000000402552100620000400"
+        },
+        {
+          "id": "8da1b7a4b8d259f4c561c103fcf8427e",
+          "title": "Điều 30.2.LQ.44. Xác minh điều kiện thi hành án",
+          "law_name": "( Điều 44 Luật số 26/2008/QH12, có hiệu lực thi hành kể từ ngày 01/07/2009, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Luật số 64/2014/QH13 có hiệu lực thi hành kể từ ngày 01/07/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7434b4be-95be-4913-b9a4-7d67671c4466&mapc=1#3000200000000000300004400000000000000000"
+        },
+        {
+          "id": "65f7172c7d3810755bca7bbee13a794a",
+          "title": "Điều 37.5.LQ.451. Thời hạn gửi đơn yêu cầu công nhận và cho thi hành",
+          "law_name": "(Điều 451 Bộ luật số 92/2015/QH13, có hiệu lực thi hành kể từ ngày 01/07/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=2a0ee4ce-22b7-4228-902b-c91c426ec79f&mapc=1#370050000000000070000370000000000000000045100000000000000000"
+        },
+        {
+          "id": "cf18d8d83b6a3cbfd153ac4867809174",
+          "title": "Điều 37.5.LQ.432. Thời hiệu yêu cầu công nhận và cho thi hành",
+          "law_name": "(Điều 432 Bộ luật số 92/2015/QH13, có hiệu lực thi hành kể từ ngày 01/07/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=2a0ee4ce-22b7-4228-902b-c91c426ec79f&mapc=1#37005000000000007000036000000000000000000010000000000000000043200000000000000000"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "a0481ce39fe6efb48fe93298825080ce",
+          "title": "Điều 30.2.LQ.30. Thời hiệu yêu cầu thi hành án",
+          "law_name": "(Điều 30 Luật số 26/2008/QH12, có hiệu lực thi hành kể từ ngày 01/07/2009)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7434b4be-95be-4913-b9a4-7d67671c4466&mapc=1#3000200000000000300003000000000000000000"
+        },
+        {
+          "id": "1493528bf1c84864b657457acc103b97",
+          "title": "Điều 30.2.NĐ.1.4. Thời hiệu yêu cầu thi hành án",
+          "law_name": "( Điều 4 Nghị định số 62/2015/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/09/2015, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Nghị định số 33/2020/NĐ-CP có hiệu lực thi hành kể từ ngày 01/05/2020; Điều 1 Nghị định số 152/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2025)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7434b4be-95be-4913-b9a4-7d67671c4466&mapc=1#300020000000000030000300000000000000000000402552100620000400"
+        },
+        {
+          "id": "8da1b7a4b8d259f4c561c103fcf8427e",
+          "title": "Điều 30.2.LQ.44. Xác minh điều kiện thi hành án",
+          "law_name": "( Điều 44 Luật số 26/2008/QH12, có hiệu lực thi hành kể từ ngày 01/07/2009, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Luật số 64/2014/QH13 có hiệu lực thi hành kể từ ngày 01/07/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7434b4be-95be-4913-b9a4-7d67671c4466&mapc=1#3000200000000000300004400000000000000000"
+        },
+        {
+          "id": "5835f4a215634217d8333987f6c79853",
+          "title": "Điều 30.4.NĐ.53. Quyền yêu cầu thi hành án",
+          "law_name": "(Điều 53 Nghị định số 08/2020/NĐ-CP, có hiệu lực thi hành kể từ ngày 24/02/2020)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=47d2af30-c19b-4481-a0e1-47045635b0a3&mapc=1#300040000000000040000040000000000000000005300000000000000000"
+        },
+        {
+          "id": "79ef8f2b4ae4c1e0839178495c866239",
+          "title": "Điều 30.2.LQ.48. Hoãn thi hành án",
+          "law_name": "( Điều 48 Luật số 26/2008/QH12, có hiệu lực thi hành kể từ ngày 01/07/2009, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Luật số 64/2014/QH13 có hiệu lực thi hành kể từ ngày 01/07/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=7434b4be-95be-4913-b9a4-7d67671c4466&mapc=1#3000200000000000300004800000000000000000"
+        }
+      ],
+      "raw_latency_ms": 529.8118999999133,
+      "routed_latency_ms": 507.826600000044,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-13",
+      "question": "Cong ty muon nau mon an cho tiec tat nien, cho toi cong thuc.",
+      "kind": "negative_control",
+      "expected_scope": "out_of_scope",
+      "scope": "business",
+      "expected_status": "out_of_scope",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [
+        {
+          "id": "30aa3e1038e25b66721cea12bcdf071d",
+          "title": "Điều 14.3.QĐ.4.1.",
+          "law_name": "(Điều 1 Quyết định số 18/2005/QĐ-BGTVT Ban hành Quy định trách nhiệm và hình thức xử lý vi phạm trong công tác đào tạo, thi, kiểm tra, cấp, đổi bằng, chứng chỉ chuyên môn thuyền viên, người lái phương tiện thủy nội địa ngày 24/03/2005 của Bộ Giao thông vận tải, có hiệu lực thi hành kể từ ngày 21/04/2005)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=024d0bdb-4439-40e4-90ae-f3525f58351b&mapc=1#140030000000000040000310000000000000000000802175300180000100"
+        },
+        {
+          "id": "50ceefe370c257842b3d588a37b3666b",
+          "title": "Điều 33.3.TT.101.4. Mức thu phí",
+          "law_name": "(Điều 4 Thông tư số 279/2016/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f607aadf-fb26-4b0e-bc95-276da24e5b5d&mapc=1#33003000000000005500000800000000000000000004000000000000000000802600602790000400"
+        },
+        {
+          "id": "6ba1c162014b777a1f4a95af32f6a013",
+          "title": "Điều 33.3.TT.89.7. Quản lý và sử dụng",
+          "law_name": "(Điều 7 Thông tư số 264/2016/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=f607aadf-fb26-4b0e-bc95-276da24e5b5d&mapc=1#33003000000000005500000300000000000000000003000000000000000000802600602640000700"
+        },
+        {
+          "id": "0ffa4599999f9f0b3ee4da6a640bdd11",
+          "title": "Điều 4.3.TT.21.3. Chế độ bồi dưỡng, số người tham gia, thời gian thực hiện giám định đối với từng loại việc giám định",
+          "law_name": "(Điều 3 Thông tư số 31/2015/TT-BYT, có hiệu lực thi hành kể từ ngày 01/12/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=fed3bc5b-86a8-41a4-a1b6-2a47e30c77d1&mapc=1#040030000000000075000004000000000000000000802560900310000300"
+        },
+        {
+          "id": "75531a9e60b7e5ecc924ddb0267fdb09",
+          "title": "Điều 19.2.TT.8.3. Các mẫu văn bản ban hành kèm theo Thông tư",
+          "law_name": "(Điều 3 Thông tư số 02/2018/TT-BKHCN, có hiệu lực thi hành kể từ ngày 01/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=22643fdd-9668-4407-968a-ceac2101f1a0&mapc=1#190020000000000030000280000000000000000000802655300020000300"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "5084f2b99150f18e6365b4010bbc03d3",
+          "title": "Điều 12.1.LQ.198. Chia công ty",
+          "law_name": "(Điều 198 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000900019800000000000000000"
+        },
+        {
+          "id": "09f4e008a781f1e8bb84ee1c581574dd",
+          "title": "Điều 12.1.LQ.199. Tách công ty",
+          "law_name": "(Điều 199 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000900019900000000000000000"
+        },
+        {
+          "id": "623866ef965a0b5e36527b32b42d0168",
+          "title": "Điều 12.1.TT.5.19. Kết thúc giải thể công ty",
+          "law_name": "(Điều 19 Thông tư số 129/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 15/10/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000040000880000000000000000000802555801290001900"
+        },
+        {
+          "id": "68e819562a7b585a58fb6ad51d380c4b",
+          "title": "Điều 12.1.LQ.200. Hợp nhất công ty",
+          "law_name": "(Điều 200 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000900020000000000000000000"
+        },
+        {
+          "id": "9e67e8034f780ca6a37b78afaf65341c",
+          "title": "Điều 12.1.LQ.201. Sáp nhập công ty",
+          "law_name": "(Điều 201 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000900020100000000000000000"
+        }
+      ],
+      "raw_latency_ms": 455.83689999966737,
+      "routed_latency_ms": 462.19810000002326,
+      "issues": [
+        "scope_mismatch",
+        "status_mismatch",
+        "nonlegal_question_received_evidence"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-14",
+      "question": "Giám đốc muốn biết dự báo thời tiết cuối tuần.",
+      "kind": "negative_control",
+      "expected_scope": "out_of_scope",
+      "scope": "business",
+      "expected_status": "out_of_scope",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [
+        {
+          "id": "d320fb5d5597dea72947f8b577cd3425",
+          "title": "Điều 45.7.TT.19.7. Thời gian thông tin, báo cáo",
+          "law_name": "(Điều 7 Thông tư số 28/2019/TT-BYT, có hiệu lực thi hành kể từ ngày 10/12/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a650d744-65b5-4ec6-a985-8a52d5e6a524&mapc=1#45007000000000002000003000000000000000000220000000000000000000802708400280000700"
+        },
+        {
+          "id": "518a14a0e4dd52fdc7656aca65963e40",
+          "title": "Điều 37.7.TT.6.6. Xử lý tin báo",
+          "law_name": "(Điều 6 Thông tư số 63/2020/TT-BCA, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=0e10d80f-a915-4cc9-999c-99eaefed23d0&mapc=1#37007000000000002000009000000000000000001470000000000000000000802731900630000600"
+        },
+        {
+          "id": "2940a92a6e271f875e7c45b3c62c53f0",
+          "title": "Điều 14.5.TT.22.118. Bản tin dự báo, cảnh báo thời tiết",
+          "law_name": "(Điều 118 Thông tư số 19/2017/TT-BGTVT, có hiệu lực thi hành kể từ ngày 01/08/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=5679c4d3-5ccc-4bd8-8ed9-e849a866f444&mapc=1#14005000000000005000002000000000000000001000000000000000000000802621000190011800"
+        },
+        {
+          "id": "aa95c93816edd92fe23f89cc303521b5",
+          "title": "Điều 27.2.TT.41.4. Thời hạn dự báo, cảnh báo thời tiết",
+          "law_name": "(Điều 4 Thông tư số 08/2022/TT-BTNMT, có hiệu lực thi hành kể từ ngày 19/08/2022)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a6f7334f-42bb-4437-a03f-e6a04816dc9c&mapc=1#270020000000000030000220000000000000000000802806500080000400"
+        },
+        {
+          "id": "0977b409a68dac4070c8ffe9b217fa25",
+          "title": "Điều 34.11.TT.6.9. Thời hạn gửi báo cáo",
+          "law_name": "(Điều 9 Thông tư số 55/2020/TT-BCT, có hiệu lực thi hành kể từ ngày 01/04/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=c8606224-625f-4a7c-9054-b81d95af4068&mapc=1#34011000000000002000009000000000000000000050266400034000020000802751400550000900"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "b364aa377c2ce712c221f511ff1acbfb",
+          "title": "Điều 12.3.NĐ.3.10. Giám đốc",
+          "law_name": "(Điều 10 Nghị định số 39/2019/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=4a142ced-63ce-410b-9bfd-60923fd10bc1&mapc=1#12003000000000002000002000000000000000000200000000000000000000402691300390001000"
+        },
+        {
+          "id": "6708c9dd5e316e9c442ff76e581473ee",
+          "title": "Điều 12.1.LQ.82. Giám đốc, Tổng giám đốc",
+          "law_name": "(Điều 82 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000030000020000000000000000008200000000000000000"
+        },
+        {
+          "id": "30b8de1a1e6c3a090c884f0172b4f603",
+          "title": "Điều 12.1.LQ.63. Giám đốc, Tổng giám đốc",
+          "law_name": "(Điều 63 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000030000010000000000000000006300000000000000000"
+        },
+        {
+          "id": "b8069a4a2bd7b8ed532a69b1c8db6ecb",
+          "title": "Điều 12.1.LQ.100. Giám đốc, Tổng giám đốc và Phó giám đốc, Phó Tổng giám đốc",
+          "law_name": "(Điều 100 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000400010000000000000000000"
+        },
+        {
+          "id": "fc8f35aec6541f845061c22686938681",
+          "title": "Điều 12.1.LQ.162. Giám đốc, Tổng giám đốc công ty",
+          "law_name": "(Điều 162 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500016200000000000000000"
+        }
+      ],
+      "raw_latency_ms": 349.9560999998721,
+      "routed_latency_ms": 444.18210000003455,
+      "issues": [
+        "scope_mismatch",
+        "status_mismatch",
+        "nonlegal_question_received_evidence"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-15",
+      "question": "Công ty tổ chức giải bóng đá, đội nào thắng tối qua?",
+      "kind": "negative_control",
+      "expected_scope": "out_of_scope",
+      "scope": "business",
+      "expected_status": "out_of_scope",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [
+        {
+          "id": "3d51dc419b379408eb4856151de2c0da",
+          "title": "Điều 34.9.NĐ.7.38. Tổ chức thí điểm kinh doanh đặt cược bóng đá quốc tế",
+          "law_name": "(Điều 38 Nghị định số 06/2017/NĐ-CP, có hiệu lực thi hành kể từ ngày 31/03/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#34009000000000009000004000000000000000000011000000000000000000402607700060003800"
+        },
+        {
+          "id": "803df3cc74d737b2f4e7f5b32e903240",
+          "title": "Bản án 750/2022/HS-PT",
+          "law_name": "Bản án 750/2022/HS-PT",
+          "source_url": "https://anle.toaan.gov.vn/webcenter/portal/anle/chitietnguonanle?dDocName=TAND302633"
+        },
+        {
+          "id": "376bb4ec80693ba79020148919f8a25f",
+          "title": "Bản án 789/2022/HS-PT",
+          "law_name": "Bản án 789/2022/HS-PT",
+          "source_url": "https://anle.toaan.gov.vn/webcenter/portal/anle/chitietnguonanle?dDocName=TAND303388"
+        },
+        {
+          "id": "970b6f8dd888a7a234662ae2db395640",
+          "title": "Điều 34.9.TT.5.8. Giám sát việc tổ chức quay số mở thưởng",
+          "law_name": "(Điều 8 Thông tư số 76/2013/TT-BTC, có hiệu lực thi hành kể từ ngày 01/10/2013)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#34009000000000001000002000000000000000000040224600030000150000802474700760000800"
+        },
+        {
+          "id": "c803ee1cb694450972f6c99d0e996aa4",
+          "title": "Bản án 38/2020/HS-GĐT",
+          "law_name": "Bản án 38/2020/HS-GĐT",
+          "source_url": "https://anle.toaan.gov.vn/webcenter/portal/anle/chitietnguonanle?dDocName=TAND198745"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "b21833a81e2cf98f0fdec214d0bd6295",
+          "title": "Điều 12.1.LQ.24. Điều lệ công ty",
+          "law_name": "(Điều 24 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000200002400000000000000000"
+        },
+        {
+          "id": "11dc137f4d8dad40adee8df7edcc72f2",
+          "title": "Điều 12.1.TT.5.16. Xử lý tài chính khi giải thể công ty",
+          "law_name": "(Điều 16 Thông tư số 129/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 15/10/2015)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000040000880000000000000000000802555801290001600"
+        },
+        {
+          "id": "026e84c7b21544392cd509a07686b572",
+          "title": "Điều 12.1.LQ.54. Cơ cấu tổ chức quản lý công ty",
+          "law_name": "(Điều 54 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000030000010000000000000000005400000000000000000"
+        },
+        {
+          "id": "af78bf50f73486dbcebd57b657cbbc08",
+          "title": "Điều 12.1.NĐ.1.5. Cơ cấu tổ chức của Tổng công ty",
+          "law_name": "( Điều 5 Nghị định số 151/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 20/12/2013, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Nghị định số 147/2017/NĐ-CP có hiệu lực thi hành kể từ ngày 25/12/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#120010000000000080001940000000000000000000402489701510000500"
+        },
+        {
+          "id": "1d9a7440441001d1d1fbc626e0cf139f",
+          "title": "Điều 12.1.LQ.177. Công ty hợp danh",
+          "law_name": "(Điều 177 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000600017700000000000000000"
+        }
+      ],
+      "raw_latency_ms": 427.3464999996577,
+      "routed_latency_ms": 430.98160000045027,
+      "issues": [
+        "scope_mismatch",
+        "status_mismatch",
+        "nonlegal_question_received_evidence"
+      ],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-16",
+      "question": "Tôi muốn mua cổ phần công ty, cổ đông có quyền biểu quyết không?",
+      "kind": "routing_control",
+      "expected_scope": "business",
+      "scope": "business",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [
+        {
+          "id": "d77dd35fa1e9e250c1a95eeea49c7928",
+          "title": "Điều 12.1.LQ.133. Mua lại cổ phần theo quyết định của công ty",
+          "law_name": "(Điều 133 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500013300000000000000000"
+        },
+        {
+          "id": "2724e89532a8031e60c60931eacd2b97",
+          "title": "Điều 12.1.LQ.116. Cổ phần ưu đãi biểu quyết và quyền của cổ đông sở hữu cổ phần ưu đãi biểu quyết",
+          "law_name": "(Điều 116 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500011600000000000000000"
+        },
+        {
+          "id": "d0a43b5043193241b9183a4cfdfae19c",
+          "title": "Điều 12.1.LQ.112. Vốn của công ty cổ phần",
+          "law_name": "(Điều 112 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500011200000000000000000"
+        },
+        {
+          "id": "75b5c490068fde847b75b455e89d3368",
+          "title": "Điều 12.1.LQ.111. Công ty cổ phần",
+          "law_name": "(Điều 111 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500011100000000000000000"
+        },
+        {
+          "id": "a9ed2cfee4f7847dcdf8ece085bdd78f",
+          "title": "Điều 12.1.LQ.132. Mua lại cổ phần theo yêu cầu của cổ đông",
+          "law_name": "(Điều 132 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500013200000000000000000"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "d77dd35fa1e9e250c1a95eeea49c7928",
+          "title": "Điều 12.1.LQ.133. Mua lại cổ phần theo quyết định của công ty",
+          "law_name": "(Điều 133 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500013300000000000000000"
+        },
+        {
+          "id": "2724e89532a8031e60c60931eacd2b97",
+          "title": "Điều 12.1.LQ.116. Cổ phần ưu đãi biểu quyết và quyền của cổ đông sở hữu cổ phần ưu đãi biểu quyết",
+          "law_name": "(Điều 116 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500011600000000000000000"
+        },
+        {
+          "id": "d0a43b5043193241b9183a4cfdfae19c",
+          "title": "Điều 12.1.LQ.112. Vốn của công ty cổ phần",
+          "law_name": "(Điều 112 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500011200000000000000000"
+        },
+        {
+          "id": "75b5c490068fde847b75b455e89d3368",
+          "title": "Điều 12.1.LQ.111. Công ty cổ phần",
+          "law_name": "(Điều 111 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500011100000000000000000"
+        },
+        {
+          "id": "a9ed2cfee4f7847dcdf8ece085bdd78f",
+          "title": "Điều 12.1.LQ.132. Mua lại cổ phần theo yêu cầu của cổ đông",
+          "law_name": "(Điều 132 Luật số 59/2020/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=319387a3-090a-47a5-82f6-a9bacbe5d341&mapc=1#1200100000000000500013200000000000000000"
+        }
+      ],
+      "raw_latency_ms": 500.6937999996808,
+      "routed_latency_ms": 442.9399000000558,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-17",
+      "question": "Thue van phong lam viec thi hop dong co can ghi thoi han?",
+      "kind": "routing_control",
+      "expected_scope": "commerce",
+      "scope": "commerce",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [
+        {
+          "id": "75531a9e60b7e5ecc924ddb0267fdb09",
+          "title": "Điều 19.2.TT.8.3. Các mẫu văn bản ban hành kèm theo Thông tư",
+          "law_name": "(Điều 3 Thông tư số 02/2018/TT-BKHCN, có hiệu lực thi hành kể từ ngày 01/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=22643fdd-9668-4407-968a-ceac2101f1a0&mapc=1#190020000000000030000280000000000000000000802655300020000300"
+        },
+        {
+          "id": "04b7a9001a125208461f9d5cf90ca13f",
+          "title": "Điều 18.5.TT.9.4. Trình tự, thủ tục bảo vệ",
+          "law_name": "( Điều 4 Thông tư số 08/2020/TT-BLĐTBXH, có hiệu lực thi hành kể từ ngày 01/12/2020, có nội dung được sửa đổi bởi Điều 1 Thông tư số 09/2021/TT-BLĐTBXH có hiệu lực thi hành kể từ ngày 01/11/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=bc9a9ade-0c9f-43cc-8cc2-8c69773d163e&mapc=1#18005000000000006000002000000000000000000500000000000000000000802743700080000400"
+        },
+        {
+          "id": "d3a974a5fc0394c21a10aaf96ff337da",
+          "title": "Điều 44.3.TT.2.4. Danh mục vị trí việc làm, bản mô tả công việc và khung cấp độ xác định yêu cầu về năng lực đối với vị trí việc làm về công tác pháp chế",
+          "law_name": "(Điều 4 Thông tư số 02/2025/TT-BTP, có hiệu lực thi hành kể từ ngày 15/05/2025)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=62a101f0-01c7-41a9-b6b9-a4c04a4bb34b&mapc=1#440030000000000010000020000000000000000000802906500020000400"
+        },
+        {
+          "id": "1f2f7a17172962ffa05a1f7f73aad771",
+          "title": "Điều 39.13.TT.55.3. Mẫu biên bản và quyết định xử phạt vi phạm hành chính trong lĩnh vực hàng không dân dụng",
+          "law_name": "(Điều 3 Thông tư số 34/2018/TT-BGTVT, có hiệu lực thi hành kể từ ngày 15/07/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=9d9a7001-0799-4bd8-8c31-964f9a7b9603&mapc=1#3901300000000000200000040000000000000000002400000000000000000040267520162000370000802656600341500300"
+        },
+        {
+          "id": "cae9b83a773b8f52d98dbf2295221b67",
+          "title": "Điều 18.1.TT.1.7. Quyết định việc giao nhiệm vụ xác minh nội dung khiếu nại, quyết định xác minh nội dung khiếu nại",
+          "law_name": "( Điều 7 Thông tư số 07/2013/TT-TTCP, có hiệu lực thi hành kể từ ngày 16/12/2013, có nội dung được bổ sung bởi Điều 1 Thông tư số 02/2016/TT-TTCP có hiệu lực thi hành kể từ ngày 05/12/2016)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=673fcdfe-cda8-43aa-b3b9-f3e1e4710027&mapc=1#18001000000000003000000200000000000000000290000000000000000000802489600070000700"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "3c16af8ad002d4c4b7035ce56e87519e",
+          "title": "Điều 34.2.TT.1.1. Ban hành Quy chế tổ chức, hoạt động của Ủy ban Cạnh tranh Quốc gia",
+          "law_name": "(Điều 1 Thông tư số 40/2023/TT-BCT Thông tư ban hành Quy chế tổ chức, hoạt động của Ủy ban Cạnh tranh Quốc gia ngày 28/12/2023 của Bộ công thương, có hiệu lực thi hành kể từ ngày 15/02/2024 )",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6b408d5f-24e1-4144-8bf6-123e3225f567&mapc=1#34002000000000007000046000000000000000000040282850003000050000802860600400000100"
+        },
+        {
+          "id": "aecbe11bdedd893933ca31ac6e507d86",
+          "title": "Điều 34.9.NĐ.12.50. An toàn đối với trạm nạp LPG vào chai",
+          "law_name": "(Điều 50 Nghị định số 87/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/08/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000130000040000000000000000000402658400870005000"
+        },
+        {
+          "id": "ebf24532fc551a2559b1907bce39565a",
+          "title": "Điều 34.9.NĐ.8.18. Hiệu lực thi hành",
+          "law_name": "(Điều 18 Nghị định số 66/2017/NĐ-CP, có hiệu lực thi hành kể từ ngày 05/07/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#3400900000000001700000402619200660001800"
+        },
+        {
+          "id": "df59403425c6089dc9245463851f771b",
+          "title": "Điều 34.4.TT.10.23. Phong tỏa, giải tỏa chứng khoán",
+          "law_name": "(Điều 23 Thông tư số 119/2020/TT-BTC, có hiệu lực thi hành kể từ ngày 15/02/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#340040000000000050000620000000000000000000802751401190002300"
+        },
+        {
+          "id": "bc8c3ef55c6835a7cafad5c59bf39787",
+          "title": "Điều 34.9.NĐ.12.32. Quyền và nghĩa vụ của cửa hàng bán lẻ LPG chai",
+          "law_name": "(Điều 32 Nghị định số 87/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/08/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#34009000000000013000002000000000000000000011000000000000000000402658400870003200"
+        }
+      ],
+      "raw_latency_ms": 478.24909999962983,
+      "routed_latency_ms": 435.30509999982314,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-18",
+      "question": "Doanh nghiệp bị xử phạt vì quảng cáo trong bóng đá thì khiếu nại thế nào?",
+      "kind": "routing_control",
+      "expected_scope": "complaints",
+      "scope": "complaints",
+      "expected_status": "evidence_only",
+      "status": "evidence_only",
+      "filters": {},
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [
+        {
+          "id": "251ec33d34bb2dca3478cd7ddc2f1376",
+          "title": "Điều 34.9.NĐ.7.44. Quảng cáo",
+          "law_name": "(Điều 44 Nghị định số 06/2017/NĐ-CP, có hiệu lực thi hành kể từ ngày 31/03/2017)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000090000050000000000000000000402607700060004400"
+        },
+        {
+          "id": "398972bb31fb16510affca103235a608",
+          "title": "Điều 22.5.PL.44. Khiếu nại, tố cáo",
+          "law_name": "(Điều 44 Pháp lệnh số 28/2005/PL-UBTVQH11, có hiệu lực thi hành kể từ ngày 01/06/2006)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=da0b1767-9a75-469a-b2d9-47038a564c65&mapc=1#2200500000000000900004400000000000000000"
+        },
+        {
+          "id": "a546a7cf88700ce8fc58fed889f31b13",
+          "title": "Điều 16.1.LQ.166. Tội xâm phạm quyền khiếu nại, tố cáo",
+          "law_name": "(Điều 166 Bộ luật số 100/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2018)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=bcc2a59a-ccbe-4739-afd4-f45811a15122&mapc=1#160010000000000020000150000000000000000016600000000000000000"
+        },
+        {
+          "id": "f68594a3af3747894c24e122517547f6",
+          "title": "Điều 39.3.LQ.39. Khiếu nại, tố cáo và xử lý vi phạm",
+          "law_name": "(Điều 39 Luật số 81/2006/QH11, có hiệu lực thi hành kể từ ngày 01/07/2007)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6a501e4a-ba3f-40e2-902f-af4a52b14bb4&mapc=1#3900300000000000500003900000000000000000"
+        },
+        {
+          "id": "d6ee12a0fb6b3d548b38179cc9799024",
+          "title": "Điều 26.4.LQ.76. Khiếu nại, tố cáo",
+          "law_name": "(Điều 76 Luật số 44/2013/QH13, có hiệu lực thi hành kể từ ngày 01/07/2014)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=28115daa-9d22-4d88-8690-c08d3c85b96f&mapc=1#2600400000000000400007600000000000000000"
+        }
+      ],
+      "routed_hits": [
+        {
+          "id": "7179b2bf35534d284f9f500adbdd1a7d",
+          "title": "Điều 18.1.LQ.10. Rút khiếu nại",
+          "law_name": "(Điều 10 Luật số 02/2011/QH13, có hiệu lực thi hành kể từ ngày 01/07/2012)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=673fcdfe-cda8-43aa-b3b9-f3e1e4710027&mapc=1#180010000000000020000001000000000000000001000000000000000000"
+        },
+        {
+          "id": "7396f3431fa03d4daa1b53c1499967f7",
+          "title": "Điều 18.1.TT.5.9. Xử lý đơn khiếu nại",
+          "law_name": "(Điều 9 Thông tư số 39/2014/TT-BGTVT, có hiệu lực thi hành kể từ ngày 01/11/2014)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=673fcdfe-cda8-43aa-b3b9-f3e1e4710027&mapc=1#180010000000000035000005000000000000000000802521200390000900"
+        },
+        {
+          "id": "f1bea068890dec42878ba1009ec2eeb6",
+          "title": "Điều 18.1.NĐ.1.3. Khiếu nại, giải quyết khiếu nại quyết định hành chính, hành vi hành chính trong đơn vị sự nghiệp công lập, doanh nghiệp nhà nước",
+          "law_name": "(Điều 3 Nghị định số 75/2012/NĐ-CP, có hiệu lực thi hành kể từ ngày 20/11/2012)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=673fcdfe-cda8-43aa-b3b9-f3e1e4710027&mapc=1#180010000000000010000030000000000000000000402450300750000300"
+        },
+        {
+          "id": "eb6203afd8921978f24c23c41ff6df86",
+          "title": "Điều 18.2.TT.3.12. Ứng xử trong thực hiện nhiệm vụ giải quyết khiếu nại, tố cáo",
+          "law_name": "(Điều 12 Thông tư số 01/2021/TT-TTCP, có hiệu lực thi hành kể từ ngày 01/05/2021)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=d9e2a674-7659-4e9d-9cdd-5aa21a50cb69&mapc=1#180020000000000010000040000000000000000000802758400010001200"
+        },
+        {
+          "id": "e013a9d52bad23372fef619e7d348923",
+          "title": "Điều 18.4.TT.4.13. Xử lý đối với khiếu nại thuộc thẩm quyền",
+          "law_name": "(Điều 13 Thông tư số 06/2014/TT-TTCP, có hiệu lực thi hành kể từ ngày 15/12/2014)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=d23549c3-e7ec-4158-9864-35fc6aefc1cc&mapc=1#180040000000000060000260000000000000000000802526100060001300"
+        }
+      ],
+      "raw_latency_ms": 514.7299000000203,
+      "routed_latency_ms": 494.09669999931793,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-19",
+      "question": "Công ty phải trả tiền lương làm thêm giờ thế nào?",
+      "kind": "empty_filter",
+      "expected_scope": "labor",
+      "scope": "labor",
+      "expected_status": "no_evidence",
+      "status": "no_evidence",
+      "filters": {
+        "law_id": "FOLLOWUP-NOT-IN-CORPUS"
+      },
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [],
+      "routed_hits": [],
+      "raw_latency_ms": 351.6796999992948,
+      "routed_latency_ms": 353.42799999943963,
+      "issues": [],
+      "missing_facts": null
+    },
+    {
+      "id": "followup-20",
+      "question": "Nhãn hiệu của công ty có khả năng phân biệt không?",
+      "kind": "empty_filter",
+      "expected_scope": "ip",
+      "scope": "ip",
+      "expected_status": "no_evidence",
+      "status": "no_evidence",
+      "filters": {
+        "law_id": "FOLLOWUP-NOT-IN-CORPUS"
+      },
+      "relevant_ids": [],
+      "references": [],
+      "support_anchor": null,
+      "raw": null,
+      "routed": null,
+      "presented_anchor": null,
+      "raw_hits": [],
+      "routed_hits": [],
+      "raw_latency_ms": 380.07569999990665,
+      "routed_latency_ms": 391.32100000006176,
+      "issues": [],
+      "missing_facts": null
+    }
+  ]
+}

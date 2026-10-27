@@ -1,0 +1,33 @@
+{
+  "diagnostic_only": true,
+  "independent_expert_gold": false,
+  "known_regression_sets": true,
+  "comparisons": [
+    {
+      "before": "enterprise_evaluation_v2_baseline.json",
+      "after": "enterprise_evaluation_v2_vietnamese_accepted.json",
+      "new_anchor_hits": [
+        "enterprise-v1-011",
+        "enterprise-v1-042",
+        "enterprise-v1-043",
+        "enterprise-v1-045",
+        "enterprise-v1-047",
+        "enterprise-v1-048",
+        "enterprise-v1-050"
+      ],
+      "lost_anchor_hits": []
+    },
+    {
+      "before": "followup20_baseline.json",
+      "after": "followup20_vietnamese_accepted.json",
+      "new_anchor_hits": [
+        "followup-01",
+        "followup-03",
+        "followup-05",
+        "followup-07",
+        "followup-09"
+      ],
+      "lost_anchor_hits": []
+    }
+  ]
+}

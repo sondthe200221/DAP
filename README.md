@@ -2,7 +2,7 @@
 
 **Trạng thái kiểm chứng mới nhất (27/10/2026):** [báo cáo triển khai](mscai/vietlegal/reports/RUNBOOK_STATUS.md). Hai bộ câu hỏi 30/15 hiện là bản nháp AI; model GPU và chất lượng pháp lý chưa được kiểm chứng.
 
-**Đánh giá chất lượng tìm kiếm mới nhất:** [68 tình huống trên corpus mở rộng](mscai/vietlegal/reports/ENTERPRISE_EVALUATION_V2.md). Luồng thực tế tìm được điều tham chiếu ở 29/52 câu; còn yếu với câu không dấu và một số cách diễn đạt tự nhiên. Đây là đo chẩn đoán bằng nhãn AI đối chiếu nguồn, chưa là độ chính xác pháp lý.
+**Đánh giá chất lượng tìm kiếm mới nhất:** [bản sửa tiếng Việt và kết quả trước/sau](mscai/vietlegal/reports/VIETNAMESE_RETRIEVAL_IMPROVEMENT.md). Luồng thực tế tìm được điều tham chiếu tăng từ 29/52 lên 36/52; không dấu/viết tắt 3/12 → 9/12. Bộ câu hỏi bổ sung có nguồn khác tăng 6/12 → 11/12. Đây là đo chẩn đoán/hồi quy bằng nhãn AI đối chiếu nguồn, chưa là độ chính xác pháp lý.
 
 **Ưu tiên hiện tại:** hoàn thiện ứng dụng tra cứu, hoãn tải/chạy Qwen và huấn luyện theo yêu cầu người dùng. [Các mốc bàn giao sản phẩm](mscai/vietlegal/docs/PRODUCT_DELIVERY.md).
 

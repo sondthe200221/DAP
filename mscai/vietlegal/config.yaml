@@ -8,7 +8,7 @@ data:
     - official/67-2023-AL.json
 retrieval:
   mode: bm25
-  tokenizer: regex  # Switch to underthesea after installing optional models dependencies.
+  tokenizer: vietnamese  # Accent-preserving BM25 plus compact folded postings for unaccented queries.
   candidate_k: 15
   rrf_k: 60
   dense:

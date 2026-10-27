@@ -2,6 +2,15 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật 2026-10-27 — sửa nhận diện và tìm kiếm tiếng Việt
+
+- Đã triển khai tokenizer `vietnamese`: giữ BM25 có dấu, thêm postings bỏ dấu gọn cho câu không dấu, mở rộng viết tắt theo ranh giới từ. Không sửa nội dung nguồn hoặc gán vector mới. Trích đoạn giữ nguyên văn và offset.
+- Sửa phân loại thuê/thuế; thêm từ vựng đấu thầu/vận tải/thương mại; phân biệt câu ngoài pháp lý có công ty/giám đốc. Không coi cụm thì công ty là thi công. Chặn đồng nhất vật với VAT khi mở rộng viết tắt.
+- Bộ 68 câu: Hit@5 điều tham chiếu 29/52 → 36/52; câu tự nhiên 24/38 → 25/38, không dấu/viết tắt 3/12 → 9/12; nhận diện phạm vi 63/68 → 68/68; ngoài pháp lý 3/5 → 5/5. Không mất ca tìm được điều tham chiếu trong baseline.
+- Bộ bổ sung 20 tình huống khóa trước sửa, 12 ID nguồn khác bộ 68: Hit@5 6/12 → 11/12; nhận diện phạm vi 15/20 → 20/20; ngoài pháp lý 0/3 → 3/3. Bộ do AI soạn và được dùng phân tích lỗi, không là held-out chuyên gia độc lập.
+- 134 kiểm thử Python đạt. Các JSON *_accepted ghi đúng cấu hình/mã được chọn, *_baseline giữ nguyên. Bản thử bỏ dấu toàn bộ làm giảm nhóm câu có dấu nên không dùng. Báo cáo `VIETNAMESE_RETRIEVAL_IMPROVEMENT.md`.
+- Vẫn còn 16/52 câu hụt điều tham chiếu và một trường hợp đoạn trích chưa chứa neo được chọn. Dense/hybrid, model sinh, reranker, NLI và huấn luyện vẫn chưa bật.
+
 ## Cập nhật 2026-10-27 — đánh giá tìm kiếm trên corpus mở rộng
 
 - Đã thực hiện bước 1 với 68 tình huống, trong đó 52 câu có điều tham chiếu được chọn/đối chiếu nội dung bằng AI trước khi đo. Bộ v2 khóa SHA256; reviewed=false, chưa là gold pháp lý độc lập. Có hồ sơ nguồn nguyên văn và kiểm tra hash corpus/nguồn.

@@ -96,3 +96,11 @@ Không có upload dữ liệu/model hoặc gọi API sinh dữ liệu nào đư�
 ```
 
 Bộ v2 được khóa trước khi đo; trình chạy từ chối tệp câu hỏi/corpus/nguồn bị thay đổi. V1 bị loại trước đánh giá do lỗi neo nhãn, lưu để truy vết. Muốn thay nhãn cần tạo phiên bản mới. Bộ v2 đã công khai để phân tích lỗi, không được coi là held-out độc lập khi dùng sửa thuật toán.
+
+## Tìm kiếm tiếng Việt đã cập nhật
+
+Mặc định `retrieval.tokenizer: vietnamese`: giữ nhánh có dấu và thêm nhánh bỏ dấu cho truy vấn không dấu; mở rộng BHXH/PCCC và các viết tắt thông dụng. Không đổi nguyên văn bản nguồn. Không tải/chạy model mới.
+
+[Kết quả trước/sau](reports/VIETNAMESE_RETRIEVAL_IMPROVEMENT.md): điều tham chiếu trong top 5 tăng 29/52 → 36/52; không dấu/viết tắt 3/12 → 9/12. Bộ bổ sung 6/12 → 11/12. Đây là bộ hồi quy đã dùng phân tích, không phải điểm đúng pháp luật hoặc held-out độc lập. Có 134 kiểm thử kỹ thuật đạt.
+
+Kết quả gốc được giữ nguyên; chọn tên đầu ra mới khi đo lại để tránh ghi đè baseline. Phần cải thiện này chưa bật dense/hybrid, reranker hoặc model sinh.

@@ -64,18 +64,36 @@ DOMAINS=(
 )
 BY_KEY={domain.key:domain for domain in DOMAINS}
 
+# Conversational vocabulary supplements statutory names, without selecting a law ID.
+DOMAIN_ALIASES={'bidding':('nhà thầu','bên mời thầu','mời thầu'),
+                'road_transport':('xe tải','nhà xe','xe khách'),
+                'commerce':('mua hàng','bán hàng','tiền hàng','đòi lãi')}
+
+
+def clearly_nonlegal(question):
+    q=fold(question)
+    nonlegal=('thoi tiet','du bao mua','ket qua bong da','doi nao thang','cong thuc nau',
+              'nau mon','nau pho','thuc don','mon nao ngon','viet bai tho','viet mot bai tho')
+    legal=('phap luat','quy dinh','quyen','nghia vu','hop dong','xu phat','bi phat','khieu nai',
+           'khoi kien','trach nhiem','giay phep','thanh lap','dang ky','boi thuong','tranh chap',
+           'co duoc','co can','co phai','duoc phep','bi cam','hoa don','thue thu nhap')
+    return any(term in q for term in nonlegal) and not any(term in q for term in legal)
+
 
 def detect_domain(question,exclude=()):
     normalized=fold(question)
+    if clearly_nonlegal(question): return 'out_of_scope'
     matches=[]
     for domain in DOMAINS[:-2]:
         if domain.key in exclude: continue
         lengths=[len(fold(term))+(30 if fold(term) in {'bhxh','pccc','bhyt','fdi','ppp'} else 0)
-                 for term in domain.terms if re.search(r'(?<!\w)'+re.escape(fold(term))+r'(?!\w)',normalized)]
+                 for term in domain.terms+DOMAIN_ALIASES.get(domain.key,())
+                 if re.search(r'(?<!\w)'+re.escape(fold(term))+
+                              (r'(?!\s+ty\b)' if term=='thi công' else '')+r'(?!\w)',normalized)]
         if lengths: matches.append((max(lengths),domain.key))
     if matches: return max(matches,key=lambda item:item[0])[1]
     for domain in (BY_KEY['commerce'],BY_KEY['business']):
-        if any(re.search(r'(?<!\w)'+re.escape(fold(term))+r'(?!\w)',normalized) for term in domain.terms): return domain.key
+        if any(re.search(r'(?<!\w)'+re.escape(fold(term))+r'(?!\w)',normalized) for term in domain.terms+DOMAIN_ALIASES.get(domain.key,())): return domain.key
     return 'out_of_scope'
 
 

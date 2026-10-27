@@ -65,6 +65,7 @@ def summarize(results):
 
 
 def run(path,output):
+ if output.exists():raise FileExistsError('Result exists; choose a new --output to preserve the baseline')
  start=perf_counter();engine=load_pipeline();startup=1000*(perf_counter()-start)
  cases=read_records(path);manifest=validate_suite(path,cases,engine.records)
  results=[]
@@ -91,6 +92,7 @@ def run(path,output):
   print(c['id']+': '+(', '.join(issues) or 'checked'),flush=True)
  result={'suite':str(path.relative_to(ROOT)),'suite_manifest':manifest,'config_sha256':file_hash(ROOT/'config.yaml'),
   'retrieval_code_sha256':file_hash(ROOT/'vietlegal/retrieval.py'),'pipeline_code_sha256':file_hash(ROOT/'vietlegal/pipeline.py'),
+  'domains_code_sha256':file_hash(ROOT/'vietlegal/domains.py'),'tokenizer':engine.config['retrieval'].get('tokenizer'),
   'record_count':len(engine.records),'mode':engine.mode,'startup_ms':startup,'top_k':5,'independent_legal_gold':False,
   'diagnostic_only':True,'legal_validity_verified':False,'label_coverage':'Selected source anchors, not exhaustive relevant-document judgments',
   'summary':summarize(results),'results':results}
@@ -101,5 +103,5 @@ def run(path,output):
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--questions',type=Path,default=ROOT/'eval/enterprise_68.v2.diagnostic.jsonl')
- p.add_argument('--output',type=Path,default=ROOT/'reports/enterprise_evaluation_v2_baseline.json')
+ p.add_argument('--output',type=Path,default=ROOT/'reports/enterprise_evaluation_v2_latest.json')
  a=p.parse_args();run(a.questions.resolve(),a.output.resolve())
