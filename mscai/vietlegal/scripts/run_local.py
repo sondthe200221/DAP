@@ -42,7 +42,7 @@ def preflight(config_path):
 
 def wait_http(url, process, timeout=120):
     deadline = time.monotonic() + timeout
-    with httpx.Client(trust_env=False, timeout=2) as client:
+    with httpx.Client(trust_env=False, timeout=httpx.Timeout(timeout,connect=2)) as client:
         while time.monotonic() < deadline:
             if process.poll() is not None:
                 raise RuntimeError(f'Process exited before becoming ready: {url}. See data/runtime/*.log')

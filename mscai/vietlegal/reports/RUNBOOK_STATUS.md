@@ -2,6 +2,14 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật 2026-10-27 — mở rộng pháp lý doanh nghiệp
+
+- Trước mở rộng: 4 nhóm có nguồn, 22 nhóm có trong dataset nhưng chưa nhập, 12 nhóm thiếu đề mục chuyên ngành. Báo cáo kiểm kê trước/sau nằm cùng thư mục.
+- Nhập đủ 67.382 bản ghi có nội dung từ hai dataset, giữ đủ 10.136 ID đang phục vụ, thêm 57.246 ID. Corpus cũ giữ tại `data/processed-before-enterprise-full-20261027` trên máy. ETL streaming vector theo batch, kiểm tra hash và xung đột giữa shard.
+- Bổ sung 1.407 điều từ 12 văn bản nền Công báo có số/ngày/URL/file SHA256, kiểm tra manifest khi khởi động. Runtime 68.791 bản ghi, 68.782 searchable; không sinh vector bổ sung.
+- Nhận diện 38 nhóm nghiệp vụ và phân biệt thiếu nguồn với ngoài phạm vi. API `/api/v1/legal/coverage` và giao diện công khai độ phủ. Những nguồn nền mới là độ phủ một phần; chưa kết luận bao phủ mọi hướng dẫn/sửa đổi hoặc hiệu lực tại thời điểm tình huống.
+- 108 kiểm thử Python đạt; 19 câu kiểm tra các nhóm mở rộng đạt, production build và HTTP/proxy/SSE/6 kịch bản đạt. Khóa nạp corpus ngăn khởi tạo lặp khi nhiều yêu cầu đầu tiên đến đồng thời. Năm câu hồi quy thương mại/lao động/thuế và hai án lệ chính thức đạt trên corpus mới. Các bài đo là kiểm tra kỹ thuật, chưa phải bộ kiểm định pháp lý độc lập.
+
 ## Cập nhật 2026-10-27 — ưu tiên sản phẩm
 
 - Sửa lỗi câu “Khai khống thuế bị phạt như thế nào?” bị đánh dấu ngoài phạm vi: nhận diện riêng nhóm thuế, nhập thêm 2.361 điều chủ đề 33 và chỉ tìm trong nhóm nguồn này; mở rộng từ “khai khống” thành hai khái niệm tra cứu “khai sai”/“trốn thuế” mà không kết luận hành vi thuộc loại nào. Candidate giữ đủ 7.775 ID cũ. Runtime mới có 10.138 bản ghi, 10.129 đủ điều kiện tìm kiếm. Corpus trước khi thêm thuế được giữ tại `data/processed-before-tax-20261027`. Báo cáo `reports/corpus_tax_candidate_20261027.json` kiểm tra cả câu người dùng báo lỗi; 62 test đạt. Với corpus thiếu nguồn thuế/lao động, trả `no_evidence` thay cho `out_of_scope`.

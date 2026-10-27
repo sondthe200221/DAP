@@ -10,18 +10,17 @@ VietLegal AI là baseline Local Legal RAG (Retrieval-Augmented Generation) cho t
 
 ## 🎯 Phạm vi Nghiệp vụ Hỗ trợ
 
-Runtime hiện có **10.138 bản ghi**: 10.136 bản ghi từ hai dataset và hai trích đoạn án lệ công bố. Trong đó 10.129 bản ghi đủ điều kiện tìm kiếm, còn 9 bản án gắn nhãn án lệ chưa xác minh bị chặn. Phạm vi hiện tại gồm:
-1. **Pháp luật Doanh nghiệp**: Luật Doanh nghiệp 2020, điều lệ, quản trị công ty, cổ đông, vốn, giải thể.
-2. **Pháp luật Thương mại**: Luật Thương mại 2005, hợp đồng thương mại, phạt vi phạm (Điều 301), bồi thường thiệt hại (Điều 302), miễn trách nhiệm bất khả kháng (Điều 294).
-3. **Lao động**: các văn bản thuộc chủ đề 20 và bản án nguồn liên quan trong hai dataset.
-4. **Thuế, phí và lệ phí**: văn bản thuộc chủ đề 33; câu hỏi thuế được truy xuất trong nguồn thuế, tách khỏi chế tài hợp đồng thương mại.
-5. **Án lệ & bản án nguồn**: Trích đoạn chính thức của Án lệ 44/2021/AL và 67/2023/AL. Chín bản án nguồn bị gắn nhãn án lệ trong dataset chưa được xác minh là toàn văn án lệ nên không được dùng làm chứng cứ án lệ.
+Runtime hiện có **68.791 bản ghi**: 67.382 từ hai dataset, 1.407 điều từ 12 văn bản nền Công báo và hai trích đoạn án lệ công bố. Có 68.782 bản ghi đủ điều kiện tìm kiếm; chín bản án gắn nhãn án lệ chưa xác minh vẫn bị chặn.
+
+Đã mở 38 nhóm lĩnh vực liên quan đến doanh nghiệp, gồm doanh nghiệp/thương mại, thuế, lao động, kế toán, hải quan, ngân hàng, bảo hiểm, dân sự, tranh chấp, thi hành án, công nghệ và các ngành kinh doanh. Bổ sung nguồn nền riêng cho đất đai, sở hữu trí tuệ, phá sản, đầu tư, đấu thầu, bất động sản, xây dựng, môi trường, BHXH, PCCC, đường bộ và dữ liệu cá nhân.
+
+Xem [kiểm kê trước mở rộng](mscai/vietlegal/reports/coverage_before_enterprise_expansion.md) và [độ phủ sau mở rộng](mscai/vietlegal/reports/coverage_after_enterprise_expansion.md). Giao diện hiển thị độ phủ từng nhóm. Có nguồn không đồng nghĩa đã đầy đủ mọi quy định hoặc đã kiểm chứng hiệu lực hiện hành. Văn bản Công báo giữ số, ngày, URL, SHA256 và phạm vi bản công bố; tách phần điều luật, chưa nhập đầy đủ phụ lục/chú thích cuối trang DOCX.
 
 ---
 
 ## 🚀 Trạng thái & Cập nhật Kỹ thuật Mới nhất
 
-* **Corpus runtime (10.138 bản ghi)**: ETL lọc chủ đề 12 (doanh nghiệp), 34 (thương mại), 20 (lao động), 33 (thuế), bản án liên quan và hai trích đoạn án lệ chính thức. Bản trước khi mở rộng được lưu riêng trên máy.
+* **Corpus runtime (68.791 bản ghi)**: ETL nhập mọi tài liệu có nội dung từ hai dataset, xử lý embedding theo batch; bổ sung 12 văn bản nền chính thức và hai trích đoạn án lệ. Bản trước khi mở rộng được giữ riêng trên máy.
 * **Giao diện Web Hiện đại**:
   * Mở khóa thanh cuộn ngoài toàn trang (Native Full-Page Scroll), loại bỏ giới hạn khung chật hẹp.
   * Thẻ căn cứ pháp lý trải rộng thoáng đãng, font chữ chuẩn 15px, khoảng cách dòng 1.85 dễ đọc.

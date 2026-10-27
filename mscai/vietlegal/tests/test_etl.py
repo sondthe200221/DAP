@@ -19,13 +19,13 @@ def vector(subject='s1', value=1.0):
 
 def test_scope_and_empty_content():
     assert select_document('phapdien', law())
-    assert not select_document('phapdien', {**law(), 'topic_number': 13})
+    assert select_document('phapdien', {**law(), 'topic_number': 13})
     assert select_document('phapdien', {**law(), 'topic_number': 34})
     assert select_document('phapdien', {**law(), 'topic_number': 33})
     assert not select_document('phapdien', law(content='  '))
     assert select_document('anle', {'is_precedent': True, 'markdown': 'Án lệ'})
     assert select_document('anle', {'category': 'Commercial', 'markdown': 'Bản án'})
-    assert not select_document('anle', {'category': 'Criminal', 'markdown': 'Bản án'})
+    assert select_document('anle', {'category': 'Criminal', 'markdown': 'Bản án'})
 
 
 def test_stable_id_preserves_distinct_provenance():

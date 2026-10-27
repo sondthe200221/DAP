@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from prepare_corpus import verify_corpus
 from vietlegal.pipeline import Pipeline
 from vietlegal.retrieval import read_records
+from vietlegal.official import read_official_laws
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -20,6 +21,7 @@ def run(current, candidate):
     if old_ids-new_ids: raise ValueError(f'Candidate removes {len(old_ids-new_ids)} existing records')
     cfg=yaml.safe_load((ROOT/'config.yaml').read_text(encoding='utf-8'))
     official=[json.loads((ROOT/path).read_text(encoding='utf-8')) for path in cfg['data'].get('official_precedents',[])]
+    for path in cfg['data'].get('official_laws',[]): official.extend(read_official_laws(ROOT/path))
     engine=Pipeline(new+official,cfg)
     cases=[
         ('Mức phạt vi phạm hợp đồng thương mại tối đa là bao nhiêu?', 'Điều 34.11.LQ.301'),

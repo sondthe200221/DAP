@@ -4,6 +4,7 @@ from time import perf_counter
 from .audit import audit_citations, audit_claims
 from .retrieval import BM25Retriever, DenseRetriever, rrf, tokenize, matches
 from .local_models import LocalSequenceModel, OllamaGenerator
+from .domains import BY_KEY, detect_domain, domain_coverage
 
 
 def eligible_evidence(row):
@@ -23,26 +24,21 @@ def is_tax_question(question):
     q=question.casefold()
     if any(term in q for term in ['án lệ','an le','bản án','ban an','/al']):
         return False
-    if re.search(r'\b(?:thuế|vat|gtgt|tndn|tncn)\b|hóa đơn|hoá đơn|hoa don',q):
+    if re.search(r'\b(?:thuế|vat|gtgt|tndn|tncn)\b|hóa đơn|hoá đơn|hoa don|lệ phí|le phi|phi mon bai',q):
         return True
     # Unaccented "thue" can also mean rent; retain that commercial meaning.
-    return bool(re.search(r'\bthue\b',q)) and not bool(re.search(r'\b(?:cho thue|thue nha|thue xe|thue nhan vien)\b',q))
+    return bool(re.search(r'\bthue\b',q)) and not bool(re.search(r'\b(?:cho thue|thue nha|thue xe|thue nhan vien|thue dat|thue tai san|thue kho|thue van phong|thue mat bang|thue lao dong)\b',q))
 
 
 def rule_scope(question):
     q=question.casefold()
     # Intent and corpus coverage are separate: a missing dataset must not turn
     # a legal question into an out-of-scope question.
+    if any(term in q for term in ['án lệ','an le','bản án','ban an','/al']):
+        return 'precedent'
     if is_tax_question(question):
         return 'tax'
-    if is_labor_question(question):
-        return 'labor'
-    for label, terms in [
-        ('precedent',['án lệ','an le','bản án','ban an','/al']),
-        ('business',['doanh nghiệp','doanh nghiep','công ty','cong ty','cổ đông','co dong','vốn điều lệ','von dieu le','hợp tác xã','hop tac xa','thành lập','thanh lap','giám đốc','giam doc','doanh nhân','tnhh','cổ phần','co phan']),
-        ('commerce',['thương mại','thuong mai','hợp đồng','hop dong','phạt vi phạm','phat vi pham','đầu tư','dau tu','chứng khoán','chung khoan','mua bán','mua ban','hàng hóa','hang hoa','bồi thường','boi thuong','bất khả kháng','bat kha khang','giao hàng','chậm thanh toán'])]:
-        if any(term in q for term in terms): return label
-    return 'out_of_scope'
+    return detect_domain(question,exclude=('tax',))
 
 
 def excerpt(content, question, budget):
@@ -63,6 +59,10 @@ class Pipeline:
         self.records=records; self.config=config
         self.has_labor=any(r.get('doc_type')=='law' and str(r.get('metadata',{}).get('topic_number'))=='20' for r in records)
         self.has_tax=any(r.get('doc_type')=='law' and str(r.get('metadata',{}).get('topic_number'))=='33' for r in records)
+        self.coverage=domain_coverage(records)
+        self.coverage_by_key={area['key']:area for area in self.coverage}
+        self.topics={int(r['metadata']['topic_number']) for r in records
+                     if r.get('doc_type')=='law' and str(r.get('metadata',{}).get('topic_number','')).isdigit()}
         self.bm25=BM25Retriever([r for r in records if eligible_evidence(r)],config['retrieval'].get('tokenizer','regex'))
         self.mode=config['retrieval'].get('mode','bm25')
         if self.mode not in {'bm25','dense','hybrid'}: raise ValueError('Invalid retrieval mode')
@@ -102,7 +102,7 @@ class Pipeline:
             now=perf_counter(); timings[name]=round((now-previous)*1000,2); previous=now
             if progress: progress({'stage':name,'status':'completed','message':name,'elapsed_ms':timings[name]})
         scope=rule_scope(question); classifier_status='rule_fallback'; confidence=None
-        if self.classifier and not is_labor_question(question) and not is_tax_question(question):
+        if self.classifier and scope in {'business','commerce','precedent','out_of_scope'}:
             try:
                 prediction=self.classifier.predict(question); confidence=prediction['confidence']
                 if confidence>=self.config['classifier'].get('confidence_threshold',0.6):
@@ -112,23 +112,29 @@ class Pipeline:
         stage('scope')
         result={'question':question,'answer':'','status':'','scope':scope,'evidence':{},
                 'audit':{},'timings_ms':timings,'classifier':{'mode':classifier_status,'confidence':confidence}}
-        missing_domain=(scope=='tax' and not self.has_tax) or (scope=='labor' and not self.has_labor)
+        coverage=self.coverage_by_key.get(scope)
+        if coverage: result['coverage']=coverage
+        missing_domain=coverage and not coverage['available'] and scope not in {'business','commerce'}
         if missing_domain:
-            domain='thuế' if scope=='tax' else 'lao động'
-            result.update(status='no_evidence',answer=f'Câu hỏi thuộc lĩnh vực {domain}, nhưng bộ dữ liệu đang phục vụ chưa có nguồn chuyên ngành này. Chưa đủ căn cứ để trả lời.')
+            domain=coverage['label']
+            result.update(status='no_evidence',answer=f'Câu hỏi thuộc lĩnh vực {domain}, nhưng bộ dữ liệu đang phục vụ chưa có đủ nguồn chuyên ngành này. Chưa đủ căn cứ để trả lời.')
             return result
         if scope=='out_of_scope':
-            domains='doanh nghiệp, thương mại, lao động và án lệ' if self.has_labor else 'doanh nghiệp, thương mại và án lệ'
-            result.update(status='out_of_scope',answer=f'Câu hỏi nằm ngoài phạm vi {domains} của hệ thống.')
+            result.update(status='out_of_scope',answer='Câu hỏi chưa được nhận diện là vấn đề pháp lý liên quan đến doanh nghiệp. Vui lòng bổ sung tình huống hoặc thuật ngữ pháp lý cần tra cứu.')
             return result
         search_filters=filters
-        if scope=='tax':
-            # Tax penalties must not be answered with commercial-contract
-            # penalties just because both contain "phạt" or "vi phạm".
-            if filters and 'topic_number' in filters and str(filters['topic_number'])!='33':
-                result.update(status='no_evidence',answer='Bộ lọc đang loại trừ nguồn thuế. Hãy bỏ hoặc đổi bộ lọc để tra cứu căn cứ phù hợp.')
+        domain=BY_KEY.get(scope)
+        topic_numbers=tuple(topic for topic in domain.topics if topic in self.topics) if domain else ()
+        if topic_numbers:
+            if filters and filters.get('doc_type')=='judgment':
+                search_filters={**filters,'category':domain.categories}
+            elif filters and filters.get('doc_type')=='precedent':
+                search_filters=filters
+            elif filters and 'topic_number' in filters and str(filters['topic_number']) not in {str(topic) for topic in topic_numbers}:
+                result.update(status='no_evidence',answer='Bộ lọc đang loại trừ nhóm nguồn phù hợp với lĩnh vực của câu hỏi. Hãy bỏ hoặc đổi bộ lọc để tra cứu.')
                 return result
-            search_filters={**(filters or {}),'topic_number':33}
+            else:
+                search_filters={**(filters or {}),'topic_number':filters['topic_number'] if filters and 'topic_number' in filters else topic_numbers}
         retrieval_query=question
         if scope=='tax' and re.search(r'\bkhai\s+(?:khống|khong|man)\b',question.casefold()):
             # Search both legal concepts for the colloquial expression; this

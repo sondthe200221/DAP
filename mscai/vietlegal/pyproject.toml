@@ -12,6 +12,7 @@ build-backend = "setuptools.build_meta"
 include = ["vietlegal*"]
 
 [project.optional-dependencies]
+ingest = ["pypdf==6.20.1"]
 test = ["pytest==9.1.1"]
 models = ["transformers>=5.2,<6", "sentence-transformers>=5.4.1,<6", "torch>=2.6", "underthesea>=9,<10", "datasets>=3,<5", "accelerate>=1,<2", "peft>=0.15", "trl>=0.16", "sentencepiece"]
 

@@ -29,8 +29,10 @@ type Evidence = {
   excerpt: string; 
   is_excerpt: boolean;
   doc_type?: string;
-  metadata?: { content_scope?: string };
+  metadata?: { content_scope?: string; topic_number?: number | string; subject_title_vi?: string };
 };
+
+type CoverageArea = { key: string; label: string; status: string; available: boolean; record_count: number; note: string; source_subjects: string[] };
 
 type Answer = { 
   answer: string; 
@@ -41,6 +43,7 @@ type Answer = {
     l2?: { status: string; warning?: string; confidence?: number | null; claims?: { claim: string; label: string; confidence: number | null }[] } 
   }; 
   timings_ms: Record<string, number>;
+  coverage?: CoverageArea;
 };
 
 const SUGGESTIONS = [
@@ -70,7 +73,7 @@ export default function VietLegal() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState<string>("all"); // 'all' or specific evidence id
-  const [runtime, setRuntime] = useState<{ searchable_record_count: number; generation_mode: string; scope: string[] } | null>(null);
+  const [runtime, setRuntime] = useState<{ searchable_record_count: number; generation_mode: string; scope: string[]; coverage?: CoverageArea[] } | null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [notice, setNotice] = useState("");
   const [fullText, setFullText] = useState<Record<string, string>>({});
@@ -186,11 +189,11 @@ export default function VietLegal() {
           if (type === "result") {
             resultReceived = true;
             const answer: Answer = { answer: data.answer.status === "evidence_only" ? "" : data.answer.answer,
-              status: data.answer.status, audit: data.answer.audit, timings_ms: data.answer.timings_ms,
+              status: data.answer.status, audit: data.answer.audit, timings_ms: data.answer.timings_ms, coverage: data.answer.coverage,
               evidence: Object.fromEntries(Object.entries(data.answer.evidence as Record<string, Evidence>).map(([id, row]) => [id, {
               id: row.id, article_title: row.article_title, law_name: row.law_name, source_url: row.source_url,
               excerpt: row.excerpt, is_excerpt: row.is_excerpt, doc_type: row.doc_type,
-              metadata: { content_scope: row.metadata?.content_scope },
+              metadata: { content_scope: row.metadata?.content_scope, topic_number: row.metadata?.topic_number, subject_title_vi: row.metadata?.subject_title_vi },
             }])) };
             setAnswer(answer); setResultQuestion(queryText);
             saveHistory([{ id: crypto.randomUUID(), question: queryText, answer, date: new Date().toISOString() }, ...history].slice(0, 20));
@@ -210,8 +213,18 @@ export default function VietLegal() {
     }
   }
 
-  function getBadgeColor(lawName: string, title: string) {
+  function getBadgeColor(lawName: string, title: string, topicNumber?: number | string, subjectTitle?: string) {
+    if (subjectTitle) return { bg:'#172554',text:'#bfdbfe',border:'#3b82f6',label:subjectTitle };
     const text = (lawName + " " + title).toLowerCase();
+    const topic=String(topicNumber ?? title.match(/Điều\s+(\d+)\./i)?.[1] ?? '');
+    const topicLabels: Record<string,string> = { '1':'An ninh & xuất nhập cảnh','2':'Bảo hiểm','3':'Công nghệ & an toàn thông tin',
+      '4':'Bổ trợ tư pháp','9':'Dân sự & bảo đảm nghĩa vụ','11':'Đất đai','12':'Doanh nghiệp & hợp tác xã','13':'Giáo dục','14':'Vận tải',
+      '16':'Hình sự','17':'Kế toán & kiểm toán','18':'Khiếu nại & tố cáo','19':'Công nghệ & tiêu chuẩn',
+      '20':'Lao động','21':'Môi trường & đa dạng sinh học','22':'Ngân hàng & ngoại hối','24':'Nông nghiệp',
+      '26':'Hải quan & tài chính','27':'Tài nguyên','28':'Tài sản công','29':'Sở hữu trí tuệ','30':'Thi hành án','31':'Thống kê',
+      '32':'Thông tin & xuất bản','33':'Thuế, phí & lệ phí','34':'Thương mại & cạnh tranh','37':'Tố tụng & trọng tài',
+      '39':'Xử phạt hành chính & trật tự','41':'Quảng cáo & du lịch','43':'Kiến trúc','45':'Y tế & an toàn thực phẩm' };
+    if (topicLabels[topic]) return { bg:'#172554',text:'#bfdbfe',border:'#3b82f6',label:topicLabels[topic] };
     if (text.includes('thuế') || text.includes('lệ phí') || /điều\s+33\./i.test(title)) {
       return { bg:'#172554', text:'#bfdbfe', border:'#3b82f6', label:'Thuế, phí & lệ phí' };
     }
@@ -276,7 +289,7 @@ export default function VietLegal() {
                   <h1 style={{ fontSize: 20, fontWeight: 800, letterSpacing: -0.5, margin: 0 }}>VietLegal AI</h1>
                   <span style={{ fontSize: 11, background: "#0284c7", color: "#fff", padding: "2px 8px", borderRadius: 12, fontWeight: 700 }}>TRA CỨU LOCAL</span>
                 </div>
-                <p style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>Tra cứu pháp lý Doanh nghiệp, Thương mại{runtime?.scope.includes('tax') ? ', Thuế' : ''}{runtime?.scope.includes('labor') ? ', Lao động' : ''} & Án lệ</p>
+                <p style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>Pháp lý doanh nghiệp và các lĩnh vực liên quan</p>
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#10b981", background: "#064e3b40", padding: "6px 14px", borderRadius: 20, border: "1px solid #05966950" }}>
@@ -292,12 +305,23 @@ export default function VietLegal() {
             <summary style={{ cursor:'pointer' }}>Lịch sử tra cứu ({history.length}) — lưu trên trình duyệt này</summary>
             <div style={{ display:'grid', gap:8, marginTop:12, maxHeight:230, overflowY:'auto' }}>
               {history.map(entry => <button className="vl-button" style={{ textAlign:'left' }} disabled={busy} key={entry.id} onClick={() => {
-                setQuestion(entry.question); setResultQuestion(entry.question); setAnswer(entry.answer); setActiveTab('all'); setError(''); setNotice(''); setExpanded({}); setFullText({});
+                setQuestion(entry.question); setResultQuestion(entry.question); setAnswer(entry.answer); setActiveTab('all'); setError(''); setNotice('Đây là kết quả đã lưu; bấm Tra cứu để cập nhật theo dữ liệu hiện tại.'); setExpanded({}); setFullText({});
               }}>{entry.question}</button>)}
               {history.length === 0 && <p>Chưa có lượt tra cứu. Tối đa 20 lượt gần nhất được lưu tại đây.</p>}
             </div>
             {history.length > 0 && <button className="vl-button" style={{ marginTop:10 }} disabled={busy} onClick={() => { saveHistory([]); setNotice('Đã xóa lịch sử trên trình duyệt này.'); }}>Xóa lịch sử</button>}
           </details>
+          {runtime?.coverage && <details style={{ marginBottom:18, padding:16, border:'1px solid #334155', borderRadius:10, color:'#cbd5e1', fontSize:13 }}>
+            <summary style={{ cursor:'pointer', fontWeight:600 }}>Độ phủ lĩnh vực: {runtime.coverage.filter(area => area.available).length} nhóm có nguồn · {runtime.coverage.filter(area => !area.available).length} nhóm còn thiếu nguồn chuyên ngành</summary>
+            <p style={{ color:'#94a3b8', lineHeight:1.7 }}>Có nguồn không có nghĩa mọi quy định đều đầy đủ hoặc còn hiệu lực. Một văn bản có thể hỗ trợ nhiều lĩnh vực; số lượng giữa các nhóm không cộng trực tiếp với nhau.</p>
+            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(240px,1fr))', gap:10, maxHeight:430, overflowY:'auto' }}>
+              {runtime.coverage.map(area => <div key={area.key} style={{ background:'#111827', border:'1px solid #334155', borderRadius:8, padding:12 }}>
+                <strong>{area.label}</strong>
+                <p style={{ margin:'7px 0', color:area.available ? '#6ee7b7' : '#fcd34d' }}>{area.status === 'missing' ? 'Chưa có đề mục chuyên ngành' : area.status === 'partial' ? 'Nguồn một phần' : 'Có nguồn'}{area.available ? ` · ${area.record_count.toLocaleString('vi-VN')} bản ghi nền` : ''}</p>
+                {area.note && <p style={{ margin:0, color:'#94a3b8', lineHeight:1.6 }}>{area.note}</p>}
+              </div>)}
+            </div>
+          </details>}
           {/* Search Box Card */}
           <section style={{ background: "#111827", borderRadius: 16, border: "1px solid #1f2937", padding: "24px 28px", boxShadow: "0 10px 30px -10px rgba(0,0,0,0.5)" }}>
             <form onSubmit={e => submit(e)}>
@@ -446,14 +470,14 @@ export default function VietLegal() {
                 <button className="vl-button" onClick={exportResult}>Tải kết quả</button>
               </div>
               {STATUS_LABELS[answer.status] && <div role="status" style={{ padding:16, marginBottom:18, border:'1px solid #475569', borderRadius:10, background:'#1e293b', color:'#cbd5e1', lineHeight:1.7 }}>{answer.status === 'no_evidence' ? answer.answer || STATUS_LABELS[answer.status] : STATUS_LABELS[answer.status]}</div>}
+              {answer.coverage?.status === 'partial' && <p style={{ color:'#fcd34d', fontSize:13, lineHeight:1.7 }}>Phạm vi nguồn {answer.coverage.label}: {answer.coverage.note}</p>}
               {answer.status === "out_of_scope" ? (
                 <div style={{ padding: "24px 28px", background: "#18181b", borderRadius: 16, border: "1px solid #3f3f46", display: "flex", gap: 18, alignItems: "flex-start" }}>
                   <HelpCircle size={32} color="#f59e0b" style={{ flexShrink: 0, marginTop: 2 }} />
                   <div>
                     <h3 style={{ margin: "0 0 8px", fontSize: 17, fontWeight: 700, color: "#f4f4f5" }}>Câu hỏi ngoài phạm vi nghiệp vụ</h3>
                     <p style={{ margin: 0, fontSize: 14.5, color: "#a1a1aa", lineHeight: 1.7 }}>
-                      Dữ liệu hiện phục vụ <b>doanh nghiệp, thương mại{runtime?.scope.includes('tax') ? ', thuế' : ''}{runtime?.scope.includes('labor') ? ', lao động' : ''} và các án lệ đã xác minh</b>.
-                      {!runtime?.scope.includes('labor') && ' Pháp luật lao động chưa được đưa vào dữ liệu phục vụ.'}
+                      {answer.answer || 'Vui lòng bổ sung tình huống pháp lý liên quan đến doanh nghiệp. Bạn có thể xem các nhóm nguồn trong mục Độ phủ lĩnh vực.'}
                     </p>
                   </div>
                 </div>
@@ -543,7 +567,7 @@ export default function VietLegal() {
                   {/* Evidence Cards: Trải rộng toàn trang, chữ to rõ ràng, không bị ô cuộn nhỏ gò bó */}
                   <div style={{ display: "grid", gap: 24 }}>
                     {displayedEntries.map(([id, item], index) => {
-                      const badge = getBadgeColor(item.law_name, item.article_title);
+                      const badge = getBadgeColor(item.law_name, item.article_title, item.metadata?.topic_number, item.metadata?.subject_title_vi);
                       return (
                         <article 
                           id={`source-${id}`}

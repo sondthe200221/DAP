@@ -1,0 +1,110 @@
+[
+  {
+    "key": "land",
+    "topic_number": 11,
+    "subject": "Đất đai",
+    "number": "44/VBHN-VPQH",
+    "date": "2026-03-16",
+    "name": "Luật Đất đai — bản hợp nhất 44/VBHN-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-44-vbhn-vpqh-469129/63476.htm"
+  },
+  {
+    "key": "ip",
+    "topic_number": 29,
+    "subject": "Sở hữu trí tuệ",
+    "number": "160/2026/VBHN-LQ-VPQH",
+    "date": "2026-09-29",
+    "name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm"
+  },
+  {
+    "key": "bankruptcy",
+    "topic_number": 12,
+    "subject": "Phục hồi, phá sản",
+    "number": "142/2025/QH15",
+    "date": "2025-12-11",
+    "name": "Luật Phục hồi, phá sản 142/2025/QH15",
+    "index": "https://congbao.chinhphu.vn/van-ban-dang-cong-bao/quoc-hoi-c31/trang-4.htm"
+  },
+  {
+    "key": "bidding",
+    "topic_number": 34,
+    "subject": "Đấu thầu",
+    "number": "74/VBHN-VPQH",
+    "date": "2026-03-25",
+    "name": "Luật Đấu thầu — bản hợp nhất 74/VBHN-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-74-vbhn-vpqh-469204/63778.htm"
+  },
+  {
+    "key": "investment",
+    "topic_number": 34,
+    "subject": "Đầu tư",
+    "number": "142/2026/VBHN-LQ-VPQH",
+    "date": "2026-09-23",
+    "name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm"
+  },
+  {
+    "key": "real_estate",
+    "topic_number": 43,
+    "subject": "Kinh doanh bất động sản",
+    "number": "06/VBHN-VPQH",
+    "date": "2025-02-21",
+    "name": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-06-vbhn-vpqh-44399.htm"
+  },
+  {
+    "key": "construction",
+    "topic_number": 43,
+    "subject": "Xây dựng",
+    "number": "146/2026/VBHN-LQ-VPQH",
+    "date": "2026-09-23",
+    "name": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm"
+  },
+  {
+    "key": "environment_permits",
+    "topic_number": 21,
+    "subject": "Bảo vệ môi trường",
+    "number": "98/VBHN-VPQH",
+    "date": "2026-04-10",
+    "name": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm"
+  },
+  {
+    "key": "social_insurance",
+    "topic_number": 2,
+    "subject": "Bảo hiểm xã hội",
+    "number": "19/VBHN-VPQH",
+    "date": "2026-02-12",
+    "name": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm"
+  },
+  {
+    "key": "fire_safety",
+    "topic_number": 39,
+    "subject": "Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+    "number": "58/VBHN-VPQH",
+    "date": "2026-03-23",
+    "name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm"
+  },
+  {
+    "key": "road_transport",
+    "topic_number": 14,
+    "subject": "Đường bộ",
+    "number": "144/2026/VBHN-LQ-VPQH",
+    "date": "2026-09-23",
+    "name": "Luật Đường bộ — bản hợp nhất 144/2026/VBHN-LQ-VPQH",
+    "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-144-2026-vbhn-lq-vpqh-470557/68753.htm"
+  },
+  {
+    "key": "personal_data",
+    "topic_number": 3,
+    "subject": "Bảo vệ dữ liệu cá nhân",
+    "number": "91/2025/QH15",
+    "date": "2025-06-26",
+    "name": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15",
+    "index": "https://congbao.chinhphu.vn/van-ban-dang-cong-bao/quoc-hoi-c31/trang-11.htm"
+  }
+]

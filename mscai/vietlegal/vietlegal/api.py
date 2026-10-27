@@ -1,6 +1,7 @@
 import asyncio
 import json
 import os
+from threading import Lock
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
@@ -8,6 +9,7 @@ from pydantic import BaseModel, Field, field_validator
 import yaml
 from .pipeline import Pipeline, eligible_evidence
 from .retrieval import read_records
+from .official import read_official_laws
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -52,6 +54,10 @@ def load_pipeline():
             raise ValueError('Official precedent excerpt lacks verification metadata')
         records.append(row)
         known.add(row['id'])
+    for relative in config['data'].get('official_laws',[]):
+        for row in read_official_laws(path.parent/relative):
+            if row['id'] in known: raise ValueError('Duplicate official law ID')
+            records.append(row); known.add(row['id'])
     return Pipeline(records,config,manifest=manifest)
 
 
@@ -68,8 +74,11 @@ def create_app(pipeline=None):
     app=FastAPI(title='VietLegal local RAG',version='0.1.0')
     # Lazy loading permits importing app without a corpus; startup health stays explicit.
     app.state.pipeline=pipeline
+    load_lock=Lock()
     def engine():
-        if app.state.pipeline is None: app.state.pipeline=load_pipeline()
+        if app.state.pipeline is None:
+            with load_lock:
+                if app.state.pipeline is None: app.state.pipeline=load_pipeline()
         return app.state.pipeline
 
     @app.get('/health')
@@ -89,7 +98,12 @@ def create_app(pipeline=None):
                 'retrieval_mode':p.mode, 'generation_mode':p.config['generation']['mode'],
                 'generation_model':p.config['generation'].get('model') if p.generator else None,
                 'nli_enabled':p.nli is not None,
-                'scope':['business','commerce','precedent']+(['labor'] if p.has_labor else [])+(['tax'] if p.has_tax else [])}
+                'scope':['precedent']+[area['key'] for area in p.coverage if area['available']],
+                'coverage':p.coverage}
+
+    @app.get('/api/v1/legal/coverage')
+    def coverage():
+        return {'areas':engine().coverage,'note':'Phạm vi phản ánh nguồn trong corpus; không xác nhận mọi văn bản còn hiệu lực hoặc mọi lĩnh vực đều đầy đủ.'}
 
     @app.get('/api/v1/legal/records/{record_id}')
     def record_detail(record_id:str):

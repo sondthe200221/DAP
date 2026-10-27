@@ -1,5 +1,6 @@
 """Lossless, provenance-aware import of the two supplied ViLA corpora."""
 from collections import defaultdict
+from array import array
 from hashlib import sha256
 import json
 import math
@@ -20,9 +21,8 @@ def key(source, row):
 
 def select_document(source, row):
     if source == 'phapdien':
-        # 12=business, 34=commerce, 20=labor, 33=tax/fees
-        return str(row.get('topic_number')) in {'12', '20', '33', '34'} and bool(clean(row.get('content_text')))
-    return bool(clean(row.get('markdown'))) and (row.get('is_precedent') is True or row.get('category') in {'Commercial', 'Labor'})
+        return bool(clean(row.get('content_text')))
+    return bool(clean(row.get('markdown')))
 
 
 def canonical_record(source, row):
@@ -98,53 +98,106 @@ def join_vectors(source, documents, embeddings):
 
 
 def run_etl(dataset_root: Path, output: Path):
+    """Stream vectors to disk so importing the complete corpus fits a CPU laptop."""
     import pyarrow as pa
     import pyarrow.parquet as pq
     output.mkdir(parents=True, exist_ok=True)
-    all_rows, reports = [], {}
-    for source, folder in [('phapdien', 'phapdien-moj-gov-vn'), ('anle', 'anle-toaan-gov-vn')]:
-        root = dataset_root / folder
-        docs, vectors, profile = [], [], {}
-        selected_keys = set()
-        for kind in ('documents', 'embeddings'):
-            total, nulls, schemas = 0, defaultdict(int), {}
-            files = sorted(root.glob(f'{kind}-*.parquet'))
-            if not files:
-                raise FileNotFoundError(f'No {kind} shards in {root}')
-            for path in files:
-                pf = pq.ParquetFile(path)
-                schemas[path.name] = str(pf.schema_arrow)
-                for batch in pf.iter_batches(batch_size=512):
-                    total += batch.num_rows
-                    for name, column in zip(batch.schema.names, batch.columns):
-                        nulls[name] += column.null_count
-                    if kind == 'documents':
-                        for row in batch.to_pylist():
-                            if select_document(source, row):
-                                docs.append(row)
-                                selected_keys.add(key(source, row))
-                    else:
-                        # Filter before materialising 4096-D Python lists.
-                        keys = [batch.column(n).to_pylist() for n in (['subject_id', 'article_id'] if source == 'phapdien' else ['doc_name'])]
-                        mask = pa.array([tuple(x) in selected_keys for x in zip(*keys)])
-                        vectors.extend(batch.filter(mask).to_pylist())
-            profile[kind] = {'rows': total, 'nulls': dict(nulls), 'schemas': schemas, 'shards': len(files)}
-        rows, rejected = join_vectors(source, docs, vectors)
-        # JSON metadata avoids schema inference dropping heterogeneous keys.
-        storage = [{**r, 'metadata': json.dumps(r['metadata'], ensure_ascii=False)} for r in rows]
-        pq.write_table(pa.Table.from_pylist(storage), output / f'{source}_filtered.parquet')
-        profile.update(selected_documents=len(docs), accepted=len(rows), rejected=rejected,
-                       precedent_numbers=sorted(r['article'] for r in rows if r['doc_type'] == 'precedent'))
-        reports[source] = profile
-        all_rows.extend(rows)
-        print(f'{source}: {len(docs)} selected, {len(rows)} accepted, {len(rejected)} rejected', flush=True)
-    with (output / 'records.jsonl').open('w', encoding='utf-8') as stream:
-        for row in all_rows:
-            stream.write(json.dumps({k:v for k,v in row.items() if k != 'embedding'}, ensure_ascii=False) + '\n')
+    reports, count = {}, 0
+    fields = ['id','source','doc_type','law_id','law_name','article','article_title',
+              'content','author','source_url','chapter','metadata']
+    schema = pa.schema([(field,pa.string()) for field in fields] + [
+        ('embedding',pa.list_(pa.float64())), ('embedding_dim',pa.int64()),
+        ('embedding_model_id',pa.string()), ('_join_lane',pa.string())])
+    with (output/'records.jsonl').open('w',encoding='utf-8') as stream:
+        for source, folder in [('phapdien','phapdien-moj-gov-vn'),('anle','anle-toaan-gov-vn')]:
+            root=dataset_root/folder
+            docs_by_key=defaultdict(list); docs={}; profile={}; selected=0
+            states={}; keys_with_hash=set(); keys_with_vectors=set(); buffer=[]
+            scratch=output/f'.{source}-candidates.parquet'
+            with pq.ParquetWriter(scratch,schema) as writer:
+                for kind in ('documents','embeddings'):
+                    total,nulls,schemas=0,defaultdict(int),{}
+                    files=sorted(root.glob(f'{kind}-*.parquet'))
+                    if not files: raise FileNotFoundError(f'No {kind} shards in {root}')
+                    for path in files:
+                        pf=pq.ParquetFile(path); schemas[path.name]=str(pf.schema_arrow)
+                        for batch in pf.iter_batches(batch_size=128):
+                            total+=batch.num_rows
+                            for name,column in zip(batch.schema.names,batch.columns): nulls[name]+=column.null_count
+                            if kind=='documents':
+                                for doc in batch.to_pylist():
+                                    if not select_document(source,doc): continue
+                                    selected+=1; record=canonical_record(source,doc)
+                                    if record['id'] in docs: continue
+                                    raw_hash=sha256(doc['content_text'].encode('utf-8')).hexdigest()[:32] if source=='phapdien' else None
+                                    docs[record['id']]=(record,raw_hash,key(source,doc))
+                                    docs_by_key[key(source,doc)].append(record['id'])
+                                continue
+                            names=['subject_id','article_id'] if source=='phapdien' else ['doc_name']
+                            columns=[batch.column(name).to_pylist() for name in names]
+                            mask=pa.array([tuple(values) in docs_by_key for values in zip(*columns)])
+                            for emb in batch.filter(mask).to_pylist():
+                                join_key=key(source,emb); keys_with_vectors.add(join_key)
+                                text_hash=emb.get('embedding_text_hash') if source=='phapdien' else None
+                                lane='hash' if text_hash else 'plain'
+                                if text_hash: keys_with_hash.add(join_key)
+                                values=emb.get('embedding') or []
+                                fingerprint=sha256(array('d',values).tobytes()+json.dumps([
+                                    emb.get('embedding_model_id'),emb.get('embedding_dim')]).encode()).digest()
+                                for record_id in docs_by_key[join_key]:
+                                    record,raw_hash,_=docs[record_id]
+                                    if text_hash and text_hash!=raw_hash: continue
+                                    state_key=(record_id,lane)
+                                    previous=states.get(state_key)
+                                    if previous:
+                                        if previous['fingerprint']!=fingerprint: previous['conflict']=True
+                                        continue
+                                    valid=valid_vector(emb)
+                                    states[state_key]={'fingerprint':fingerprint,'conflict':False,'valid':valid}
+                                    if not valid: continue
+                                    metadata={**record['metadata'],'embedding_provenance':{
+                                        k:v for k,v in emb.items() if k.startswith('embedding_')}}
+                                    buffer.append({**record,'metadata':json.dumps(metadata,ensure_ascii=False),
+                                        'embedding':values,'embedding_dim':4096,'embedding_model_id':emb['embedding_model_id'],
+                                        '_join_lane':lane})
+                                    if len(buffer)>=128:
+                                        writer.write_table(pa.Table.from_pylist(buffer,schema=schema)); buffer.clear()
+                        print(f'{source}: scanned {kind} shard {path.name}',flush=True)
+                    profile[kind]={'rows':total,'nulls':dict(nulls),'schemas':schemas,'shards':len(files)}
+                if buffer: writer.write_table(pa.Table.from_pylist(buffer,schema=schema)); buffer.clear()
+            accepted={}; rejected=[]; numbers=[]
+            for record_id,(record,_,join_key) in docs.items():
+                lane='hash' if join_key in keys_with_hash else 'plain'
+                state=states.get((record_id,lane))
+                reason=None
+                if not state: reason='embedding_text_mismatch' if join_key in keys_with_hash else 'missing_embedding'
+                elif state['conflict']: reason='ambiguous_embedding'
+                elif not state['valid']: reason='invalid_embedding'
+                if reason: rejected.append({'id':record_id,'key':join_key,'reason':reason})
+                else:
+                    accepted[record_id]=lane
+                    if record['doc_type']=='precedent': numbers.append(record['article'])
+            final_schema=pa.schema([field for field in schema if field.name!='_join_lane'])
+            with pq.ParquetWriter(output/f'{source}_filtered.parquet',final_schema) as final_writer:
+                for batch in pq.ParquetFile(scratch).iter_batches(batch_size=128):
+                    ids=batch.column('id').to_pylist(); lanes=batch.column('_join_lane').to_pylist()
+                    filtered=batch.filter(pa.array([accepted.get(record_id)==lane for record_id,lane in zip(ids,lanes)]))
+                    table=pa.Table.from_batches([filtered]).drop(['_join_lane'])
+                    final_writer.write_table(table)
+                    for row in table.drop(['embedding']).to_pylist():
+                        row['metadata']=json.loads(row['metadata'])
+                        stream.write(json.dumps(row,ensure_ascii=False)+'\n'); count+=1
+            scratch.unlink()
+            profile.update(selected_documents=selected,accepted=len(accepted),rejected=rejected,precedent_numbers=sorted(numbers))
+            reports[source]=profile
+            print(f'{source}: {selected} selected, {len(accepted)} accepted, {len(rejected)} rejected',flush=True)
     (output / 'profile.json').write_text(json.dumps(reports, ensure_ascii=False, indent=2), encoding='utf-8')
+    digest=sha256()
+    with (output/'records.jsonl').open('rb') as records_file:
+        for chunk in iter(lambda:records_file.read(1024*1024),b''): digest.update(chunk)
     manifest = dict(model_id=MODEL_ID, dimension=4096, revision=None, query_prefix=None,
                     passage_prefix='passage:', pooling='mean + L2 (dataset README)',
-                    count=len(all_rows), compatibility_verified=False,
-                    records_sha256=sha256((output / 'records.jsonl').read_bytes()).hexdigest())
+                    count=count, compatibility_verified=False,import_scope='all_source_documents',
+                    records_sha256=digest.hexdigest())
     (output / 'corpus_manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     return reports

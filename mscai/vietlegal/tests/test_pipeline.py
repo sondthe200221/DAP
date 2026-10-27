@@ -142,7 +142,7 @@ def test_tax_without_tax_corpus_reports_missing_evidence_and_respects_filters():
     pipeline=Pipeline(ROWS,config())
     result=pipeline.answer('Khai khống thuế bị phạt như thế nào?')
     assert result['scope']=='tax' and result['status']=='no_evidence'
-    assert not result['evidence'] and 'thuế' in result['answer']
+    assert not result['evidence'] and 'thuế' in result['answer'].casefold()
     tax={**ROWS[0],'id':'tax','metadata':{'topic_number':33}}
     pipeline=Pipeline([*ROWS,tax],config())
     result=pipeline.answer('Khai thuế sai?',filters={'topic_number':34})
@@ -153,7 +153,7 @@ def test_tax_without_tax_corpus_reports_missing_evidence_and_respects_filters():
 
 def test_rental_question_is_not_misclassified_as_tax():
     pipeline=Pipeline(ROWS,config())
-    assert pipeline.answer('Hop dong cho thue nha cua cong ty?')['scope']=='business'
+    assert pipeline.answer('Hop dong cho thue nha cua cong ty?')['scope']=='commerce'
 
 
 def test_colloquial_tax_fraud_expands_search_without_changing_user_question():

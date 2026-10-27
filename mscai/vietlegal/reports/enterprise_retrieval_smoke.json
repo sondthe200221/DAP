@@ -1,0 +1,616 @@
+{
+  "record_count": 68791,
+  "areas": 38,
+  "cases": [
+    {
+      "question": "Khi nào doanh nghiệp mất khả năng thanh toán được yêu cầu phá sản?",
+      "scope": "bankruptcy",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "e45d14f36796a22a9c34abd219685d7b",
+          "article": "Điều 38",
+          "law": "Luật Phục hồi, phá sản 142/2025/QH15"
+        },
+        {
+          "id": "6bcfac730beebafad200947a8f1ba226",
+          "article": "Điều 72",
+          "law": "Luật Phục hồi, phá sản 142/2025/QH15"
+        },
+        {
+          "id": "7f989840d9f45d437165b49240cbe076",
+          "article": "Điều 65",
+          "law": "Luật Phục hồi, phá sản 142/2025/QH15"
+        },
+        {
+          "id": "da9996b22160e5c2c847de617e58c25c",
+          "article": "Điều 11",
+          "law": "Luật Phục hồi, phá sản 142/2025/QH15"
+        },
+        {
+          "id": "51fc6bbaa95f5738d726f331bba3736f",
+          "article": "Điều 45",
+          "law": "Luật Phục hồi, phá sản 142/2025/QH15"
+        }
+      ]
+    },
+    {
+      "question": "Đăng ký nhãn hiệu của doanh nghiệp cần điều kiện gì?",
+      "scope": "ip",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "c7ea6778b80a29b80fe0562e70ad6834",
+          "article": "Điều 87",
+          "law": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "293e35d43b9a07deaaa91f0edb80b5aa",
+          "article": "Điều 74",
+          "law": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "f639d002e13a65b2f5492d7895799725",
+          "article": "Điều 110",
+          "law": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "c8d784c7dff2ac2117496fee5334ab0f",
+          "article": "Điều 114",
+          "law": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "0597b789a2c3a8250bb993e93ffb0d9d",
+          "article": "Điều 93",
+          "law": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH"
+        }
+      ]
+    },
+    {
+      "question": "Doanh nghiệp được thuê đất trả tiền hằng năm không?",
+      "scope": "land",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "9ff40f70efadfbd2e767106a892cf0f5",
+          "article": "Điều 120",
+          "law": "Luật Đất đai — bản hợp nhất 44/VBHN-VPQH"
+        },
+        {
+          "id": "9302190c9616bb3ac16c4f5f12922651",
+          "article": "Điều 30",
+          "law": "Luật Đất đai — bản hợp nhất 44/VBHN-VPQH"
+        },
+        {
+          "id": "414c7a391e991c3966d24aade2ecd686",
+          "article": "Điều 202",
+          "law": "Luật Đất đai — bản hợp nhất 44/VBHN-VPQH"
+        },
+        {
+          "id": "7470e351b8baebe71cda9daf8d47947a",
+          "article": "Điều 46",
+          "law": "Luật Đất đai — bản hợp nhất 44/VBHN-VPQH"
+        },
+        {
+          "id": "84af1a948b3e61bada380e00a56eea70",
+          "article": "Điều 208",
+          "law": "Luật Đất đai — bản hợp nhất 44/VBHN-VPQH"
+        }
+      ]
+    },
+    {
+      "question": "Điều kiện chỉ định thầu là gì?",
+      "scope": "bidding",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "f1f90e40ef96ff3f8ebec2b7bafafa9f",
+          "article": "Điều 23",
+          "law": "Luật Đấu thầu — bản hợp nhất 74/VBHN-VPQH"
+        },
+        {
+          "id": "ceb82412c5ae994f16a742b7cf412670",
+          "article": "Điều 28.1.LQ.42",
+          "law": "(Điều 42 Luật số 22/2012/QH13, có hiệu lực thi hành kể từ ngày 01/07/2013)"
+        },
+        {
+          "id": "a14d63893f69d2b8be0d811b90c4e8e6",
+          "article": "Điều 17",
+          "law": "Luật Đấu thầu — bản hợp nhất 74/VBHN-VPQH"
+        },
+        {
+          "id": "ea739de844325e7292a7d89b110b0786",
+          "article": "Điều 42",
+          "law": "Luật Đấu thầu — bản hợp nhất 74/VBHN-VPQH"
+        },
+        {
+          "id": "46df8dcb675d9ed28b2435866be5bb85",
+          "article": "Điều 28.1.TT.24.21",
+          "law": "(Điều 21 Thông tư số 89/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 01/08/2015)"
+        }
+      ]
+    },
+    {
+      "question": "Dự án nào phải chấp thuận chủ trương đầu tư?",
+      "scope": "investment",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "03478caa2b8e636d1a4d4d403f177e43",
+          "article": "Điều 33",
+          "law": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "34d40a6cc3c7e9d85819391e8b128e10",
+          "article": "Điều 25",
+          "law": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "bdfadba55e2989520cbd412798b56b87",
+          "article": "Điều 24",
+          "law": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "d3da236a419f2d1c5063fb87a7aabedc",
+          "article": "Điều 29",
+          "law": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "10b6f02e96c63f81bc5c5dd4e7cbdbc7",
+          "article": "Điều 34",
+          "law": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH"
+        }
+      ]
+    },
+    {
+      "question": "Điều kiện kinh doanh bất động sản là gì?",
+      "scope": "real_estate",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "df4aca27787b191f5741c4552b379863",
+          "article": "Điều 4",
+          "law": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH"
+        },
+        {
+          "id": "0bff76823230179ec0daa76f56c580d6",
+          "article": "Điều 44",
+          "law": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH"
+        },
+        {
+          "id": "13380312d62f385c5c1c3a41fe86bd13",
+          "article": "Điều 48",
+          "law": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH"
+        },
+        {
+          "id": "7601eb97582aa1205e216a40c133647e",
+          "article": "Điều 50",
+          "law": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH"
+        },
+        {
+          "id": "d7020a1b33bcc13b6f0d6fa9330d75b5",
+          "article": "Điều 9",
+          "law": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH"
+        }
+      ]
+    },
+    {
+      "question": "Công trình nào phải có giấy phép xây dựng?",
+      "scope": "construction",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "86b77e3115f5fc945f9a07b737f7a66e",
+          "article": "Điều 44",
+          "law": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "7ff926455acfe6dd5c13cdf5bf0dc60a",
+          "article": "Điều 54",
+          "law": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "9de1baf4334f91504b41c335e1522677",
+          "article": "Điều 53",
+          "law": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "1fbb41665fbf1716b2b6568886d9d827",
+          "article": "Điều 48",
+          "law": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "055deddcc939107da036fe03401d98cd",
+          "article": "Điều 57",
+          "law": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH"
+        }
+      ]
+    },
+    {
+      "question": "Đối tượng nào phải có giấy phép môi trường?",
+      "scope": "environment_permits",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "61993fba50e65cfb9dbcd94f3b79d604",
+          "article": "Điều 39",
+          "law": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH"
+        },
+        {
+          "id": "d1900ed59195c6192623f00db57997d8",
+          "article": "Điều 40",
+          "law": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH"
+        },
+        {
+          "id": "582a2628dfa7877201b4b4dfc222699c",
+          "article": "Điều 43",
+          "law": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH"
+        },
+        {
+          "id": "31f5f45ee1595b0b6977d771e1116720",
+          "article": "Điều 41",
+          "law": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH"
+        },
+        {
+          "id": "7226c80de4223c75cb1ae46237f68940",
+          "article": "Điều 49",
+          "law": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH"
+        }
+      ]
+    },
+    {
+      "question": "Người sử dụng lao động phải đóng BHXH cho ai?",
+      "scope": "social_insurance",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "0538a37f90e32f24a71eee39f3e498cf",
+          "article": "Điều 13",
+          "law": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH"
+        },
+        {
+          "id": "2a096c37c421f62a017a9d6d7c26ff17",
+          "article": "Điều 12",
+          "law": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH"
+        },
+        {
+          "id": "e5181c3a4daf285c673df1e47e89c406",
+          "article": "Điều 2.2.NĐ.3.1",
+          "law": "(Điều 1 Nghị định số 146/2018/NĐ-CP Quy định chi tiết và hướng dẫn biện pháp thi hành một số điều của Luật bảo hiểm y tế ngày 17/10/2018 của Chính phủ, có hiệu lực thi hành kể từ ngày 01/12/2018 )"
+        },
+        {
+          "id": "ad6763d036513d69b6c37da12fbe5c1f",
+          "article": "Điều 2.2.NĐ.3.6",
+          "law": "(Điều 6 Nghị định số 146/2018/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/12/2018)"
+        },
+        {
+          "id": "b4bdff4d443c97a43f81a652c9eef29e",
+          "article": "Điều 2.2.TL.5.7",
+          "law": "(Điều 7 Thông tư liên tịch số 49/2016/TTLT-BQP-BYT-BTC, có hiệu lực thi hành kể từ ngày 01/06/2016)"
+        }
+      ]
+    },
+    {
+      "question": "Trách nhiệm phòng cháy chữa cháy của cơ sở?",
+      "scope": "fire_safety",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "791781835801dbb6349531a1e67dbff7",
+          "article": "Điều 25",
+          "law": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH"
+        },
+        {
+          "id": "1beed583d543b732e1485740ceff1c41",
+          "article": "Điều 23",
+          "law": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH"
+        },
+        {
+          "id": "0c377e0c9072cdff41047b04c609fb44",
+          "article": "Điều 11",
+          "law": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH"
+        },
+        {
+          "id": "3a3a4ef584c121517ab131e809734930",
+          "article": "Điều 38",
+          "law": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH"
+        },
+        {
+          "id": "4b9d1aa8dda35f1392bd66f3432a77d4",
+          "article": "Điều 8",
+          "law": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH"
+        }
+      ]
+    },
+    {
+      "question": "Điều kiện kinh doanh vận tải đường bộ?",
+      "scope": "road_transport",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "9771ed188978434234a48b04e04221dc",
+          "article": "Điều 56",
+          "law": "Luật Đường bộ — bản hợp nhất 144/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "f4ca97b91707c6f65f94a30b5c11ba35",
+          "article": "Điều 71",
+          "law": "Luật Đường bộ — bản hợp nhất 144/2026/VBHN-LQ-VPQH"
+        },
+        {
+          "id": "53633ff2ecb4aea859005289237e11e2",
+          "article": "Điều 14.3.NĐ.2.18",
+          "law": "(Điều 18 Nghị định số 110/2014/NĐ-CP, có hiệu lực thi hành kể từ ngày 05/01/2015)"
+        },
+        {
+          "id": "a63d133d968e715860ef3dfc02c18fdf",
+          "article": "Điều 14.5.NĐ.13.5",
+          "law": "( Điều 5 Nghị định số 92/2016/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2016, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Nghị định số 89/2019/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2020)"
+        },
+        {
+          "id": "7c32ca94984a1130d1e495126c13303e",
+          "article": "Điều 14.3.NĐ.2.11",
+          "law": "(Điều 11 Nghị định số 110/2014/NĐ-CP, có hiệu lực thi hành kể từ ngày 05/01/2015)"
+        }
+      ]
+    },
+    {
+      "question": "Doanh nghiệp xử lý dữ liệu cá nhân của khách hàng thế nào?",
+      "scope": "personal_data",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "edbd71293da033060258ae81538ccf96",
+          "article": "Điều 17",
+          "law": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15"
+        },
+        {
+          "id": "709ad19f90c1e55280ac599305b8b861",
+          "article": "Điều 13",
+          "law": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15"
+        },
+        {
+          "id": "a35bb31b682949e742bcaae67bbbe1ac",
+          "article": "Điều 28",
+          "law": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15"
+        },
+        {
+          "id": "7f3c46d40f8e1c02923d194ebb0a308c",
+          "article": "Điều 37",
+          "law": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15"
+        },
+        {
+          "id": "b40f70b3ddd24048ffe50c4b35faf218",
+          "article": "Điều 15",
+          "law": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15"
+        }
+      ]
+    },
+    {
+      "question": "Trách nhiệm lập báo cáo tài chính của đơn vị kế toán?",
+      "scope": "accounting",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "c12a90a3d4edd3307dc9e4a9408bf2c8",
+          "article": "Điều 17.1.LQ.29",
+          "law": "( Điều 29 Luật số 88/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 2 Luật số 56/2024/QH15 có hiệu lực thi hành kể từ ngày 01/01/2025)"
+        },
+        {
+          "id": "8ab256ffad9a4d1856d2d84aca1121cd",
+          "article": "Điều 17.1.TT.40.5",
+          "law": "(Điều 5 Thông tư số 99/2018/TT-BTC, có hiệu lực thi hành kể từ ngày 01/01/2019)"
+        },
+        {
+          "id": "fee3dbafedc6c7121b97d9a030914073",
+          "article": "Điều 17.1.TT.60.7",
+          "law": "(Điều 7 Thông tư số 41/2022/TT-BTC, có hiệu lực thi hành kể từ ngày 01/09/2022)"
+        },
+        {
+          "id": "ccd57b2a7c560feb6ef5b96d6a4c5232",
+          "article": "Điều 17.1.TT.35.60",
+          "law": "(Điều 60 Thông tư số 77/2017/TT-BTC, có hiệu lực thi hành kể từ ngày 12/09/2017)"
+        },
+        {
+          "id": "dec58adb35ee46c94eafa8e7fbc44c90",
+          "article": "Điều 17.1.TT.56.11",
+          "law": "(Điều 11 Thông tư số 26/2021/TT-BTC, có hiệu lực thi hành kể từ ngày 01/06/2021)"
+        }
+      ]
+    },
+    {
+      "question": "Tờ khai hải quan cần chứng từ gì?",
+      "scope": "customs",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "ab8a1b94db8d6335b2dba4ffc1bdb669",
+          "article": "Điều 26.2.LQ.29",
+          "law": "(Điều 29 Luật số 54/2014/QH13, có hiệu lực thi hành kể từ ngày 01/01/2015)"
+        },
+        {
+          "id": "fee487edd7ea73f5637a533229df78b4",
+          "article": "Điều 26.2.TT.9.22",
+          "law": "( Điều 22 Thông tư số 38/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 01/04/2015, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Thông tư số 39/2018/TT-BTC có hiệu lực thi hành kể từ ngày 05/06/2018)"
+        },
+        {
+          "id": "5ee88e3c701525d184c5cc866c2100d0",
+          "article": "Điều 26.2.TT.9.19",
+          "law": "( Điều 19 Thông tư số 38/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 01/04/2015, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Thông tư số 39/2018/TT-BTC có hiệu lực thi hành kể từ ngày 05/06/2018)"
+        },
+        {
+          "id": "e089b7e81f571840bfb0479cf22b12a6",
+          "article": "Điều 26.2.TT.9.18",
+          "law": "( Điều 18 Thông tư số 38/2015/TT-BTC, có hiệu lực thi hành kể từ ngày 01/04/2015, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Thông tư số 39/2018/TT-BTC có hiệu lực thi hành kể từ ngày 05/06/2018)"
+        },
+        {
+          "id": "98b364c626b48df53cd6ca23a2945352",
+          "article": "Điều 26.2.LQ.30",
+          "law": "(Điều 30 Luật số 54/2014/QH13, có hiệu lực thi hành kể từ ngày 01/01/2015)"
+        }
+      ]
+    },
+    {
+      "question": "Quy định quản lý ngoại hối?",
+      "scope": "banking",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "2759acce9ae4d0150df30c3c8607c090",
+          "article": "Điều 22.4.LQ.32",
+          "law": "(Điều 32 Luật số 46/2010/QH12, có hiệu lực thi hành kể từ ngày 01/01/2011)"
+        },
+        {
+          "id": "be8acfa51938a9409fbd0f2bf27af430",
+          "article": "Điều 22.5.PL.34",
+          "law": "( Điều 34 Pháp lệnh số 28/2005/PL-UBTVQH11, có hiệu lực thi hành kể từ ngày 01/06/2006, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Pháp lệnh số 06/2013/UBTVQH13 có hiệu lực thi hành kể từ ngày 01/01/2014)"
+        },
+        {
+          "id": "53e3d7664b5295f11454d676320be671",
+          "article": "Điều 22.5.PL.31",
+          "law": "( Điều 31 Pháp lệnh số 28/2005/PL-UBTVQH11, có hiệu lực thi hành kể từ ngày 01/06/2006, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Pháp lệnh số 06/2013/UBTVQH13 có hiệu lực thi hành kể từ ngày 01/01/2014)"
+        },
+        {
+          "id": "e5181ad64cae05e09a6bca90edae7a90",
+          "article": "Điều 22.5.PL.22",
+          "law": "( Điều 22 Pháp lệnh số 28/2005/PL-UBTVQH11, có hiệu lực thi hành kể từ ngày 01/06/2006, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Pháp lệnh số 06/2013/UBTVQH13 có hiệu lực thi hành kể từ ngày 01/01/2014)"
+        },
+        {
+          "id": "de41815e388e5cfc6d6f37b48cc55f91",
+          "article": "Điều 22.5.TT.12.21",
+          "law": "( Điều 21 Thông tư số 06/2013/TT-NHNN, có hiệu lực thi hành kể từ ngày 13/03/2013, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 2 Thông tư số 12/2023/TT-NHNN có hiệu lực thi hành kể từ ngày 27/11/2023)"
+        }
+      ]
+    },
+    {
+      "question": "Điều kiện hợp đồng thế chấp tài sản?",
+      "scope": "civil",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "994ddac7499066e6e653eb3c0e14bc5d",
+          "article": "Điều 9.1.LQ.318",
+          "law": "(Điều 318 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)"
+        },
+        {
+          "id": "eb8f5a201ac35a7f5194f788e130a938",
+          "article": "Điều 9.3.NĐ.20",
+          "law": "(Điều 20 Nghị định số 21/2021/NĐ-CP, có hiệu lực thi hành kể từ ngày 15/05/2021)"
+        },
+        {
+          "id": "4a665288a930b967b0340e87993023ee",
+          "article": "Điều 9.1.LQ.317",
+          "law": "(Điều 317 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)"
+        },
+        {
+          "id": "0f72e594e5adfa7e119a96b9c578f455",
+          "article": "Điều 9.1.LQ.327",
+          "law": "(Điều 327 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)"
+        },
+        {
+          "id": "83f815ef4bce80b8bf1dc19de7a41c66",
+          "article": "Điều 9.1.LQ.319",
+          "law": "(Điều 319 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)"
+        }
+      ]
+    },
+    {
+      "question": "Thời hiệu khởi kiện tranh chấp trọng tài?",
+      "scope": "dispute",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "0e0361b10006b9e4cc0225c9917b1f83",
+          "article": "Điều 37.9.LQ.33",
+          "law": "(Điều 33 Luật số 54/2010/QH12, có hiệu lực thi hành kể từ ngày 01/01/2011)"
+        },
+        {
+          "id": "eff41fffe223b9cd5a86af80e0269feb",
+          "article": "Điều 37.9.LQ.5",
+          "law": "(Điều 5 Luật số 54/2010/QH12, có hiệu lực thi hành kể từ ngày 01/01/2011)"
+        },
+        {
+          "id": "fd955fc7b8c86377c30cb1b170174a0e",
+          "article": "Điều 37.6.LQ.116",
+          "law": "( Điều 116 Luật số 93/2015/QH13, có hiệu lực thi hành kể từ ngày 01/07/2016, có nội dung được bổ sung bởi Điều 2 Luật số 55/2019/QH14 có hiệu lực thi hành kể từ ngày 01/07/2020)"
+        },
+        {
+          "id": "6a1acd09e9aea5576edfae2cd3072211",
+          "article": "Điều 37.9.LQ.31",
+          "law": "(Điều 31 Luật số 54/2010/QH12, có hiệu lực thi hành kể từ ngày 01/01/2011)"
+        },
+        {
+          "id": "aec37a4280f2ea197f8714c145eff28f",
+          "article": "Điều 37.9.LQ.30",
+          "law": "(Điều 30 Luật số 54/2010/QH12, có hiệu lực thi hành kể từ ngày 01/01/2011)"
+        }
+      ]
+    },
+    {
+      "question": "Trách nhiệm kê biên thi hành án?",
+      "scope": "enforcement",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "c0ae81a6b364394554c5523466e28c55",
+          "article": "Điều 30.2.NĐ.1.24",
+          "law": "( Điều 24 Nghị định số 62/2015/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/09/2015, có nội dung được sửa đổi, có nội dung được bổ sung, có nội dung bị bãi bỏ bởi Điều 1 Nghị định số 33/2020/NĐ-CP có hiệu lực thi hành kể từ ngày 01/05/2020; Điều 2 Nghị định số 152/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2025)"
+        },
+        {
+          "id": "a382bdfb2b1217b78e35333b71c210d4",
+          "article": "Điều 30.2.TT.14.38",
+          "law": "(Điều 38 Thông tư số 04/2023/TT-BTP, có hiệu lực thi hành kể từ ngày 01/10/2023)"
+        },
+        {
+          "id": "0486594eb4238425bfe15ce118bbbdfa",
+          "article": "Điều 30.3.TT.3.27",
+          "law": "(Điều 27 Thông tư số 65/2019/TT-BCA, có hiệu lực thi hành kể từ ngày 15/01/2020)"
+        },
+        {
+          "id": "d8ca10e370bfb397111c7d07e69e31ca",
+          "article": "Điều 30.3.NĐ.3.29",
+          "law": "(Điều 29 Nghị định số 44/2020/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/06/2020)"
+        },
+        {
+          "id": "43aba664f980bf8fd99287e16ba3570d",
+          "article": "Điều 30.2.TL.2.14",
+          "law": "(Điều 14 Thông tư liên tịch số 07/2013/TTLT-BTP-BCA-BTC, có hiệu lực thi hành kể từ ngày 01/04/2013)"
+        }
+      ]
+    },
+    {
+      "question": "Khai khống thuế bị phạt như thế nào?",
+      "scope": "tax",
+      "status": "evidence_only",
+      "sources": [
+        {
+          "id": "6d7df7dbebfb92cb4a3b90a6f78d1def",
+          "article": "Điều 33.4.LQ.142",
+          "law": "(Điều 142 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)"
+        },
+        {
+          "id": "e066f7f0c6178d86c3e070183817be30",
+          "article": "Điều 33.4.LQ.136",
+          "law": "(Điều 136 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)"
+        },
+        {
+          "id": "544cfe04525caf80dd5f08f237b0ac92",
+          "article": "Điều 33.4.LQ.143",
+          "law": "(Điều 143 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)"
+        },
+        {
+          "id": "8aaaefc32d08fd6f2f5abb6231872d55",
+          "article": "Điều 33.4.LQ.137",
+          "law": "(Điều 137 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)"
+        },
+        {
+          "id": "c663270bb6f20bc6556ef316ffd0644d",
+          "article": "Điều 33.4.LQ.141",
+          "law": "(Điều 141 Luật số 38/2019/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)"
+        }
+      ]
+    }
+  ],
+  "legal_correctness_verified": false,
+  "diagnostic_only": true
+}

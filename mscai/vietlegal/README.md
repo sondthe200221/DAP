@@ -26,10 +26,10 @@ Chế độ mặc định hiển thị nguyên văn đoạn trích; chưa sinh k
 ## Dữ liệu thực tế và điều chỉnh runbook
 
 - Pháp điển: 65.967 dòng documents; 65.997 dòng embeddings. Chủ đề **12** là Doanh nghiệp/hợp tác xã, **34** là Thương mại/đầu tư/chứng khoán. Chủ đề 13/14 trong runbook tương ứng Giáo dục/Giao thông ở bản dữ liệu này.
-- Lọc và nhận 10.017 điều sau khi đối chiếu hash văn bản embedding: 1.783 điều chủ đề 12, 4.466 điều chủ đề 34, 1.407 điều chủ đề 20 và 2.361 điều chủ đề 33 (thuế, phí, lệ phí).
-- Án lệ/bản án: 1.844 dòng; nhận 119 dòng (110 bản án nguồn và 9 dòng is_precedent).
-- 9 dòng is_precedent có 8 số án lệ khác nhau (67/2023/AL lặp). Các bản án nguồn này chưa được dùng như văn bản án lệ đã công bố. Runtime có riêng trích đoạn chính thức của Án lệ 44 và 67, được đối chiếu với PDF công bố và dẫn URL nguồn.
-- Tổng runtime: **10.138 bản ghi** (10.136 từ hai dataset và 2 trích đoạn án lệ chính thức); 10.129 đủ điều kiện tìm kiếm. Qdrant cũ có 6.323 điểm, không tương thích manifest hiện hành. Vector gốc của corpus ở parquet đã lọc; không tạo vector giả cho hai trích đoạn mới.
+- Nhập toàn bộ **65.538 điều pháp điển có nội dung** và **1.844 bản án nguồn**, tổng 67.382 bản ghi dataset. ETL đọc vector theo batch, giữ nguyên hash văn bản và provenance; không bỏ chủ đề theo phạm vi demo cũ.
+- Thêm **1.407 điều từ 12 văn bản nền Công báo**; danh mục `official/enterprise_sources.json`, manifest và SHA256 đi kèm JSONL. Đây là nội dung theo bản công bố, chưa xác minh toàn bộ sửa đổi/hiệu lực; DOCX không nhập chú thích cuối trang và phụ lục. Muốn nhập lại: cài extra `ingest`, chạy `python scripts/import_official_laws.py`.
+- Hai trích đoạn án lệ chính thức giữ nguyên. Chín bản án gắn nhãn án lệ chưa xác minh vẫn bị chặn.
+- Tổng runtime **68.791 bản ghi**, **68.782 đủ điều kiện tìm kiếm**. 38 nhóm có nguồn, một số chỉ có nguồn nền. Xem `reports/coverage_after_enterprise_expansion.md` và bảng độ phủ trên giao diện. Chỉ mục dense cũ không tương thích; không tạo vector giả cho điều luật bổ sung.
 - Model dataset: `nvidia/Nemotron-3-Embed-8B-BF16`, 4096 chiều. Thiếu revision nguồn và chưa có đo tương thích query trên CPU. Dense bị chặn dù chỉ mục đã xây.
 
 ## Các lệnh có thể lặp lại

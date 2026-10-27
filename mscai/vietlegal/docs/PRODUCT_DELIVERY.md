@@ -5,7 +5,7 @@ Cập nhật 26/10/2026 theo yêu cầu của người dùng: hoàn thiện ứn
 ## Mốc 1 — Ứng dụng tra cứu dùng được từ đầu đến cuối
 
 - Một lệnh mở backend + UI; kiểm tra dữ liệu/dependency/cổng trước khi chạy, có log rõ ràng và dừng đúng các tiến trình đã tạo.
-- Hỏi đáp theo phạm vi có dữ liệu (doanh nghiệp, thương mại, thuế, lao động và án lệ được xác minh); lọc nguồn; phân biệt tìm thấy đoạn nguồn, không có căn cứ, ngoài phạm vi, model lỗi và trích dẫn bị chặn. Nếu corpus cũ thiếu nguồn thuế hoặc lao động thì trả thông báo thiếu căn cứ, không đánh đồng với câu hỏi ngoài nghiệp vụ.
+- Hỏi đáp theo phạm vi có dữ liệu (38 nhóm pháp lý liên quan đến doanh nghiệp và án lệ được xác minh; xem bảng độ phủ); lọc nguồn; phân biệt tìm thấy đoạn nguồn, không có căn cứ, ngoài phạm vi, model lỗi và trích dẫn bị chặn. Nếu corpus thiếu nguồn chuyên ngành thì trả thông báo thiếu căn cứ, không đánh đồng với câu hỏi ngoài nghiệp vụ.
 - Đọc đoạn trích hoặc toàn bộ bản ghi; mở URL gốc; mã trích dẫn liên kết tới nguồn.
 - Lịch sử 20 lượt lưu tại trình duyệt; xóa lịch sử, sao chép và tải kết quả kèm nguồn.
 - Kiểm thử qua HTTP thật, trình duyệt desktop/mobile; build production.

@@ -1,0 +1,519 @@
+{
+  "records_file": "data\\processed\\records.jsonl",
+  "source_documents": 65538,
+  "areas": [
+    {
+      "key": "bankruptcy",
+      "label": "Phá sản và phục hồi doanh nghiệp",
+      "serving_records": 1783,
+      "source_records": 4825,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [
+        "Doanh nghiệp",
+        "Hỗ trợ doanh nghiệp nhỏ và vừa",
+        "Hợp tác xã"
+      ],
+      "required_subjects": [
+        "phá sản"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "ip",
+      "label": "Sở hữu trí tuệ",
+      "serving_records": 0,
+      "source_records": 0,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [
+        "sở hữu trí tuệ"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "land",
+      "label": "Đất đai",
+      "serving_records": 0,
+      "source_records": 0,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [
+        "đất đai"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "bidding",
+      "label": "Đấu thầu và mua sắm công",
+      "serving_records": 4466,
+      "source_records": 6586,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [
+        "Bảo vệ quyền lợi người tiêu dùng",
+        "Chứng khoán",
+        "Cạnh tranh",
+        "Một số hoạt động kinh doanh đặc thù",
+        "Quản lý ngoại thương",
+        "Quản lý thị trường",
+        "Thương mại"
+      ],
+      "required_subjects": [
+        "đấu thầu"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "investment",
+      "label": "Đầu tư và dự án đầu tư",
+      "serving_records": 4466,
+      "source_records": 4466,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [
+        "Bảo vệ quyền lợi người tiêu dùng",
+        "Chứng khoán",
+        "Cạnh tranh",
+        "Một số hoạt động kinh doanh đặc thù",
+        "Quản lý ngoại thương",
+        "Quản lý thị trường",
+        "Thương mại"
+      ],
+      "required_subjects": [
+        "đầu tư"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "real_estate",
+      "label": "Kinh doanh bất động sản và nhà ở",
+      "serving_records": 0,
+      "source_records": 92,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [
+        "kinh doanh bất động sản",
+        "nhà ở"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "construction",
+      "label": "Xây dựng và giấy phép xây dựng",
+      "serving_records": 0,
+      "source_records": 92,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [
+        "xây dựng"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "environment_permits",
+      "label": "Bảo vệ môi trường và giấy phép môi trường",
+      "serving_records": 0,
+      "source_records": 357,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [
+        "bảo vệ môi trường"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "social_insurance",
+      "label": "Bảo hiểm xã hội bắt buộc",
+      "serving_records": 1407,
+      "source_records": 2514,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [
+        "An toàn, vệ sinh lao động",
+        "Lao động",
+        "Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+        "Việc làm"
+      ],
+      "required_subjects": [
+        "bảo hiểm xã hội"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "fire_safety",
+      "label": "Phòng cháy, chữa cháy",
+      "serving_records": 0,
+      "source_records": 5060,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [
+        "phòng cháy"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "road_transport",
+      "label": "Vận tải đường bộ",
+      "serving_records": 0,
+      "source_records": 4258,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [
+        "đường bộ"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "personal_data",
+      "label": "Bảo vệ dữ liệu cá nhân",
+      "serving_records": 0,
+      "source_records": 1989,
+      "status": "source_gap",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [
+        "bảo vệ dữ liệu cá nhân"
+      ],
+      "note": "Có nguồn nền về an toàn thông tin; chưa có đề mục chuyên ngành bảo vệ dữ liệu cá nhân."
+    },
+    {
+      "key": "tax",
+      "label": "Thuế, phí, lệ phí",
+      "serving_records": 2361,
+      "source_records": 2361,
+      "status": "active",
+      "source_coverage": "available",
+      "source_subjects": [
+        "Phí và lệ phí",
+        "Quản lý thuế",
+        "Thuế bảo vệ môi trường",
+        "Thuế sử dụng đất nông nghiệp",
+        "Thuế sử dụng đất phi nông nghiệp",
+        "Thuế thu nhập cá nhân",
+        "Thuế tài nguyên",
+        "Thuế xuất khẩu, thuế nhập khẩu"
+      ],
+      "required_subjects": [],
+      "note": ""
+    },
+    {
+      "key": "labor",
+      "label": "Lao động và an toàn, vệ sinh lao động",
+      "serving_records": 1407,
+      "source_records": 1407,
+      "status": "active",
+      "source_coverage": "available",
+      "source_subjects": [
+        "An toàn, vệ sinh lao động",
+        "Lao động",
+        "Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+        "Việc làm"
+      ],
+      "required_subjects": [],
+      "note": ""
+    },
+    {
+      "key": "accounting",
+      "label": "Kế toán và kiểm toán",
+      "serving_records": 0,
+      "source_records": 1818,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "insurance",
+      "label": "Bảo hiểm y tế và kinh doanh bảo hiểm",
+      "serving_records": 0,
+      "source_records": 1107,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Đề mục hiện có: bảo hiểm y tế, kinh doanh bảo hiểm; BHXH được kiểm tra riêng."
+    },
+    {
+      "key": "customs",
+      "label": "Hải quan và thủ tục xuất nhập khẩu",
+      "serving_records": 6827,
+      "source_records": 8215,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [
+        "Bảo vệ quyền lợi người tiêu dùng",
+        "Chứng khoán",
+        "Cạnh tranh",
+        "Một số hoạt động kinh doanh đặc thù",
+        "Phí và lệ phí",
+        "Quản lý ngoại thương",
+        "Quản lý thuế",
+        "Quản lý thị trường",
+        "Thuế bảo vệ môi trường",
+        "Thuế sử dụng đất nông nghiệp",
+        "Thuế sử dụng đất phi nông nghiệp",
+        "Thuế thu nhập cá nhân",
+        "Thuế tài nguyên",
+        "Thuế xuất khẩu, thuế nhập khẩu",
+        "Thương mại"
+      ],
+      "required_subjects": [
+        "hải quan"
+      ],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "banking",
+      "label": "Ngân hàng, tiền tệ và ngoại hối",
+      "serving_records": 0,
+      "source_records": 3690,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Có nguồn về NHNN, ngoại hối, công cụ chuyển nhượng, bảo hiểm tiền gửi và dân sự; chưa có đề mục Luật Các tổ chức tín dụng."
+    },
+    {
+      "key": "digital",
+      "label": "Công nghệ thông tin và an toàn, an ninh mạng",
+      "serving_records": 0,
+      "source_records": 3885,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa xác nhận đủ các văn bản mới về giao dịch điện tử và dữ liệu cá nhân."
+    },
+    {
+      "key": "technology",
+      "label": "Chuyển giao công nghệ, chất lượng và tiêu chuẩn",
+      "serving_records": 0,
+      "source_records": 1623,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "dispute",
+      "label": "Tố tụng, trọng tài và hòa giải",
+      "serving_records": 0,
+      "source_records": 3042,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "enforcement",
+      "label": "Thi hành án và thu hồi nghĩa vụ sau bản án",
+      "serving_records": 0,
+      "source_records": 1643,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "criminal",
+      "label": "Trách nhiệm hình sự trong hoạt động kinh doanh",
+      "serving_records": 0,
+      "source_records": 3576,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "complaints",
+      "label": "Khiếu nại, tố cáo và phòng chống tham nhũng",
+      "serving_records": 0,
+      "source_records": 1014,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "administrative",
+      "label": "Xử phạt hành chính, con dấu và điều kiện an ninh trật tự",
+      "serving_records": 0,
+      "source_records": 5060,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "civil",
+      "label": "Dân sự, tài sản và bảo đảm nghĩa vụ",
+      "serving_records": 0,
+      "source_records": 859,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "transport",
+      "label": "Hàng hải, hàng không và đường thủy",
+      "serving_records": 0,
+      "source_records": 4258,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Vận tải đường bộ được kiểm tra riêng vì nguồn chưa có đề mục đường bộ."
+    },
+    {
+      "key": "industry",
+      "label": "Công nghiệp, dầu khí và năng lượng",
+      "serving_records": 0,
+      "source_records": 416,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "agriculture",
+      "label": "Nông nghiệp, thủy sản và lâm nghiệp",
+      "serving_records": 0,
+      "source_records": 3760,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "resources",
+      "label": "Tài nguyên, biển và đa dạng sinh học",
+      "serving_records": 0,
+      "source_records": 6010,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Nguồn có phạm vi hẹp; chưa có đầy đủ pháp luật đất đai, khoáng sản, bảo vệ môi trường."
+    },
+    {
+      "key": "health",
+      "label": "An toàn thực phẩm, y tế, dược và mỹ phẩm",
+      "serving_records": 0,
+      "source_records": 3674,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "advertising_tourism",
+      "label": "Quảng cáo, du lịch và kinh doanh văn hóa",
+      "serving_records": 0,
+      "source_records": 2296,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "education",
+      "label": "Kinh doanh và hoạt động giáo dục",
+      "serving_records": 0,
+      "source_records": 1544,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "statistics",
+      "label": "Thống kê và báo cáo thống kê",
+      "serving_records": 0,
+      "source_records": 595,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "public_assets",
+      "label": "Tài sản công, nợ công và dự trữ nhà nước",
+      "serving_records": 0,
+      "source_records": 2120,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "immigration",
+      "label": "Xuất nhập cảnh và cư trú của người nước ngoài",
+      "serving_records": 0,
+      "source_records": 1896,
+      "status": "not_imported",
+      "source_coverage": "missing",
+      "source_subjects": [],
+      "required_subjects": [],
+      "note": "Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ."
+    },
+    {
+      "key": "business",
+      "label": "Doanh nghiệp và hợp tác xã",
+      "serving_records": 1783,
+      "source_records": 1783,
+      "status": "active",
+      "source_coverage": "available",
+      "source_subjects": [
+        "Doanh nghiệp",
+        "Hỗ trợ doanh nghiệp nhỏ và vừa",
+        "Hợp tác xã"
+      ],
+      "required_subjects": [],
+      "note": ""
+    },
+    {
+      "key": "commerce",
+      "label": "Thương mại, cạnh tranh và người tiêu dùng",
+      "serving_records": 4466,
+      "source_records": 4466,
+      "status": "active",
+      "source_coverage": "available",
+      "source_subjects": [
+        "Bảo vệ quyền lợi người tiêu dùng",
+        "Chứng khoán",
+        "Cạnh tranh",
+        "Một số hoạt động kinh doanh đặc thù",
+        "Quản lý ngoại thương",
+        "Quản lý thị trường",
+        "Thương mại"
+      ],
+      "required_subjects": [],
+      "note": ""
+    }
+  ],
+  "note": "Số nguồn nền có thể chồng lấn giữa các lĩnh vực. Đề mục thiếu không được suy ra là đã có chỉ từ văn bản dẫn chiếu."
+}

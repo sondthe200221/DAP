@@ -20,7 +20,13 @@ def tokenize(text, tokenizer='regex'):
 
 
 def matches(row, filters):
-    return all(row.get(k, row.get('metadata', {}).get(k)) == v for k,v in (filters or {}).items())
+    for field,expected in (filters or {}).items():
+        actual=row.get(field,row.get('metadata',{}).get(field))
+        choices=expected if isinstance(expected,(list,tuple,set)) else (expected,)
+        if field=='topic_number':
+            if str(actual) not in {str(choice) for choice in choices}: return False
+        elif actual not in choices: return False
+    return True
 
 
 class BM25Retriever:
@@ -98,7 +104,7 @@ class DenseRetriever:
         vector = self.encoder.encode(question, prompt=self.prefix, normalize_embeddings=True).tolist()
         if len(vector) != 4096 or not np.isfinite(vector).all():
             raise ValueError('Invalid query vector')
-        conditions = [models.FieldCondition(key=k, match=models.MatchValue(value=v)) for k,v in (filters or {}).items()]
+        conditions = [models.FieldCondition(key=k, match=models.MatchAny(any=list(v)) if isinstance(v,(list,tuple,set)) else models.MatchValue(value=v)) for k,v in (filters or {}).items()]
         hits = self.client.query_points(collection_name=self.collection, query=vector, limit=top_k,
                                        query_filter=models.Filter(must=conditions) if conditions else None).points
         return [{**self.rows[h.payload['record_id']], 'score':h.score, 'retrieval_source':'dense'} for h in hits]
