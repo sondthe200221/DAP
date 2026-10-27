@@ -1,13 +1,13 @@
 {
   "status": {
     "status": "ok",
-    "record_count": 7777,
-    "searchable_record_count": 7768,
+    "record_count": 10138,
+    "searchable_record_count": 10129,
     "sources": {
       "anle": 110,
       "official_court": 1,
       "official_gazette": 1,
-      "phapdien": 7656
+      "phapdien": 10017
     },
     "retrieval_mode": "bm25",
     "generation_mode": "extractive",
@@ -17,7 +17,8 @@
       "business",
       "commerce",
       "precedent",
-      "labor"
+      "labor",
+      "tax"
     ]
   },
   "transport": "real HTTP through Next.js proxy",
@@ -44,6 +45,11 @@
     },
     {
       "question": "Công ty sa thải người lao động có đúng không?",
+      "expected": "evidence_only",
+      "actual": "evidence_only"
+    },
+    {
+      "question": "Khai khống thuế bị phạt như thế nào?",
       "expected": "evidence_only",
       "actual": "evidence_only"
     }

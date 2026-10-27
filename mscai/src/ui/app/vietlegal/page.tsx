@@ -212,6 +212,9 @@ export default function VietLegal() {
 
   function getBadgeColor(lawName: string, title: string) {
     const text = (lawName + " " + title).toLowerCase();
+    if (text.includes('thuế') || text.includes('lệ phí') || /điều\s+33\./i.test(title)) {
+      return { bg:'#172554', text:'#bfdbfe', border:'#3b82f6', label:'Thuế, phí & lệ phí' };
+    }
     if (text.includes("lao động") || text.includes("sa thải")) {
       return { bg: "#3b0764", text: "#d8b4fe", border: "#9333ea", label: "Pháp luật Lao động & Nhân sự" };
     }
@@ -273,7 +276,7 @@ export default function VietLegal() {
                   <h1 style={{ fontSize: 20, fontWeight: 800, letterSpacing: -0.5, margin: 0 }}>VietLegal AI</h1>
                   <span style={{ fontSize: 11, background: "#0284c7", color: "#fff", padding: "2px 8px", borderRadius: 12, fontWeight: 700 }}>TRA CỨU LOCAL</span>
                 </div>
-                <p style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>Tra cứu pháp lý Doanh nghiệp, Thương mại{runtime?.scope.includes('labor') ? ', Lao động' : ''} & Án lệ</p>
+                <p style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>Tra cứu pháp lý Doanh nghiệp, Thương mại{runtime?.scope.includes('tax') ? ', Thuế' : ''}{runtime?.scope.includes('labor') ? ', Lao động' : ''} & Án lệ</p>
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#10b981", background: "#064e3b40", padding: "6px 14px", borderRadius: 20, border: "1px solid #05966950" }}>
@@ -442,14 +445,14 @@ export default function VietLegal() {
                 <button className="vl-button" onClick={copyResult}>Sao chép kèm nguồn</button>
                 <button className="vl-button" onClick={exportResult}>Tải kết quả</button>
               </div>
-              {STATUS_LABELS[answer.status] && <div role="status" style={{ padding:16, marginBottom:18, border:'1px solid #475569', borderRadius:10, background:'#1e293b', color:'#cbd5e1', lineHeight:1.7 }}>{STATUS_LABELS[answer.status]}</div>}
+              {STATUS_LABELS[answer.status] && <div role="status" style={{ padding:16, marginBottom:18, border:'1px solid #475569', borderRadius:10, background:'#1e293b', color:'#cbd5e1', lineHeight:1.7 }}>{answer.status === 'no_evidence' ? answer.answer || STATUS_LABELS[answer.status] : STATUS_LABELS[answer.status]}</div>}
               {answer.status === "out_of_scope" ? (
                 <div style={{ padding: "24px 28px", background: "#18181b", borderRadius: 16, border: "1px solid #3f3f46", display: "flex", gap: 18, alignItems: "flex-start" }}>
                   <HelpCircle size={32} color="#f59e0b" style={{ flexShrink: 0, marginTop: 2 }} />
                   <div>
                     <h3 style={{ margin: "0 0 8px", fontSize: 17, fontWeight: 700, color: "#f4f4f5" }}>Câu hỏi ngoài phạm vi nghiệp vụ</h3>
                     <p style={{ margin: 0, fontSize: 14.5, color: "#a1a1aa", lineHeight: 1.7 }}>
-                      Dữ liệu hiện phục vụ <b>doanh nghiệp, thương mại{runtime?.scope.includes('labor') ? ', lao động' : ''} và các án lệ đã xác minh</b>.
+                      Dữ liệu hiện phục vụ <b>doanh nghiệp, thương mại{runtime?.scope.includes('tax') ? ', thuế' : ''}{runtime?.scope.includes('labor') ? ', lao động' : ''} và các án lệ đã xác minh</b>.
                       {!runtime?.scope.includes('labor') && ' Pháp luật lao động chưa được đưa vào dữ liệu phục vụ.'}
                     </p>
                   </div>

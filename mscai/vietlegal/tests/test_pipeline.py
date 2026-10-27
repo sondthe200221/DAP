@@ -110,7 +110,7 @@ def test_runtime_status_and_source_detail_exclude_unverified_precedent():
                                      'Bồi thường hợp đồng lao động thế nào?'])
 def test_missing_labor_corpus_does_not_return_commercial_contract_evidence(question):
     answer=Pipeline(ROWS,config()).answer(question)
-    assert answer['status']=='out_of_scope' and not answer['evidence']
+    assert answer['status']=='no_evidence' and answer['scope']=='labor' and not answer['evidence']
 
 
 def test_labor_scope_is_enabled_only_when_topic_20_is_in_the_corpus():
@@ -123,6 +123,47 @@ def test_labor_scope_is_enabled_only_when_topic_20_is_in_the_corpus():
     assert answer['evidence']['E1']['id']=='labor-125'
     with TestClient(create_app(pipeline)) as client:
         assert 'labor' in client.get('/api/v1/legal/status').json()['scope']
+
+
+@pytest.mark.parametrize('question', ['Khai khống thuế bị phạt như thế nào?',
+    'Công ty kê khai thuế sai bị xử lý ra sao?', 'Khai khong thue bi phat the nao?',
+    'Hóa đơn giả bị xử phạt thế nào?', 'Doanh nghiệp bị phạt VAT ra sao?'])
+def test_tax_questions_use_tax_sources_instead_of_commercial_penalties(question):
+    tax={**ROWS[0], 'id':'tax-penalty', 'article_title':'Xử phạt hành vi khai sai thuế',
+         'content':'Khai khống thuế, khai sai thuế và sử dụng hóa đơn giả bị xử phạt theo pháp luật thuế.',
+         'metadata':{'topic_number':33}}
+    pipeline=Pipeline([*ROWS,tax],config())
+    answer=pipeline.answer(question)
+    assert answer['scope']=='tax' and answer['status']=='evidence_only'
+    assert {r['id'] for r in answer['evidence'].values()}=={'tax-penalty'}
+
+
+def test_tax_without_tax_corpus_reports_missing_evidence_and_respects_filters():
+    pipeline=Pipeline(ROWS,config())
+    result=pipeline.answer('Khai khống thuế bị phạt như thế nào?')
+    assert result['scope']=='tax' and result['status']=='no_evidence'
+    assert not result['evidence'] and 'thuế' in result['answer']
+    tax={**ROWS[0],'id':'tax','metadata':{'topic_number':33}}
+    pipeline=Pipeline([*ROWS,tax],config())
+    result=pipeline.answer('Khai thuế sai?',filters={'topic_number':34})
+    assert result['status']=='no_evidence' and not result['evidence']
+    with TestClient(create_app(pipeline)) as client:
+        assert 'tax' in client.get('/api/v1/legal/status').json()['scope']
+
+
+def test_rental_question_is_not_misclassified_as_tax():
+    pipeline=Pipeline(ROWS,config())
+    assert pipeline.answer('Hop dong cho thue nha cua cong ty?')['scope']=='business'
+
+
+def test_colloquial_tax_fraud_expands_search_without_changing_user_question():
+    tax={**ROWS[0], 'id':'tax','metadata':{'topic_number':33},
+         'article_title':'Hành vi khai sai dẫn đến thiếu số tiền thuế phải nộp',
+         'content':'Hành vi khai sai dẫn đến thiếu số tiền thuế phải nộp.'}
+    result=Pipeline([*ROWS,tax],config()).answer('Khai khống thuế bị phạt như thế nào?')
+    assert result['question']=='Khai khống thuế bị phạt như thế nào?'
+    assert 'khai sai' in result['query_expansion']['retrieval_query']
+    assert 'trốn thuế' in result['query_expansion']['retrieval_query']
 
 
 def test_forbid_external_generation_endpoint():

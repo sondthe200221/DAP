@@ -19,12 +19,24 @@ def is_labor_question(question):
          'nghỉ phép','nghi phep','thôi việc','thoi viec'])
 
 
-def rule_scope(question, labor_available=False):
+def is_tax_question(question):
     q=question.casefold()
-    # Some older corpora lack topic 20. Avoid routing employment questions to
-    # commercial law merely because they contain "contract" or "company".
+    if any(term in q for term in ['án lệ','an le','bản án','ban an','/al']):
+        return False
+    if re.search(r'\b(?:thuế|vat|gtgt|tndn|tncn)\b|hóa đơn|hoá đơn|hoa don',q):
+        return True
+    # Unaccented "thue" can also mean rent; retain that commercial meaning.
+    return bool(re.search(r'\bthue\b',q)) and not bool(re.search(r'\b(?:cho thue|thue nha|thue xe|thue nhan vien)\b',q))
+
+
+def rule_scope(question):
+    q=question.casefold()
+    # Intent and corpus coverage are separate: a missing dataset must not turn
+    # a legal question into an out-of-scope question.
+    if is_tax_question(question):
+        return 'tax'
     if is_labor_question(question):
-        return 'labor' if labor_available else 'out_of_scope'
+        return 'labor'
     for label, terms in [
         ('precedent',['án lệ','an le','bản án','ban an','/al']),
         ('business',['doanh nghiệp','doanh nghiep','công ty','cong ty','cổ đông','co dong','vốn điều lệ','von dieu le','hợp tác xã','hop tac xa','thành lập','thanh lap','giám đốc','giam doc','doanh nhân','tnhh','cổ phần','co phan']),
@@ -50,6 +62,7 @@ class Pipeline:
     def __init__(self, records, config, generator=None, manifest=None):
         self.records=records; self.config=config
         self.has_labor=any(r.get('doc_type')=='law' and str(r.get('metadata',{}).get('topic_number'))=='20' for r in records)
+        self.has_tax=any(r.get('doc_type')=='law' and str(r.get('metadata',{}).get('topic_number'))=='33' for r in records)
         self.bm25=BM25Retriever([r for r in records if eligible_evidence(r)],config['retrieval'].get('tokenizer','regex'))
         self.mode=config['retrieval'].get('mode','bm25')
         if self.mode not in {'bm25','dense','hybrid'}: raise ValueError('Invalid retrieval mode')
@@ -88,8 +101,8 @@ class Pipeline:
             nonlocal previous
             now=perf_counter(); timings[name]=round((now-previous)*1000,2); previous=now
             if progress: progress({'stage':name,'status':'completed','message':name,'elapsed_ms':timings[name]})
-        scope=rule_scope(question,self.has_labor); classifier_status='rule_fallback'; confidence=None
-        if self.classifier and not is_labor_question(question):
+        scope=rule_scope(question); classifier_status='rule_fallback'; confidence=None
+        if self.classifier and not is_labor_question(question) and not is_tax_question(question):
             try:
                 prediction=self.classifier.predict(question); confidence=prediction['confidence']
                 if confidence>=self.config['classifier'].get('confidence_threshold',0.6):
@@ -99,11 +112,30 @@ class Pipeline:
         stage('scope')
         result={'question':question,'answer':'','status':'','scope':scope,'evidence':{},
                 'audit':{},'timings_ms':timings,'classifier':{'mode':classifier_status,'confidence':confidence}}
+        missing_domain=(scope=='tax' and not self.has_tax) or (scope=='labor' and not self.has_labor)
+        if missing_domain:
+            domain='thuế' if scope=='tax' else 'lao động'
+            result.update(status='no_evidence',answer=f'Câu hỏi thuộc lĩnh vực {domain}, nhưng bộ dữ liệu đang phục vụ chưa có nguồn chuyên ngành này. Chưa đủ căn cứ để trả lời.')
+            return result
         if scope=='out_of_scope':
             domains='doanh nghiệp, thương mại, lao động và án lệ' if self.has_labor else 'doanh nghiệp, thương mại và án lệ'
             result.update(status='out_of_scope',answer=f'Câu hỏi nằm ngoài phạm vi {domains} của hệ thống.')
             return result
-        hits=self.search(question,top_k,filters); stage('retrieval')
+        search_filters=filters
+        if scope=='tax':
+            # Tax penalties must not be answered with commercial-contract
+            # penalties just because both contain "phạt" or "vi phạm".
+            if filters and 'topic_number' in filters and str(filters['topic_number'])!='33':
+                result.update(status='no_evidence',answer='Bộ lọc đang loại trừ nguồn thuế. Hãy bỏ hoặc đổi bộ lọc để tra cứu căn cứ phù hợp.')
+                return result
+            search_filters={**(filters or {}),'topic_number':33}
+        retrieval_query=question
+        if scope=='tax' and re.search(r'\bkhai\s+(?:khống|khong|man)\b',question.casefold()):
+            # Search both legal concepts for the colloquial expression; this
+            # expands recall and does not decide which violation occurred.
+            retrieval_query+=' Hành vi khai sai dẫn đến thiếu số tiền thuế phải nộp, hành vi trốn thuế'
+            result['query_expansion']={'original':question,'retrieval_query':retrieval_query}
+        hits=self.search(retrieval_query,top_k,search_filters); stage('retrieval')
         evidence={}
         for i,row in enumerate(hits,1):
             text,start,end=excerpt(row['content'],question,self.config['generation'].get('max_evidence_chars',1600))

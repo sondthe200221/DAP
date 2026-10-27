@@ -4,6 +4,10 @@
 
 ## Cập nhật 2026-10-27 — ưu tiên sản phẩm
 
+- Sửa lỗi câu “Khai khống thuế bị phạt như thế nào?” bị đánh dấu ngoài phạm vi: nhận diện riêng nhóm thuế, nhập thêm 2.361 điều chủ đề 33 và chỉ tìm trong nhóm nguồn này; mở rộng từ “khai khống” thành hai khái niệm tra cứu “khai sai”/“trốn thuế” mà không kết luận hành vi thuộc loại nào. Candidate giữ đủ 7.775 ID cũ. Runtime mới có 10.138 bản ghi, 10.129 đủ điều kiện tìm kiếm. Corpus trước khi thêm thuế được giữ tại `data/processed-before-tax-20261027`. Báo cáo `reports/corpus_tax_candidate_20261027.json` kiểm tra cả câu người dùng báo lỗi; 62 test đạt. Với corpus thiếu nguồn thuế/lao động, trả `no_evidence` thay cho `out_of_scope`.
+
+### Các thay đổi trước khi bổ sung dữ liệu thuế
+
 - Kiểm tra cài đặt với dataset thực cho thấy ETL hiện tạo 7.775 bản ghi: 7.656 điều (chủ đề 12, 20, 34) và 119 bản án nguồn. Bản cũ 6.360 thiếu 1.407 điều lao động và 8 bản án lao động. Candidate giữ đủ 6.360 ID cũ; bốn câu kiểm tra truy xuất cùng hai câu án lệ chính thức đạt. Chi tiết `reports/corpus_candidate_20261027.json`; đây là chẩn đoán kỹ thuật, không phải benchmark pháp lý. Bản cũ được giữ ở `data/processed-before-20261027` trên máy; candidate đã chuyển sang `data/processed`.
 - Khi corpus có chủ đề 20, hệ thống mở phạm vi lao động; với corpus cũ không có chủ đề này, câu hỏi lao động được từ chối. Setup kiểm tra hash/số lượng và chỉ xuất corpus mới hoàn chỉnh, không ghi đè corpus hiện có. Đã chạy `setup.ps1` tạo `.venv`, cài dependencies và xác nhận corpus; 54 kiểm thử Python đạt trong môi trường mới. Chưa xác nhận cài đặt trên một máy khác.
 - Đã có launcher một lệnh cho backend và UI, kiểm tra điều kiện đầu vào/cổng, build UI khi nguồn thay đổi, chạy Next standalone và dừng các tiến trình do launcher tạo. Xem `Start-VietLegal.ps1` ở gốc repository.

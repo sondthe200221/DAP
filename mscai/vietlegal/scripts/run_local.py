@@ -87,11 +87,16 @@ def smoke(base_url):
             ('Tra cứu Án lệ 44/2021/AL', 'evidence_only'),
             ('Tra cứu Án lệ 99/2099/AL', 'no_evidence'),
             ('Thời tiết ngày mai?', 'out_of_scope'),
-            ('Công ty sa thải người lao động có đúng không?', 'evidence_only' if 'labor' in status['scope'] else 'out_of_scope'),
+            ('Công ty sa thải người lao động có đúng không?', 'evidence_only' if 'labor' in status['scope'] else 'no_evidence'),
+            ('Khai khống thuế bị phạt như thế nào?', 'evidence_only' if 'tax' in status['scope'] else 'no_evidence'),
         ]:
             response = client.post('/backend-api/api/v1/legal/chat', json={'message': question})
             response.raise_for_status(); answer = response.json()['answer']
             assert answer['status'] == expected, (question, answer['status'])
+            if question.startswith('Khai khống thuế') and 'tax' in status['scope']:
+                evidence=list(answer['evidence'].values())
+                assert evidence and all(str(row['metadata'].get('topic_number'))=='33' for row in evidence)
+                assert evidence[0]['article']=='Điều 33.4.LQ.142'
             checks.append({'question': question, 'expected': expected, 'actual': answer['status']})
         response = client.post('/backend-api/api/v1/legal/chat/stream', json={'message': 'Tra cứu Án lệ 44/2021/AL'})
         response.raise_for_status()
@@ -101,7 +106,7 @@ def smoke(base_url):
     report = {'status': status, 'transport': 'real HTTP through Next.js proxy', 'checks': checks,
               'sse': 'passed', 'source_detail': 'passed', 'model_execution_tested': False}
     (ROOT / 'reports' / 'product_smoke.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
-    print('PASS: UI, proxy, source detail, SSE and 5 user scenarios.')
+    print('PASS: UI, proxy, source detail, SSE and 6 user scenarios.')
 
 
 def main():

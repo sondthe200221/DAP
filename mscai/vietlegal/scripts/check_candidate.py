@@ -27,6 +27,8 @@ def run(current, candidate):
         ('Người lao động đơn phương chấm dứt hợp đồng cần báo trước bao lâu?', 'Điều 20.2.LQ.35'),
         ('Thời gian thử việc tối đa bao lâu?', 'Điều 20.2.LQ.25'),
     ]
+    if engine.has_tax:
+        cases.append(('Khai khống thuế bị phạt như thế nào?', 'Điều 33.4.LQ.142'))
     results=[]
     for question, expected in cases:
         response=engine.answer(question)

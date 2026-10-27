@@ -20,8 +20,8 @@ def key(source, row):
 
 def select_document(source, row):
     if source == 'phapdien':
-        # 12=business, 34=commerce, 20=labor
-        return str(row.get('topic_number')) in {'12', '20', '34'} and bool(clean(row.get('content_text')))
+        # 12=business, 34=commerce, 20=labor, 33=tax/fees
+        return str(row.get('topic_number')) in {'12', '20', '33', '34'} and bool(clean(row.get('content_text')))
     return bool(clean(row.get('markdown'))) and (row.get('is_precedent') is True or row.get('category') in {'Commercial', 'Labor'})
 
 

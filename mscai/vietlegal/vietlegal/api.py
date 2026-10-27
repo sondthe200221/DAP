@@ -89,7 +89,7 @@ def create_app(pipeline=None):
                 'retrieval_mode':p.mode, 'generation_mode':p.config['generation']['mode'],
                 'generation_model':p.config['generation'].get('model') if p.generator else None,
                 'nli_enabled':p.nli is not None,
-                'scope':['business','commerce','precedent']+(['labor'] if p.has_labor else [])}
+                'scope':['business','commerce','precedent']+(['labor'] if p.has_labor else [])+(['tax'] if p.has_tax else [])}
 
     @app.get('/api/v1/legal/records/{record_id}')
     def record_detail(record_id:str):
