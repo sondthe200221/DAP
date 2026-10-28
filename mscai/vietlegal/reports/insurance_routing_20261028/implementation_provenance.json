@@ -1,0 +1,27 @@
+{
+  "git_implementation_commit": "68fac05260a92c9133965f5a502b4c5e8e399bb5",
+  "note": "Evaluation code hashes describe runtime bytes. Git normalizes line endings; LF-normalized contents match the committed implementation.",
+  "files": [
+    {
+      "file": "vietlegal\\domains.py",
+      "runtime_bytes_sha256": "cce52158b7674f81a1e83bbb444dde3b6440569647c3acc59328670471b62560",
+      "git_bytes_sha256": "fc123b7e9f104892a8b2350a35f7bba198628670dff68a3977d6e4cda7b97710",
+      "lf_normalized_sha256": "fc123b7e9f104892a8b2350a35f7bba198628670dff68a3977d6e4cda7b97710",
+      "only_line_endings_differ": true
+    },
+    {
+      "file": "vietlegal\\pipeline.py",
+      "runtime_bytes_sha256": "33ac5beb3a684a210cc664a3abcb3687656618530cc2afcb3b85a3de158df8ed",
+      "git_bytes_sha256": "56e21f3332cceb574149253a5fe3ea9d609f25a081a32f9da2e7f93cab107fb7",
+      "lf_normalized_sha256": "56e21f3332cceb574149253a5fe3ea9d609f25a081a32f9da2e7f93cab107fb7",
+      "only_line_endings_differ": true
+    },
+    {
+      "file": "vietlegal\\retrieval.py",
+      "runtime_bytes_sha256": "b3a6508370cce608c33ff0a07245458493422dfb40ff51ef15371bf37cef97f4",
+      "git_bytes_sha256": "b3a6508370cce608c33ff0a07245458493422dfb40ff51ef15371bf37cef97f4",
+      "lf_normalized_sha256": "b3a6508370cce608c33ff0a07245458493422dfb40ff51ef15371bf37cef97f4",
+      "only_line_endings_differ": false
+    }
+  ]
+}
