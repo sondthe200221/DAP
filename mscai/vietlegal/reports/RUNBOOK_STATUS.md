@@ -2,6 +2,13 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật mới nhất 2026-10-28 — nghị định hướng dẫn và bản gốc
+
+- Thêm 134 điều/4 nghị định; runtime 70.012 bản ghi / 70.003 eligible. Danh mục giao diện có 36 bản công bố, tìm không dấu/lọc loại và mở PDF/DOCX gốc; phụ lục chưa lập chỉ mục.
+- Sổ mới 25 công bố/33 quan hệ. Có chứng cứ sửa khoản 2 Điều 16 Nghị định 165 bởi 356 và mốc thủ tục riêng năm 2026/2027 của Nghị định 318. Chưa chứng nhận hiện hành đầy đủ.
+- Chỉ mục v4 có 195.211 đoạn, thêm 326 và giữ tiền tố cũ. 172 test đạt, production build và trình duyệt thật đạt; proxy kiểm tra đủ 134 điều giữ hash, bốn truy vấn lọc và bốn ví dụ tự nhiên; smoke UI/SSE đạt.
+- Hồi quy: main 39/52 (trước 40/52), followup 12/12, fresh cũ 12/16; một ca BHXH bị điều BHTN cạnh tranh chưa xử lý. Một số nguồn cũ vẫn xếp trước nguồn mới. Không đổi nhãn hoặc báo hoàn tất chất lượng. Xem [báo cáo mới](PRIORITY3_GUIDANCE_20261028.md), `legal_guidance_20261028/`. Qwen/training hoãn; ưu tiên 3 còn mở.
+
 ## Cập nhật 2026-10-28 — ưu tiên 3, tiếp tục văn bản nền
 
 - Thêm 724 điều/9 công bố về tín dụng, dữ liệu, an ninh mạng, nghề nghiệp, việc làm, tài nguyên nước, khoáng sản, giao dịch điện tử và rửa tiền. Runtime 69.878 bản ghi / 69.869 eligible. Giữ đủ các điều có hậu tố chữ, không nhập trùng các luật đã có chỉ vì ghi chú thiếu tên.

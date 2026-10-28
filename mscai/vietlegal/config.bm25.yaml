@@ -5,7 +5,8 @@ data:
     - official/enterprise_laws.jsonl
     - official/legal_updates_20261027.jsonl
     - official/foundations_20261028.jsonl
-  legal_registry: official/legal_registry_20261028.json
+    - official/guidance_20261028.jsonl
+  legal_registry: official/legal_registry_guidance_20261028.json
   law_identities: official/law_identities.json
   official_precedents:
     - official/44-2021-AL.json

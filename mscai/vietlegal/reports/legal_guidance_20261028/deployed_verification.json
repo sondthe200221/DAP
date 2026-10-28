@@ -1,0 +1,1217 @@
+{
+  "base_url": "http://127.0.0.1:5273",
+  "diagnostic_only": true,
+  "independent_legal_gold": false,
+  "publication_filter_searches": [
+    {
+      "number": "165/2025/NĐ-CP",
+      "status": "evidence_only",
+      "record_ids": [
+        "0f162400b97e26d43f01bd7af1b253f9",
+        "f747b2b7914ff671af8c3316705379c5",
+        "93a84b8f350ae8010c8bf6e461214d81",
+        "b2e974ea403719ad37340a979ae8e76b",
+        "2df60f4954baa872957d9f108f5c1e2a"
+      ]
+    },
+    {
+      "number": "318/2025/NĐ-CP",
+      "status": "evidence_only",
+      "record_ids": [
+        "35a3b53dedb1b3d0b271db3e7117c47a",
+        "642a41a19d18b76fa1f051f8415b0646",
+        "50ef912c756d7d1e5f928e48bf25978d",
+        "1149aff8c45272adb4b87b14b4f23763",
+        "efe64538ed64f0d21113ef3cb3f9c86a"
+      ]
+    },
+    {
+      "number": "352/2025/NĐ-CP",
+      "status": "evidence_only",
+      "record_ids": [
+        "9aae73db891554eee01756ff6be95e19",
+        "f24a12caabe4a594229cd46c9056888f",
+        "d65269570894ea415a59a2dc39623dfa",
+        "43bc8ca55ba7f3c5afe036ec2c6a4899",
+        "75181c9a0de304422f601cb8f7e0a1e4"
+      ]
+    },
+    {
+      "number": "374/2025/NĐ-CP",
+      "status": "evidence_only",
+      "record_ids": [
+        "f4f11c374d4680144985bf83a151ad10",
+        "aa698787ca80aacfe059e77fcf4157dc",
+        "20120470fdca3b5d50c1baa1ee69ff6e",
+        "90598e0ff2539670da439743138017e0",
+        "9e5432235955b508154f262111f7be7c"
+      ]
+    }
+  ],
+  "natural_questions": [
+    {
+      "question": "Doanh nghiệp kinh doanh dịch vụ việc làm phải ký quỹ bao nhiêu tiền?",
+      "scope": "social_insurance",
+      "new_publication_in_top5": true,
+      "expected_new_publication": "352/2025/NĐ-CP",
+      "hits": [
+        {
+          "id": "0415d2e4a6699392e1a3b0b9033c7778",
+          "law_id": "23/2021/NĐ-CP",
+          "article": "Điều 20.4.NĐ.6.24"
+        },
+        {
+          "id": "2cabf8f5fe02bbd3a5291792ed8c2aaf",
+          "law_id": "352/2025/NĐ-CP",
+          "article": "Điều 16"
+        },
+        {
+          "id": "fbc2b6bceee2369a01929d57a9f803b0",
+          "law_id": "69/2020/QH14",
+          "article": "Điều 20.3.LQ.24"
+        },
+        {
+          "id": "8bdaff6c9d136f31d17928f4c68aa576",
+          "law_id": "38/2013/QH13",
+          "article": "Điều 20.4.LQ.39"
+        },
+        {
+          "id": "4c4b77fd315e1923964cd0b617ed9a28",
+          "law_id": "112/2021/NĐ-CP",
+          "article": "Điều 20.3.NĐ.1.25"
+        }
+      ]
+    },
+    {
+      "question": "Người lao động nộp hồ sơ hưởng trợ cấp thất nghiệp trong thời hạn bao lâu?",
+      "scope": "labor",
+      "new_publication_in_top5": true,
+      "expected_new_publication": "374/2025/NĐ-CP",
+      "hits": [
+        {
+          "id": "3dcb3afbb6414f1bbd35c1ac89c970b8",
+          "law_id": "38/2013/QH13",
+          "article": "Điều 20.4.LQ.46"
+        },
+        {
+          "id": "e4afc29bd256c3f5724297c1f76e219e",
+          "law_id": "28/2015/NĐ-CP",
+          "article": "Điều 20.4.NĐ.3.17"
+        },
+        {
+          "id": "bfea9191aeb47f6a3c7f788a03b95c56",
+          "law_id": "28/2015/NĐ-CP",
+          "article": "Điều 20.4.NĐ.3.18"
+        },
+        {
+          "id": "d84b4457ce2450660207281010a9ca85",
+          "law_id": "28/2015/TT-BLĐTBXH",
+          "article": "Điều 20.4.TT.3.7"
+        },
+        {
+          "id": "0bb0ae9b26749928242dba132ce259ee",
+          "law_id": "374/2025/NĐ-CP",
+          "article": "Điều 16"
+        }
+      ]
+    },
+    {
+      "question": "Hồ sơ đăng ký lao động gồm những thông tin gì?",
+      "scope": "social_insurance",
+      "new_publication_in_top5": true,
+      "expected_new_publication": "318/2025/NĐ-CP",
+      "hits": [
+        {
+          "id": "9299796afe45fc0e7ead563cb0622b6b",
+          "law_id": "318/2025/NĐ-CP",
+          "article": "Điều 4"
+        },
+        {
+          "id": "f3fbdbed0ef0f0221baa1704c60806af",
+          "law_id": "74/2025/QH15",
+          "article": "Điều 17"
+        },
+        {
+          "id": "c744654fdcc164214fc401e815c9f17d",
+          "law_id": "45/2019/QH14",
+          "article": "Điều 20.2.LQ.120"
+        },
+        {
+          "id": "94418410eed744610458a2c10c826269",
+          "law_id": "69/2020/QH14",
+          "article": "Điều 20.3.LQ.53"
+        },
+        {
+          "id": "963b4c2ee18d50ddd92184c5675d493d",
+          "law_id": "318/2025/NĐ-CP",
+          "article": "Điều 5"
+        }
+      ]
+    },
+    {
+      "question": "Chuyển dữ liệu cốt lõi xuyên biên giới phải đánh giá rủi ro như thế nào?",
+      "scope": "personal_data",
+      "new_publication_in_top5": true,
+      "expected_new_publication": "165/2025/NĐ-CP",
+      "hits": [
+        {
+          "id": "25c0917f8088f73fa494b55f336a84ae",
+          "law_id": "165/2025/NĐ-CP",
+          "article": "Điều 12"
+        },
+        {
+          "id": "2eb0f1df60b64e515e3b8128bae7286d",
+          "law_id": "42/VBHN-VPQH",
+          "article": "Điều 23"
+        },
+        {
+          "id": "cce695817e6f75f01cb27c8d78e9c88c",
+          "law_id": "165/2025/NĐ-CP",
+          "article": "Điều 16"
+        },
+        {
+          "id": "48e4d9671ed2b75bdac3dfab21072f68",
+          "law_id": "91/2025/QH15",
+          "article": "Điều 20"
+        },
+        {
+          "id": "5c2b51a90cb98a60c63048f61ccd8b0c",
+          "law_id": "356/2025/NĐ-CP",
+          "article": "Điều 18"
+        }
+      ]
+    }
+  ],
+  "status": {
+    "status": "ok",
+    "record_count": 70012,
+    "searchable_record_count": 70003,
+    "sources": {
+      "anle": 1835,
+      "official_court": 1,
+      "official_gazette": 1,
+      "official_gazette_law": 2628,
+      "phapdien": 65538
+    },
+    "retrieval_mode": "cpu_hybrid",
+    "generation_mode": "extractive",
+    "tokenizer": "vietnamese",
+    "semantic_index": {
+      "model_id": "minishlab/potion-multilingual-128M",
+      "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+      "dimension": 256,
+      "passages": 195211
+    },
+    "cpu_reranker": {
+      "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "candidate_k": 16,
+      "accented_only": true
+    },
+    "generation_model": null,
+    "nli_enabled": false,
+    "data_quality": {
+      "as_of": "2026-10-28",
+      "reviewed_publications": 25,
+      "evidenced_relationships": 33,
+      "statutory_records_by_review": {
+        "unverified": 66085,
+        "relationship_crosschecked": 821,
+        "publication_date_crosschecked": 1260
+      },
+      "fully_verified_current_records": 0,
+      "completeness": "bounded_review_not_exhaustive",
+      "note": "Ngày hiệu lực được đối chiếu không đồng nghĩa xác minh toàn bộ sửa đổi hoặc tính áp dụng theo tình huống. Không suy ra quan hệ từ ngày ban hành hoặc số hiệu.",
+      "identity_proofs": 24,
+      "title_identity_crosschecked_records": 2973
+    },
+    "scope": [
+      "precedent",
+      "bankruptcy",
+      "ip",
+      "land",
+      "bidding",
+      "investment",
+      "real_estate",
+      "construction",
+      "environment_permits",
+      "social_insurance",
+      "fire_safety",
+      "road_transport",
+      "personal_data",
+      "tax",
+      "labor",
+      "accounting",
+      "insurance",
+      "customs",
+      "banking",
+      "digital",
+      "technology",
+      "dispute",
+      "enforcement",
+      "criminal",
+      "complaints",
+      "administrative",
+      "civil",
+      "transport",
+      "industry",
+      "agriculture",
+      "resources",
+      "health",
+      "advertising_tourism",
+      "education",
+      "statistics",
+      "public_assets",
+      "immigration",
+      "business",
+      "commerce"
+    ],
+    "coverage": [
+      {
+        "key": "bankruptcy",
+        "label": "Phá sản và phục hồi doanh nghiệp",
+        "topic_numbers": [
+          12,
+          37
+        ],
+        "record_count": 5062,
+        "source_subjects": [
+          "Doanh nghiệp",
+          "Hòa giải ở cơ sở",
+          "Hòa giải, đối thoại tại Tòa án",
+          "Hỗ trợ doanh nghiệp nhỏ và vừa",
+          "Hợp tác xã",
+          "Phục hồi, phá sản",
+          "Sửa đổi Nghị định 168/2025/NĐ-CP về đăng ký doanh nghiệp",
+          "Sửa đổi, bổ sung một số điều của Luật Doanh nghiệp",
+          "Thi hành tạm giữ, tạm giam",
+          "Thủ tục bắt giữ tàu bay",
+          "Thủ tục bắt giữ tàu biển",
+          "Trách nhiệm bồi thường của Nhà nước",
+          "Trọng tài thương mại",
+          "Tố tụng dân sự",
+          "Tố tụng hành chính",
+          "Tố tụng hình sự",
+          "Tổ chức cơ quan điều tra hình sự",
+          "Về đăng ký doanh nghiệp"
+        ],
+        "required_subjects": [
+          "phá sản"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 88 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "ip",
+        "label": "Sở hữu trí tuệ",
+        "topic_numbers": [
+          29
+        ],
+        "record_count": 239,
+        "source_subjects": [
+          "Sở hữu trí tuệ"
+        ],
+        "required_subjects": [
+          "sở hữu trí tuệ"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 239 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "land",
+        "label": "Đất đai",
+        "topic_numbers": [
+          11
+        ],
+        "record_count": 260,
+        "source_subjects": [
+          "Đất đai"
+        ],
+        "required_subjects": [
+          "đất đai"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 260 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "bidding",
+        "label": "Đấu thầu và mua sắm công",
+        "topic_numbers": [
+          34,
+          28
+        ],
+        "record_count": 6736,
+        "source_subjects": [
+          "Bảo vệ quyền lợi người tiêu dùng",
+          "Chứng khoán",
+          "Cạnh tranh",
+          "Dự trữ quốc gia",
+          "Một số hoạt động kinh doanh đặc thù",
+          "Quản lý ngoại thương",
+          "Quản lý nợ công",
+          "Quản lý thị trường",
+          "Quản lý và sử dụng viện trợ không hoàn lại không thuộc hỗ trợ phát triển chính thức của các cơ quản, tổ chức, cá nhân nước ngoài dành cho Việt Nam",
+          "Quản lý, sử dụng tài sản công",
+          "Thương mại",
+          "Trưng mua, trưng dụng tài sản",
+          "Đấu thầu",
+          "Đầu tư"
+        ],
+        "required_subjects": [
+          "đấu thầu"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 98 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "investment",
+        "label": "Đầu tư và dự án đầu tư",
+        "topic_numbers": [
+          34
+        ],
+        "record_count": 4616,
+        "source_subjects": [
+          "Bảo vệ quyền lợi người tiêu dùng",
+          "Chứng khoán",
+          "Cạnh tranh",
+          "Một số hoạt động kinh doanh đặc thù",
+          "Quản lý ngoại thương",
+          "Quản lý thị trường",
+          "Thương mại",
+          "Đấu thầu",
+          "Đầu tư"
+        ],
+        "required_subjects": [
+          "đầu tư"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 52 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "real_estate",
+        "label": "Kinh doanh bất động sản và nhà ở",
+        "topic_numbers": [
+          43
+        ],
+        "record_count": 270,
+        "source_subjects": [
+          "Kinh doanh bất động sản",
+          "Kiến trúc",
+          "Xây dựng"
+        ],
+        "required_subjects": [
+          "kinh doanh bất động sản",
+          "nhà ở"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 83 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "construction",
+        "label": "Xây dựng và giấy phép xây dựng",
+        "topic_numbers": [
+          43
+        ],
+        "record_count": 270,
+        "source_subjects": [
+          "Kinh doanh bất động sản",
+          "Kiến trúc",
+          "Xây dựng"
+        ],
+        "required_subjects": [
+          "xây dựng"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 95 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "environment_permits",
+        "label": "Bảo vệ môi trường và giấy phép môi trường",
+        "topic_numbers": [
+          21
+        ],
+        "record_count": 528,
+        "source_subjects": [
+          "Bảo vệ môi trường",
+          "Đa dạng sinh học"
+        ],
+        "required_subjects": [
+          "bảo vệ môi trường"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 171 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "social_insurance",
+        "label": "Bảo hiểm xã hội bắt buộc",
+        "topic_numbers": [
+          2,
+          20
+        ],
+        "record_count": 2810,
+        "source_subjects": [
+          "An toàn, vệ sinh lao động",
+          "Bảo hiểm xã hội",
+          "Bảo hiểm y tế",
+          "Kinh doanh bảo hiểm",
+          "Lao động",
+          "Luật Việc làm",
+          "Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+          "Quy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp",
+          "Quy định chi tiết một số điều của Luật Việc làm về dịch vụ việc làm",
+          "Quy định chi tiết một số điều của Luật Việc làm về đăng ký lao động và hệ thống thông tin thị trường lao động",
+          "Việc làm"
+        ],
+        "required_subjects": [
+          "bảo hiểm xã hội"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 296 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "fire_safety",
+        "label": "Phòng cháy, chữa cháy",
+        "topic_numbers": [
+          39
+        ],
+        "record_count": 5115,
+        "source_subjects": [
+          "Chứng minh nhân dân",
+          "Cư trú",
+          "Cảnh sát cơ động",
+          "Cảnh sát môi trường",
+          "Một số biện pháp bảo đảm trật tự công cộng",
+          "Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+          "Phòng, chống ma túy",
+          "Quản lý và sử dụng con dấu",
+          "Quản lý, sử dụng pháo",
+          "Xử lý vi phạm hành chính",
+          "Điều kiện về an ninh, trật tự đối với một số ngành, nghề kinh doanh có điều kiện"
+        ],
+        "required_subjects": [
+          "phòng cháy"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 55 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "road_transport",
+        "label": "Vận tải đường bộ",
+        "topic_numbers": [
+          14
+        ],
+        "record_count": 4344,
+        "source_subjects": [
+          "Giao thông đường thủy nội địa",
+          "Hàng hải Việt Nam",
+          "Hàng không dân dụng Việt Nam",
+          "Đường bộ"
+        ],
+        "required_subjects": [
+          "đường bộ"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 86 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "personal_data",
+        "label": "Bảo vệ dữ liệu cá nhân",
+        "topic_numbers": [
+          3
+        ],
+        "record_count": 2248,
+        "source_subjects": [
+          "An toàn thông tin mạng",
+          "Bưu chính",
+          "Bảo vệ dữ liệu cá nhân",
+          "Công nghệ thông tin",
+          "Luật An ninh mạng",
+          "Luật Dữ liệu — hợp nhất 16/03/2026",
+          "Luật Giao dịch điện tử",
+          "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
+          "Quy định chi tiết một số điều và biện pháp thi hành Luật Dữ liệu",
+          "Tần số vô tuyến điện"
+        ],
+        "required_subjects": [
+          "bảo vệ dữ liệu cá nhân"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 161 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "tax",
+        "label": "Thuế, phí, lệ phí",
+        "topic_numbers": [
+          33
+        ],
+        "record_count": 2533,
+        "source_subjects": [
+          "Luật Quản lý thuế",
+          "Luật Thuế giá trị gia tăng — bản hợp nhất ngày 20/05/2026",
+          "Luật Thuế thu nhập doanh nghiệp",
+          "Nghị định quy định chi tiết Luật Thuế giá trị gia tăng — bản hợp nhất ngày 04/06/2026",
+          "Phí và lệ phí",
+          "Quy định chi tiết Luật Thuế thu nhập doanh nghiệp và Nghị định 320/2025/NĐ-CP",
+          "Quy định chi tiết và hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp",
+          "Quản lý thuế",
+          "Sửa đổi Nghị định 68/2026/NĐ-CP và Nghị định 320/2025/NĐ-CP",
+          "Thuế bảo vệ môi trường",
+          "Thuế sử dụng đất nông nghiệp",
+          "Thuế sử dụng đất phi nông nghiệp",
+          "Thuế thu nhập cá nhân",
+          "Thuế tài nguyên",
+          "Thuế xuất khẩu, thuế nhập khẩu"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 172 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "labor",
+        "label": "Lao động và an toàn, vệ sinh lao động",
+        "topic_numbers": [
+          20
+        ],
+        "record_count": 1562,
+        "source_subjects": [
+          "An toàn, vệ sinh lao động",
+          "Lao động",
+          "Luật Việc làm",
+          "Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+          "Quy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp",
+          "Quy định chi tiết một số điều của Luật Việc làm về dịch vụ việc làm",
+          "Quy định chi tiết một số điều của Luật Việc làm về đăng ký lao động và hệ thống thông tin thị trường lao động",
+          "Việc làm"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "accounting",
+        "label": "Kế toán và kiểm toán",
+        "topic_numbers": [
+          17
+        ],
+        "record_count": 1818,
+        "source_subjects": [
+          "Kiểm toán Nhà nước",
+          "Kiểm toán độc lập",
+          "Kế toán"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "insurance",
+        "label": "Bảo hiểm y tế và kinh doanh bảo hiểm",
+        "topic_numbers": [
+          2
+        ],
+        "record_count": 1248,
+        "source_subjects": [
+          "Bảo hiểm xã hội",
+          "Bảo hiểm y tế",
+          "Kinh doanh bảo hiểm"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đề mục hiện có: bảo hiểm y tế, kinh doanh bảo hiểm; BHXH được kiểm tra riêng."
+      },
+      {
+        "key": "customs",
+        "label": "Hải quan và thủ tục xuất nhập khẩu",
+        "topic_numbers": [
+          26,
+          34,
+          33
+        ],
+        "record_count": 8537,
+        "source_subjects": [
+          "Bảo vệ quyền lợi người tiêu dùng",
+          "Chứng khoán",
+          "Cạnh tranh",
+          "Hải quan",
+          "Luật Quản lý thuế",
+          "Luật Thuế giá trị gia tăng — bản hợp nhất ngày 20/05/2026",
+          "Luật Thuế thu nhập doanh nghiệp",
+          "Một số hoạt động kinh doanh đặc thù",
+          "Nghị định quy định chi tiết Luật Thuế giá trị gia tăng — bản hợp nhất ngày 04/06/2026",
+          "Phí và lệ phí",
+          "Quy định chi tiết Luật Thuế thu nhập doanh nghiệp và Nghị định 320/2025/NĐ-CP",
+          "Quy định chi tiết và hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp",
+          "Quản lý ngoại thương",
+          "Quản lý thuế",
+          "Quản lý thị trường",
+          "Sửa đổi Nghị định 68/2026/NĐ-CP và Nghị định 320/2025/NĐ-CP",
+          "Thuế bảo vệ môi trường",
+          "Thuế sử dụng đất nông nghiệp",
+          "Thuế sử dụng đất phi nông nghiệp",
+          "Thuế thu nhập cá nhân",
+          "Thuế tài nguyên",
+          "Thuế xuất khẩu, thuế nhập khẩu",
+          "Thương mại",
+          "Thực hành tiết kiệm, chống lãng phí",
+          "Đấu thầu",
+          "Đầu tư"
+        ],
+        "required_subjects": [
+          "hải quan"
+        ],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "banking",
+        "label": "Ngân hàng, tiền tệ và ngoại hối",
+        "topic_numbers": [
+          22,
+          9
+        ],
+        "record_count": 3903,
+        "source_subjects": [
+          "Bảo hiểm tiền gửi",
+          "Các công cụ chuyển nhượng",
+          "Dân sự",
+          "Luật Các tổ chức tín dụng — hợp nhất 22/04/2026",
+          "Ngoại hối",
+          "Ngân hàng Nhà nước Việt Nam",
+          "Quy định thi hành Bộ luật Dân sự về bảo đảm thực hiện nghĩa vụ",
+          "Đăng ký biện pháp bảo đảm"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 213 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "digital",
+        "label": "Công nghệ thông tin và an toàn, an ninh mạng",
+        "topic_numbers": [
+          3,
+          1
+        ],
+        "record_count": 4144,
+        "source_subjects": [
+          "An ninh mạng",
+          "An ninh quốc gia",
+          "An toàn thông tin mạng",
+          "Biên giới quốc gia",
+          "Biển Việt Nam",
+          "Bưu chính",
+          "Bảo vệ công trình quan trọng liên quan đến an ninh quốc gia",
+          "Bảo vệ dữ liệu cá nhân",
+          "Công an nhân dân",
+          "Công nghệ thông tin",
+          "Cơ yếu",
+          "Cảnh vệ",
+          "Luật An ninh mạng",
+          "Luật Dữ liệu — hợp nhất 16/03/2026",
+          "Luật Giao dịch điện tử",
+          "Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại Việt Nam",
+          "Phòng, chống khủng bố",
+          "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
+          "Quy định chi tiết một số điều và biện pháp thi hành Luật Dữ liệu",
+          "Tần số vô tuyến điện",
+          "Xuất cảnh, nhập cảnh của công dân Việt Nam"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 98 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "technology",
+        "label": "Chuyển giao công nghệ, chất lượng và tiêu chuẩn",
+        "topic_numbers": [
+          19
+        ],
+        "record_count": 1623,
+        "source_subjects": [
+          "Chuyển giao công nghệ",
+          "Chất lượng sản phẩm, hàng hóa",
+          "Công nghệ cao",
+          "Tiêu chuẩn và quy chuẩn kỹ thuật",
+          "Đo lường"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "dispute",
+        "label": "Tố tụng, trọng tài và hòa giải",
+        "topic_numbers": [
+          37
+        ],
+        "record_count": 3042,
+        "source_subjects": [
+          "Hòa giải ở cơ sở",
+          "Hòa giải, đối thoại tại Tòa án",
+          "Thi hành tạm giữ, tạm giam",
+          "Thủ tục bắt giữ tàu bay",
+          "Thủ tục bắt giữ tàu biển",
+          "Trách nhiệm bồi thường của Nhà nước",
+          "Trọng tài thương mại",
+          "Tố tụng dân sự",
+          "Tố tụng hành chính",
+          "Tố tụng hình sự",
+          "Tổ chức cơ quan điều tra hình sự"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "enforcement",
+        "label": "Thi hành án và thu hồi nghĩa vụ sau bản án",
+        "topic_numbers": [
+          30
+        ],
+        "record_count": 1643,
+        "source_subjects": [
+          "Thi hành án dân sự",
+          "Thi hành án hình sự",
+          "Tổ chức và hoạt động của Thừa phát lại",
+          "Đặc xá"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "criminal",
+        "label": "Trách nhiệm hình sự trong hoạt động kinh doanh",
+        "topic_numbers": [
+          16,
+          37
+        ],
+        "record_count": 3642,
+        "source_subjects": [
+          "Hình sự",
+          "Hòa giải ở cơ sở",
+          "Hòa giải, đối thoại tại Tòa án",
+          "Luật Phòng, chống rửa tiền",
+          "Thi hành tạm giữ, tạm giam",
+          "Thủ tục bắt giữ tàu bay",
+          "Thủ tục bắt giữ tàu biển",
+          "Trách nhiệm bồi thường của Nhà nước",
+          "Trọng tài thương mại",
+          "Tố tụng dân sự",
+          "Tố tụng hành chính",
+          "Tố tụng hình sự",
+          "Tổ chức cơ quan điều tra hình sự"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 66 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "complaints",
+        "label": "Khiếu nại, tố cáo và phòng chống tham nhũng",
+        "topic_numbers": [
+          18
+        ],
+        "record_count": 1014,
+        "source_subjects": [
+          "Khiếu nại",
+          "Phòng, chống tham nhũng",
+          "Tiếp công dân",
+          "Tố cáo"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "administrative",
+        "label": "Xử phạt hành chính, con dấu và điều kiện an ninh trật tự",
+        "topic_numbers": [
+          39
+        ],
+        "record_count": 5115,
+        "source_subjects": [
+          "Chứng minh nhân dân",
+          "Cư trú",
+          "Cảnh sát cơ động",
+          "Cảnh sát môi trường",
+          "Một số biện pháp bảo đảm trật tự công cộng",
+          "Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+          "Phòng, chống ma túy",
+          "Quản lý và sử dụng con dấu",
+          "Quản lý, sử dụng pháo",
+          "Xử lý vi phạm hành chính",
+          "Điều kiện về an ninh, trật tự đối với một số ngành, nghề kinh doanh có điều kiện"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "civil",
+        "label": "Dân sự, tài sản và bảo đảm nghĩa vụ",
+        "topic_numbers": [
+          9
+        ],
+        "record_count": 859,
+        "source_subjects": [
+          "Dân sự",
+          "Quy định thi hành Bộ luật Dân sự về bảo đảm thực hiện nghĩa vụ",
+          "Đăng ký biện pháp bảo đảm"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "transport",
+        "label": "Hàng hải, hàng không và đường thủy",
+        "topic_numbers": [
+          14
+        ],
+        "record_count": 4344,
+        "source_subjects": [
+          "Giao thông đường thủy nội địa",
+          "Hàng hải Việt Nam",
+          "Hàng không dân dụng Việt Nam",
+          "Đường bộ"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Vận tải đường bộ được kiểm tra riêng theo nguồn luật đường bộ bổ sung."
+      },
+      {
+        "key": "industry",
+        "label": "Công nghiệp, dầu khí và năng lượng",
+        "topic_numbers": [
+          7
+        ],
+        "record_count": 416,
+        "source_subjects": [
+          "Dầu khí",
+          "Khuyến công",
+          "Sử dụng năng lượng tiết kiệm và hiệu quả"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "agriculture",
+        "label": "Nông nghiệp, thủy sản và lâm nghiệp",
+        "topic_numbers": [
+          24
+        ],
+        "record_count": 3760,
+        "source_subjects": [
+          "Bảo vệ và kiểm dịch thực vật",
+          "Chăn nuôi",
+          "Lâm nghiệp",
+          "Phát triển ngành nghề nông thôn",
+          "Phòng, chống thiên tai",
+          "Quản lý sản xuất, kinh doanh muối",
+          "Thú y",
+          "Thủy lợi",
+          "Thủy sản",
+          "Trồng trọt",
+          "Đê điều"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "resources",
+        "label": "Tài nguyên, biển và đa dạng sinh học",
+        "topic_numbers": [
+          21,
+          27,
+          24
+        ],
+        "record_count": 6382,
+        "source_subjects": [
+          "Bảo vệ môi trường",
+          "Bảo vệ và kiểm dịch thực vật",
+          "Chăn nuôi",
+          "Hoạt động viễn thám",
+          "Khí tượng thủy văn",
+          "Luật Tài nguyên nước — hợp nhất 27/03/2026",
+          "Luật Địa chất và khoáng sản — hợp nhất 23/03/2026",
+          "Lâm nghiệp",
+          "Phát triển ngành nghề nông thôn",
+          "Phòng, chống thiên tai",
+          "Quản lý sản xuất, kinh doanh muối",
+          "Thú y",
+          "Thủy lợi",
+          "Thủy sản",
+          "Trồng trọt",
+          "Tài nguyên, môi trường biển và hải đảo",
+          "Đa dạng sinh học",
+          "Đo đạc và bản đồ",
+          "Đê điều"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 201 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "health",
+        "label": "An toàn thực phẩm, y tế, dược và mỹ phẩm",
+        "topic_numbers": [
+          45
+        ],
+        "record_count": 3674,
+        "source_subjects": [
+          "An toàn thực phẩm",
+          "Bảo vệ sức khỏe nhân dân",
+          "Dược",
+          "Hiến, lấy, ghép mô, bộ phận cơ thể người và hiến, lấy xác",
+          "Phòng, chống bệnh truyền nhiễm",
+          "Phòng, chống nhiễm vi rút gây ra hội chứng suy giảm miễn dịch mắc phải ở người",
+          "Phòng, chống tác hại của rượu, bia",
+          "Phòng, chống tác hại của thuốc lá",
+          "Quản lý trang thiết bị y tế",
+          "Điều kiện sản xuất mỹ phẩm"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "advertising_tourism",
+        "label": "Quảng cáo, du lịch và kinh doanh văn hóa",
+        "topic_numbers": [
+          41,
+          32
+        ],
+        "record_count": 2296,
+        "source_subjects": [
+          "Báo chí",
+          "Công bố, phổ biến tác phẩm ra nước ngoài",
+          "Du lịch",
+          "Hoạt động mỹ thuật",
+          "Hoạt động nghệ thuật biểu diễn",
+          "Hoạt động văn hóa và kinh doanh dịch vụ văn hóa công cộng",
+          "Nhuận bút, thù lao đối với tác phẩm điện ảnh, mỹ thuật, nhiếp ảnh, sân khấu và các loại hình nghệ thuật biểu diễn khác",
+          "Quy chế đặt tên, đổi tên đường, phố và công trình công cộng",
+          "Quảng cáo",
+          "Thư viện",
+          "Thể dục, thể thao",
+          "Thực hiện nếp sống văn minh trong việc cưới, việc tang",
+          "Tiếp cận thông tin",
+          "Tổ chức lễ tang cán bộ, công chức, viên chức",
+          "Xuất bản",
+          "Điện ảnh"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "education",
+        "label": "Kinh doanh và hoạt động giáo dục",
+        "topic_numbers": [
+          13
+        ],
+        "record_count": 1589,
+        "source_subjects": [
+          "Giáo dục",
+          "Luật Giáo dục nghề nghiệp"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 45 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "statistics",
+        "label": "Thống kê và báo cáo thống kê",
+        "topic_numbers": [
+          31
+        ],
+        "record_count": 595,
+        "source_subjects": [
+          "Thống kê"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "public_assets",
+        "label": "Tài sản công, nợ công và dự trữ nhà nước",
+        "topic_numbers": [
+          28
+        ],
+        "record_count": 2120,
+        "source_subjects": [
+          "Dự trữ quốc gia",
+          "Quản lý nợ công",
+          "Quản lý và sử dụng viện trợ không hoàn lại không thuộc hỗ trợ phát triển chính thức của các cơ quản, tổ chức, cá nhân nước ngoài dành cho Việt Nam",
+          "Quản lý, sử dụng tài sản công",
+          "Trưng mua, trưng dụng tài sản"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "immigration",
+        "label": "Xuất nhập cảnh và cư trú của người nước ngoài",
+        "topic_numbers": [
+          1
+        ],
+        "record_count": 1896,
+        "source_subjects": [
+          "An ninh mạng",
+          "An ninh quốc gia",
+          "Biên giới quốc gia",
+          "Biển Việt Nam",
+          "Bảo vệ công trình quan trọng liên quan đến an ninh quốc gia",
+          "Công an nhân dân",
+          "Cơ yếu",
+          "Cảnh vệ",
+          "Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại Việt Nam",
+          "Phòng, chống khủng bố",
+          "Xuất cảnh, nhập cảnh của công dân Việt Nam"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      },
+      {
+        "key": "business",
+        "label": "Doanh nghiệp và hợp tác xã",
+        "topic_numbers": [
+          12
+        ],
+        "record_count": 2020,
+        "source_subjects": [
+          "Doanh nghiệp",
+          "Hỗ trợ doanh nghiệp nhỏ và vừa",
+          "Hợp tác xã",
+          "Phục hồi, phá sản",
+          "Sửa đổi Nghị định 168/2025/NĐ-CP về đăng ký doanh nghiệp",
+          "Sửa đổi, bổ sung một số điều của Luật Doanh nghiệp",
+          "Về đăng ký doanh nghiệp"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 149 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+      },
+      {
+        "key": "commerce",
+        "label": "Thương mại, cạnh tranh và người tiêu dùng",
+        "topic_numbers": [
+          34
+        ],
+        "record_count": 4616,
+        "source_subjects": [
+          "Bảo vệ quyền lợi người tiêu dùng",
+          "Chứng khoán",
+          "Cạnh tranh",
+          "Một số hoạt động kinh doanh đặc thù",
+          "Quản lý ngoại thương",
+          "Quản lý thị trường",
+          "Thương mại",
+          "Đấu thầu",
+          "Đầu tư"
+        ],
+        "required_subjects": [],
+        "available": true,
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+      }
+    ]
+  },
+  "data_quality": {
+    "as_of": "2026-10-28",
+    "reviewed_publications": 25,
+    "evidenced_relationships": 33,
+    "statutory_records_by_review": {
+      "unverified": 66085,
+      "relationship_crosschecked": 821,
+      "publication_date_crosschecked": 1260
+    },
+    "fully_verified_current_records": 0,
+    "completeness": "bounded_review_not_exhaustive",
+    "note": "Ngày hiệu lực được đối chiếu không đồng nghĩa xác minh toàn bộ sửa đổi hoặc tính áp dụng theo tình huống. Không suy ra quan hệ từ ngày ban hành hoặc số hiệu.",
+    "identity_proofs": 24,
+    "title_identity_crosschecked_records": 2973
+  },
+  "article_roundtrips": 134,
+  "source_library_publications": 36,
+  "staged_application_note": true
+}

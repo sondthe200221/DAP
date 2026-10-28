@@ -1,0 +1,19 @@
+{
+  "url": "http://127.0.0.1:5273/vietlegal",
+  "production_build": true,
+  "observed_searchable_records": 70003,
+  "checks": {
+    "library_loaded_36": true,
+    "number_search_318_one_result": true,
+    "staged_2027_note_visible": true,
+    "unaccented_viec_lam_four_results": true,
+    "decree_filter_three_results": true,
+    "empty_search_message": true
+  },
+  "viewport": "desktop",
+  "mobile_tested_this_batch": false,
+  "original_user_tab_modified": false,
+  "screenshot_local": "data\\runtime\\guidance-library-proof.png",
+  "screenshot_sha256": "bb7b18fba488c3de5b0b0ae887f4abface0e24dc77f65d358d641ee59a8523c8",
+  "source_binary_and_screenshot_in_git": false
+}

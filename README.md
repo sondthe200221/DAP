@@ -1,10 +1,10 @@
 # DAP - VietLegal AI: Trợ lý Cố vấn & Tra cứu Pháp lý Doanh nghiệp
 
-**Dữ liệu cập nhật (28/10/2026):** đợt mới thêm 724 điều từ 9 công bố; tổng 69.878 bản ghi / 69.869 nguồn tìm kiếm được. Đã sửa kiểm kê tên/số hiệu, bổ sung cảnh báo phiên bản và sửa định tuyến hải quan. [Báo cáo dữ liệu mới](mscai/vietlegal/reports/PRIORITY3_FOUNDATIONS_20261028.md), [kiểm kê 38 lĩnh vực](mscai/vietlegal/reports/legal_data_20261028/COVERAGE_GAPS.md). Chưa xác minh đầy đủ hiệu lực toàn bộ corpus.
+**Dữ liệu cập nhật (28/10/2026):** đợt mới thêm 134 điều từ bốn nghị định; tổng 70.012 bản ghi / 70.003 tìm kiếm được. Giao diện có danh mục 36 bản công bố kèm tệp gốc và lưu ý chuyển tiếp. [Báo cáo dữ liệu mới](mscai/vietlegal/reports/PRIORITY3_GUIDANCE_20261028.md), [kiểm kê 38 lĩnh vực](mscai/vietlegal/reports/legal_guidance_20261028/COVERAGE_GAPS.md). Chưa xác minh đầy đủ hiệu lực toàn bộ corpus.
 
 **Trạng thái kiểm chứng mới nhất (27/10/2026):** [báo cáo triển khai](mscai/vietlegal/reports/RUNBOOK_STATUS.md). Hai bộ câu hỏi 30/15 hiện là bản nháp AI; model GPU và chất lượng pháp lý chưa được kiểm chứng.
 
-**Tìm kiếm hiện tại:** [hybrid + reranker chạy CPU, đã đo đối chứng](mscai/vietlegal/reports/PRIORITY2_CPU_RETRIEVAL.md). Bộ chính tìm được điều tham chiếu trong top 5 ở 41/52 câu (trước: 36/52), bổ sung 12/12 (trước: 11/12). Bộ fresh giữ 12/16 và cải thiện thứ hạng. Đây là chẩn đoán bằng nhãn AI, chưa là độ chính xác pháp lý. Model Qwen và huấn luyện vẫn hoãn.
+**Tìm kiếm hiện tại:** [hybrid + reranker chạy CPU](mscai/vietlegal/reports/PRIORITY2_CPU_RETRIEVAL.md). Sau mở rộng dữ liệu, bộ chính có điều tham chiếu trong top 5 ở 39/52 câu (đợt nền trước: 40/52); bổ sung 12/12, fresh cũ 12/16. Có hồi quy BHXH/BHTN chưa xử lý, được giữ trong báo cáo mới. Đây là chẩn đoán bằng nhãn AI, chưa là độ chính xác pháp lý. Qwen và huấn luyện vẫn hoãn.
 
 **Ưu tiên hiện tại:** hoàn thiện ứng dụng tra cứu, hoãn tải/chạy Qwen và huấn luyện theo yêu cầu người dùng. [Các mốc bàn giao sản phẩm](mscai/vietlegal/docs/PRODUCT_DELIVERY.md).
 
@@ -14,7 +14,7 @@ VietLegal AI là baseline Local Legal RAG (Retrieval-Augmented Generation) cho t
 
 ## 🎯 Phạm vi Nghiệp vụ Hỗ trợ
 
-Runtime hiện có **68.791 bản ghi**: 67.382 từ hai dataset, 1.407 điều từ 12 văn bản nền Công báo và hai trích đoạn án lệ công bố. Có 68.782 bản ghi đủ điều kiện tìm kiếm; chín bản án gắn nhãn án lệ chưa xác minh vẫn bị chặn.
+Runtime hiện có **70.012 bản ghi**: 67.382 từ hai dataset, 2.628 điều từ 36 bản công bố Công báo và hai trích đoạn án lệ công bố. Có 70.003 bản ghi đủ điều kiện tìm kiếm; chín bản án gắn nhãn án lệ chưa xác minh vẫn bị chặn.
 
 Đã mở 38 nhóm lĩnh vực liên quan đến doanh nghiệp, gồm doanh nghiệp/thương mại, thuế, lao động, kế toán, hải quan, ngân hàng, bảo hiểm, dân sự, tranh chấp, thi hành án, công nghệ và các ngành kinh doanh. Bổ sung nguồn nền riêng cho đất đai, sở hữu trí tuệ, phá sản, đầu tư, đấu thầu, bất động sản, xây dựng, môi trường, BHXH, PCCC, đường bộ và dữ liệu cá nhân.
 
@@ -24,12 +24,12 @@ Xem [kiểm kê trước mở rộng](mscai/vietlegal/reports/coverage_before_en
 
 ## 🚀 Trạng thái & Cập nhật Kỹ thuật Mới nhất
 
-* **Corpus runtime (69.878 bản ghi)**: ETL nhập mọi tài liệu có nội dung từ hai dataset, xử lý embedding theo batch; bổ sung 32 công bố luật chính thức và hai trích đoạn án lệ. Bản corpus/chỉ mục trước khi mở rộng được giữ riêng trên máy. Hiệu lực và quan hệ đã đối chiếu chỉ bao phủ một phần.
+* **Corpus runtime (70.012 bản ghi)**: ETL nhập mọi tài liệu có nội dung từ hai dataset, xử lý embedding theo batch; bổ sung 36 công bố luật chính thức và hai trích đoạn án lệ. Bản corpus/chỉ mục trước khi mở rộng được giữ riêng trên máy. Hiệu lực và quan hệ đã đối chiếu chỉ bao phủ một phần.
 * **Giao diện Web Hiện đại**:
   * Mở khóa thanh cuộn ngoài toàn trang (Native Full-Page Scroll), loại bỏ giới hạn khung chật hẹp.
   * Thẻ căn cứ pháp lý trải rộng thoáng đãng, font chữ chuẩn 15px, khoảng cách dòng 1.85 dễ đọc.
   * Thanh công cụ lọc tab nhanh: xem tất cả hoặc chuyển đổi nhanh giữa các căn cứ `[E1]`, `[E2]`, `[E3]`, `[E4]`, `[E5]`.
-  * Khung hiển thị Lời kết luận & Tư vấn Pháp lý Tổng hợp từ AI.
+  * Chế độ tra cứu đoạn nguồn; chưa bật mô hình tổng hợp kết luận. Có danh mục bản gốc PDF/DOCX và lưu ý hiệu lực/chuyển tiếp.
 * **Nhận diện phạm vi**: Đang dùng quy tắc từ khóa; PhoBERT classifier chưa được huấn luyện và bật. Kết quả ngoài phạm vi chưa được kiểm định đầy đủ.
 * **Tài liệu & Lộ trình**: Đính kèm đầy đủ Báo cáo Tiến độ Kỹ thuật chuẩn đồ án ([VietLegal_Project_Progress_Report_Tasks_and_Methodology_v2.docx](VietLegal_Project_Progress_Report_Tasks_and_Methodology_v2.docx)), [Lộ trình 1 (6 tuần)](VietLegal-Lo-Trinh-1-Do-An-6-Tuan.md) và [Lộ trình 2 (Multi-Agent RAG)](VietLegal-Lo-Trinh-2-Multi-Agent.md).
 

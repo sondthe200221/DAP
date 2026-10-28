@@ -28,6 +28,9 @@ def load_registry(path,records):
             date.fromisoformat(caution['effective_from'])
             if known.get(caution['evidence']['record_id'],{}).get('law_id')!=caution['amending_number']:
                 raise ValueError('Legal registry version caution evidence identity mismatch')
+        for caution in doc.get('applicability_notes',[]):
+            if known.get(caution['evidence']['record_id'],{}).get('law_id')!=doc['number']:
+                raise ValueError('Legal registry applicability evidence identity mismatch')
     for relation in value['relations']:
         if relation['kind'] not in {'repeals','replaces','repeals_with_transitional_exceptions','amends','guides'}:
             raise ValueError('Unsupported legal relationship')
@@ -41,6 +44,7 @@ def load_registry(path,records):
         if 'VBHN' in relation['target_number'] and not relation.get('target_publication_date'):
             raise ValueError('Consolidated relationship target requires publication date')
     for proof in ([d['date_evidence'] for d in value['documents'] if d.get('date_evidence')]+
+                  [c['evidence'] for d in value['documents'] for c in d.get('applicability_notes',[])]+
                   [c['evidence'] for d in value['documents'] for c in d.get('version_cautions',[])]+
                   [r['evidence'] for r in value['relations']]):
         row=known.get(proof['record_id'])
@@ -70,6 +74,7 @@ def publication_status(row,registry):
     if doc and doc.get('portal_discrepancy'):note+=' '+doc['portal_discrepancy']['note']
     if doc:
         for caution in doc.get('version_cautions',[]):note+=' '+caution['note']
+        for caution in doc.get('applicability_notes',[]):note+=' '+caution['note']
     return {'review_status':'publication_date_crosschecked' if doc else 'relationship_crosschecked' if incoming or outgoing else 'unverified',
             'current_validity':'not_fully_verified','effective_from':doc['effective_from'] if doc else None,
             'effective_to':doc.get('effective_to') if doc else None,'publication_date':doc['publication_date'] if doc else published,

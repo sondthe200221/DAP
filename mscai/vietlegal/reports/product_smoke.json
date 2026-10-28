@@ -1,13 +1,13 @@
 {
   "status": {
     "status": "ok",
-    "record_count": 69878,
-    "searchable_record_count": 69869,
+    "record_count": 70012,
+    "searchable_record_count": 70003,
     "sources": {
       "anle": 1835,
       "official_court": 1,
       "official_gazette": 1,
-      "official_gazette_law": 2494,
+      "official_gazette_law": 2628,
       "phapdien": 65538
     },
     "retrieval_mode": "cpu_hybrid",
@@ -17,7 +17,7 @@
       "model_id": "minishlab/potion-multilingual-128M",
       "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
       "dimension": 256,
-      "passages": 194885
+      "passages": 195211
     },
     "cpu_reranker": {
       "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
@@ -28,12 +28,12 @@
     "nli_enabled": false,
     "data_quality": {
       "as_of": "2026-10-28",
-      "reviewed_publications": 21,
-      "evidenced_relationships": 25,
+      "reviewed_publications": 25,
+      "evidenced_relationships": 33,
       "statutory_records_by_review": {
-        "unverified": 66166,
-        "relationship_crosschecked": 740,
-        "publication_date_crosschecked": 1126
+        "unverified": 66085,
+        "relationship_crosschecked": 821,
+        "publication_date_crosschecked": 1260
       },
       "fully_verified_current_records": 0,
       "completeness": "bounded_review_not_exhaustive",
@@ -280,7 +280,7 @@
           2,
           20
         ],
-        "record_count": 2710,
+        "record_count": 2810,
         "source_subjects": [
           "An toàn, vệ sinh lao động",
           "Bảo hiểm xã hội",
@@ -289,6 +289,9 @@
           "Lao động",
           "Luật Việc làm",
           "Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+          "Quy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp",
+          "Quy định chi tiết một số điều của Luật Việc làm về dịch vụ việc làm",
+          "Quy định chi tiết một số điều của Luật Việc làm về đăng ký lao động và hệ thống thông tin thị trường lao động",
           "Việc làm"
         ],
         "required_subjects": [
@@ -297,7 +300,7 @@
         "available": true,
         "status": "partial",
         "legal_completeness_verified": false,
-        "note": "Đã bổ sung 196 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+        "note": "Đã bổ sung 296 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "fire_safety",
@@ -354,7 +357,7 @@
         "topic_numbers": [
           3
         ],
-        "record_count": 2214,
+        "record_count": 2248,
         "source_subjects": [
           "An toàn thông tin mạng",
           "Bưu chính",
@@ -364,6 +367,7 @@
           "Luật Dữ liệu — hợp nhất 16/03/2026",
           "Luật Giao dịch điện tử",
           "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
+          "Quy định chi tiết một số điều và biện pháp thi hành Luật Dữ liệu",
           "Tần số vô tuyến điện"
         ],
         "required_subjects": [
@@ -372,7 +376,7 @@
         "available": true,
         "status": "partial",
         "legal_completeness_verified": false,
-        "note": "Đã bổ sung 127 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+        "note": "Đã bổ sung 161 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "tax",
@@ -410,12 +414,15 @@
         "topic_numbers": [
           20
         ],
-        "record_count": 1462,
+        "record_count": 1562,
         "source_subjects": [
           "An toàn, vệ sinh lao động",
           "Lao động",
           "Luật Việc làm",
           "Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+          "Quy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp",
+          "Quy định chi tiết một số điều của Luật Việc làm về dịch vụ việc làm",
+          "Quy định chi tiết một số điều của Luật Việc làm về đăng ký lao động và hệ thống thông tin thị trường lao động",
           "Việc làm"
         ],
         "required_subjects": [],
@@ -536,7 +543,7 @@
           3,
           1
         ],
-        "record_count": 4110,
+        "record_count": 4144,
         "source_subjects": [
           "An ninh mạng",
           "An ninh quốc gia",
@@ -556,6 +563,7 @@
           "Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại Việt Nam",
           "Phòng, chống khủng bố",
           "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
+          "Quy định chi tiết một số điều và biện pháp thi hành Luật Dữ liệu",
           "Tần số vô tuyến điện",
           "Xuất cảnh, nhập cảnh của công dân Việt Nam"
         ],

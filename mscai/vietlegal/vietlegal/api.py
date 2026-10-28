@@ -12,6 +12,7 @@ from .retrieval import read_records
 from .official import read_official_laws
 from .legal_registry import load_registry, annotate_records, registry_summary
 from .law_identities import read_identities,annotate_identities
+from .publications import publication_library
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -137,6 +138,11 @@ def create_app(pipeline=None):
     @app.get('/api/v1/legal/data-quality')
     def data_quality():
         return engine().config.get('data_quality',{'completeness':'not_audited'})
+
+    @app.get('/api/v1/legal/publications')
+    def publications():
+        return {'publications':publication_library(engine().records),
+                'note':'Danh mục các bản công bố chính thức đã nhập riêng. Nội dung điều được tra cứu; phụ lục/biểu mẫu (nếu có) xem trong tệp gốc. Chưa xác nhận đầy đủ hiệu lực hiện hành.'}
 
     @app.get('/api/v1/legal/records/{record_id}')
     def record_detail(record_id:str):

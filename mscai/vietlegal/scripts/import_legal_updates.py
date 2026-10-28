@@ -12,7 +12,7 @@ EXPECTED={'tax_management':53,'personal_data_decree':42,'business_registration':
           'corporate_income_tax_decree':26,'corporate_income_tax_circular':10,
           'corporate_income_tax_amendment':5,'vat_consolidated':18,'vat_decree_consolidated':40}
 
-def build(catalog=None,cache=None,output=None,expected=None,parser=articles_from_lines):
+def build(catalog=None,cache=None,output=None,expected=None,parser=articles_from_lines,pdf_extractor=pdf_lines):
     catalog=Path(catalog or ROOT/'official/legal_update_sources.json')
     cache=Path(cache or ROOT/'data/official/priority3')
     sources=json.loads(catalog.read_text(encoding='utf-8'))
@@ -25,7 +25,7 @@ def build(catalog=None,cache=None,output=None,expected=None,parser=articles_from
             file=cache/f"{source['key']}-part{item['part']}.{item['format']}"
             data=file.read_bytes()
             if sha256(data).hexdigest()!=item['sha256']:raise ValueError('Source file drift')
-            extract=docx_lines(data) if item['format']=='docx' else pdf_lines(data)
+            extract=docx_lines(data) if item['format']=='docx' else pdf_extractor(data)
             lines.extend((text,item['part']*100000+position) for text,position in extract)
         articles=parser(lines)
         if len(articles)!=expected[source['key']]:raise ValueError(f"Article count mismatch: {source['key']}")

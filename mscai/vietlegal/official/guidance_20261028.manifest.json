@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "key": "data_guidance",
+      "number": "165/2025/NĐ-CP",
+      "name": "Quy định chi tiết một số điều và biện pháp thi hành Luật Dữ liệu",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-165-2025-nd-cp-45395.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRMbS0hXEVJOP1EWzOHqw6Q-ynd3vJ4JM0ft4nYYZIH92lZqLocmYnCtJZDGFBHWhvwe9ogaeRAZ4FLkVvw8uhAg~~&file_name=2025_909+%2b+910_165-2025-N%c4%90-CP.pdf",
+          "sha256": "916e27b4a1387072d310a7417285ee5fc8e0805f6f4e4ef9af8413f22917d7f0",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-06-30",
+      "effective_from": "2025-07-01",
+      "enterprise_domain": "personal_data",
+      "topic_number": 3,
+      "retrieved_at": "2026-10-28T01:24:05.422579+00:00",
+      "source_page_sha256": "537bbd606e927659bf527d6a04992dccf6f8eb20fbbc6f85534d52c17ea86192",
+      "articles": 34,
+      "last_article": "34",
+      "position_unit": "page",
+      "author": "Chính phủ",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "a9a6af23d3c35389fdd98b7167b4ca7557218470fe00313afbf3abc9f8adf3ea"
+    },
+    {
+      "key": "labor_registration",
+      "number": "318/2025/NĐ-CP",
+      "name": "Quy định chi tiết một số điều của Luật Việc làm về đăng ký lao động và hệ thống thông tin thị trường lao động",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-318-2025-nd-cp-46804/60300.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRptY1HLeBwHHDFyeTZnkFYW6R2lUG101XM0STeNmvzvMm6yjGLhH8L_LZBt4L9jwFOtgKE1EmkauVIyDOSxc7nQ~~&file_name=2025_1717+%2b+1718_318-2025-N%c4%90-CP.pdf",
+          "sha256": "e08a1dea39cc8c6fa3b4225bcce5978b24eee607a76e5d8eabd13dfcaf71cbe1",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-12",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "social_insurance",
+      "topic_number": 20,
+      "retrieved_at": "2026-10-28T01:24:07.122684+00:00",
+      "source_page_sha256": "1aec2ddf74d2d2b321051a77d5738a871dc17ce6cdd77a9bb45457a48ef73796",
+      "articles": 25,
+      "last_article": "25",
+      "position_unit": "page",
+      "author": "Chính phủ",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "336b3eacf0a1a00ebc449e8123efd20baff29f6c5db8dba7673d2f84e3ede4c4"
+    },
+    {
+      "key": "employment_services",
+      "number": "352/2025/NĐ-CP",
+      "name": "Quy định chi tiết một số điều của Luật Việc làm về dịch vụ việc làm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-352-2025-nd-cp-468351.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwBsoft4tcoEtsSVMVjJbpbaKvR-kVzR0Bn-1JdMB8U1ZAGOINoSnLjgp8BXIyODJm&file_name=2026_17_352%2f2025%2fN%c4%90-CP.docx",
+          "sha256": "2b5256572ccebf327e2cb966d30d66e0a9aa9d5ba6baefd5c33b99be1af465bc",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-30",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "social_insurance",
+      "topic_number": 20,
+      "retrieved_at": "2026-10-28T01:24:07.720430+00:00",
+      "source_page_sha256": "a578ed574161f86691e5d42ba75ee1a44d2553656a87f7e1fdc8b19829221de7",
+      "articles": 29,
+      "last_article": "29",
+      "position_unit": "paragraph",
+      "author": "Chính phủ",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "8e35be0c41a9fe55ded602356ebcf9ff776a0ec18e04522072312311ce65b683"
+    },
+    {
+      "key": "unemployment",
+      "number": "374/2025/NĐ-CP",
+      "name": "Quy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwowXcSyWQu0Bb3HqTFLAE8CyBdXdybR2pQakm6PlNikvk1JP3d9Y4mw2WBnlI97Ge&file_name=2026_48_374%2f2025%2fN%c4%90-CP.docx",
+          "sha256": "771dd305ebd622aeae477a6804624d0d351b083cd8f3f2442c35c7abdfbe6ea9",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-31",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "social_insurance",
+      "topic_number": 20,
+      "retrieved_at": "2026-10-28T01:24:08.192529+00:00",
+      "source_page_sha256": "a5fd89d3af3e83d349cea6a209d9cd3eaa90acc6040fd0eec67e94c7c357a02b",
+      "articles": 46,
+      "last_article": "46",
+      "position_unit": "paragraph",
+      "author": "Chính phủ",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "96477623879690d8c8252dec2b86d87d494ad1dde850236797851b15eed21e23"
+    }
+  ],
+  "records": 134,
+  "records_sha256": "4023015b2ef2bf5d3aa9cc44bb390bfc81250a5283b1a3653234d94c25ad795a",
+  "legal_validity_verified": false,
+  "note": "Published main-body text; annexes and footnotes excluded. Amendments are separate documents, never silently merged."
+}

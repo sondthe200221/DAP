@@ -25,14 +25,15 @@ SOURCES=[
  ('anti_money_laundering','14/2022/QH15','Luật Phòng, chống rửa tiền','luat-so-14-2022-qh15-38303.htm','2022-11-15','2023-03-01','criminal',16),
 ]
 
-def prepare():
- CACHE.mkdir(parents=True,exist_ok=True)
- if CATALOG.exists():
-  sources=json.loads(CATALOG.read_text(encoding='utf-8'))
+def prepare(entries=None,cache=None,catalog=None,pdf_extractor=pdf_lines):
+ cache=Path(cache or CACHE);catalog=Path(catalog or CATALOG)
+ cache.mkdir(parents=True,exist_ok=True)
+ if catalog.exists():
+  sources=json.loads(catalog.read_text(encoding='utf-8'))
   with httpx.Client(trust_env=False,verify=ssl.create_default_context(),timeout=90,follow_redirects=False) as client:
    for s in sources:
     for f in s['files']:
-     path=CACHE/f"{s['key']}-part{f['part']}.{f['format']}"
+     path=cache/f"{s['key']}-part{f['part']}.{f['format']}"
      if not path.exists():
       data=fetch(client,f['url']).content
       if sha256(data).hexdigest()!=f['sha256']:raise ValueError('Pinned source drift')
@@ -41,11 +42,11 @@ def prepare():
   print('Pinned foundation files verified.');return
  sources=[]
  with httpx.Client(trust_env=False,verify=ssl.create_default_context(),timeout=90,follow_redirects=False) as client:
-  for key,number,name,slug,published,effective,domain,topic in SOURCES:
+  for key,number,name,slug,published,effective,domain,topic in (entries or SOURCES):
    page='https://congbao.chinhphu.vn/van-ban/'+slug
    response=fetch(client,page);links=Links();links.feed(response.text)
    if number not in response.text:raise ValueError('Source identity mismatch: '+number)
-   (CACHE/f'{key}.html').write_bytes(response.content)
+   (cache/f'{key}.html').write_bytes(response.content)
    choices=list(dict.fromkeys(urljoin(str(response.url),url) for url,_ in links.links
                  if any(ext in unquote(url).lower() for ext in ('.docx','.pdf'))))
    docxs=[url for url in choices if '.docx' in unquote(url).lower()]
@@ -53,21 +54,21 @@ def prepare():
    if not downloads:raise ValueError('No official attachment: '+number)
    lines=[];files=[]
    for part,url in enumerate(downloads,1):
-    extension='docx' if docxs else 'pdf';path=CACHE/f'{key}-part{part}.{extension}'
+    extension='docx' if docxs else 'pdf';path=cache/f'{key}-part{part}.{extension}'
     if not path.exists():path.write_bytes(fetch(client,url).content)
     data=path.read_bytes()
     if not data.startswith(b'PK' if docxs else b'%PDF'):raise ValueError('Invalid file format')
-    lines.extend((text,part*100000+pos) for text,pos in (docx_lines(data) if docxs else pdf_lines(data)))
+    lines.extend((text,part*100000+pos) for text,pos in (docx_lines(data) if docxs else pdf_extractor(data)))
     files.append({'url':url,'sha256':sha256(data).hexdigest(),'format':extension,'part':part})
    articles=foundation_articles(lines)
-   (CACHE/f'{key}.lines.json').write_text(json.dumps(lines,ensure_ascii=False),encoding='utf-8')
+   (cache/f'{key}.lines.json').write_text(json.dumps(lines,ensure_ascii=False),encoding='utf-8')
    sources.append({'key':key,'number':number,'name':name,'source_url':page,'files':files,
       'publication_date':published,'effective_from':effective,'enterprise_domain':domain,'topic_number':topic,
       'retrieved_at':datetime.now(timezone.utc).isoformat(),'source_page_sha256':sha256(response.content).hexdigest(),
       'articles':len(articles),'last_article':articles[-1]['number'],'position_unit':'paragraph' if docxs else 'page',
-      'author':'Văn phòng Quốc hội' if 'VBHN' in number else 'Quốc hội',
+      'author':'Chính phủ' if 'NĐ-CP' in number else ('Văn phòng Quốc hội' if 'VBHN' in number else 'Quốc hội'),
       'version_scope':'dated_publication_not_certified_latest','effective_date_basis':'article_text_crosscheck_required_not_portal_metadata'})
    print(number,len(articles),articles[-1]['title'],flush=True)
- CATALOG.write_text(json.dumps(sources,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ catalog.write_text(json.dumps(sources,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 if __name__=='__main__':prepare()

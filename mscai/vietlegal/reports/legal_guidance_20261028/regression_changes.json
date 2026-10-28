@@ -1,0 +1,52 @@
+{
+  "diagnostic_only": true,
+  "independent_legal_gold": false,
+  "previous": "reports/legal_data_20261028/regression-main68.json",
+  "current": "reports/legal_guidance_20261028/main_evaluation.json",
+  "main_hits_before": 40,
+  "main_hits_after": 39,
+  "changed": [
+    {
+      "id": "enterprise-v1-009",
+      "question": "Người làm việc theo hợp đồng lao động thuộc diện phải đóng bảo hiểm xã hội nào?",
+      "before": [],
+      "after": [
+        "anchor_not_in_top5"
+      ],
+      "routed_hits": [
+        {
+          "id": "63c484ec268e9b817ba738feb47697c1",
+          "title": "Điều 31. Căn cứ đóng bảo hiểm xã hội",
+          "law_name": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm"
+        },
+        {
+          "id": "c8dc92760bc61bdfcf0f27045b8a481d",
+          "title": "Điều 20.4.NĐ.3.12. Đóng bảo hiểm thất nghiệp",
+          "law_name": "( Điều 12 Nghị định số 28/2015/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/05/2015, có nội dung được sửa đổi, có nội dung được bổ sung bởi Điều 1 Nghị định số 61/2020/NĐ-CP có hiệu lực thi hành kể từ ngày 15/07/2020)",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=916a0b51-9d2e-4256-be6e-14c2e4b059ae&mapc=1#20004000000000006000000500000000000000000580000000000000000000402539300280001200"
+        },
+        {
+          "id": "6b563b6591fef68cd6f316dcd19c3000",
+          "title": "Điều 3. Người đang đóng bảo hiểm thất nghiệp",
+          "law_name": "Quy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm"
+        },
+        {
+          "id": "9cb215a072f1881391b81cc708fb08a9",
+          "title": "Điều 34. Căn cứ đóng bảo hiểm thất nghiệp",
+          "law_name": "Luật Việc làm",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-74-2025-qh15-45562.htm"
+        },
+        {
+          "id": "9e5432235955b508154f262111f7be7c",
+          "title": "Điều 29. Quyền của người lao động",
+          "law_name": "Quy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm"
+        }
+      ]
+    }
+  ],
+  "labels_modified": false,
+  "note": "New unemployment-insurance provisions compete with social-insurance coverage retrieval; unresolved regression retained, not relabeled."
+}

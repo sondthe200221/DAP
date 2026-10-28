@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import OfficialPublications from "./OfficialPublications";
 import { 
   Scale, 
   BookOpen, 
@@ -328,6 +329,7 @@ export default function VietLegal() {
               </div>)}
             </div>
           </details>}
+          <OfficialPublications />
           {/* Search Box Card */}
           <section style={{ background: "#111827", borderRadius: 16, border: "1px solid #1f2937", padding: "24px 28px", boxShadow: "0 10px 30px -10px rgba(0,0,0,0.5)" }}>
             <form onSubmit={e => submit(e)}>
