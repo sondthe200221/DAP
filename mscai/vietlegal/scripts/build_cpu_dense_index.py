@@ -31,7 +31,7 @@ def build(output,extend_from=None):
  tokenizer=Tokenizer.from_file(str(model_path/'tokenizer.json'));tokenizer.no_truncation();tokenizer.no_padding()
  output.parent.mkdir(parents=True,exist_ok=True);started=perf_counter();headers={}
  count=len(parent.passages) if parent else 0;existing_count=count
- eligible=parent.manifest['eligible_records'] if parent else 0
+ eligible=sum(eligible_evidence(row) for row in records[:first_record]) if parent else 0
  with tempfile.TemporaryDirectory(prefix='.cpu-dense-build-',dir=output.parent) as temporary:
   stage=Path(temporary)
   if not stage.resolve().is_relative_to(output.parent):raise ValueError('Invalid staging path')
@@ -70,6 +70,7 @@ def build(output,extend_from=None):
     'files':{name:hash_file(stage/name) for name in ('passages.jsonl','vectors.npy')},
     'seconds':perf_counter()-started,'training_performed':False,'builder_sha256':hash_file(Path(__file__)),
     'implementation_sha256':hash_file(ROOT/'vietlegal/cpu_dense.py')}
+  manifest['inactive_prefix_passages']=sum(not eligible_evidence(records[p['record_index']]) for p in parent.passages) if parent else 0
   if parent:manifest['parent_index']={'manifest_sha256':hash_file(extend_from/'index_manifest.json'),
      'snapshot_sha256':parent.manifest['snapshot_sha256'],'reused_passages':existing_count,
      'verified_prefix_records':first_record,'new_passages':count-existing_count}

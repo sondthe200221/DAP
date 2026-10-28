@@ -16,7 +16,7 @@ def publication_library(records):
     groups={}
     for row in records:
         meta=row.get('metadata',{})
-        if (row.get('source')!='official_gazette_law' or meta.get('publication_scope')!='as_published_not_automatically_current'
+        if (meta.get('retrieval_status')=='superseded_extraction' or row.get('source')!='official_gazette_law' or meta.get('publication_scope')!='as_published_not_automatically_current'
                 or not official_url(row.get('source_url'),{'congbao.chinhphu.vn'})):continue
         key=(row['law_id'],meta['publication_date'],row['source_url'])
         if key not in groups:
@@ -32,6 +32,7 @@ def publication_library(records):
                 'article_count':0,'attachments':attachments,'sample_record_id':row['id'],
                 'effective_from':status.get('effective_from'),'note':status.get('note','Chưa đối chiếu đầy đủ hiệu lực.'),
                 'relationship_status':status.get('relationship_status','unverified'),
+                'edition_info':meta.get('edition_info'),
                 'current_validity':'not_fully_verified','annexes_indexed':False}
         groups[key]['article_count']+=1
     return sorted(groups.values(),key=lambda x:(x['publication_date'],x['number']),reverse=True)

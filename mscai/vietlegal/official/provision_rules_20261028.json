@@ -1,0 +1,66 @@
+{
+  "as_of": "2026-10-28",
+  "rules": [
+    {
+      "number": "318/2025/NĐ-CP",
+      "article_number": "5",
+      "scope": "whole_article",
+      "not_before": "2026-07-01",
+      "note": "Hồ sơ/trình tự đối với nhóm BHXH bắt buộc tại Điều 5 có mốc riêng theo khoản 2 Điều 25.",
+      "target_title": "Điều 5. Hồ sơ, trình tự, thủ tục đăng ký lao động đối với người lao động",
+      "evidence": {
+        "record_id": "4a7ca7ed221fd61a6a5905147f8a3e7f",
+        "content_sha256": "2bdb3f2572c1ba8e1942976b087a559f53db456b3a27b9b398b1bf3e47cae855",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-318-2025-nd-cp-46804/60300.htm",
+        "article": "Điều 25",
+        "anchor": "01 tháng 7 năm 2026"
+      }
+    },
+    {
+      "number": "318/2025/NĐ-CP",
+      "article_number": "6",
+      "scope": "whole_article",
+      "not_before": "2027-01-01",
+      "note": "Hồ sơ/trình tự tại Điều 6 cho nhóm ngoài diện bảo hiểm bắt buộc/người thất nghiệp có mốc riêng theo khoản 3 Điều 25.",
+      "target_title": "Điều 6. Hồ sơ, trình tự, thủ tục đăng ký lao động đối với người lao động",
+      "evidence": {
+        "record_id": "4a7ca7ed221fd61a6a5905147f8a3e7f",
+        "content_sha256": "2bdb3f2572c1ba8e1942976b087a559f53db456b3a27b9b398b1bf3e47cae855",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-318-2025-nd-cp-46804/60300.htm",
+        "article": "Điều 25",
+        "anchor": "01 tháng 01 năm 2027"
+      }
+    },
+    {
+      "number": "318/2025/NĐ-CP",
+      "article_number": "7",
+      "scope": "depends_on_person_category",
+      "not_before": null,
+      "note": "Điều 7 được viện dẫn cho hai nhóm với mốc 01/07/2026 và 01/01/2027; chưa tự chọn nhóm đối tượng.",
+      "target_title": "Điều 7. Điều chỉnh thông tin đăng ký lao động",
+      "evidence": {
+        "record_id": "4a7ca7ed221fd61a6a5905147f8a3e7f",
+        "content_sha256": "2bdb3f2572c1ba8e1942976b087a559f53db456b3a27b9b398b1bf3e47cae855",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-318-2025-nd-cp-46804/60300.htm",
+        "article": "Điều 25",
+        "anchor": "01 tháng 01 năm 2027"
+      }
+    },
+    {
+      "number": "142/2025/QH15",
+      "article_number": "38",
+      "scope": "clause_3_only",
+      "not_before": "2026-07-01",
+      "note": "Chỉ khoản 3 Điều 38 có mốc riêng; không coi toàn bộ Điều 38 chưa áp dụng trước mốc này.",
+      "target_title": "Điều 38. Người có quyền, nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản",
+      "evidence": {
+        "record_id": "d0e5b9168bfe8898504c26fd7d07f178",
+        "content_sha256": "9c03963b0c4b53a25755fb6ed34f2d03cab7fc578b7a491769875bceec80ebcb",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm",
+        "article": "Điều 87",
+        "anchor": "01 tháng 7 năm 2026"
+      }
+    }
+  ],
+  "applicability_certified": false
+}

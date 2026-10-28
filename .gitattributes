@@ -8,3 +8,12 @@ mscai/vietlegal/official/guidance_*.jsonl -text
 mscai/vietlegal/official/law_identities.json -text
 mscai/vietlegal/eval/enterprise_*.diagnostic.jsonl -text
 mscai/vietlegal/eval/enterprise_*.diagnostic.sha256 -text
+
+mscai/vietlegal/official/versions_*.jsonl -text
+mscai/vietlegal/official/article_corrections_*.jsonl -text
+mscai/vietlegal/official/supplements_*.jsonl -text
+mscai/vietlegal/official/edition_catalog_*.json -text
+mscai/vietlegal/official/publication_page_audit_*.json -text
+mscai/vietlegal/official/provision_rules_*.json -text
+# Frozen JSON may retain Windows line endings; CR is not trailing content.
+mscai/vietlegal/official/*.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

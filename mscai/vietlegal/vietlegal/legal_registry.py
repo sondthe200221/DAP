@@ -76,6 +76,7 @@ def publication_status(row,registry):
           'Đã đối chiếu mốc hiệu lực công bố; chưa xác minh đầy đủ sửa đổi và điều kiện áp dụng.' if doc else
           'Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức.')
     if doc and doc.get('portal_discrepancy'):note+=' '+doc['portal_discrepancy']['note']
+    if doc and doc.get('version_review_note'):note+=' '+doc['version_review_note']
     if doc:
         for caution in doc.get('version_cautions',[]):note+=' '+caution['note']
         for caution in doc.get('applicability_notes',[]):note+=' '+caution['note']

@@ -3,7 +3,7 @@ export type TemporalAssessment = {
   observations: { code: string; note: string; date?: string | null; number?: string | null;
     evidence?: { source_url: string; article: string } | null }[];
 };
-export type TemporalContext = { as_of: string; review_cutoff?: string | null; beyond_review_cutoff: boolean; note: string };
+export type TemporalContext = { as_of: string; review_cutoff?: string | null; beyond_review_cutoff: boolean; note: string; date_origin?: 'selected' | 'review_snapshot'; selection_policy?: string; ranking_changed?: boolean };
 export function temporalExport(value?: TemporalAssessment) {
   if (!value) return "";
   return `\nĐối chiếu ngày tình huống: ${value.as_of}\n` + value.observations.map(item =>

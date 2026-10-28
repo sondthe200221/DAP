@@ -8,11 +8,13 @@ from .domains import BY_KEY, detect_domain, domain_coverage, fold, clearly_nonle
 from .cpu_dense import CpuDenseRetriever
 from .cpu_reranker import CpuCrossEncoder
 from .temporal import temporal_context,assess_temporal
+from .source_selection import prefer_sources
 
 
 def eligible_evidence(row):
-    return (row.get('doc_type') != 'precedent'
-            or row.get('metadata', {}).get('precedent_verification') == 'verified')
+    return (row.get('metadata',{}).get('retrieval_status')!='superseded_extraction' and
+            (row.get('doc_type') != 'precedent'
+            or row.get('metadata', {}).get('precedent_verification') == 'verified'))
 
 
 def is_labor_question(question):
@@ -111,7 +113,7 @@ class Pipeline:
             results.sort(key=lambda r:(-r['rerank_score'],r['id']))
         return results[:top_k]
 
-    def answer(self, question, top_k=5, filters=None, progress=None, as_of=None):
+    def answer(self, question, top_k=5, filters=None, progress=None, as_of=None, prefer_by_date=False):
         started=perf_counter(); timings={}; previous=started
         def stage(name):
             nonlocal previous
@@ -128,8 +130,14 @@ class Pipeline:
         stage('scope')
         result={'question':question,'answer':'','status':'','scope':scope,'evidence':{},
                 'audit':{},'timings_ms':timings,'classifier':{'mode':classifier_status,'confidence':confidence}}
-        if as_of:
-            result['temporal_context']=temporal_context(as_of,self.config.get('data_quality',{}).get('as_of'))
+        date_preference=self.config['retrieval'].get('source_policy')=='reviewed_date_preference' and prefer_by_date is True
+        comparison_date=as_of or (self.config.get('data_quality',{}).get('as_of') if self.config['retrieval'].get('source_policy')=='reviewed_date_preference' else None)
+        date_preference=date_preference and bool(comparison_date)
+        if comparison_date:
+            result['temporal_context']=temporal_context(comparison_date,self.config.get('data_quality',{}).get('as_of'))
+            result['temporal_context']['date_origin']='selected' if as_of else 'review_snapshot'
+            if date_preference:
+                result['temporal_context']['note']='Ưu tiên nguồn theo các mốc đã có chứng cứ trong nhóm ứng viên liên quan; vẫn giữ nguồn chưa rõ ngày hoặc có chuyển tiếp để đối chiếu. Chưa kết luận pháp luật áp dụng cho hồ sơ.'
         coverage=self.coverage_by_key.get(scope)
         if coverage: result['coverage']=coverage
         missing_domain=coverage and not coverage['available'] and scope not in {'business','commerce'}
@@ -177,11 +185,15 @@ class Pipeline:
             # expands recall and does not decide which violation occurred.
             retrieval_query+=' Hành vi khai sai dẫn đến thiếu số tiền thuế phải nộp, hành vi trốn thuế'
             result['query_expansion']={'original':question,'retrieval_query':retrieval_query}
-        hits=self.search(retrieval_query,top_k,search_filters); stage('retrieval')
+        hits=self.search(retrieval_query,max(top_k,16) if date_preference else top_k,search_filters)
+        if date_preference and comparison_date:
+            explicit=bool((filters or {}).get('law_id')) or any(r.get('law_id') and fold(r['law_id']) in fold(question) for r in hits)
+            hits=prefer_sources(hits,top_k,result['temporal_context'],explicit)
+        stage('retrieval')
         evidence={}
         for i,row in enumerate(hits,1):
             text,start,end=excerpt(row['content'],question,self.config['generation'].get('max_evidence_chars',1600))
-            if as_of:
+            if comparison_date and not date_preference:
                 row={**row,'metadata':{**row.get('metadata',{}),'temporal_assessment':assess_temporal(row,result['temporal_context'])}}
             evidence[f'E{i}']={**row,'excerpt':text,'excerpt_start':start,'excerpt_end':end,'is_excerpt':start>0 or end<len(row['content'])}
         result['evidence']=evidence

@@ -1,0 +1,914 @@
+{
+  "records": 2,
+  "records_sha256": "17319ceb610f0e9fe1d46f7518bf8f0970e1f10878a7a7200269a4aa90490912",
+  "sources": [
+    {
+      "key": "land",
+      "topic_number": 11,
+      "subject": "Đất đai",
+      "number": "44/VBHN-VPQH",
+      "date": "2026-03-16",
+      "name": "Luật Đất đai — bản hợp nhất 44/VBHN-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-44-vbhn-vpqh-469129/63476.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-44-vbhn-vpqh-469129/63476.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw2OclhAbBLgloehksi0ZobYjapwp3S1H1T6xnUGlXSBFgrIxqo1O3MFsYBomK7aK--kgo1fsq_zqdXOrUqgH3zg~~&file_name=2026_174_44%2fVBHN-VPQH.docx",
+      "sha256": "499a41f513721479d998bf8b8f39a7cca96498822ebf470ec63676ff56b047c7",
+      "format": "docx",
+      "articles": 260,
+      "last_article": "260"
+    },
+    {
+      "key": "ip",
+      "topic_number": 29,
+      "subject": "Sở hữu trí tuệ",
+      "number": "160/2026/VBHN-LQ-VPQH",
+      "date": "2026-09-29",
+      "name": "Luật Sở hữu trí tuệ — bản hợp nhất 160/2026/VBHN-LQ-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwB4E2RK6IhwBefCl_RBdHTTEWRKlkTceSUbD1TAb7VOgS_Xdn-6L6phMzikh_dXJt_Mx_HvN__Z28oVmrhwWvog~~&file_name=2026_540-VBHN_160%2f2026%2fVBHN-LQ-VPQH.docx",
+      "sha256": "5563caf374d0f1980783addd1f48a0b93ef5352ff9193f230034a8e0ee7fcbcd",
+      "format": "docx",
+      "articles": 239,
+      "last_article": "222"
+    },
+    {
+      "key": "bankruptcy",
+      "topic_number": 12,
+      "subject": "Phục hồi, phá sản",
+      "number": "142/2025/QH15",
+      "date": "2025-12-11",
+      "name": "Luật Phục hồi, phá sản 142/2025/QH15",
+      "index": "https://congbao.chinhphu.vn/van-ban-dang-cong-bao/quoc-hoi-c31/trang-4.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw6qk5j9cSH6HOAE4jlw2E_qi7F-V7hbx_TLX0m-0jQCCsKLb0ZOviTfxfRoee-4k6&file_name=2026_44_142%2f2025%2fQH15.docx",
+      "sha256": "88d08295244fb32d74bdf0c4e4b6a4804359359e87ec9cb29563f848c861a0a0",
+      "format": "docx",
+      "articles": 88,
+      "last_article": "88"
+    },
+    {
+      "key": "bidding",
+      "topic_number": 34,
+      "subject": "Đấu thầu",
+      "number": "74/VBHN-VPQH",
+      "date": "2026-03-25",
+      "name": "Luật Đấu thầu — bản hợp nhất 74/VBHN-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-74-vbhn-vpqh-469204/63778.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-74-vbhn-vpqh-469204/63778.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwuNdieqrdQI6-w4vONsaGuPOq5RS3T5F-bhnhDQgZ2mJfeIi4WFlSi55bcWRaVwQynMGKeoDBoY3I1_m9CkRTGQ~~&file_name=2026_200_74%2fVBHN-VPQH.docx",
+      "sha256": "e39a297f7c3726c1b869e23faca0b1607c568d305c7e3a843dfef92532bab2e3",
+      "format": "docx",
+      "articles": 98,
+      "last_article": "96"
+    },
+    {
+      "key": "investment",
+      "topic_number": 34,
+      "subject": "Đầu tư",
+      "number": "142/2026/VBHN-LQ-VPQH",
+      "date": "2026-09-23",
+      "name": "Luật Đầu tư — bản hợp nhất 142/2026/VBHN-LQ-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw_XOtv1Z5pQfdbjCrIGF-Pg6o3L_sx60TLinPKpFHy3TETf29bXAKxPo2UFkmTdoKt4IMy5b3oO66DyJ_CPp4Mg~~&file_name=2026_527-VBHN_142%2f2026%2fVBHN-LQ-VPQH.docx",
+      "sha256": "a0ee3c9fb4cecb23ab77c9ad81786f60b01e4e13f45ab80dbbb0da404c899336",
+      "format": "docx",
+      "articles": 52,
+      "last_article": "52"
+    },
+    {
+      "key": "real_estate",
+      "topic_number": 43,
+      "subject": "Kinh doanh bất động sản",
+      "number": "06/VBHN-VPQH",
+      "date": "2025-02-21",
+      "name": "Luật Kinh doanh bất động sản — bản hợp nhất 06/VBHN-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-06-vbhn-vpqh-44399.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-06-vbhn-vpqh-44399.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRnga5qArxZr1w1r1PrCkVxjEvjPKMUotYqvMwxG8qc5iJyPH7yyOWRiE5dSFBNa42MO7IMtVn8Bg-zUonLgUzzQ~~&file_name=2025_493+%2b+494_06-VBHN-VPQH.pdf",
+      "sha256": "bd64ed0b976598f88204513418850f5825fa8afce3397d3ce044b1dc0e48b3c4",
+      "format": "pdf",
+      "articles": 83,
+      "last_article": "83"
+    },
+    {
+      "key": "construction",
+      "topic_number": 43,
+      "subject": "Xây dựng",
+      "number": "146/2026/VBHN-LQ-VPQH",
+      "date": "2026-09-23",
+      "name": "Luật Xây dựng — bản hợp nhất 146/2026/VBHN-LQ-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw_XOtv1Z5pQfdbjCrIGF-Pn6ck2tmCNcNS5OXeJHBxXzj7HJ8PbHrBYqrvoQyOdy8nx4iEKiUZOHHvegx30yh0g~~&file_name=2026_528-VBHN_146%2f2026%2fVBHN-LQ-VPQH.docx",
+      "sha256": "734b065805c9c9c6b35212263f0d02b989daef41cd7871fb616390b64b495c62",
+      "format": "docx",
+      "articles": 95,
+      "last_article": "95"
+    },
+    {
+      "key": "environment_permits",
+      "topic_number": 21,
+      "subject": "Bảo vệ môi trường",
+      "number": "98/VBHN-VPQH",
+      "date": "2026-04-10",
+      "name": "Luật Bảo vệ môi trường — bản hợp nhất 98/VBHN-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwvuXB-iCS0WLv_9Y94aT1sulDJ3FQdAPmClipWmyIyQxEMuoY4yQS87Id52fjr-HgwAY_seFozjh9TMZW5OAITw~~&file_name=2026_254_98%2fVBHN-VPQH.docx",
+      "sha256": "1802942456fc4133728226d078d55132461e5c92ec068f043c823346df091dea",
+      "format": "docx",
+      "articles": 171,
+      "last_article": "171"
+    },
+    {
+      "key": "social_insurance",
+      "topic_number": 2,
+      "subject": "Bảo hiểm xã hội",
+      "number": "19/VBHN-VPQH",
+      "date": "2026-02-12",
+      "name": "Luật Bảo hiểm xã hội — bản hợp nhất 19/VBHN-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwI587zRY2fhTIuaFHAnYbn4dqYcsWu1e1r5DcRG4F41co9PKRg63Y39Fuqb25Lli-q3YjM65elKMCnl0qALKrpA~~&file_name=2026_133_19%2fVBHN-VPQH.docx",
+      "sha256": "3137d6714250eef438c6213799d29b03eb400e8e32a1cf45187b32c42c2283f5",
+      "format": "docx",
+      "articles": 141,
+      "last_article": "141"
+    },
+    {
+      "key": "fire_safety",
+      "topic_number": 39,
+      "subject": "Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+      "number": "58/VBHN-VPQH",
+      "date": "2026-03-23",
+      "name": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ — bản hợp nhất 58/VBHN-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwemh0V2lR8fBm1MinmqX9ADSH-zL70L9caIRLF1RnhImQVHOur0oZpgO1pK3X1cE_MC1Oo5alB651DmyBjRGOEw~~&file_name=2026_194_58%2fVBHN-VPQH.docx",
+      "sha256": "0e55fddb8937fab2776d103fe7d90abf544e9adaff516aa3e989d1deb1d49c44",
+      "format": "docx",
+      "articles": 55,
+      "last_article": "55"
+    },
+    {
+      "key": "road_transport",
+      "topic_number": 14,
+      "subject": "Đường bộ",
+      "number": "144/2026/VBHN-LQ-VPQH",
+      "date": "2026-09-23",
+      "name": "Luật Đường bộ — bản hợp nhất 144/2026/VBHN-LQ-VPQH",
+      "page": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-144-2026-vbhn-lq-vpqh-470557/68753.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-144-2026-vbhn-lq-vpqh-470557/68753.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw_XOtv1Z5pQfdbjCrIGF-Pufytq4gP_aC3I6iPMwS9f_2NFKLh8O34IwQ2U6U5VvcU27lYM7LzbtrMxxF-6Jpbg~~&file_name=2026_528-VBHN_144%2f2026%2fVBHN-LQ-VPQH.docx",
+      "sha256": "07d828b1bcd84eda4c7aaf3a61c797df95f4c150331c347eeecbec39d2045e4e",
+      "format": "docx",
+      "articles": 86,
+      "last_article": "86"
+    },
+    {
+      "key": "personal_data",
+      "topic_number": 3,
+      "subject": "Bảo vệ dữ liệu cá nhân",
+      "number": "91/2025/QH15",
+      "date": "2025-06-26",
+      "name": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15",
+      "index": "https://congbao.chinhphu.vn/van-ban-dang-cong-bao/quoc-hoi-c31/trang-11.htm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm",
+      "download_url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRuioCIaybEOpxNX3PKTjscdOOOXbDZTFoNhQ7JEUgP3Khc8zqLrOVj8VDzwO39Dsy5AZiNfcNR47y1EbY1uJxIw~~&file_name=2025_971+%2b+972_91-2025-QH15.pdf",
+      "sha256": "226dd6da66a6eea348e04db0f8c496d884021b730298991c6f6683720a0dfa2e",
+      "format": "pdf",
+      "articles": 39,
+      "last_article": "39"
+    },
+    {
+      "key": "tax_management",
+      "number": "108/2025/QH15",
+      "name": "Luật Quản lý thuế",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-108-2025-qh15-468670.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw4hPXncfHJQbhdCGlxb8TQvmvpGInXk1XW_EQtJ6G5fzHZ4Ju3kkVHLOdmjON8vyu&file_name=2026_38_108%2f2025%2fQH15.docx",
+          "sha256": "76407b8b585349a714fa608ae46a183cdebeab5eb4808b6d2ceaf7838528bb15",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-10",
+      "effective_from": "2026-07-01",
+      "enterprise_domain": "tax",
+      "topic_number": 33,
+      "retrieved_at": "2026-10-27T16:33:58.735711+00:00",
+      "source_page_sha256": "e983a5c04cad52a07951d35b3373cc0b62c19d9c94efcb3972fde3f72ad96f76",
+      "articles": 53,
+      "last_article": "53",
+      "position_unit": "paragraph",
+      "author": "Quốc hội",
+      "sha256": "091544aaf019548ea0b86777eca229b7fe01a524606f2ec7a012676d42ecd778"
+    },
+    {
+      "key": "personal_data_decree",
+      "number": "356/2025/NĐ-CP",
+      "name": "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwHd-wYyyeXmF2iNK-i6pHMRr9V7r6CLUUTQpvvtAyaQJP3Rx2qJoJX1sQ8aJQ3HVp&file_name=2026_18_356%2f2025%2fN%c4%90-CP.docx",
+          "sha256": "c36a6740d034031abb2d4a3a0350b99dfe395a40f8bff1f9dd98502267f8c4de",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-31",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "personal_data",
+      "topic_number": 3,
+      "retrieved_at": "2026-10-27T16:33:58.925917+00:00",
+      "source_page_sha256": "67e7701b0ead941d585f984bcc5994c220c910357eeaeef2039ed57d82c3b8f8",
+      "articles": 42,
+      "last_article": "42",
+      "position_unit": "paragraph",
+      "author": "Chính phủ",
+      "sha256": "8cdd56fd086a5bb3d787c1c46e5238bfa21b307b2b0f2496618a2c091d1f128c"
+    },
+    {
+      "key": "business_registration",
+      "number": "168/2025/NĐ-CP",
+      "name": "Về đăng ký doanh nghiệp",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-168-2025-nd-cp-45354/57297.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRj1RyLBgY4fo6pGjduHp6QZ6kLdgXkHsMpsXin2Z3iJJF3ggbGTb5LE6MclK-1_xW37QwhBkgoj3tpEeZvN4RKg~~&file_name=2025_885+%2b+886_168-2025-N%c4%90-CP.pdf",
+          "sha256": "1386802dd406b4b353513eea3d42748906f18d7cb0e97a293c10d03e8d30b7a8",
+          "format": "pdf",
+          "part": 1
+        },
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRDpDxuJ1ZRZd9TPQPYHcuuZx0j32hlkKe0YnkaY3YjluAEe9xRR5ncjJXxCem1sI5R-bSKwN_HalvJTAcZaEY5Q~~&file_name=2025_887+%2b+888_168-2025-N%c4%90-CP.pdf",
+          "sha256": "ce5ad272a921574ed1e53f4d4a194a00f1d9b84a95a97b930949ac9e202a4d1d",
+          "format": "pdf",
+          "part": 2
+        }
+      ],
+      "publication_date": "2025-06-30",
+      "effective_from": "2025-07-01",
+      "enterprise_domain": "business",
+      "topic_number": 12,
+      "retrieved_at": "2026-10-27T16:34:03.599917+00:00",
+      "source_page_sha256": "9ce41237a5fe711f460b7cfa2e608a8a6c26570b102960778401e947bac7ee98",
+      "articles": 124,
+      "last_article": "124",
+      "position_unit": "page",
+      "author": "Chính phủ",
+      "sha256": "0b4237f16085365c62ed6c7244a9e70a7bef41e82381d79d61819b057c8c1a56"
+    },
+    {
+      "key": "business_registration_amendment",
+      "number": "296/2026/NĐ-CP",
+      "name": "Sửa đổi Nghị định 168/2025/NĐ-CP về đăng ký doanh nghiệp",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-296-2026-nd-cp-470177/67429.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwyH3_hq5kWDHyNabEJYRy0_6lu3YKirO5lzX2Lwh-jZgi8lLiMfDTJA3Cw9luIbISHrSllTN3mrWyfA4Uou84rw~~&file_name=2026_464_296%2f2026%2fN%c4%90-CP.docx",
+          "sha256": "1ccdb01f59b7e10c33e6f1b32cbcb13f714acb9029b7c397a745765d5c8ed537",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-07-23",
+      "effective_from": "2026-07-23",
+      "enterprise_domain": "business",
+      "topic_number": 12,
+      "retrieved_at": "2026-10-27T16:34:03.711386+00:00",
+      "source_page_sha256": "1c3c24c3224f6896c9244c8c5b179a0abdb43d30a2e255d86af05770ab37556f",
+      "articles": 22,
+      "last_article": "22",
+      "position_unit": "paragraph",
+      "author": "Chính phủ",
+      "sha256": "8967e45704d6275c22a2557748915c10c31d25ec0ffae8dc1407065a5a5c280e"
+    },
+    {
+      "key": "business_law_amendment",
+      "number": "76/2025/QH15",
+      "name": "Sửa đổi, bổ sung một số điều của Luật Doanh nghiệp",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-76-2025-qh15-45505/57568.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRLWrmQvurrqwC0KKs0o3r2AHpkrpiL6B72v0Vf6BwSXKhXSYLnt8xofJfgH9ornEBheQpWM0igrlJ-rT_2wqqyQ~~&file_name=2025_951+%2b+952_76-2025-QH15.pdf",
+          "sha256": "e6a23496a95c480b2b4a11f1e01b0873c4b1164b0be623a233ddf915e554fd98",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-06-17",
+      "effective_from": "2025-07-01",
+      "enterprise_domain": "business",
+      "topic_number": 12,
+      "retrieved_at": "2026-10-27T16:34:04.069503+00:00",
+      "source_page_sha256": "3aa7069d60ed39d6f4b41edd66eddcc4170c2dc8504c1db9a647d389c5a2b9ba",
+      "articles": 3,
+      "last_article": "3",
+      "position_unit": "page",
+      "author": "Quốc hội",
+      "sha256": "ef612fb1276376c45fb29e81fd1e9885a822658994175ba6a3e7b0db9592397e"
+    },
+    {
+      "key": "corporate_income_tax",
+      "number": "67/2025/QH15",
+      "name": "Luật Thuế thu nhập doanh nghiệp",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-67-2025-qh15-45557/57755.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRYfXz1M9xSrop94nVzDUnO97jdbN6JPMmf_8JSvHTVHHVdbBwbm2NiRMr6PKbBBF3gCqJ6Hvfe77ryGshVYzqbw~~&file_name=2025_965+%2b+966_67-2025-QH15.pdf",
+          "sha256": "2035cacf3a1dfa98f7f317e537768a25f0569e6d7169638133aaf35fd561d3d8",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-06-14",
+      "effective_from": "2025-10-01",
+      "enterprise_domain": "tax",
+      "topic_number": 33,
+      "retrieved_at": "2026-10-27T16:34:06.766796+00:00",
+      "source_page_sha256": "e695e682b99571f9bdf69668e9cb9efd84c42e9643ca83139407c5ac89929917",
+      "articles": 20,
+      "last_article": "20",
+      "position_unit": "page",
+      "author": "Quốc hội",
+      "sha256": "67732d08c24aff31d3974f92f5fa2a075ea3f05dc9d7c7bfe0fe15d775365471"
+    },
+    {
+      "key": "corporate_income_tax_decree",
+      "number": "320/2025/NĐ-CP",
+      "name": "Quy định chi tiết và hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbR0qDCLVWonRn9IVZGSwH1N0SYtAOiUCD1MD5bo2tZUa7DFKj8ZeMzN2r02GjUIS0Tk0SbiIPQDPGmoekvGPcwHA~~&file_name=2025_1737+%2b+1738_320-2025-N%c4%90-CP.pdf",
+          "sha256": "3412b4c65ebca3190086e3ef580cc531aa54ef4f7271ebdab977d2eba0a2c68c",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-15",
+      "effective_from": "2025-12-15",
+      "enterprise_domain": "tax",
+      "topic_number": 33,
+      "retrieved_at": "2026-10-27T16:34:11.939189+00:00",
+      "source_page_sha256": "aa383ccc968b85c412e5035d5297d381acbe7836df33fa7e8b267b1882b305d3",
+      "articles": 26,
+      "last_article": "26",
+      "position_unit": "page",
+      "author": "Chính phủ",
+      "sha256": "72a418d91fb9a555f620e87579e344708ec6b5a0af66e1e936ae74edf549da2e"
+    },
+    {
+      "key": "corporate_income_tax_circular",
+      "number": "20/2026/TT-BTC",
+      "name": "Quy định chi tiết Luật Thuế thu nhập doanh nghiệp và Nghị định 320/2025/NĐ-CP",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwx5nMO032MXidkXBbSzxvyEE1q6AM0478Ko-YxcXKL5ADQ-mEQQJH6exUceg3LaQfbydZ3a0kYavfv7W-dkRGRQ~~&file_name=2026_179_20%2f2026%2fTT-BTC.docx",
+          "sha256": "b3eb8ede6da8e3ae10f49a58c07f158f743d768aff16b6c6753d80a60362abfe",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-03-12",
+      "effective_from": "2026-03-12",
+      "enterprise_domain": "tax",
+      "topic_number": 33,
+      "retrieved_at": "2026-10-27T16:34:12.122195+00:00",
+      "source_page_sha256": "ca0bb5147fcbaf7b33b1eceed130be8482ed70352b3685ee5e2b90f74ad4bc26",
+      "articles": 10,
+      "last_article": "10",
+      "position_unit": "paragraph",
+      "author": "Bộ Tài chính",
+      "sha256": "d14e7977ad4b9b6f43b32cee758a8142ed2c0632668703438b4001e60be2d345"
+    },
+    {
+      "key": "corporate_income_tax_amendment",
+      "number": "141/2026/NĐ-CP",
+      "name": "Sửa đổi Nghị định 68/2026/NĐ-CP và Nghị định 320/2025/NĐ-CP",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-141-2026-nd-cp-469455.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwX6lSg2w9uB5ElIsWeMJkkcpCML6-MqpjBL59h0Nzwn1Ig9NuSQoIoJWx4boF0Yav6OJ1rYSM5cXr2nBzm210Ig~~&file_name=2026_272_141%2f2026%2fN%c4%90-CP.docx",
+          "sha256": "7b3eb42752f0cf68a6112fa89afdabb066f1609222a8572e616bf2d0ff5266fe",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-04-29",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "tax",
+      "topic_number": 33,
+      "retrieved_at": "2026-10-27T16:34:12.207203+00:00",
+      "source_page_sha256": "1196b3def7b4ee1746468cf6dbacca50e59a360e60195fbd823d7ccc273a728e",
+      "articles": 5,
+      "last_article": "5",
+      "position_unit": "paragraph",
+      "author": "Chính phủ",
+      "sha256": "5fb0ce14887e3d3a196a54e6d0a33241be7baac008c88eebd91086aa05b3654d"
+    },
+    {
+      "key": "vat_consolidated",
+      "number": "114/VBHN-VPQH",
+      "name": "Luật Thuế giá trị gia tăng — bản hợp nhất ngày 20/05/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-114-vbhn-vpqh-469597.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwt-Ptuv2GD8FwHBmg_hkJuM2w7qIf3DfWKpfjucv686NF6yEvRUTn9LxarYNx5tIvjA5ONItAMiOxqm90M9sBqw~~&file_name=2026_305_114%2fVBHN-VPQH.docx",
+          "sha256": "9a0993acc8c40876654287bdc12dc0791168d473b222ee9d26b953966bf28e0a",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-05-20",
+      "effective_from": null,
+      "enterprise_domain": "tax",
+      "topic_number": 33,
+      "retrieved_at": "2026-10-27T16:34:12.299789+00:00",
+      "source_page_sha256": "60aa8789e5f08be39d477abcea1b4fcd3341bca3a3669987698afe3b34ecef96",
+      "articles": 18,
+      "last_article": "18",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "sha256": "89912d4523dd175714656c12b34ac211801d6aa6e9b3761a7732ebc7e27dd840"
+    },
+    {
+      "key": "vat_decree_consolidated",
+      "number": "18/VBHN-BTC",
+      "name": "Nghị định quy định chi tiết Luật Thuế giá trị gia tăng — bản hợp nhất ngày 04/06/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-18-vbhn-btc-469709/65685.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwtPQKImiWwhOzVlngadGTy5-yfPT3YJDB6q2y7QWeqZCsAkLHd3SO2TdW_xykyzbwQvNxLB6u0nUtDkel0RNDug~~&file_name=2026_336_18%2fVBHN-BTC.docx",
+          "sha256": "67655ce570e181b1356bfc3822eec7570e43fd99f4104ad00c6e5e889964bb96",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-06-04",
+      "effective_from": null,
+      "enterprise_domain": "tax",
+      "topic_number": 33,
+      "retrieved_at": "2026-10-27T16:34:12.777598+00:00",
+      "source_page_sha256": "2006afcc46caa090e9853e56e32bbc8092ab603a586fb0de2a1d0c7496915dff",
+      "articles": 40,
+      "last_article": "40",
+      "position_unit": "paragraph",
+      "author": "Bộ Tài chính",
+      "sha256": "95688aeb3e2d5dcee02d422a6189838bb27e15ad4b9c79a0f226d2bac2897519"
+    },
+    {
+      "key": "credit",
+      "number": "100/VBHN-VPQH",
+      "name": "Luật Các tổ chức tín dụng — hợp nhất 22/04/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-100-vbhn-vpqh-469442.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwWBhWmGcqSJSjiDmAkKwnazBdXTSZBbd-C1wexMXVcV84yNpMtlCNBa4DWhX4RPYwbQMMFbV3c05HTmBHuJSpEw~~&file_name=2026_268_100%2fVBHN-VPQH.docx",
+          "sha256": "fe35312823f0a470ec01cb331baf11de1765205e68aa35912061020537021056",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-04-22",
+      "effective_from": null,
+      "enterprise_domain": "banking",
+      "topic_number": 22,
+      "retrieved_at": "2026-10-28T00:48:28.943209+00:00",
+      "source_page_sha256": "616116bc5124b93bb4cf5647f10a11b65e6d1dbdc175c3c49a961adb27fc100c",
+      "articles": 213,
+      "last_article": "210",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "992f5235179abc184d42cd94556ad07570407476be16454c002233bb2d3e2606"
+    },
+    {
+      "key": "data",
+      "number": "42/VBHN-VPQH",
+      "name": "Luật Dữ liệu — hợp nhất 16/03/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-42-vbhn-vpqh-469127.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw2OclhAbBLgloehksi0Zobf707jwpYQ-FBNac2doL1o-S9MLztBnz_KYN6sMRzVV5iI2kDRz2yln-HePrri44cQ~~&file_name=2026_173_42%2fVBHN-VPQH.docx",
+          "sha256": "13498764469e7a9b1caf9a1555925f56088e1f84c029ede85ae199f8ade5a633",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-03-16",
+      "effective_from": null,
+      "enterprise_domain": "personal_data",
+      "topic_number": 3,
+      "retrieved_at": "2026-10-28T00:48:29.613144+00:00",
+      "source_page_sha256": "4444f0b5d0dae0547c3274ef643d156a697dfc75e1ffbe358ed3f8914bcc3ad0",
+      "articles": 46,
+      "last_article": "46",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "2c8680cc6c324dc1d7991b01fdbee052113a4545aa23558a80803d81d33148ec"
+    },
+    {
+      "key": "cybersecurity",
+      "number": "116/2025/QH15",
+      "name": "Luật An ninh mạng",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678/61574.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwTf8x07j-6uW1xENVunB96XhaETezVTXioHskEB_njBZbY3ZzstrvzbrFIVb6MhsK&file_name=2026_35_116%2f2025%2fQH15.docx",
+          "sha256": "b3bb2ad8e013881361a7ae2325aecb660d55e41f48755ed590a6f23cb44d1150",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-10",
+      "effective_from": "2026-07-01",
+      "enterprise_domain": "digital",
+      "topic_number": 3,
+      "retrieved_at": "2026-10-28T00:48:30.019846+00:00",
+      "source_page_sha256": "464ece57e0772770c87e5d5aa58badc63f439fb1c92756a7e68cf2a9f9d8fe9f",
+      "articles": 45,
+      "last_article": "45",
+      "position_unit": "paragraph",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "781d14f317ba2b18a7f9478a1165734adc3a7e0df5ce4b14685eb65c245d410b"
+    },
+    {
+      "key": "vocational",
+      "number": "124/2025/QH15",
+      "name": "Luật Giáo dục nghề nghiệp",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-124-2025-qh15-468685.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwylmBV4RQmY1qdfE_xDbQzAKnp43p7fdQrQMKencDF8DFST77RnbMFnmkJfmJhH2H&file_name=2026_36_124%2f2025%2fQH15.docx",
+          "sha256": "f0da6dbfd3d24048851b539afbd914e4f74cc851b79512df5044c9c9b6ae8222",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-10",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "education",
+      "topic_number": 13,
+      "retrieved_at": "2026-10-28T00:48:30.356176+00:00",
+      "source_page_sha256": "8f37179bb8cd0e55ce2f92074fb0c8f69d14f62471e5a788bf9d94d789bb7885",
+      "articles": 45,
+      "last_article": "45",
+      "position_unit": "paragraph",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "73cf4a096065ab5c40034f56794ddd97d30f267b85313a20f2ae745943b03ca7"
+    },
+    {
+      "key": "employment",
+      "number": "74/2025/QH15",
+      "name": "Luật Việc làm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-74-2025-qh15-45562.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRFRkwQMv8zfILwYUas_TA-ISNau_pf9cP5Ja7I7tVbI2Ct_Xpot4enFBRE2c-6mpNUnt1jIPCjj59tRW-gQt2Hg~~&file_name=2025_967+%2b+968_74-2025-QH15.pdf",
+          "sha256": "63cf9e29dc924956a1dcc6e28dab4ba9b518866241d0eaddca07f7e168761cc7",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-06-16",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "social_insurance",
+      "topic_number": 20,
+      "retrieved_at": "2026-10-28T00:48:33.642568+00:00",
+      "source_page_sha256": "b97a47c120f8904e0de93b729d6492c01a2320b98928da5a9f2027ea1e2e3337",
+      "articles": 55,
+      "last_article": "55",
+      "position_unit": "page",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "1e68f53c352eb098d0baa2bd88c5b5a390a86cbf554e37bb852bc997811c4dc5"
+    },
+    {
+      "key": "water",
+      "number": "86/VBHN-VPQH",
+      "name": "Luật Tài nguyên nước — hợp nhất 27/03/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-86-vbhn-vpqh-469261.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw4PMeOm-uQX4pZvad47kI4ZR6Cd_83zCLaOuhRrK0KUlNZLlC0I4MZklKDZ7gM4-VDHJwQm5wof7k0M5Y6bYB7A~~&file_name=2026_221_86%2fVBHN-VPQH.docx",
+          "sha256": "6e9f3a861c4564210ba70e49c29ebb671ca022e74c576914ecad4fc16f134c46",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-03-27",
+      "effective_from": null,
+      "enterprise_domain": "resources",
+      "topic_number": 27,
+      "retrieved_at": "2026-10-28T00:48:36.923282+00:00",
+      "source_page_sha256": "713109ece0a2ff82210e3d11266559a6a73db6edd43bc331dfdb175dbdd0c3b2",
+      "articles": 86,
+      "last_article": "86",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "7438bdce6b931284c9013124bbf4e59839417cf01ed3fa435ecc134033772693"
+    },
+    {
+      "key": "geology",
+      "number": "53/VBHN-VPQH",
+      "name": "Luật Địa chất và khoáng sản — hợp nhất 23/03/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-53-vbhn-vpqh-469183.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwemh0V2lR8fBm1MinmqX9AEQGOJD_oDUJfF0828HuQlXHXcPPHtFRKgqWyXqumyAl8z74evxgJJcefbQ00oyoVA~~&file_name=2026_192_53%2fVBHN-VPQH.docx",
+          "sha256": "8e79f967f5fb4be429bdbd1779fff61278bda191351381bf7c0ff1dc6141f72c",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-03-23",
+      "effective_from": null,
+      "enterprise_domain": "resources",
+      "topic_number": 27,
+      "retrieved_at": "2026-10-28T00:48:38.061003+00:00",
+      "source_page_sha256": "7c977f07c447dd4b0f50ba109daabd20ec46ffebc5189ef57537216d89c00384",
+      "articles": 115,
+      "last_article": "111",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "6a72dbc0f9995f5bbba1a7fa58f1f0f4b3c97ec59f675de78f73a82143caeb52"
+    },
+    {
+      "key": "electronic_transactions",
+      "number": "20/2023/QH15",
+      "name": "Luật Giao dịch điện tử",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-20-2023-qh15-39848/45939.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbR9G_9LHQdS0NkKuC6YA8mGgqvwopW-ex77rYxGI7Io8z4Rz4RgW0L3Acqlo15yhHWPso7zuqHvjEgk9b1r80bAg~~&file_name=2023_867+%2b+868_20-2023-QH15.pdf",
+          "sha256": "2458d01d6453cd11ab7aaddbae36e988110754bcb53a59eda729987a63882914",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2023-06-22",
+      "effective_from": "2024-07-01",
+      "enterprise_domain": "digital",
+      "topic_number": 3,
+      "retrieved_at": "2026-10-28T00:48:40.394025+00:00",
+      "source_page_sha256": "edcfdc61b84a712dfe8c69567f993c5a91ba7fda8676db1d1366a796a09c4b49",
+      "articles": 53,
+      "last_article": "53",
+      "position_unit": "page",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "74e3d94e9537c41d4b807c65fbe00d3427a7ff7d079e82c56c70e2169ce9d913"
+    },
+    {
+      "key": "anti_money_laundering",
+      "number": "14/2022/QH15",
+      "name": "Luật Phòng, chống rửa tiền",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-14-2022-qh15-38303.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRtapfzrLrS_hhfKXEVDXwpoMl8dQV5MLJ8EV_KMepuNgdGatauly4DUe-JslFzcYQP0UKm5kcu_j-C8B8MWmeHA~~&file_name=2022_909+%2b+910_14-2022-QH15.pdf",
+          "sha256": "78d4b87a2a415376f18d8f3979f51cbff7a7ef2e9d27a58b045fb09760ea3a93",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2022-11-15",
+      "effective_from": "2023-03-01",
+      "enterprise_domain": "criminal",
+      "topic_number": 16,
+      "retrieved_at": "2026-10-28T00:48:46.567776+00:00",
+      "source_page_sha256": "53cae0b50833deacfe57f3319e7d27e703d6a08edb3b8d9902ee38a5efaab757",
+      "articles": 66,
+      "last_article": "66",
+      "position_unit": "page",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "b0695a50cbfbee140d0c09fbc37760e952dad84128cf739f649c7792800577ae"
+    },
+    {
+      "key": "data_guidance",
+      "number": "165/2025/NĐ-CP",
+      "name": "Quy định chi tiết một số điều và biện pháp thi hành Luật Dữ liệu",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-165-2025-nd-cp-45395.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRMbS0hXEVJOP1EWzOHqw6Q-ynd3vJ4JM0ft4nYYZIH92lZqLocmYnCtJZDGFBHWhvwe9ogaeRAZ4FLkVvw8uhAg~~&file_name=2025_909+%2b+910_165-2025-N%c4%90-CP.pdf",
+          "sha256": "916e27b4a1387072d310a7417285ee5fc8e0805f6f4e4ef9af8413f22917d7f0",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-06-30",
+      "effective_from": "2025-07-01",
+      "enterprise_domain": "personal_data",
+      "topic_number": 3,
+      "retrieved_at": "2026-10-28T01:24:05.422579+00:00",
+      "source_page_sha256": "537bbd606e927659bf527d6a04992dccf6f8eb20fbbc6f85534d52c17ea86192",
+      "articles": 34,
+      "last_article": "34",
+      "position_unit": "page",
+      "author": "Chính phủ",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "a9a6af23d3c35389fdd98b7167b4ca7557218470fe00313afbf3abc9f8adf3ea"
+    },
+    {
+      "key": "labor_registration",
+      "number": "318/2025/NĐ-CP",
+      "name": "Quy định chi tiết một số điều của Luật Việc làm về đăng ký lao động và hệ thống thông tin thị trường lao động",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-318-2025-nd-cp-46804/60300.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRptY1HLeBwHHDFyeTZnkFYW6R2lUG101XM0STeNmvzvMm6yjGLhH8L_LZBt4L9jwFOtgKE1EmkauVIyDOSxc7nQ~~&file_name=2025_1717+%2b+1718_318-2025-N%c4%90-CP.pdf",
+          "sha256": "e08a1dea39cc8c6fa3b4225bcce5978b24eee607a76e5d8eabd13dfcaf71cbe1",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-12",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "social_insurance",
+      "topic_number": 20,
+      "retrieved_at": "2026-10-28T01:24:07.122684+00:00",
+      "source_page_sha256": "1aec2ddf74d2d2b321051a77d5738a871dc17ce6cdd77a9bb45457a48ef73796",
+      "articles": 25,
+      "last_article": "25",
+      "position_unit": "page",
+      "author": "Chính phủ",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "336b3eacf0a1a00ebc449e8123efd20baff29f6c5db8dba7673d2f84e3ede4c4"
+    },
+    {
+      "key": "employment_services",
+      "number": "352/2025/NĐ-CP",
+      "name": "Quy định chi tiết một số điều của Luật Việc làm về dịch vụ việc làm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-352-2025-nd-cp-468351.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwBsoft4tcoEtsSVMVjJbpbaKvR-kVzR0Bn-1JdMB8U1ZAGOINoSnLjgp8BXIyODJm&file_name=2026_17_352%2f2025%2fN%c4%90-CP.docx",
+          "sha256": "2b5256572ccebf327e2cb966d30d66e0a9aa9d5ba6baefd5c33b99be1af465bc",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-30",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "social_insurance",
+      "topic_number": 20,
+      "retrieved_at": "2026-10-28T01:24:07.720430+00:00",
+      "source_page_sha256": "a578ed574161f86691e5d42ba75ee1a44d2553656a87f7e1fdc8b19829221de7",
+      "articles": 29,
+      "last_article": "29",
+      "position_unit": "paragraph",
+      "author": "Chính phủ",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "8e35be0c41a9fe55ded602356ebcf9ff776a0ec18e04522072312311ce65b683"
+    },
+    {
+      "key": "unemployment",
+      "number": "374/2025/NĐ-CP",
+      "name": "Quy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwowXcSyWQu0Bb3HqTFLAE8CyBdXdybR2pQakm6PlNikvk1JP3d9Y4mw2WBnlI97Ge&file_name=2026_48_374%2f2025%2fN%c4%90-CP.docx",
+          "sha256": "771dd305ebd622aeae477a6804624d0d351b083cd8f3f2442c35c7abdfbe6ea9",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-31",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "social_insurance",
+      "topic_number": 20,
+      "retrieved_at": "2026-10-28T01:24:08.192529+00:00",
+      "source_page_sha256": "a5fd89d3af3e83d349cea6a209d9cd3eaa90acc6040fd0eec67e94c7c357a02b",
+      "articles": 46,
+      "last_article": "46",
+      "position_unit": "paragraph",
+      "author": "Chính phủ",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "96477623879690d8c8252dec2b86d87d494ad1dde850236797851b15eed21e23"
+    },
+    {
+      "key": "credit_202609",
+      "number": "143/2026/VBHN-LQ-VPQH",
+      "name": "Luật Các tổ chức tín dụng — hợp nhất 23/09/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-143-2026-vbhn-lq-vpqh-470556/68770.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw_XOtv1Z5pQfdbjCrIGF-Pr1A1i1J8pkxH13Axxu5iQ46NstQxTR2HcQdxP2mv1UsayVFDmEAz-JpJJOZmVGiZg~~&file_name=2026_526-VBHN_143%2f2026%2fVBHN-LQ-VPQH.docx",
+          "sha256": "0092cc188a87a2eea5bfb245cf1b92f356f279a8f26fd5e787b145b4ba3e9e87",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-09-23",
+      "effective_from": null,
+      "enterprise_domain": "banking",
+      "topic_number": 22,
+      "retrieved_at": "2026-10-28T10:00:36.056037+00:00",
+      "source_page_sha256": "4747d1f1430a76cfa31f784719e935180fbb3cc8f23088cf7ec873bab368fcfb",
+      "articles": 213,
+      "last_article": "210",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "c8bfba5f336b4f20f7bfee8bbaa489ccbde727007515bc34bad974be895ceff7"
+    },
+    {
+      "key": "water_202609",
+      "number": "150/2026/VBHN-LQ-VPQH",
+      "name": "Luật Tài nguyên nước — hợp nhất 25/09/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-150-2026-vbhn-lq-vpqh-470647.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwB4E2RK6IhwBefCl_RBdHTbV6yIUL5x52GJm8blIDOPR3C35XETeFKMywFeQ2VxoQSQQE04AmZepEW0Mm0GpNQg~~&file_name=2026_536-VBHN_150%2f2026%2fVBHN-LQ-VPQH.docx",
+          "sha256": "9685dead93f52c48f73494c78b4b17a8c7e333482cc5e4ab61da38c879da59c9",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-09-25",
+      "effective_from": null,
+      "enterprise_domain": "resources",
+      "topic_number": 27,
+      "retrieved_at": "2026-10-28T10:00:36.237636+00:00",
+      "source_page_sha256": "94d3a8a6df45acc662c123d70a4440614ed725e39529d26fbd557302af9d3583",
+      "articles": 86,
+      "last_article": "86",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "ac6505e50f24427600e0f5d3b944ee556931dab4bdaf144456687df1d5909a1c"
+    },
+    {
+      "key": "geology_202609",
+      "number": "149/2026/VBHN-LQ-VPQH",
+      "name": "Luật Địa chất và khoáng sản — hợp nhất 25/09/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-149-2026-vbhn-lq-vpqh-470646.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwB4E2RK6IhwBefCl_RBdHTU53akGm3qoRxUqn2Qte-kYfj9npU8-iVZnnXmK91QN92VzQUMe_QCyK2VTURDtLBw~~&file_name=2026_537-VBHN_149%2f2026%2fVBHN-LQ-VPQH.docx",
+          "sha256": "81e609d56918febf5bfb1c124bdc5272982334f7e734e34d8b6ccbd1543ca994",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-09-25",
+      "effective_from": null,
+      "enterprise_domain": "resources",
+      "topic_number": 27,
+      "retrieved_at": "2026-10-28T10:00:36.511666+00:00",
+      "source_page_sha256": "9aae9897729f21255c98375f5186140e7fda59be9eacca16daea4c206c1acbd4",
+      "articles": 115,
+      "last_article": "111",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "d99badec0d7273a53078d0c557ee112d8e42ed27bdb674291deeef0f52317218"
+    }
+  ],
+  "legal_validity_verified": false,
+  "corrections": [
+    {
+      "supersedes_record_id": "0081d9579be635089f87012347b369da",
+      "original_content_sha256": "b6c427dcf712a8266c64d3b78624b73b5c1b966a1155e071132030f04d5c7b4e",
+      "reason": "annex_or_form_text_was_attached_to_last_article",
+      "preserved_original_prefix_lines": 32
+    },
+    {
+      "supersedes_record_id": "ed5650a378196ac7671f5cba00f62686",
+      "original_content_sha256": "4fe73aae6c9766a522f69a65b92df24e8f49a4b30d75e02488797a19df5413e0",
+      "reason": "annex_or_form_text_was_attached_to_last_article",
+      "preserved_original_prefix_lines": 19
+    }
+  ]
+}

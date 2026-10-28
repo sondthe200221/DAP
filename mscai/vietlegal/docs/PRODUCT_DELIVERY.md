@@ -2,6 +2,12 @@
 
 Cập nhật 26/10/2026 theo yêu cầu của người dùng: hoàn thiện ứng dụng trước; hoãn tải/chạy Qwen 7B và huấn luyện model. Không dùng việc thẩm định thêm từng án lệ làm điều kiện chặn phát triển sản phẩm.
 
+## Trạng thái ưu tiên 3 — 28/10/2026
+
+[Đợt nghiệm thu triển khai dữ liệu](../reports/PRIORITY3_ACCEPTANCE_20261028.md) đã hoàn thành phần kỹ thuật cho snapshot: 70.428 bản ghi, 70.417 searchable, 39 công bố, 1.746 trích đoạn bổ sung; sửa lỗi nhập, đối chiếu lời dẫn, mốc theo điều và tra ngày. 210 test đạt; bộ kiểm tra offline và production có thể chạy lại. Mặc định giữ độ liên quan; ưu tiên ngày là lựa chọn chủ động sau khi đo đối chứng.
+
+**Ưu tiên 3 theo nghĩa dữ liệu đầy đủ và hiện hành toàn diện vẫn chưa đóng.** Còn chứng thực lịch sử phần lớn dataset, đối chiếu đầy đủ hướng dẫn/xử phạt/ngành/địa phương và thẩm định pháp lý độc lập. Không lấy tiêu chí nghiệm thu kỹ thuật thay các yêu cầu này. Các số liệu bên dưới là lịch sử từng đợt; trạng thái mới nhất nằm trong báo cáo nghiệm thu.
+
 ## Mốc 1 — Ứng dụng tra cứu dùng được từ đầu đến cuối
 
 - Một lệnh mở backend + UI; kiểm tra dữ liệu/dependency/cổng trước khi chạy, có log rõ ràng và dừng đúng các tiến trình đã tạo.

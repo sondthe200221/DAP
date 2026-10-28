@@ -113,7 +113,7 @@ def detect_domain(question,exclude=()):
 def domain_coverage(records):
     topic_counts={}; subjects={}; supplements={}
     for row in records:
-        if row.get('doc_type')!='law': continue
+        if row.get('doc_type')!='law' or row.get('metadata',{}).get('retrieval_status')=='superseded_extraction': continue
         metadata=row.get('metadata',{})
         if row.get('source')=='official_gazette_law':
             key=metadata.get('enterprise_domain')

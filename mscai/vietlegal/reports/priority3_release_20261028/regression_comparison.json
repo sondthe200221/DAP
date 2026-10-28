@@ -1,0 +1,518 @@
+{
+  "same_frozen_labels": true,
+  "default_policy": "semantic relevance with snapshot-date notices",
+  "date_preference": "opt-in; conservative dated source preference, not applicability certification",
+  "default_deployment_gate": "passed against prior 40/52,12/12,12/16 diagnostics",
+  "independent_legal_accuracy_verified": false,
+  "suites": [
+    {
+      "suite": "main",
+      "default_summary": {
+        "total_cases": 68,
+        "retrieval": {
+          "count": 52,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 0.7692307692307693,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 0.7692307692307693,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.6503205128205128
+        },
+        "by_kind": {
+          "natural": {
+            "count": 38,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.7631578947368421,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.7631578947368421,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.631140350877193
+          },
+          "unaccented_or_acronym": {
+            "count": 12,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.75,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.75,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.6527777777777778
+          },
+          "verified_precedent": {
+            "count": 2,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 1.0,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 1.0,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 1.0
+          }
+        },
+        "scope_exact_match": 1.0,
+        "status_match": {
+          "correct": 64,
+          "total": 64
+        },
+        "negative_controls": {
+          "correctly_rejected": 5,
+          "total": 5
+        },
+        "presented_anchor": {
+          "found": 37,
+          "total": 50
+        },
+        "latency_ms": {
+          "routed_p50": 1671.54279999977,
+          "routed_p95": 3408.7247000006755,
+          "raw_mean": null
+        },
+        "failures": {
+          "anchor_not_in_top5": 12,
+          "support_anchor_not_in_excerpt": 1
+        }
+      },
+      "date_preference_summary": {
+        "total_cases": 68,
+        "retrieval": {
+          "count": 52,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 0.7115384615384616,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 0.7115384615384616,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.5894230769230769
+        },
+        "by_kind": {
+          "natural": {
+            "count": 38,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.7105263157894737,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.7105263157894737,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.5785087719298245
+          },
+          "unaccented_or_acronym": {
+            "count": 12,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.6666666666666666,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.6666666666666666,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.5555555555555556
+          },
+          "verified_precedent": {
+            "count": 2,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 1.0,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 1.0,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 1.0
+          }
+        },
+        "scope_exact_match": 1.0,
+        "status_match": {
+          "correct": 64,
+          "total": 64
+        },
+        "negative_controls": {
+          "correctly_rejected": 5,
+          "total": 5
+        },
+        "presented_anchor": {
+          "found": 34,
+          "total": 50
+        },
+        "latency_ms": {
+          "routed_p50": 1784.2814499999804,
+          "routed_p95": 2373.1606999999713,
+          "raw_mean": null
+        },
+        "failures": {
+          "anchor_not_in_top5": 15,
+          "support_anchor_not_in_excerpt": 1
+        }
+      },
+      "reference_changes": [
+        {
+          "id": "enterprise-v1-007",
+          "question": "Công ty sắp khởi công nhà xưởng: có trường hợp được miễn giấy phép xây dựng không?",
+          "default": {
+            "recall": 1.0,
+            "mrr": 1.0
+          },
+          "date_preference": {
+            "recall": 0.0,
+            "mrr": 0.0
+          },
+          "reference_ids": [
+            "f282716f33646a12cad7d9d2f03cb181"
+          ]
+        },
+        {
+          "id": "enterprise-v1-011",
+          "question": "Đơn vị chở hàng bằng xe tải có được giữ hàng khi khách chưa thanh toán cước không?",
+          "default": {
+            "recall": 1.0,
+            "mrr": 1.0
+          },
+          "date_preference": {
+            "recall": 0.0,
+            "mrr": 0.0
+          },
+          "reference_ids": [
+            "dcec13d3d0122df1afca98089bce5976"
+          ]
+        },
+        {
+          "id": "enterprise-v1-040",
+          "question": "Khai khong thue bi phat nhu the nao?",
+          "default": {
+            "recall": 1.0,
+            "mrr": 1.0
+          },
+          "date_preference": {
+            "recall": 0.0,
+            "mrr": 0.0
+          },
+          "reference_ids": [
+            "6d7df7dbebfb92cb4a3b90a6f78d1def"
+          ]
+        },
+        {
+          "id": "enterprise-v1-050",
+          "question": "Nha xuong nao duoc mien giay phep xay dung?",
+          "default": {
+            "recall": 1.0,
+            "mrr": 0.5
+          },
+          "date_preference": {
+            "recall": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          "reference_ids": [
+            "f282716f33646a12cad7d9d2f03cb181"
+          ]
+        }
+      ],
+      "suite_manifest": {
+        "version": 2,
+        "source_anchor_checked_by_ai": true,
+        "cases": 68,
+        "domains": 38,
+        "question_sha256": "6ea1c3e4516f59b9ab4cb370b2134affc318c8d4d6dc457772897ac408e4e8e9",
+        "corpus_sha256": "4250d11dda2f5a6355a24a7275203d769ebfb30335678e9e10fd890721c6acd4",
+        "official_laws_sha256": "be1dd1b6d4ded8379a04076a915c22f0b360e81c8767b3f3a41a61da37d59256",
+        "independent_expert_review": false,
+        "frozen_before_retrieval": true,
+        "production_tuning_on_this_set": false,
+        "paired_probes_share_reference_articles": true,
+        "annotation_complete": false,
+        "limitations": [
+          "AI authored after reading sources; source-conditioned selection bias",
+          "One selected anchor per retrieval case; alternative relevant articles may exist",
+          "No temporal legal-validity certification",
+          "38 natural questions, one per domain, is small coverage",
+          "Unaccented probes share articles with natural questions; not independent held-out"
+        ]
+      }
+    },
+    {
+      "suite": "followup",
+      "default_summary": {
+        "total_cases": 20,
+        "retrieval": {
+          "count": 12,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 1.0,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 1.0,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.7986111111111112
+        },
+        "by_kind": {
+          "supplementary": {
+            "count": 12,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 1.0,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 1.0,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.7986111111111112
+          }
+        },
+        "scope_exact_match": 1.0,
+        "status_match": {
+          "correct": 20,
+          "total": 20
+        },
+        "negative_controls": {
+          "correctly_rejected": 3,
+          "total": 3
+        },
+        "presented_anchor": {
+          "found": 12,
+          "total": 12
+        },
+        "latency_ms": {
+          "routed_p50": 410.40569999950094,
+          "routed_p95": 2044.2420999997921,
+          "raw_mean": null
+        },
+        "failures": {}
+      },
+      "date_preference_summary": {
+        "total_cases": 20,
+        "retrieval": {
+          "count": 12,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 0.8333333333333334,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 0.8333333333333334,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.6666666666666666
+        },
+        "by_kind": {
+          "supplementary": {
+            "count": 12,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.8333333333333334,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.8333333333333334,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.6666666666666666
+          }
+        },
+        "scope_exact_match": 1.0,
+        "status_match": {
+          "correct": 20,
+          "total": 20
+        },
+        "negative_controls": {
+          "correctly_rejected": 3,
+          "total": 3
+        },
+        "presented_anchor": {
+          "found": 10,
+          "total": 12
+        },
+        "latency_ms": {
+          "routed_p50": 366.8483000001288,
+          "routed_p95": 2098.235299999942,
+          "raw_mean": null
+        },
+        "failures": {
+          "anchor_not_in_top5": 2
+        }
+      },
+      "reference_changes": [
+        {
+          "id": "followup-04",
+          "question": "Cửa hàng bán hàng nhưng không xuất hóa đơn thì có thuộc hành vi trốn thuế không?",
+          "default": {
+            "recall": 1.0,
+            "mrr": 1.0
+          },
+          "date_preference": {
+            "recall": 0.0,
+            "mrr": 0.0
+          },
+          "reference_ids": [
+            "544cfe04525caf80dd5f08f237b0ac92"
+          ]
+        },
+        {
+          "id": "followup-09",
+          "question": "Nha xe cho khach bang o to co duoc tu choi nguoi gay roi tren xe khong?",
+          "default": {
+            "recall": 1.0,
+            "mrr": 0.5
+          },
+          "date_preference": {
+            "recall": 1.0,
+            "mrr": 0.25
+          },
+          "reference_ids": [
+            "a1eab6be3e53ab4520e8a6418a1a43f1"
+          ]
+        },
+        {
+          "id": "followup-10",
+          "question": "Dự án thuộc diện chấp thuận chủ trương đầu tư thì cơ quan nào có thẩm quyền quyết định?",
+          "default": {
+            "recall": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          "date_preference": {
+            "recall": 0.0,
+            "mrr": 0.0
+          },
+          "reference_ids": [
+            "34d40a6cc3c7e9d85819391e8b128e10"
+          ]
+        }
+      ],
+      "suite_manifest": {
+        "cases": 20,
+        "question_sha256": "ba654df6c6d22a9d165b9883ba840c9a9a8ba95682b7620e9c0609b31eb0bd99",
+        "corpus_sha256": "4250d11dda2f5a6355a24a7275203d769ebfb30335678e9e10fd890721c6acd4",
+        "official_laws_sha256": "be1dd1b6d4ded8379a04076a915c22f0b360e81c8767b3f3a41a61da37d59256",
+        "independent_expert_review": false,
+        "frozen_before_implementation": true,
+        "reference_ids_disjoint_from_enterprise68": true,
+        "limitations": [
+          "AI authored with access to source articles",
+          "Twelve selected anchors, not exhaustive relevant-source labels",
+          "Supplementary set not an independent expert heldout"
+        ]
+      }
+    },
+    {
+      "suite": "previous_fresh",
+      "default_summary": {
+        "total_cases": 22,
+        "retrieval": {
+          "count": 16,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 0.75,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 0.75,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.671875
+        },
+        "by_kind": {
+          "fresh_probe": {
+            "count": 16,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.75,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.75,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.671875
+          }
+        },
+        "scope_exact_match": 0.9090909090909091,
+        "status_match": {
+          "correct": 22,
+          "total": 22
+        },
+        "negative_controls": {
+          "correctly_rejected": 4,
+          "total": 4
+        },
+        "presented_anchor": {
+          "found": 12,
+          "total": 16
+        },
+        "latency_ms": {
+          "routed_p50": 1206.3828499999545,
+          "routed_p95": 2078.1967000002624,
+          "raw_mean": null
+        },
+        "failures": {
+          "anchor_not_in_top5": 4,
+          "scope_mismatch": 2
+        }
+      },
+      "date_preference_summary": {
+        "total_cases": 22,
+        "retrieval": {
+          "count": 16,
+          "raw_hit_at_5": null,
+          "routed_hit_at_5": 0.625,
+          "raw_anchor_recall_at_5": null,
+          "routed_anchor_recall_at_5": 0.625,
+          "raw_mrr_at_5": null,
+          "routed_mrr_at_5": 0.59375
+        },
+        "by_kind": {
+          "fresh_probe": {
+            "count": 16,
+            "raw_hit_at_5": null,
+            "routed_hit_at_5": 0.625,
+            "raw_anchor_recall_at_5": null,
+            "routed_anchor_recall_at_5": 0.625,
+            "raw_mrr_at_5": null,
+            "routed_mrr_at_5": 0.59375
+          }
+        },
+        "scope_exact_match": 0.9090909090909091,
+        "status_match": {
+          "correct": 22,
+          "total": 22
+        },
+        "negative_controls": {
+          "correctly_rejected": 4,
+          "total": 4
+        },
+        "presented_anchor": {
+          "found": 10,
+          "total": 16
+        },
+        "latency_ms": {
+          "routed_p50": 1180.3642499999114,
+          "routed_p95": 2035.6853000002957,
+          "raw_mean": null
+        },
+        "failures": {
+          "anchor_not_in_top5": 6,
+          "scope_mismatch": 2
+        }
+      },
+      "reference_changes": [
+        {
+          "id": "cpu-fresh-02",
+          "question": "Mức phạt vi phạm thuế đối với tổ chức và cá nhân khác nhau theo nguyên tắc nào?",
+          "default": {
+            "recall": 1.0,
+            "mrr": 1.0
+          },
+          "date_preference": {
+            "recall": 0.0,
+            "mrr": 0.0
+          },
+          "reference_ids": [
+            "e066f7f0c6178d86c3e070183817be30"
+          ]
+        },
+        {
+          "id": "cpu-fresh-12",
+          "question": "Doanh nghiep de nghi cap giay phep xay dung co quyen yeu cau co quan cap phep lam gi?",
+          "default": {
+            "recall": 1.0,
+            "mrr": 0.25
+          },
+          "date_preference": {
+            "recall": 0.0,
+            "mrr": 0.0
+          },
+          "reference_ids": [
+            "2571a4cb8af470945d68b9d900ee9778"
+          ]
+        }
+      ],
+      "suite_manifest": {
+        "cases": 22,
+        "question_sha256": "e8e6ffe1587fe88b6b64d9d9e46568716d306eeb0e1bfbaae747d1c0d8629834",
+        "corpus_sha256": "4250d11dda2f5a6355a24a7275203d769ebfb30335678e9e10fd890721c6acd4",
+        "official_laws_sha256": "be1dd1b6d4ded8379a04076a915c22f0b360e81c8767b3f3a41a61da37d59256",
+        "independent_expert_review": false,
+        "source_ids_disjoint_from_previous_88": true,
+        "frozen_before_cpu_profile_selection": true,
+        "purpose": "Run only after selecting a profile on known diagnostics; record failures without tuning this version",
+        "limitations": [
+          "AI source-conditioned questions",
+          "One selected source per question, not exhaustive labels",
+          "Not independent legal-expert gold"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Two existing fresh-suite routing mismatches remain.",
+    "One main-suite excerpt still does not contain its support anchor.",
+    "Alternative valid sources and date-specific ground truth require independent annotation.",
+    "Old reference IDs can disappear after temporal demotion; no labels were changed.",
+    "Latency excludes startup; ordinary desktop work and a few QA requests may overlap."
+  ]
+}

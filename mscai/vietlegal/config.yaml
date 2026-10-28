@@ -6,19 +6,26 @@ data:
     - official/legal_updates_20261027.jsonl
     - official/foundations_20261028.jsonl
     - official/guidance_20261028.jsonl
-  legal_registry: official/legal_registry_guidance_20261028.json
+    - official/versions_20261028.jsonl
+    - official/article_corrections_20261028.jsonl
+  legal_registry: official/legal_registry_release_20261028.json
+  edition_catalog: official/edition_catalog_20261028.json
+  publication_audit: official/publication_page_audit_20261028.json
+  supplement_records: official/supplements_20261028.jsonl
+  provision_rules: official/provision_rules_20261028.json
   law_identities: official/law_identities.json
   official_precedents:
     - official/44-2021-AL.json
     - official/67-2023-AL.json
 retrieval:
+  source_policy: reviewed_date_preference
   mode: cpu_hybrid
   tokenizer: vietnamese  # Accent-preserving BM25 plus compact folded postings for unaccented queries.
   candidate_k: 60
   rrf_k: 10
   cpu_dense:
     model_path: models/cpu_potion
-    index_path: data/cpu-dense-v4-guidance
+    index_path: data/cpu-dense-v5-release
   cpu_reranker:
     enabled: true
     model_path: models/cpu_minilm_reranker

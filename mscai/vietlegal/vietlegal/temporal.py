@@ -58,6 +58,30 @@ def assess_temporal(row,context):
                 when,caution['amending_number'],caution.get('evidence'))
         for caution in status.get('applicability_notes',[]):
             add('article_specific_dates_require_review','Nguồn có mốc áp dụng riêng theo điều/đối tượng; chưa tự phân loại hồ sơ. '+caution['note'],evidence=caution.get('evidence'))
+        history=row.get('metadata',{}).get('provision_history') or {}
+        primary=history.get('primary_date_claim')
+        if primary:
+            add('source_note_start_after' if primary['date']>selected else 'source_note_start_reached',
+                'Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.',
+                primary['date'],primary['number'],{'source_url':history['source_url'],'article':row.get('article'),'anchor':primary['anchor']})
+        for change in history.get('change_date_claims',[]):
+            add('source_note_revision_after' if change['date']>selected else 'source_note_revision_by_date',
+                'Ghi chú Pháp điển nêu sửa đổi/phiên bản sau ngày đã chọn; nội dung lịch sử trước sửa đổi chưa được dựng lại.' if change['date']>selected else
+                'Ghi chú Pháp điển nêu văn bản thay đổi có mốc không muộn hơn ngày đã chọn; cần đọc đúng phần bị tác động. Chưa đối chiếu độc lập.',
+                change['date'],change['number'],{'source_url':history['source_url'],'article':row.get('article'),'anchor':change['anchor']})
+        edition=row.get('metadata',{}).get('edition_info') or {}
+        components=edition.get('components',[])
+        for component in components:
+            if component['effective_from']>selected:
+                add('edition_component_after','Lời dẫn bản hợp nhất có thành phần với mốc sau ngày đối chiếu; chưa coi toàn bộ bản hợp nhất đã áp dụng tại ngày này.',
+                    component['effective_from'],component['number'],{'source_url':row.get('source_url'),'article':'Lời dẫn bản hợp nhất','anchor':component['anchor']})
+        if components and edition.get('component_date_parse_complete') and all(c['effective_from']<=selected for c in components):
+            add('edition_components_reached','Đã tới các mốc thành phần trích được từ lời dẫn; chưa xác minh đầy đủ hiệu lực, chuyển tiếp hoặc sửa đổi ngoài bản này.')
+        for rule in row.get('metadata',{}).get('provision_date_rules',[]):
+            when=rule.get('not_before')
+            code=('provision_conditional' if not when else 'provision_not_started' if when>selected and rule['scope']=='whole_article' else
+                  'provision_clause_not_started' if when>selected else 'provision_date_reached')
+            add(code,rule['note'],when,rule['number'],rule['evidence'])
     if context['beyond_review_cutoff']:
         add('beyond_review_cutoff','Ngày đã chọn sau mốc rà soát dữ liệu; chưa kiểm tra đầy đủ các văn bản phát sinh sau đó.',context['review_cutoff'])
     return {'as_of':selected,'current_validity':'not_fully_verified','observations':facts,

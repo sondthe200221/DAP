@@ -3,6 +3,7 @@ import json
 import os
 import re
 from datetime import date
+from typing import Literal
 from threading import Lock
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
@@ -15,6 +16,12 @@ from .official import read_official_laws
 from .legal_registry import load_registry, annotate_records, registry_summary
 from .law_identities import read_identities,annotate_identities
 from .publications import publication_library
+from .provision_history import annotate_histories
+from .editions import read_editions,annotate_editions,mark_superseded_extractions
+from .cpu_dense import hash_file
+from .provision_rules import annotate_rules
+from .supplements import load_supplements
+from .pipeline import excerpt
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -25,6 +32,7 @@ class ChatRequest(BaseModel):
     top_k: int = Field(default=5,ge=1,le=20)
     filters: dict[str,str|int|bool] = Field(default_factory=dict)
     as_of: date | None = None
+    prefer_by_date: bool = Field(default=False,strict=True)
 
     @field_validator('as_of',mode='before')
     @classmethod
@@ -32,7 +40,6 @@ class ChatRequest(BaseModel):
         if value is not None and (not isinstance(value,str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',value)):
             raise ValueError('Use an ISO calendar date YYYY-MM-DD')
         return value
-
     @field_validator('message')
     @classmethod
     def nonblank(cls,value):
@@ -45,6 +52,19 @@ class ChatRequest(BaseModel):
         if set(value)-{'source','doc_type','law_id','topic_number','category','is_precedent'}:
             raise ValueError('Unsupported metadata filter')
         return value
+
+
+class SupplementRequest(BaseModel):
+    query: str = Field(min_length=2,max_length=4000)
+    kinds: list[Literal['form','annex','editorial_note','attachment_index_entry']] = Field(default_factory=lambda:['form','annex'],min_length=1,max_length=4)
+    law_id: str | None = Field(default=None,max_length=100)
+    top_k: int = Field(default=5,ge=1,le=10)
+
+    @field_validator('query')
+    @classmethod
+    def nonblank(cls,value):
+        if not value.strip():raise ValueError('Blank supplement query')
+        return value.strip()
 
 
 def load_snapshot():
@@ -61,6 +81,8 @@ def load_snapshot():
     if config['retrieval'].get('cpu_reranker',{}).get('model_path'):
         config['retrieval']['cpu_reranker']['model_path']=str((path.parent/config['retrieval']['cpu_reranker']['model_path']).resolve())
     manifest=json.loads(Path(config['data']['manifest']).read_text())
+    if not manifest.get('records_sha256') or hash_file(config['data']['records'])!=manifest['records_sha256']:
+        raise ValueError('Corpus bytes do not match the pinned manifest')
     records=read_records(config['data']['records'])
     known={r['id'] for r in records}
     for relative in config['data'].get('official_precedents',[]):
@@ -77,7 +99,9 @@ def load_snapshot():
             if row['id'] in known: raise ValueError('Duplicate official law ID')
             records.append(row); known.add(row['id'])
     if config['data'].get('legal_registry'):
-        registry=load_registry(path.parent/config['data']['legal_registry'],records)
+        config['data']['legal_registry']=str((path.parent/config['data']['legal_registry']).resolve())
+        records=mark_superseded_extractions(records)
+        registry=load_registry(config['data']['legal_registry'],records)
         records=annotate_records(records,registry)
         config['data_quality']=registry_summary(records,registry)
     if config['data'].get('law_identities'):
@@ -85,12 +109,28 @@ def load_snapshot():
         records=annotate_identities(records,identities)
         config.setdefault('data_quality',{}).update(identity_proofs=len(identities),
             title_identity_crosschecked_records=sum(bool(r.get('metadata',{}).get('law_identity')) for r in records))
+    records,note_stats=annotate_histories(records)
+    config.setdefault('data_quality',{})['provision_source_notes']=note_stats
+    if config['data'].get('edition_catalog'):
+        for field in ('edition_catalog','publication_audit','supplement_records'):
+            config['data'][field]=str((path.parent/config['data'][field]).resolve())
+        editions=read_editions(config['data']['edition_catalog'],config['data']['publication_audit'],records)
+        records=annotate_editions(records,editions)
+        config['data_quality']['edition_publications_crosschecked']=len(editions['editions'])
+        config['data_quality']['retired_extraction_records']=sum(r.get('metadata',{}).get('retrieval_status')=='superseded_extraction' for r in records)
+    if config['data'].get('provision_rules'):
+        config['data']['provision_rules']=str((path.parent/config['data']['provision_rules']).resolve())
+        records=annotate_rules(records,config['data']['provision_rules'])
     return records,config,manifest
 
 
 def load_pipeline():
     records,config,manifest=load_snapshot()
-    return Pipeline(records,config,manifest=manifest)
+    p=Pipeline(records,config,manifest=manifest)
+    p.supplements,p.supplement_publications,p.supplement_search=load_supplements(config,records)
+    p.config.setdefault('data_quality',{}).update(corpus_hash_verified=True,
+        supplement_record_count=len(p.supplements),supplement_publications=len(p.supplement_publications))
+    return p
 
 
 def compatible(result,request):
@@ -138,6 +178,7 @@ def create_app(pipeline=None):
                 'generation_model':p.config['generation'].get('model') if p.generator else None,
                 'nli_enabled':p.nli is not None,
                 'data_quality':p.config.get('data_quality'),
+                'supplement_record_count':len(getattr(p,'supplements',[])),
                 'scope':['precedent']+[area['key'] for area in p.coverage if area['available']],
                 'coverage':p.coverage}
 
@@ -151,12 +192,33 @@ def create_app(pipeline=None):
 
     @app.get('/api/v1/legal/publications')
     def publications():
-        return {'publications':publication_library(engine().records),
-                'note':'Danh mục các bản công bố chính thức đã nhập riêng. Nội dung điều được tra cứu; phụ lục/biểu mẫu (nếu có) xem trong tệp gốc. Chưa xác nhận đầy đủ hiệu lực hiện hành.'}
+        p=engine();items=publication_library(p.records)
+        reviewed={(s['number'],s['publication_date']):s for s in getattr(p,'supplement_publications',[])}
+        for item in items:
+            s=reviewed.get((item['number'],item['publication_date']))
+            if s:item.update(supplement_counts=s['counts'],supplement_scope=s['docx_footnote_scope'],annexes_indexed=bool(s['counts']))
+        return {'publications':items,'review_as_of':p.config.get('data_quality',{}).get('as_of','2026-10-28') if hasattr(p,'config') else '2026-10-28',
+                'note':'Bản công bố, ngày và thành phần hợp nhất đã đối chiếu nguồn; phụ lục/biểu mẫu/chú thích được tra riêng, bản gốc giữ bố cục chính thức. Chưa chứng nhận đầy đủ hiệu lực.'}
+
+    @app.post('/api/v1/legal/supplements/search')
+    def supplement_search(request:SupplementRequest):
+        p=engine();retriever=getattr(p,'supplement_search',None)
+        filters={'content_kind':request.kinds}
+        if request.law_id:filters['law_id']=request.law_id
+        hits=retriever.search(request.query,request.top_k,filters) if retriever else []
+        results=[]
+        for row in hits:
+            text,start,end=excerpt(row['content'],request.query,1600)
+            results.append({k:row[k] for k in ('id','law_id','law_name','article_title','source_url','metadata')}|
+                {'excerpt':text,'excerpt_start':start,'excerpt_end':end,'is_excerpt':start>0 or end<len(row['content'])})
+        return {'results':results,'total_indexed':len(getattr(p,'supplements',[])),
+                'note':'Trích đoạn phụ lục, biểu mẫu hoặc chú thích; không phải biểu mẫu điền tự động hoặc quy tắc pháp lý độc lập. Mở bản gốc để dùng bố cục đầy đủ.'}
 
     @app.get('/api/v1/legal/records/{record_id}')
     def record_detail(record_id:str):
-        record=next((r for r in engine().records if r['id']==record_id and eligible_evidence(r)),None)
+        p=engine()
+        record=next((r for r in p.records+getattr(p,'supplements',[]) if r['id']==record_id
+            and (eligible_evidence(r) or r.get('metadata',{}).get('retrieval_status')=='superseded_extraction')),None)
         if record is None: raise HTTPException(status_code=404, detail='Không tìm thấy nguồn phù hợp.')
         return record
 
@@ -167,6 +229,7 @@ def create_app(pipeline=None):
     @app.post('/api/v1/legal/chat')
     def chat(request:ChatRequest):
         kwargs={'as_of':request.as_of.isoformat()} if request.as_of else {}
+        if request.prefer_by_date:kwargs['prefer_by_date']=True
         return compatible(engine().answer(request.message,request.top_k,request.filters,**kwargs),request)
 
     @app.post('/api/v1/legal/chat/stream')
@@ -176,6 +239,7 @@ def create_app(pipeline=None):
             queue=asyncio.Queue(); loop=asyncio.get_running_loop()
             def progress(item): loop.call_soon_threadsafe(queue.put_nowait,item)
             kwargs={'as_of':request.as_of.isoformat()} if request.as_of else {}
+            if request.prefer_by_date:kwargs['prefer_by_date']=True
             task=asyncio.create_task(asyncio.to_thread(p.answer,request.message,request.top_k,request.filters,progress,**kwargs))
             def pack(event,data): return f'event: {event}\ndata: {json.dumps(data,ensure_ascii=False)}\n\n'
             try:

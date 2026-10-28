@@ -1,0 +1,15 @@
+{
+  "events": [
+    "status",
+    "status",
+    "status",
+    "status",
+    "result",
+    "done"
+  ],
+  "selected_date": "2026-10-28",
+  "preference_policy": "prefer_evidenced_temporal_fit",
+  "status": "evidence_only",
+  "transport": "production proxy SSE",
+  "passed": true
+}

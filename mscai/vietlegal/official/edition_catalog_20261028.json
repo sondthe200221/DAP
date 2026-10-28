@@ -1,0 +1,1034 @@
+{
+  "as_of": "2026-10-28",
+  "editions": [
+    {
+      "number": "44/VBHN-VPQH",
+      "publication_date": "2026-03-16",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-44-vbhn-vpqh-469129/63476.htm",
+      "file_sha256": "499a41f513721479d998bf8b8f39a7cca96498822ebf470ec63676ff56b047c7",
+      "file_format": "docx",
+      "preface": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nLUẬT \nĐẤT ĐAI\n\nLuật Đất đai số 31/2024/QH15 ngày 18 tháng 01 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 8 năm 2024, được sửa đổi, bổ sung bởi:\n1. Luật số 43/2024/QH15 ngày 29 tháng 6 năm 2024 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024;\n2. Luật Quy hoạch đô thị và nông thôn số 47/2024/QH15 ngày 26 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025;\n3. Luật Đầu tư công số 58/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2025;\n4. Luật Công nghiệp công nghệ số số 71/2025/QH15 ngày 14 tháng 6 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026;\n5. Luật Thanh tra số 84/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025;\n6. Luật Khoa học, công nghệ và đổi mới sáng tạo số 93/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 10 năm 2025;\n7. Luật Đường sắt số 95/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026;\n8. Luật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026;\n9. Luật Hàng không dân dụng Việt Nam số 130/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026;\n10. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026;\n11. Luật số 146/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2026;\n12. Luật số 147/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Địa chất và khoáng sản, có hiệu lực kể từ        ngày 01 tháng 01 năm 2026.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Đất đai.\nChương I\nQUY ĐỊNH CHUNG",
+      "preface_sha256": "810ae966a535510a0fb3b1f96898018e402bbf51abfd0393708172d917c7cdbc",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "31/2024/QH15",
+          "effective_from": "2024-08-01",
+          "anchor": "Luật Đất đai số 31/2024/QH15 ngày 18 tháng 01 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 8 năm 2024"
+        },
+        {
+          "number": "43/2024/QH15",
+          "effective_from": "2024-08-01",
+          "anchor": "1. Luật số 43/2024/QH15 ngày 29 tháng 6 năm 2024 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024"
+        },
+        {
+          "number": "47/2024/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "2. Luật Quy hoạch đô thị và nông thôn số 47/2024/QH15 ngày 26 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "58/2024/QH15",
+          "effective_from": "2025-01-01",
+          "anchor": "3. Luật Đầu tư công số 58/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2025"
+        },
+        {
+          "number": "71/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "4. Luật Công nghiệp công nghệ số số 71/2025/QH15 ngày 14 tháng 6 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        },
+        {
+          "number": "84/2025/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "5. Luật Thanh tra số 84/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "93/2025/QH15",
+          "effective_from": "2025-10-01",
+          "anchor": "6. Luật Khoa học, công nghệ và đổi mới sáng tạo số 93/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 10 năm 2025"
+        },
+        {
+          "number": "95/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "7. Luật Đường sắt số 95/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        },
+        {
+          "number": "116/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "8. Luật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "130/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "9. Luật Hàng không dân dụng Việt Nam số 130/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "142/2025/QH15",
+          "effective_from": "2026-03-01",
+          "anchor": "10. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026"
+        },
+        {
+          "number": "146/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "11. Luật số 146/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        },
+        {
+          "number": "147/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "12. Luật số 147/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Địa chất và khoáng sản, có hiệu lực kể từ        ngày 01 tháng 01 năm 2026"
+        }
+      ],
+      "family_id": "31/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "160/2026/VBHN-LQ-VPQH",
+      "publication_date": "2026-09-29",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-160-2026-vbhn-lq-vpqh-470657/69077.htm",
+      "file_sha256": "5563caf374d0f1980783addd1f48a0b93ef5352ff9193f230034a8e0ee7fcbcd",
+      "file_format": "docx",
+      "preface": "VĂN BẢN HỢP NHẤT\n\n\nSố: 160/2026/VBHN-LQ-VPQH\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\nHà Nội, ngày 29 tháng 9 năm 2026\n\nLUẬT\nSỞ HỮU TRÍ TUỆ\n\nLuật Sở hữu trí tuệ số 50/2005/QH11 ngày 29 tháng 11 năm 2005 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2006, được sửa đổi, bổ sung bởi: \n1. Luật số 36/2009/QH12 ngày 19 tháng 6 năm 2009 của Quốc hội sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ, có hiệu lực kể từ ngày 01 tháng 01 năm 2010;\n2. Luật số 42/2019/QH14 ngày 14 tháng 6 năm 2019 của Quốc hội sửa đổi, bổ sung một số điều của Luật Kinh doanh bảo hiểm, Luật Sở hữu trí tuệ, có hiệu lực kể từ ngày 01 tháng 11 năm 2019;\n3. Luật số 07/2022/QH15 ngày 16 tháng 6 năm 2022 của Quốc hội sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ, có hiệu lực kể từ ngày 01 tháng 01 năm 2023;\n4. Luật Khoa học, công nghệ và đổi mới sáng tạo số 93/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 10 năm 2025;\n5. Luật số 131/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ, có hiệu lực kể từ ngày 01 tháng 4 năm 2026;\n6. Luật số 11/2026/QH16 ngày 23 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Hải quan, có hiệu lực kể từ ngày 01 tháng 3 năm 2027.\nCăn cứ vào Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 1992 đã được sửa đổi, bổ sung theo Nghị quyết số 51/2001/QH10 ngày 25 tháng 12 năm 2001 của Quốc hội khóa X, kỳ họp thứ 10;\nLuật này quy định về sở hữu trí tuệ.\nPhần thứ nhất\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "4be7bd79b4f23e2409f46d0dadc43e1741c18fc67e75de5a08a34b94c241f959",
+      "header_date": "2026-09-29",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [
+        {
+          "number": "50/2005/QH11",
+          "effective_from": "2006-07-01",
+          "anchor": "Luật Sở hữu trí tuệ số 50/2005/QH11 ngày 29 tháng 11 năm 2005 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2006"
+        },
+        {
+          "number": "36/2009/QH12",
+          "effective_from": "2010-01-01",
+          "anchor": "1. Luật số 36/2009/QH12 ngày 19 tháng 6 năm 2009 của Quốc hội sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ, có hiệu lực kể từ ngày 01 tháng 01 năm 2010"
+        },
+        {
+          "number": "42/2019/QH14",
+          "effective_from": "2019-11-01",
+          "anchor": "2. Luật số 42/2019/QH14 ngày 14 tháng 6 năm 2019 của Quốc hội sửa đổi, bổ sung một số điều của Luật Kinh doanh bảo hiểm, Luật Sở hữu trí tuệ, có hiệu lực kể từ ngày 01 tháng 11 năm 2019"
+        },
+        {
+          "number": "07/2022/QH15",
+          "effective_from": "2023-01-01",
+          "anchor": "3. Luật số 07/2022/QH15 ngày 16 tháng 6 năm 2022 của Quốc hội sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ, có hiệu lực kể từ ngày 01 tháng 01 năm 2023"
+        },
+        {
+          "number": "93/2025/QH15",
+          "effective_from": "2025-10-01",
+          "anchor": "4. Luật Khoa học, công nghệ và đổi mới sáng tạo số 93/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 10 năm 2025"
+        },
+        {
+          "number": "131/2025/QH15",
+          "effective_from": "2026-04-01",
+          "anchor": "5. Luật số 131/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ, có hiệu lực kể từ ngày 01 tháng 4 năm 2026"
+        },
+        {
+          "number": "11/2026/QH16",
+          "effective_from": "2027-03-01",
+          "anchor": "6. Luật số 11/2026/QH16 ngày 23 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Hải quan, có hiệu lực kể từ ngày 01 tháng 3 năm 2027"
+        }
+      ],
+      "family_id": "50/2005/QH11",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "142/2025/QH15",
+      "publication_date": "2025-12-11",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm",
+      "file_sha256": "88d08295244fb32d74bdf0c4e4b6a4804359359e87ec9cb29563f848c861a0a0",
+      "file_format": "docx",
+      "preface": "QUỐC HỘI\n—————\nLuật số: 142/2025/QH15\n\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n—————————————————\n\n\nLUẬT \nPHỤC HỒI, PHÁ SẢN\n\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung một số điều theo Nghị quyết số 203/2025/QH15;\nQuốc hội ban hành Luật Phục hồi, phá sản.\n\nChương I\nQUY ĐỊNH CHUNG",
+      "preface_sha256": "c352b4dba3527cb83ea9894f237a564a7e719e6ece9f343ca8eda844dffb2c5f",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "142/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "74/VBHN-VPQH",
+      "publication_date": "2026-03-25",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-74-vbhn-vpqh-469204/63778.htm",
+      "file_sha256": "e39a297f7c3726c1b869e23faca0b1607c568d305c7e3a843dfef92532bab2e3",
+      "file_format": "docx",
+      "preface": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nLUẬT\nĐẤU THẦU\n\nLuật Đấu thầu số 22/2023/QH15 ngày 23 tháng 6 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2024, được sửa đổi, bổ sung bởi:\n1. Luật số 57/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội sửa đổi, bổ sung một số điều của Luật Quy hoạch, Luật Đầu tư, Luật Đầu tư theo phương thức đối tác công tư và Luật Đấu thầu, có hiệu lực kể từ ngày 15 tháng 01 năm 2025.\n2. Luật số 90/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đấu thầu, Luật Đầu tư theo phương thức đối tác công tư, Luật Hải quan, Luật Thuế giá trị gia tăng, Luật Thuế xuất khẩu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật Quản lý, sử dụng tài sản công, có hiệu lực kể từ ngày 01 tháng 7 năm 2025.\n3. Luật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025, có hiệu lực kể từ ngày 01 tháng 7 năm 2026;\n4. Luật Công nghệ cao số 133/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026.\n5. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Đấu thầu.\nChương I\nQUY ĐỊNH CHUNG",
+      "preface_sha256": "68c00a1de77109937d430d7119029c99336257c16647bbefbc10d8d9031da204",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "22/2023/QH15",
+          "effective_from": "2024-01-01",
+          "anchor": "Luật Đấu thầu số 22/2023/QH15 ngày 23 tháng 6 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2024"
+        },
+        {
+          "number": "57/2024/QH15",
+          "effective_from": "2025-01-15",
+          "anchor": "1. Luật số 57/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội sửa đổi, bổ sung một số điều của Luật Quy hoạch, Luật Đầu tư, Luật Đầu tư theo phương thức đối tác công tư và Luật Đấu thầu, có hiệu lực kể từ ngày 15 tháng 01 năm 2025"
+        },
+        {
+          "number": "90/2025/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "2. Luật số 90/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đấu thầu, Luật Đầu tư theo phương thức đối tác công tư, Luật Hải quan, Luật Thuế giá trị gia tăng, Luật Thuế xuất khẩu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật Quản lý, sử dụng tài sản công, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "116/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "3. Luật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "133/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "4. Luật Công nghệ cao số 133/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "142/2025/QH15",
+          "effective_from": "2026-03-01",
+          "anchor": "5. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026"
+        }
+      ],
+      "family_id": "22/2023/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "142/2026/VBHN-LQ-VPQH",
+      "publication_date": "2026-09-23",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-142-2026-vbhn-lq-vpqh-470555.htm",
+      "file_sha256": "a0ee3c9fb4cecb23ab77c9ad81786f60b01e4e13f45ab80dbbb0da404c899336",
+      "file_format": "docx",
+      "preface": "\nVĂN BẢN HỢP NHẤT\nSố: 142/2026/VBHN-LQ-VPQH\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\nHà Nội, ngày 23 tháng 9 năm 2026\n\nLUẬT\nĐẦU TƯ \n\nLuật Đầu tư số 143/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026, được sửa đổi, bổ sung bởi:\nLuật số 24/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đầu tư, có hiệu lực kể từ ngày 01 tháng 3 năm 2027.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung một số điều theo Nghị quyết số 203/2025/QH15;\nQuốc hội ban hành Luật Đầu tư.\n\nChương INHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "bb98ce7c2cd91e5bf1c431d2ed77435d6c7aecc81b2644d0fb1163335ab69c73",
+      "header_date": "2026-09-23",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [
+        {
+          "number": "143/2025/QH15",
+          "effective_from": "2026-03-01",
+          "anchor": "Luật Đầu tư số 143/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026"
+        },
+        {
+          "number": "24/2026/QH16",
+          "effective_from": "2027-03-01",
+          "anchor": "Luật số 24/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đầu tư, có hiệu lực kể từ ngày 01 tháng 3 năm 2027"
+        }
+      ],
+      "family_id": "143/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "06/VBHN-VPQH",
+      "publication_date": "2025-02-21",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-06-vbhn-vpqh-44399.htm",
+      "file_sha256": "bd64ed0b976598f88204513418850f5825fa8afce3397d3ce044b1dc0e48b3c4",
+      "file_format": "pdf",
+      "preface": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nLUẬT\nKINH DOANH BẤT ĐỘNG SẢN\nLuật Kinh doanh bất động sản số 29/2023/QH15 ngày 28 tháng 11 năm 2024 của\nQuốc hội, có hiệu lực kể từ ngày 01 tháng 8 năm 2024              1, được sửa đổi, bổ sung bởi:\n1. Luật số 43/2024/QH15 ngày 29 tháng 6 năm 2024 của Quốc hội sửa đổi, bổ\nsung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15,\nLuật Kinh doanh bất động sản số 29/2023/QH15 và                     Luật các tổ chức tín dụng số\n32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024;\n2. Luật  Quy  hoạch  đô  thị  và  nông  thôn  số  47/2024/QH15  ngày  26  tháng  11\nnăm 2024 của Quốc hội, có hiệu lực            kể từ ngày 01 tháng 7 năm 2025.\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Kinh doanh bất động sản                  2.\n1 Luật Kinh doanh bất động sản số 29/2023/QH15 có hiệu lực kể từ ngày 01 tháng 01 năm\n2025 được sửa đổi hiệu lực thành từ ngày 01 tháng 8 năm 2024 theo quy định tại Điều 3 của\nLuật số 43/2024/QH15 sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật\nNhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức\ntín dụng số 32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024.\n2 Luật số 43/2024/QH15 sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15,\nLuật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ\nchức tín dụng số 32/2024/QH15 có căn cứ ban hành như sau:\n“Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15,\nLuật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ\nchức tín dụng số 32/2024/QH15.”.\nLuật Quy hoạch đô thị và nông thôn số 47/2024/QH15 có căn cứ ban hành như sau:\n“Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Quy hoạch đô thị và nông thôn.        ”.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "f0ec1780435301137529a6b1bd9f0cb95cca9f7f09eec9a88f966ef3b6ad6f1d",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "29/2023/QH15",
+          "effective_from": "2024-08-01",
+          "anchor": "Luật Kinh doanh bất động sản số 29/2023/QH15 ngày 28 tháng 11 năm 2024 của\nQuốc hội, có hiệu lực kể từ ngày 01 tháng 8 năm 2024"
+        },
+        {
+          "number": "29/2023/QH15",
+          "effective_from": "2024-08-01",
+          "anchor": "Luật Kinh doanh bất động sản số 29/2023/QH15 và                     Luật các tổ chức tín dụng số\n32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024"
+        },
+        {
+          "number": "47/2024/QH15",
+          "effective_from": "2025-01-01",
+          "anchor": "2. Luật  Quy  hoạch  đô  thị  và  nông  thôn  số  47/2024/QH15  ngày  26  tháng  11\nnăm 2024 của Quốc hội, có hiệu lực            kể từ ngày 01 tháng 7 năm 2025.\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Kinh doanh bất động sản                  2.\n1 Luật Kinh doanh bất động sản số 29/2023/QH15 có hiệu lực kể từ ngày 01 tháng 01 năm\n2025"
+        },
+        {
+          "number": "43/2024/QH15",
+          "effective_from": "2024-08-01",
+          "anchor": "Luật số 43/2024/QH15 sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật\nNhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức\ntín dụng số 32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024"
+        }
+      ],
+      "family_id": "29/2023/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "146/2026/VBHN-LQ-VPQH",
+      "publication_date": "2026-09-23",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-146-2026-vbhn-lq-vpqh-470559.htm",
+      "file_sha256": "734b065805c9c9c6b35212263f0d02b989daef41cd7871fb616390b64b495c62",
+      "file_format": "docx",
+      "preface": "\nVĂN BẢN HỢP NHẤT\nSố: 146/2026/VBHN-LQ-VPQH\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\nHà Nội, ngày 23 tháng 9 năm 2026\n\nLUẬT\nXÂY DỰNG\n\nLuật Xây dựng số 135/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026, được sửa đổi, bổ sung bởi:\nLuật số 24/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đầu tư, có hiệu lực kể từ ngày 01 tháng 3 năm 2027.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung một số điều theo Nghị quyết số 203/2025/QH15; \nQuốc hội ban hành Luật Xây dựng.\n\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "d6a1013be2f2a6ae67d1efe879c246fe8f9014bbd3a9ec11c71a9d7e54dbe9d5",
+      "header_date": "2026-09-23",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [
+        {
+          "number": "135/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "Luật Xây dựng số 135/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "24/2026/QH16",
+          "effective_from": "2027-03-01",
+          "anchor": "Luật số 24/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đầu tư, có hiệu lực kể từ ngày 01 tháng 3 năm 2027"
+        }
+      ],
+      "family_id": "135/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "98/VBHN-VPQH",
+      "publication_date": "2026-04-10",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-98-vbhn-vpqh-469382/64356.htm",
+      "file_sha256": "1802942456fc4133728226d078d55132461e5c92ec068f043c823346df091dea",
+      "file_format": "docx",
+      "preface": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nLUẬT\nBẢO VỆ MÔI TRƯỜNG\n\nLuật Bảo vệ môi trường số 72/2020/QH14 ngày 17 tháng 11 năm 2020 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2022, được sửa đổi, bổ sung bởi:\n1. Luật Thanh tra số 11/2022/QH15 ngày 14 tháng 11 năm 2022 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2023;\n2. Luật Giá số 16/2023/QH15 ngày 19 tháng 6 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024; \n3. Luật Phòng thủ dân sự số 18/2023/QH15 ngày 20 tháng 6 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024; \n4. Luật Quy hoạch đô thị và nông thôn số 47/2024/QH15 ngày 26 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025; \n5. Luật Địa chất và khoáng sản số 54/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025;\n6. Luật số 146/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2026. \n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Bảo vệ môi trường.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "53a94b5b9c390b830ddeb795b5b0403050a55cc73c7cd65f9877fc33e9618815",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "72/2020/QH14",
+          "effective_from": "2022-01-01",
+          "anchor": "Luật Bảo vệ môi trường số 72/2020/QH14 ngày 17 tháng 11 năm 2020 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2022"
+        },
+        {
+          "number": "11/2022/QH15",
+          "effective_from": "2023-07-01",
+          "anchor": "1. Luật Thanh tra số 11/2022/QH15 ngày 14 tháng 11 năm 2022 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2023"
+        },
+        {
+          "number": "16/2023/QH15",
+          "effective_from": "2024-07-01",
+          "anchor": "2. Luật Giá số 16/2023/QH15 ngày 19 tháng 6 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024"
+        },
+        {
+          "number": "18/2023/QH15",
+          "effective_from": "2024-07-01",
+          "anchor": "3. Luật Phòng thủ dân sự số 18/2023/QH15 ngày 20 tháng 6 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024"
+        },
+        {
+          "number": "47/2024/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "4. Luật Quy hoạch đô thị và nông thôn số 47/2024/QH15 ngày 26 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "54/2024/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "5. Luật Địa chất và khoáng sản số 54/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "146/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "6. Luật số 146/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        }
+      ],
+      "family_id": "72/2020/QH14",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "19/VBHN-VPQH",
+      "publication_date": "2026-02-12",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972/62883.htm",
+      "file_sha256": "3137d6714250eef438c6213799d29b03eb400e8e32a1cf45187b32c42c2283f5",
+      "file_format": "docx",
+      "preface": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nLUẬT\nBẢO HIỂM XÃ HỘI\n\nLuật Bảo hiểm xã hội số 41/2024/QH15 ngày 29 tháng 6 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025, được sửa đổi, bổ sung bởi:\n1. Luật Nhà giáo số 73/2025/QH15 ngày 16 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026;\n2. Luật Thanh tra số 84/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025;\n3. Luật Dân số số 113/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026;\n4. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Bảo hiểm xã hội.\n\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "5cc8cda14bea91c172c6ea7c4342b7b5b09fa5718ce5db2879427d62f9dfea08",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "41/2024/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "Luật Bảo hiểm xã hội số 41/2024/QH15 ngày 29 tháng 6 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "73/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "1. Luật Nhà giáo số 73/2025/QH15 ngày 16 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        },
+        {
+          "number": "84/2025/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "2. Luật Thanh tra số 84/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "113/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "3. Luật Dân số số 113/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "142/2025/QH15",
+          "effective_from": "2026-03-01",
+          "anchor": "4. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026"
+        }
+      ],
+      "family_id": "41/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "58/VBHN-VPQH",
+      "publication_date": "2026-03-23",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-58-vbhn-vpqh-469188.htm",
+      "file_sha256": "0e55fddb8937fab2776d103fe7d90abf544e9adaff516aa3e989d1deb1d49c44",
+      "file_format": "docx",
+      "preface": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nLUẬT\nPHÒNG CHÁY, CHỮA CHÁY VÀ CỨU NẠN, CỨU HỘ\n\nLuật Phòng cháy, chữa cháy và cứu nạn, cứu hộ số 55/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025, được sửa đổi, bổ sung bởi:\n1. Luật số 118/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 10 luật có liên quan đến an ninh, trật tự, có hiệu lực kể từ ngày 01 tháng 7 năm 2026;\n2. Luật Xây dựng số 135/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ.\n\nChương I\nQUY ĐỊNH CHUNG",
+      "preface_sha256": "8d9daf268f0b1f0bc5f88e1b7cca41e0d25b236095abd82ef1ec9f5139d3b10c",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "55/2024/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ số 55/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "118/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "1. Luật số 118/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 10 luật có liên quan đến an ninh, trật tự, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "135/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "2. Luật Xây dựng số 135/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        }
+      ],
+      "family_id": "55/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "144/2026/VBHN-LQ-VPQH",
+      "publication_date": "2026-09-23",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-144-2026-vbhn-lq-vpqh-470557/68753.htm",
+      "file_sha256": "07d828b1bcd84eda4c7aaf3a61c797df95f4c150331c347eeecbec39d2045e4e",
+      "file_format": "docx",
+      "preface": "\nVĂN BẢN HỢP NHẤT\nSố: 144/2026/VBHN-LQ-VPQH\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n    Độc lập – Tự do – Hạnh phúc\nHà Nội, ngày 23 tháng 9 năm 2026\n\nLUẬT\nĐƯỜNG BỘ\n\nLuật Đường bộ số 35/2024/QH15 ngày 27 tháng 6 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2025, được sửa đổi, bổ sung bởi:\n1. Luật số 118/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 10 luật có liên quan đến an ninh, trật tự, có hiệu lực kể từ ngày 01 tháng 7 năm 2026;\n2. Luật số 24/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đầu tư, có hiệu lực kể từ ngày 01 tháng 3 năm 2027.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Đường bộ.\n\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "9c6c324bc0b6027e66ce89b2756dd58686959cffbfae24988f7338fcea176d68",
+      "header_date": "2026-09-23",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [
+        {
+          "number": "35/2024/QH15",
+          "effective_from": "2025-01-01",
+          "anchor": "Luật Đường bộ số 35/2024/QH15 ngày 27 tháng 6 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2025"
+        },
+        {
+          "number": "118/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "1. Luật số 118/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 10 luật có liên quan đến an ninh, trật tự, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "24/2026/QH16",
+          "effective_from": "2027-03-01",
+          "anchor": "2. Luật số 24/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đầu tư, có hiệu lực kể từ ngày 01 tháng 3 năm 2027"
+        }
+      ],
+      "family_id": "35/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "91/2025/QH15",
+      "publication_date": "2025-06-26",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm",
+      "file_sha256": "226dd6da66a6eea348e04db0f8c496d884021b730298991c6f6683720a0dfa2e",
+      "file_format": "pdf",
+      "preface": "QUỐC HỘI                      CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nLuật số: 91/2025/QH15                            Độc lập - Tự do - Hạnh phúc\nLUẬT\nBẢO VỆ DỮ LIỆU CÁ NHÂN\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi,\nbổ sung một số điều theo Nghị quyết số 203/2025/QH15;\nQuốc hội ban hành Luật Bảo vệ dữ liệu cá nhân.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "13beba787289b0145daee50e78195ea2306eb8c41d0fdb3f409cb303362f3b9f",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "91/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "108/2025/QH15",
+      "publication_date": "2025-12-10",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-108-2025-qh15-468670.htm",
+      "file_sha256": "76407b8b585349a714fa608ae46a183cdebeab5eb4808b6d2ceaf7838528bb15",
+      "file_format": "docx",
+      "preface": "QUỐC HỘI\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nĐộc lập - Tự do - Hạnh phúc\nLuật số: 108/2025/QH15\n\n\nLUẬT\nQUẢN LÝ THUẾ\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung một số điều theo Nghị quyết số 203/2025/QH15;\nQuốc hội ban hành Luật Quản lý thuế.\n\nChương I\nQUY ĐỊNH CHUNG",
+      "preface_sha256": "a0c5fcfb26a3ee7d53d9ea9fd86dc3b98c3088965a71a77d2fd4ddf514ad4057",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "108/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "356/2025/NĐ-CP",
+      "publication_date": "2025-12-31",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm",
+      "file_sha256": "c36a6740d034031abb2d4a3a0350b99dfe395a40f8bff1f9dd98502267f8c4de",
+      "file_format": "docx",
+      "preface": "CHÍNH PHỦ\n________\n\nSố: 356/2025/NĐ-CP\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n_______________________________________\nHà Nội, ngày 31 tháng 12 năm 2025     \n\nNGHỊ ĐỊNH\nQuy định chi tiết một số điều và biện pháp thi hành \nLuật Bảo vệ dữ liệu cá nhân\n\n\nCăn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;\nCăn cứ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15;\nCăn cứ Luật Dữ liệu số 60/2024/QH15;\nCăn cứ Luật sửa đổi, bổ sung một số điều của Luật Đấu thầu, Luật Đầu tư theo phương thức đối tác công tư, Luật Hải quan, Luật Thuế giá trị gia tăng, Luật Thuế xuất khẩu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật quản lý sử dụng tài sản công số 90/2025/QH15;\nTheo đề nghị của Bộ trưởng Bộ Công an;\nChính phủ ban hành Nghị định quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân.\n\n Chương I\nQUY ĐỊNH CHUNG\n",
+      "preface_sha256": "891c60c783574fb44cfdd33469f3b64c6412739a4600f653779ab272e2b516ea",
+      "header_date": "2025-12-31",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "356/2025/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "168/2025/NĐ-CP",
+      "publication_date": "2025-06-30",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-168-2025-nd-cp-45354/57297.htm",
+      "file_sha256": "1386802dd406b4b353513eea3d42748906f18d7cb0e97a293c10d03e8d30b7a8",
+      "file_format": "pdf",
+      "preface": "VĂN BẢN QUY PHẠM PHÁP LUẬT\nCHÍNH PHỦ\nCHÍNH PHỦ                   CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 168/2025/NĐ-CP                      Hà Nội, ngày 30 tháng 6 năm 2025\nNGHỊ ĐỊNH\nVề đăng ký doanh nghiệp\n\\\nCăn cứ Luật Tổ chức Chính phủ ngày 18 tháng 02 năm 2025;\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 16 tháng 6 năm 2025;\nCăn cứ Luật Doanh nghiệp ngày 17 tháng 6 năm 2020; Luật sửa đổi, bổ sung\nmột số điều của Luật Doanh nghiệp ngày 17 tháng 6 năm 2025;\nCăn cứ Luật Quản lý thuế ngày 13 tháng 6 năm 2019;\nCăn cứ Luật Chứng khoán ngày 26 tháng 11 năm 2019;\nCăn cứ Luật Đầu tư ngày 17 tháng 6 năm 2020; Luật sửa đổi, bổ sung một số\nđiều của Luật Quy hoạch, Luật Đầu tư, Luật Đầu tư theo phương thức đối tác\ncông tư và Luật Đấu thầu ngày 29 tháng 11 năm 2024;\nCăn cứ Luật Các tổ chức tín dụng ngày 18 tháng 01 năm 2024;\nCăn cứ Luật Kinh doanh bảo hiểm ngày 16 tháng 6 năm 2022;\nCăn cứ Luật Căn cước ngày 27 tháng 11 năm 2023;\nCăn cứ Luật Giao dịch điện tử ngày 22 tháng 6 năm 2023;\nCăn cứ Luật Bảo hiểm xã hội ngày 29 tháng 6 năm 2024;\nCăn cứ Bộ luật Lao động ngày 20 tháng 11 năm 2019;\nTheo đề nghị của Bộ trưởng Bộ Tài chính;\nChính phủ ban hành Nghị định về đăng ký doanh nghiệp.\nChương I\nQUY ĐỊNH CHUNG",
+      "preface_sha256": "5fcba9bb398dee7795a4647175ebd01d76b02cdf550300f693b0ed7248b1ad5d",
+      "header_date": "2025-06-30",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "168/2025/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "296/2026/NĐ-CP",
+      "publication_date": "2026-07-23",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-296-2026-nd-cp-470177/67429.htm",
+      "file_sha256": "1ccdb01f59b7e10c33e6f1b32cbcb13f714acb9029b7c397a745765d5c8ed537",
+      "file_format": "docx",
+      "preface": "CHÍNH PHỦ \n_________\n\nSố: 296/2026/NĐ-CP\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc\n______________________________________\nHà Nội, ngày 23 tháng 7 năm 2026\n\n\nNGHỊ ĐỊNH \nSửa đổi, bổ sung một số điều của Nghị định số 168/2025/NĐ-CP ngày 30 tháng 6 năm 2025 của Chính phủ về đăng ký doanh nghiệp\n\nCăn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;\nCăn cứ Luật Tổ chức chính quyền địa phương số 72/2025/QH15;\nCăn cứ Luật Doanh nghiệp số 59/2020/QH14 được sửa đổi, bổ sung một số điều bởi Luật số 03/2022/QH15, Luật số 76/2025/QH15;\nCăn cứ Luật Đầu tư số 143/2025/QH15;\nCăn cứ Luật Phục hồi, phá sản số 142/2025/QH15;\nTheo đề nghị của Bộ trưởng Bộ Tài chính;\nChính phủ ban hành Nghị định sửa đổi, bổ sung một số điều của Nghị định số 168/2025/NĐ-CP ngày 30 tháng 6 năm 2025 của Chính phủ về đăng ký doanh nghiệp.\n",
+      "preface_sha256": "413b3b402760a71bbbc77264c54d29a05e2fa9477f490222449b91748be55b20",
+      "header_date": "2026-07-23",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "296/2026/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "76/2025/QH15",
+      "publication_date": "2025-06-17",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-76-2025-qh15-45505/57568.htm",
+      "file_sha256": "e6a23496a95c480b2b4a11f1e01b0873c4b1164b0be623a233ddf915e554fd98",
+      "file_format": "pdf",
+      "preface": "QUỐC HỘI                     CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nLuật số: 76/2025/QH15\nLUẬT\nSỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA LUẬT DOANH NGHIỆP\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi,\nbổ sung một số điều theo Nghị quyết số 203/2025/QH15;\nQuốc hội ban hành Luật sửa đổi, bổ sung một số điều của Luật Doanh nghiệp\nsố 59/2020/QH14 đã được sửa đổi, bổ sung một số điều theo Luật số 03/2022/QH15.",
+      "preface_sha256": "b3bffee846e6bbfdf4bb85bd06e3c42c36632aa58b4e80e843d5e0c49e3fb0f4",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "76/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "67/2025/QH15",
+      "publication_date": "2025-06-14",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-67-2025-qh15-45557/57755.htm",
+      "file_sha256": "2035cacf3a1dfa98f7f317e537768a25f0569e6d7169638133aaf35fd561d3d8",
+      "file_format": "pdf",
+      "preface": "QUỐC HỘI                        CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nLuật số: 67/2025/QH15\nLUẬT\nTHUẾ THU NHẬP DOANH NGHIỆP\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Thuế thu nhập doanh nghiệp.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "5495438280ddec383548cfa435fd1446529654c821baa429aa59d8d0aaffbeef",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "67/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "320/2025/NĐ-CP",
+      "publication_date": "2025-12-15",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm",
+      "file_sha256": "3412b4c65ebca3190086e3ef580cc531aa54ef4f7271ebdab977d2eba0a2c68c",
+      "file_format": "pdf",
+      "preface": "VĂN BẢN QUY PHẠM PHÁP LUẬT\nCHÍNH PHỦ\nCHÍNH PHỦ                     CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập -               Tự do -       Hạnh phúc\nSố: 320/2025/NĐ-CP                         Hà Nội, ngày 15 tháng 12 năm 2025\nNGHỊ ĐỊNH\nQuy định chi tiết một số điều và biện pháp để tổ chức,\nhướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp\nCăn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;\nCăn cứ Luật Thuế thu nhập doanh nghiệp số 67/2025/QH15 (sau đây gọi là\nLuật Thuế thu nhập doanh nghiệp);\nCăn  cứ  Luật  Ban  hành  văn  bản  quy  phạm  pháp  luật  số  64/2025/QH15  (đã\nđược sửa đổi, bổ sung bởi Luật số 87/2025/QH15);\nTheo đề nghị của Bộ trưởng Bộ Tài chính;\nChính phủ ban hành Nghị định quy định chi tiết một số điều và biện pháp để tổ\nchức, hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp.\nChương I\nQUY ĐỊ   NH CHUNG",
+      "preface_sha256": "c53d55687410d185d0df4449453f4603f27adf90692602991b70b3779d66ccab",
+      "header_date": "2025-12-15",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "320/2025/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "20/2026/TT-BTC",
+      "publication_date": "2026-03-12",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm",
+      "file_sha256": "b3eb8ede6da8e3ae10f49a58c07f158f743d768aff16b6c6753d80a60362abfe",
+      "file_format": "docx",
+      "preface": "BỘ TÀI CHÍNH\n__________\nSố: 20/2026/TT-BTC\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAMĐộc lập - Tự do - Hạnh phúc\n______________________________________\nHà Nội, ngày 12 tháng 3 năm 2026\n\n        \n\nTHÔNG TƯ\n  Quy định chi tiết một số điều của Luật Thuế thu nhập doanh nghiệp và Nghị định số 320/2025/NĐ-CP ngày 15 tháng 12 năm 2025 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp\n______________\n\nCăn cứ Luật Thuế thu nhập doanh nghiệp số 67/2025/QH15;\nCăn cứ Nghị định số 320/2025/NĐ-CP ngày 15 tháng 12 năm 2025 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp;\nCăn cứ Nghị định số 29/2025/NĐ-CP ngày 24 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài chính được sửa đổi, bổ sung bởi Nghị định số 166/2025/NĐ-CP;\nTheo đề nghị của Cục trưởng Cục Quản lý, giám sát chính sách thuế, phí và lệ phí;\nBộ trưởng Bộ Tài chính ban hành Thông tư quy định chi tiết một số điều của Luật Thuế thu nhập doanh nghiệp và Nghị định số 320/2025/NĐ-CP ngày 15 tháng 12 năm 2025 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp.",
+      "preface_sha256": "dab8dd6dab459c171ace2294e022fc1c452d9cdf63c23999671dc5a918a08dc2",
+      "header_date": "2026-03-12",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "20/2026/TT-BTC",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "141/2026/NĐ-CP",
+      "publication_date": "2026-04-29",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-141-2026-nd-cp-469455.htm",
+      "file_sha256": "7b3eb42752f0cf68a6112fa89afdabb066f1609222a8572e616bf2d0ff5266fe",
+      "file_format": "docx",
+      "preface": "CHÍNH PHỦ\n__________\nSố: 141/2026/NĐ-CP \nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAMĐộc lập - Tự do - Hạnh phúc\n______________________________________\nHà Nội, ngày 29 tháng 4 năm 2026\n\nNGHỊ ĐỊNH\nSửa đổi, bổ sung một số điều của Nghị định số 68/2026/NĐ-CP quy định về chính sách thuế đối với hộ kinh doanh, cá nhân kinh doanh và Nghị định số 320/2025/NĐ-CP quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp\n\nCăn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;\nCăn cứ Luật Thuế thu nhập cá nhân số 109/2025/QH15;\nCăn cứ Luật Thuế giá trị gia tăng số 48/2024/QH15 được sửa đổi, bổ sung bởi Luật số 90/2025/QH15 và Luật số 149/2025/QH15;\nCăn cứ Luật Thuế thu nhập doanh nghiệp số 67/2025/QH15 được sửa đổi, bổ sung bởi Luật số 116/2025/QH15, Luật số 127/2025/QH15, Luật số 133/2025/QH15, Luật số 141/2025/QH15 và Luật số 143/2025/QH15;\nCăn cứ Luật Quản lý thuế số 38/2019/QH14 được sửa đổi, bổ sung bởi Luật số 56/2024/QH15; \nCăn cứ Luật Quản lý thuế số 108/2025/QH15;\nCăn cứ Luật sửa đổi, bổ sung một số điều của Luật Thuế thu nhập cá nhân, Luật Thuế giá trị gia tăng, Luật Thuế thu nhập doanh nghiệp và Luật Thuế tiêu thụ đặc biệt số 09/2026/QH16;\nTheo đề nghị của Bộ trưởng Bộ Tài chính;\nChính phủ ban hành Nghị định sửa đổi, bổ sung một số điều của Nghị định số 68/2026/NĐ-CP quy định về chính sách thuế đối với hộ kinh doanh, cá nhân kinh doanh và Nghị định số 320/2025/NĐ-CP quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp.",
+      "preface_sha256": "5f3b89e5463a4397a887190002327749ec79288502af3fb0b39bc994df6df2b3",
+      "header_date": "2026-04-29",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "141/2026/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "114/VBHN-VPQH",
+      "publication_date": "2026-05-20",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-114-vbhn-vpqh-469597.htm",
+      "file_sha256": "9a0993acc8c40876654287bdc12dc0791168d473b222ee9d26b953966bf28e0a",
+      "file_format": "docx",
+      "preface": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nLUẬT\nTHUẾ GIÁ TRỊ GIA TĂNG\n\nLuật Thuế giá trị gia tăng số 48/2024/QH15 ngày 26 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025, được sửa đổi, bổ sung bởi:\n1. Luật số 90/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đấu thầu, Luật Đầu tư theo phương thức đối tác công tư, Luật Hải quan, Luật Thuế giá trị gia tăng, Luật Thuế xuất khẩu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật Quản lý, sử dụng tài sản công, có hiệu lực kể từ ngày 01 tháng 7 năm 2025;\n2. Luật số 149/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Thuế giá trị gia tăng, có hiệu lực kể từ ngày 01 tháng 01 năm 2026;\n3. Luật số 09/2026/QH16 ngày 24 tháng 4 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Thuế thu nhập cá nhân, Luật Thuế giá trị gia tăng, Luật Thuế thu nhập doanh nghiệp và Luật Thuế tiêu thụ đặc biệt, có hiệu lực thi hành kể từ ngày 24 tháng 4 năm 2026.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam; \nQuốc hội ban hành Luật Thuế giá trị gia tăng.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "0ae97b051a799d7e15e2491c8559cd4327aa83c4e46160a262986e4fbac169ed",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "48/2024/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "Luật Thuế giá trị gia tăng số 48/2024/QH15 ngày 26 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "90/2025/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "1. Luật số 90/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đấu thầu, Luật Đầu tư theo phương thức đối tác công tư, Luật Hải quan, Luật Thuế giá trị gia tăng, Luật Thuế xuất khẩu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật Quản lý, sử dụng tài sản công, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "149/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "2. Luật số 149/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Thuế giá trị gia tăng, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        },
+        {
+          "number": "09/2026/QH16",
+          "effective_from": "2026-04-24",
+          "anchor": "3. Luật số 09/2026/QH16 ngày 24 tháng 4 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Thuế thu nhập cá nhân, Luật Thuế giá trị gia tăng, Luật Thuế thu nhập doanh nghiệp và Luật Thuế tiêu thụ đặc biệt, có hiệu lực thi hành kể từ ngày 24 tháng 4 năm 2026"
+        }
+      ],
+      "family_id": "48/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "18/VBHN-BTC",
+      "publication_date": "2026-06-04",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-18-vbhn-btc-469709/65685.htm",
+      "file_sha256": "67655ce570e181b1356bfc3822eec7570e43fd99f4104ad00c6e5e889964bb96",
+      "file_format": "docx",
+      "preface": "\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAMĐộc lập - Tự do - Hạnh phúc\n______________________________________\n\n\n \n\nNGHỊ ĐỊNH\nQuy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng \n______________\nNghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng, có hiệu lực kể từ ngày 01 tháng 07 năm 2025, được sửa đổi, bổ sung bởi:\nNghị định số 359/2025/NĐ-CP ngày 31 tháng 12 năm 2025 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.\nNghị định số 144/2026/NĐ-CP ngày 05 tháng 5 năm 2026 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng đã được sửa đổi, bổ sung một số điều bởi Nghị định số 359/2025/NĐ-CP ngày 31 tháng 12 năm 2025 của Chính phủ, có hiệu lực kể từ ngày 20 tháng 6 năm 2026.\nCăn cứ Luật Tổ chức Chính phủ ngày 18 tháng 02 năm 2025;\nCăn cứ Luật Thuế giá trị gia tăng ngày 26 tháng 11 năm 2024;\nCăn cứ Luật sửa đổi, bổ sung một số điều của Luật Đấu thầu, Luật Đầu tư theo phương thức đối tác công tư, Luật Hải quan, Luật Thuế giá trị gia tăng, Luật Thuế xuất khẩu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật Quản lý, sử dụng tài sản công ngày 25 tháng 6 năm 2025; \nTheo đề nghị của Bộ trưởng Bộ Tài chính;\nChính phủ ban hành Nghị định quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "d93a54e63df16a1fa21b008e02a98f76f74b891eec904d2b5a79ff54a7ffd05b",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "181/2025/NĐ-CP",
+          "effective_from": "2025-07-01",
+          "anchor": "Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng, có hiệu lực kể từ ngày 01 tháng 07 năm 2025"
+        },
+        {
+          "number": "359/2025/NĐ-CP",
+          "effective_from": "2026-01-01",
+          "anchor": "Nghị định số 359/2025/NĐ-CP ngày 31 tháng 12 năm 2025 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        },
+        {
+          "number": "144/2026/NĐ-CP",
+          "effective_from": "2026-06-20",
+          "anchor": "Nghị định số 144/2026/NĐ-CP ngày 05 tháng 5 năm 2026 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 181/2025/NĐ-CP ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng đã được sửa đổi, bổ sung một số điều bởi Nghị định số 359/2025/NĐ-CP ngày 31 tháng 12 năm 2025 của Chính phủ, có hiệu lực kể từ ngày 20 tháng 6 năm 2026"
+        }
+      ],
+      "family_id": "181/2025/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "100/VBHN-VPQH",
+      "publication_date": "2026-04-22",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-100-vbhn-vpqh-469442.htm",
+      "file_sha256": "fe35312823f0a470ec01cb331baf11de1765205e68aa35912061020537021056",
+      "file_format": "docx",
+      "preface": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nLUẬT CÁC TỔ CHỨC TÍN DỤNG\nLuật Các tổ chức tín dụng số 32/2024/QH15 ngày 18 tháng 01 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024, được sửa đổi, bổ sung bởi:\n1. Luật số 43/2024/QH15 ngày 29 tháng 6 năm 2024 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024;\n2. Luật số 96/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Các tổ chức tín dụng, có hiệu lực kể từ ngày 15 tháng 10 năm 2025;\n3. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026. \n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Các tổ chức tín dụng.\n\nChương INHỮNG QUY ĐỊNH CHUNG\n",
+      "preface_sha256": "758b352374f012d3809882cc8577fe63a94a259d2b5db07e52fd373061d9c555",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "32/2024/QH15",
+          "effective_from": "2024-07-01",
+          "anchor": "Luật Các tổ chức tín dụng số 32/2024/QH15 ngày 18 tháng 01 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024"
+        },
+        {
+          "number": "43/2024/QH15",
+          "effective_from": "2024-08-01",
+          "anchor": "1. Luật số 43/2024/QH15 ngày 29 tháng 6 năm 2024 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024"
+        },
+        {
+          "number": "96/2025/QH15",
+          "effective_from": "2025-10-15",
+          "anchor": "2. Luật số 96/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Các tổ chức tín dụng, có hiệu lực kể từ ngày 15 tháng 10 năm 2025"
+        },
+        {
+          "number": "142/2025/QH15",
+          "effective_from": "2026-03-01",
+          "anchor": "3. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026"
+        }
+      ],
+      "family_id": "32/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "42/VBHN-VPQH",
+      "publication_date": "2026-03-16",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-42-vbhn-vpqh-469127.htm",
+      "file_sha256": "13498764469e7a9b1caf9a1555925f56088e1f84c029ede85ae199f8ade5a633",
+      "file_format": "docx",
+      "preface": "\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nLUẬT\nDỮ LIỆU\n\nLuật Dữ liệu số 60/2024/QH15 ngày 30 tháng 11 năm 2024 của Quốc hội, có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025, được sửa đổi, bổ sung bởi:\nLuật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể  từ ngày 01 tháng 7 năm 2026.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Dữ liệu.\n\nChương I\nQUY ĐỊNH CHUNG",
+      "preface_sha256": "ad4c226fac46fd5d04a85b78bccf5ed481ba18d010e5e5d7bb16ba6969ac911d",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "60/2024/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "Luật Dữ liệu số 60/2024/QH15 ngày 30 tháng 11 năm 2024 của Quốc hội, có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "116/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "Luật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể  từ ngày 01 tháng 7 năm 2026"
+        }
+      ],
+      "family_id": "60/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "116/2025/QH15",
+      "publication_date": "2025-12-10",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678/61574.htm",
+      "file_sha256": "b3bb2ad8e013881361a7ae2325aecb660d55e41f48755ed590a6f23cb44d1150",
+      "file_format": "docx",
+      "preface": "QUỐC HỘI\n\nLuật số: 116/2025/QH15\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\n\nLUẬT\nAN NINH MẠNG\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung một số điều theo Nghị quyết số 203/2025/QH15;\nQuốc hội ban hành Luật An ninh mạng.\n\nChương I\nNHỮNG QUY ĐỊNH CHUNG\n",
+      "preface_sha256": "b0293e305292fb0109e8856b8f8b2aafed8036ca3a8f55c118b3a63b71f936a6",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "116/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "124/2025/QH15",
+      "publication_date": "2025-12-10",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-124-2025-qh15-468685.htm",
+      "file_sha256": "f0da6dbfd3d24048851b539afbd914e4f74cc851b79512df5044c9c9b6ae8222",
+      "file_format": "docx",
+      "preface": "QUỐC HỘI\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAMĐộc lập - Tự do - Hạnh phúc\nLuật số: 124/2025/QH15                       \n\n\nLUẬT\nGIÁO DỤC NGHỀ NGHIỆP\nCăn cứ Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam đã được sửa đổi, bổ sung một số điều theo Nghị quyết số 203/2025/QH15;\nQuốc hội ban hành Luật Giáo dục nghề nghiệp.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "74967b22d9eb04b992e1a50749d995806fdc8219e53470c7dead76b5965d6135",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "124/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "74/2025/QH15",
+      "publication_date": "2025-06-16",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-74-2025-qh15-45562.htm",
+      "file_sha256": "63cf9e29dc924956a1dcc6e28dab4ba9b518866241d0eaddca07f7e168761cc7",
+      "file_format": "pdf",
+      "preface": "QUỐC HỘI                         CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nLuật số: 74/2025/QH15\nLUẬT VIỆC LÀM\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam đã được sửa đổi,\nbổ sung một số điều theo Nghị quyết số 203/2025/QH15;\nQuốc hội ban hành Luật Việc làm.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "06cccb13c8de39c29b0dfc13b59ab663f17d19f122312f4606cf5a3938ca600a",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "74/2025/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "86/VBHN-VPQH",
+      "publication_date": "2026-03-27",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-86-vbhn-vpqh-469261.htm",
+      "file_sha256": "6e9f3a861c4564210ba70e49c29ebb671ca022e74c576914ecad4fc16f134c46",
+      "file_format": "docx",
+      "preface": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc \nLUẬT\nTÀI NGUYÊN NƯỚC\n\nLuật Tài nguyên nước số 28/2023/QH15 ngày 27 tháng 11 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024, được sửa đổi, bổ sung bởi:\n1. Luật Thanh tra số 84/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025;\n2. Luật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026;\n3. Luật số 146/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Tài nguyên nước.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "45b8c5fe941a1f889d198ad1ced7668090abd7213c96bbc806f8a325b0c973fb",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "28/2023/QH15",
+          "effective_from": "2024-07-01",
+          "anchor": "Luật Tài nguyên nước số 28/2023/QH15 ngày 27 tháng 11 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024"
+        },
+        {
+          "number": "84/2025/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "1. Luật Thanh tra số 84/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "116/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "2. Luật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "146/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "3. Luật số 146/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        }
+      ],
+      "family_id": "28/2023/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "53/VBHN-VPQH",
+      "publication_date": "2026-03-23",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-53-vbhn-vpqh-469183.htm",
+      "file_sha256": "8e79f967f5fb4be429bdbd1779fff61278bda191351381bf7c0ff1dc6141f72c",
+      "file_format": "docx",
+      "preface": "\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\n\nLUẬT \nĐỊA CHẤT VÀ KHOÁNG SẢN\n\nLuật Địa chất và khoáng sản số 54/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025, được sửa đổi, bổ sung bởi:\nLuật số 147/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Địa chất và khoáng sản, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Địa chất và khoáng sản.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "ec1ba80c0bfbcf7b22d89a549fbad74b6a9d920212dbf9326f92f34222515468",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [
+        {
+          "number": "54/2024/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "Luật Địa chất và khoáng sản số 54/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "147/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "Luật số 147/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Địa chất và khoáng sản, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        }
+      ],
+      "family_id": "54/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "20/2023/QH15",
+      "publication_date": "2023-06-22",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-20-2023-qh15-39848/45939.htm",
+      "file_sha256": "2458d01d6453cd11ab7aaddbae36e988110754bcb53a59eda729987a63882914",
+      "file_format": "pdf",
+      "preface": "QUỐC HỘI                        CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nLuật số: 20/2023/QH15                             Độc lập - Tự do - Hạnh phúc\nLUẬT\nGIAO DỊCH ĐIỆN TỬ\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Giao dịch điện tử.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "b969033327d1bb6ce2f077b9f3c0f06dc8280eb8108b9f596d4d7cb60ed6d1be",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "20/2023/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "14/2022/QH15",
+      "publication_date": "2022-11-15",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-14-2022-qh15-38303.htm",
+      "file_sha256": "78d4b87a2a415376f18d8f3979f51cbff7a7ef2e9d27a58b045fb09760ea3a93",
+      "file_format": "pdf",
+      "preface": "QUỐC HỘI                     CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nLuật số: 14/2022/QH15\nLUẬT\nPHÒNG, CHỐNG RỬA TIỀN\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Phòng, chống rửa tiền.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "f862d7111a4d643852774dad5910a68cdf46aa9ef338fdc875196fcfed87e3d7",
+      "header_date": null,
+      "header_date_status": "not_extracted",
+      "components": [],
+      "family_id": "14/2022/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "165/2025/NĐ-CP",
+      "publication_date": "2025-06-30",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-165-2025-nd-cp-45395.htm",
+      "file_sha256": "916e27b4a1387072d310a7417285ee5fc8e0805f6f4e4ef9af8413f22917d7f0",
+      "file_format": "pdf",
+      "preface": "CHÍNH PHỦ\nCHÍNH PHỦ                   CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 165/2025/NĐ-CP                       Hà Nội, ngày 30 tháng 6 năm 2025\nNGHỊ ĐỊNH\nQuy định chi tiết một số điều và biện pháp thi hành Luật Dữ liệu\nCăn cứ Luật Tổ chức Chính phủ ngày 18 tháng 02 năm 2025;\nCăn cứ Luật Dữ liệu ngày 30 tháng 11 năm 2024;\nTheo đề nghị của Bộ trưởng Bộ Công an;\nChính phủ ban hành Nghị định quy định chi tiết và biện pháp thi hành\nLuật Dữ liệu.\nChương I\nQUY ĐỊNH CHUNG",
+      "preface_sha256": "b44448d812140ec11bc244792edf6f526a5868284eb37895362210c9abc7a20e",
+      "header_date": "2025-06-30",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "165/2025/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "318/2025/NĐ-CP",
+      "publication_date": "2025-12-12",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-318-2025-nd-cp-46804/60300.htm",
+      "file_sha256": "e08a1dea39cc8c6fa3b4225bcce5978b24eee607a76e5d8eabd13dfcaf71cbe1",
+      "file_format": "pdf",
+      "preface": "VĂN BẢN QUY PHẠM PHÁP LUẬT\nCHÍNH PHỦ\nCHÍNH PHỦ                    CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nSố: 318/2025/NĐ-CP                           Hà Nội, ngày 12 tháng 12 năm 2025\nNGHỊ ĐỊNH\nQuy định chi tiết một số điều của Luật Việc làm về đăng ký lao động\nvà hệ thống thông tin thị trường lao động\nCăn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;\nCăn cứ Luật Việc làm số 74/2025/QH15;\nTheo đề nghị của Bộ trưởng Bộ Nội vụ;\nChính phủ ban hành Nghị định quy định chi tiết một số điều của Luật Việc làm\nvề đăng ký lao động và hệ thống thông tin thị trường lao động.\nChương I\nQUY ĐỊNH CHUNG",
+      "preface_sha256": "d3535bebe9f7bb5fa9d03b215f3c0b448646fa841e7a487f6d73617fdd3a779c",
+      "header_date": "2025-12-12",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "318/2025/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "352/2025/NĐ-CP",
+      "publication_date": "2025-12-30",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-352-2025-nd-cp-468351.htm",
+      "file_sha256": "2b5256572ccebf327e2cb966d30d66e0a9aa9d5ba6baefd5c33b99be1af465bc",
+      "file_format": "docx",
+      "preface": "CHÍNH PHỦ\n_________\n\nSố: 352/2025/NĐ-CP\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n_____________________________________\nHà Nội, ngày 30 tháng 12 năm 2025\n                                                                                                                             \n            \nNGHỊ ĐỊNH\nQuy định chi tiết một số điều của Luật Việc làm về dịch vụ việc làm\n\nCăn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;\nCăn cứ Luật Việc làm số 74/2025/QH15;\nTheo đề nghị của Bộ trưởng Bộ Nội vụ;\nChính phủ ban hành Nghị định quy định chi tiết một số điều của Luật Việc làm về dịch vụ việc làm.\n\nChương I                                                                                                                    QUY ĐỊNH CHUNG",
+      "preface_sha256": "4ec5ad0879a8752a5d3eb9184510bbd61f909e3726158a6599ae10cd99ef50c6",
+      "header_date": "2025-12-30",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "352/2025/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "374/2025/NĐ-CP",
+      "publication_date": "2025-12-31",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm",
+      "file_sha256": "771dd305ebd622aeae477a6804624d0d351b083cd8f3f2442c35c7abdfbe6ea9",
+      "file_format": "docx",
+      "preface": "CHÍNH PHỦ\n__________\n\nSố: 374/2025/NĐ-CP\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n______________________________________\nHà Nội, ngày 31 tháng 12 năm 2025\n\n\nNGHỊ ĐỊNH\nQuy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp\n\nCăn cứ Luật Tổ chức Chính phủ số 63/2025/QH15;\nCăn cứ Luật Tổ chức chính quyền địa phương số 72/2025/QH15;\nCăn cứ Luật Việc làm số 74/2025/QH15;\nTheo đề nghị của Bộ trưởng Bộ Nội vụ;\nChính phủ ban hành Nghị định quy định chi tiết một số điều của Luật Việc làm về bảo hiểm thất nghiệp.\n\nChương I\nNHỮNG QUY ĐỊNH CHUNG\n\n",
+      "preface_sha256": "271af395f438e2094f9dbde2abd53484f885e0915c2bdd9d9fe810db5d1e8f19",
+      "header_date": "2025-12-31",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [],
+      "family_id": "374/2025/NĐ-CP",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "143/2026/VBHN-LQ-VPQH",
+      "publication_date": "2026-09-23",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-143-2026-vbhn-lq-vpqh-470556/68770.htm",
+      "file_sha256": "0092cc188a87a2eea5bfb245cf1b92f356f279a8f26fd5e787b145b4ba3e9e87",
+      "file_format": "docx",
+      "preface": "\nVĂN BẢN HỢP NHẤT\nSố: 143/2026/VBHN-LQ-VPQH\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập – Tự do – Hạnh phúc\nHà Nội, ngày 23 tháng 9 năm 2026\n\nLUẬT CÁC TỔ CHỨC TÍN DỤNG\nLuật Các tổ chức tín dụng số 32/2024/QH15 ngày 18 tháng 01 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024, được sửa đổi, bổ sung bởi:\n1. Luật số 43/2024/QH15 ngày 29 tháng 6 năm 2024 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024;\n2. Luật số 96/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Các tổ chức tín dụng, có hiệu lực kể từ ngày 15 tháng 10 năm 2025;\n3. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026;\n4. Luật số 23/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Ngân hàng Nhà nước Việt Nam, Luật Phòng, chống rửa tiền và Luật Các tổ chức tín dụng, có hiệu lực kể từ ngày 01 tháng 12 năm 2026. \n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Các tổ chức tín dụng.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "3158498f2e6068bde66207d3a8f0ae19b29d0444acc95afb4c97103e19acc35d",
+      "header_date": "2026-09-23",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [
+        {
+          "number": "32/2024/QH15",
+          "effective_from": "2024-07-01",
+          "anchor": "Luật Các tổ chức tín dụng số 32/2024/QH15 ngày 18 tháng 01 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024"
+        },
+        {
+          "number": "43/2024/QH15",
+          "effective_from": "2024-08-01",
+          "anchor": "1. Luật số 43/2024/QH15 ngày 29 tháng 6 năm 2024 của Quốc hội sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024/QH15, có hiệu lực kể từ ngày 01 tháng 8 năm 2024"
+        },
+        {
+          "number": "96/2025/QH15",
+          "effective_from": "2025-10-15",
+          "anchor": "2. Luật số 96/2025/QH15 ngày 27 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Các tổ chức tín dụng, có hiệu lực kể từ ngày 15 tháng 10 năm 2025"
+        },
+        {
+          "number": "142/2025/QH15",
+          "effective_from": "2026-03-01",
+          "anchor": "3. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026"
+        },
+        {
+          "number": "23/2026/QH16",
+          "effective_from": "2026-12-01",
+          "anchor": "4. Luật số 23/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của Luật Ngân hàng Nhà nước Việt Nam, Luật Phòng, chống rửa tiền và Luật Các tổ chức tín dụng, có hiệu lực kể từ ngày 01 tháng 12 năm 2026"
+        }
+      ],
+      "family_id": "32/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "150/2026/VBHN-LQ-VPQH",
+      "publication_date": "2026-09-25",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-150-2026-vbhn-lq-vpqh-470647.htm",
+      "file_sha256": "9685dead93f52c48f73494c78b4b17a8c7e333482cc5e4ab61da38c879da59c9",
+      "file_format": "docx",
+      "preface": "\nVĂN BẢN HỢP NHẤT\nSố: 150/2026/VBHN-LQ-VPQH \nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 25 tháng 9 năm 2026\nLUẬT\nTÀI NGUYÊN NƯỚC\n\nLuật Tài nguyên nước số 28/2023/QH15 ngày 27 tháng 11 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024, được sửa đổi, bổ sung bởi:\n1. Luật Thanh tra số 84/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025;\n2. Luật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026;\n3. Luật số 146/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2026;\n4. Luật số 21/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của 10 luật liên quan đến thủ tục hành chính, điều kiện kinh doanh trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2027.\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Tài nguyên nước.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "c33c36b41a470516ca1e6eb03e3b801760a0392450758407bb78e4cb2334a0bb",
+      "header_date": "2026-09-25",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [
+        {
+          "number": "28/2023/QH15",
+          "effective_from": "2024-07-01",
+          "anchor": "Luật Tài nguyên nước số 28/2023/QH15 ngày 27 tháng 11 năm 2023 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2024"
+        },
+        {
+          "number": "84/2025/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "1. Luật Thanh tra số 84/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "116/2025/QH15",
+          "effective_from": "2026-07-01",
+          "anchor": "2. Luật An ninh mạng số 116/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026"
+        },
+        {
+          "number": "146/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "3. Luật số 146/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        },
+        {
+          "number": "21/2026/QH16",
+          "effective_from": "2027-01-01",
+          "anchor": "4. Luật số 21/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của 10 luật liên quan đến thủ tục hành chính, điều kiện kinh doanh trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2027"
+        }
+      ],
+      "family_id": "28/2023/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    },
+    {
+      "number": "149/2026/VBHN-LQ-VPQH",
+      "publication_date": "2026-09-25",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-149-2026-vbhn-lq-vpqh-470646.htm",
+      "file_sha256": "81e609d56918febf5bfb1c124bdc5272982334f7e734e34d8b6ccbd1543ca994",
+      "file_format": "docx",
+      "preface": "\nVĂN BẢN HỢP NHẤT\nSố: 149/2026/VBHN-LQ-VPQH \nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nHà Nội, ngày 25 tháng 9 năm 2026\n\nLUẬT \nĐỊA CHẤT VÀ KHOÁNG SẢN\n\nLuật Địa chất và khoáng sản số 54/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025, được sửa đổi, bổ sung bởi:\n1. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026;\n2. Luật số 147/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Địa chất và khoáng sản, có hiệu lực kể từ ngày 01 tháng 01 năm 2026;\n3. Luật số 21/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của 10 luật liên quan đến thủ tục hành chính, điều kiện kinh doanh trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2027.\n\nCăn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;\nQuốc hội ban hành Luật Địa chất và khoáng sản.\nChương I\nNHỮNG QUY ĐỊNH CHUNG",
+      "preface_sha256": "6b40bd3d4e9335c61d72a4a0b89fe2e029074ebd884081e177775bd00e317511",
+      "header_date": "2026-09-25",
+      "header_date_status": "matches_pinned_catalog",
+      "components": [
+        {
+          "number": "54/2024/QH15",
+          "effective_from": "2025-07-01",
+          "anchor": "Luật Địa chất và khoáng sản số 54/2024/QH15 ngày 29 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+        },
+        {
+          "number": "142/2025/QH15",
+          "effective_from": "2026-03-01",
+          "anchor": "1. Luật Phục hồi, phá sản số 142/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 3 năm 2026"
+        },
+        {
+          "number": "147/2025/QH15",
+          "effective_from": "2026-01-01",
+          "anchor": "2. Luật số 147/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Địa chất và khoáng sản, có hiệu lực kể từ ngày 01 tháng 01 năm 2026"
+        },
+        {
+          "number": "21/2026/QH16",
+          "effective_from": "2027-01-01",
+          "anchor": "3. Luật số 21/2026/QH16 ngày 24 tháng 8 năm 2026 của Quốc hội sửa đổi, bổ sung một số điều của 10 luật liên quan đến thủ tục hành chính, điều kiện kinh doanh trong lĩnh vực nông nghiệp và môi trường, có hiệu lực kể từ ngày 01 tháng 01 năm 2027"
+        }
+      ],
+      "family_id": "54/2024/QH15",
+      "review_scope": "pinned_file_preamble_claims_not_full_current_validity",
+      "current_validity": "not_fully_verified"
+    }
+  ]
+}

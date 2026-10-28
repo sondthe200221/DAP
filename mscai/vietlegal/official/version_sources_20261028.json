@@ -1,0 +1,80 @@
+[
+  {
+    "key": "credit_202609",
+    "number": "143/2026/VBHN-LQ-VPQH",
+    "name": "Luật Các tổ chức tín dụng — hợp nhất 23/09/2026",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-143-2026-vbhn-lq-vpqh-470556/68770.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw_XOtv1Z5pQfdbjCrIGF-Pr1A1i1J8pkxH13Axxu5iQ46NstQxTR2HcQdxP2mv1UsayVFDmEAz-JpJJOZmVGiZg~~&file_name=2026_526-VBHN_143%2f2026%2fVBHN-LQ-VPQH.docx",
+        "sha256": "0092cc188a87a2eea5bfb245cf1b92f356f279a8f26fd5e787b145b4ba3e9e87",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2026-09-23",
+    "effective_from": null,
+    "enterprise_domain": "banking",
+    "topic_number": 22,
+    "retrieved_at": "2026-10-28T10:00:36.056037+00:00",
+    "source_page_sha256": "4747d1f1430a76cfa31f784719e935180fbb3cc8f23088cf7ec873bab368fcfb",
+    "articles": 213,
+    "last_article": "210",
+    "position_unit": "paragraph",
+    "author": "Văn phòng Quốc hội",
+    "version_scope": "dated_publication_not_certified_latest",
+    "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata"
+  },
+  {
+    "key": "water_202609",
+    "number": "150/2026/VBHN-LQ-VPQH",
+    "name": "Luật Tài nguyên nước — hợp nhất 25/09/2026",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-150-2026-vbhn-lq-vpqh-470647.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwB4E2RK6IhwBefCl_RBdHTbV6yIUL5x52GJm8blIDOPR3C35XETeFKMywFeQ2VxoQSQQE04AmZepEW0Mm0GpNQg~~&file_name=2026_536-VBHN_150%2f2026%2fVBHN-LQ-VPQH.docx",
+        "sha256": "9685dead93f52c48f73494c78b4b17a8c7e333482cc5e4ab61da38c879da59c9",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2026-09-25",
+    "effective_from": null,
+    "enterprise_domain": "resources",
+    "topic_number": 27,
+    "retrieved_at": "2026-10-28T10:00:36.237636+00:00",
+    "source_page_sha256": "94d3a8a6df45acc662c123d70a4440614ed725e39529d26fbd557302af9d3583",
+    "articles": 86,
+    "last_article": "86",
+    "position_unit": "paragraph",
+    "author": "Văn phòng Quốc hội",
+    "version_scope": "dated_publication_not_certified_latest",
+    "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata"
+  },
+  {
+    "key": "geology_202609",
+    "number": "149/2026/VBHN-LQ-VPQH",
+    "name": "Luật Địa chất và khoáng sản — hợp nhất 25/09/2026",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-149-2026-vbhn-lq-vpqh-470646.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwB4E2RK6IhwBefCl_RBdHTU53akGm3qoRxUqn2Qte-kYfj9npU8-iVZnnXmK91QN92VzQUMe_QCyK2VTURDtLBw~~&file_name=2026_537-VBHN_149%2f2026%2fVBHN-LQ-VPQH.docx",
+        "sha256": "81e609d56918febf5bfb1c124bdc5272982334f7e734e34d8b6ccbd1543ca994",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2026-09-25",
+    "effective_from": null,
+    "enterprise_domain": "resources",
+    "topic_number": 27,
+    "retrieved_at": "2026-10-28T10:00:36.511666+00:00",
+    "source_page_sha256": "9aae9897729f21255c98375f5186140e7fda59be9eacca16daea4c206c1acbd4",
+    "articles": 115,
+    "last_article": "111",
+    "position_unit": "paragraph",
+    "author": "Văn phòng Quốc hội",
+    "version_scope": "dated_publication_not_certified_latest",
+    "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata"
+  }
+]

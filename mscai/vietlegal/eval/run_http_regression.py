@@ -10,7 +10,7 @@ from vietlegal.api import load_snapshot
 from eval.run_enterprise_evaluation import run
 ROOT=Path(__file__).resolve().parents[1]
 
-def main(output):
+def main(output,prefer_by_date=False):
     output=Path(output).resolve()
     if output.exists():raise FileExistsError('Choose a new output directory')
     rows,config,_=load_snapshot()
@@ -18,7 +18,7 @@ def main(output):
         status=client.get('/api/v1/legal/status');status.raise_for_status()
         assert status.json()['record_count']==len(rows)
         def answer(question,top_k,filters):
-            response=client.post('/api/v1/legal/chat',json={'message':question,'top_k':top_k,'filters':filters})
+            response=client.post('/api/v1/legal/chat',json={'message':question,'top_k':top_k,'filters':filters,'prefer_by_date':prefer_by_date})
             response.raise_for_status();return response.json()['answer']
         engine=SimpleNamespace(records=rows,config=config,mode=status.json()['retrieval_mode'],answer=answer)
         for suite,label in [('enterprise_68.v2.diagnostic','main'),('enterprise_followup20.v1.diagnostic','followup'),
@@ -26,11 +26,14 @@ def main(output):
             target=output/f'{label}_evaluation.json'
             run(ROOT/'eval'/f'{suite}.jsonl',target,engine=engine,measure_raw=False)
             value=json.loads(target.read_text(encoding='utf-8'))
-            value.update(transport='real HTTP through Next.js proxy',backend_startup_measured=False)
+            value.update(transport='real HTTP through Next.js proxy',backend_startup_measured=False,request_prefer_by_date=prefer_by_date)
             value['startup_ms']=None
             target.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir',type=Path,required=True)
-    main(parser.parse_args().output_dir)
+    parser.add_argument('--date-preference',dest='prefer_by_date',action='store_true')
+    parser.add_argument('--no-date-preference',dest='prefer_by_date',action='store_false')
+    parser.set_defaults(prefer_by_date=False)
+    args=parser.parse_args();main(args.output_dir,args.prefer_by_date)

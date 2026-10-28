@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-10-28",
+  "url": "http://127.0.0.1:5273/vietlegal",
+  "production_build_passed": true,
+  "python_tests_passed": 210,
+  "checks": [
+    "Separate form search returned printed form 10 for the full benefit application heading",
+    "Original publication page and DOCX links are visible",
+    "Publication library shows 39 editions and future components including 21/2026/QH16 effective 2027-01-01",
+    "Opt-in preference checkbox defaults unchecked in the final build",
+    "Mobile 390px viewport: document width 381px, no horizontal overflow",
+    "Form query, number filter and buttons wrap within mobile viewport",
+    "Viewport override reset after QA"
+  ],
+  "screenshots": [
+    {
+      "local_ignored_path": "data\\runtime\\priority3-forms-desktop.png",
+      "sha256": "b431014a0a409be2019a145fb84b55f6f8341d7c5ca74e6baf05883186f59072"
+    },
+    {
+      "local_ignored_path": "data\\runtime\\priority3-editions-desktop.png",
+      "sha256": "e9c75b769d893bbe0253e8c1ad9b488f193a0f2f1f455f07b2cf0e97b4c6400c"
+    },
+    {
+      "local_ignored_path": "data\\runtime\\priority3-forms-mobile.png",
+      "sha256": "2631c3571a355cd04473f891ee113f1236ccf0510177600106fa83cf6eda7298"
+    },
+    {
+      "local_ignored_path": "data\\runtime\\priority3-forms-final.png",
+      "sha256": "19d9d617fb27dfb585c85eda22bd5a2c27cf2f33af6f01986755e3587e993315"
+    }
+  ],
+  "clean_machine_setup_tested": false,
+  "note": "Browser UI checks use CUA; screenshots remain local, not in Git."
+}

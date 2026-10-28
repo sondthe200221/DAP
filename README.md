@@ -1,14 +1,10 @@
 # DAP - VietLegal AI: Trợ lý Cố vấn & Tra cứu Pháp lý Doanh nghiệp
 
-**Dữ liệu cập nhật (28/10/2026):** đợt mới thêm 134 điều từ bốn nghị định; tổng 70.012 bản ghi / 70.003 tìm kiếm được. Giao diện có danh mục 36 bản công bố kèm tệp gốc và lưu ý chuyển tiếp. [Báo cáo dữ liệu mới](mscai/vietlegal/reports/PRIORITY3_GUIDANCE_20261028.md), [kiểm kê 38 lĩnh vực](mscai/vietlegal/reports/legal_guidance_20261028/COVERAGE_GAPS.md). Chưa xác minh đầy đủ hiệu lực toàn bộ corpus.
+**Cập nhật 28/10/2026:** [nghiệm thu triển khai dữ liệu ưu tiên 3](mscai/vietlegal/reports/PRIORITY3_ACCEPTANCE_20261028.md): **70.428 bản ghi chính / 70.417 tìm kiếm được**, 39 bản công bố và 1.746 trích đoạn phụ lục/biểu mẫu/chú thích tra riêng. Có truy vết phiên bản, ghi chú lịch sử theo điều, ngày tình huống và sửa lỗi nhập. 210 kiểm thử Python đạt, build production và kiểm tra qua proxy.
 
-**Trạng thái kiểm chứng mới nhất (27/10/2026):** [báo cáo triển khai](mscai/vietlegal/reports/RUNBOOK_STATUS.md). Hai bộ câu hỏi 30/15 hiện là bản nháp AI; model GPU và chất lượng pháp lý chưa được kiểm chứng.
+**Tìm kiếm:** hybrid BM25 + dense + MiniLM chạy CPU. Mặc định giữ độ liên quan và hiển thị đối chiếu mốc snapshot; có thể bật ưu tiên ngày. Qwen/GPU và training vẫn hoãn theo yêu cầu.
 
-**Tìm kiếm hiện tại:** [hybrid + reranker chạy CPU](mscai/vietlegal/reports/PRIORITY2_CPU_RETRIEVAL.md). Đã [sửa phân biệt BHXH/BHTN và nhãn phiên bản nguồn](mscai/vietlegal/reports/PRIORITY3_INSURANCE_20261028.md): bộ chính phục hồi từ 39/52 lên 40/52, bổ sung 12/12, fresh cũ 12/16. 183 kiểm thử đạt. Đây là chẩn đoán bằng nhãn AI, chưa là độ chính xác pháp lý; nguồn cũ vẫn có thể xếp trước nguồn mới và được gắn cảnh báo. Qwen và huấn luyện vẫn hoãn.
-
-**Ưu tiên hiện tại:** hoàn thiện ứng dụng tra cứu, hoãn tải/chạy Qwen và huấn luyện theo yêu cầu người dùng. [Các mốc bàn giao sản phẩm](mscai/vietlegal/docs/PRODUCT_DELIVERY.md).
-
-**Tính năng mới (28/10):** [chọn ngày tình huống và đối chiếu mốc có chứng cứ](mscai/vietlegal/reports/PRIORITY3_TEMPORAL_20261028.md), giữ ngày trong lịch sử và tệp tải. 198 kiểm thử đạt; chưa tự quyết định luật áp dụng hoặc thay đổi thứ tự nguồn theo ngày.
+**Giới hạn còn mở:** ưu tiên 3 chưa được coi là hoàn tất dữ liệu pháp luật toàn diện; phần lớn lịch sử hiệu lực chưa thẩm định độc lập, hướng dẫn/xử phạt/ngành/địa phương chưa được chứng nhận đầy đủ. Xem [mốc bàn giao](mscai/vietlegal/docs/PRODUCT_DELIVERY.md).
 
 VietLegal AI là baseline Local Legal RAG (Retrieval-Augmented Generation) cho tra cứu pháp lý doanh nghiệp và thương mại. Runtime hiện đọc dữ liệu đã xử lý từ **Cổng Pháp điển Điện tử (Bộ Tư pháp)** và các bản án nguồn; hai trích đoạn án lệ được đối chiếu riêng với văn bản công bố chính thức.
 

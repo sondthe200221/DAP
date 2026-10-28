@@ -39,6 +39,7 @@ def tokenize(text, tokenizer='regex'):
 
 
 def matches(row, filters):
+    if row.get('metadata',{}).get('retrieval_status')=='superseded_extraction':return False
     for field,expected in (filters or {}).items():
         actual=row.get(field,row.get('metadata',{}).get(field))
         choices=expected if isinstance(expected,(list,tuple,set)) else (expected,)

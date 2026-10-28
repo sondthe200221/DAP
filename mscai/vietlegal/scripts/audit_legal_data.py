@@ -48,7 +48,7 @@ def publication_key(row):
     return (row.get('law_id',''),metadata.get('publication_date') or '',row.get('source',''))
 
 def audit(records,identities=(),as_of='2026-10-27'):
-    laws=[r for r in records if r.get('doc_type')=='law'];groups=defaultdict(list);hashes=defaultdict(list)
+    laws=[r for r in records if r.get('doc_type')=='law' and r.get('metadata',{}).get('retrieval_status')!='superseded_extraction'];groups=defaultdict(list);hashes=defaultdict(list)
     for row in laws:
         groups[publication_key(row)].append(row)
         hashes[sha256(' '.join(row['content'].split()).encode()).hexdigest()].append(row['id'])
