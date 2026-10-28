@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "snapshot_sha256": "b4f792a1752b54cf13b1d260a0ad37895f4e1636da96eff11610a87e1cfe4c4b",
+  "model_id": "minishlab/potion-multilingual-128M",
+  "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+  "dimension": 256,
+  "model_artifact_sha256": "b9fe572809d81d8792912b0447fef0e466db7fda59cd7e7581249a64c5ca5e9a",
+  "records": 69878,
+  "eligible_records": 69869,
+  "passages": 194885,
+  "prefix": "none",
+  "input_view": {
+    "header_tokens": 96,
+    "body_tokens": 256,
+    "overlap_tokens": 32,
+    "source_offsets": "original characters",
+    "max_model_tokens": 512
+  },
+  "files": {
+    "passages.jsonl": "e18b60061ce307a19c5d6ff206049d09dd4d122a0922d4c3b0270476d0e44c9d",
+    "vectors.npy": "d895cab17f017f5e7baed5551ec04c2a7ef5feb6ef4be189af82cb57377cf796"
+  },
+  "seconds": 8.952693100000033,
+  "training_performed": false,
+  "builder_sha256": "9b4eae8a8463c6d1fada11c16f78c986789938c6a4e318b3302c841873e92d92",
+  "implementation_sha256": "5ae06b46a1ec4a8084c72f175b69111c3938147fd4adb9a2bf3876b4375d33a5",
+  "parent_index": {
+    "manifest_sha256": "e3174afa42cc850a80ffc2c634059e766c4b39f5f403e635788fd77f688ee5ad",
+    "snapshot_sha256": "be9bbcdc1190440197d56e6edfe68ae7e661e2ff7fd7d97208d791fe1fc6bc9b",
+    "reused_passages": 193375,
+    "verified_prefix_records": 69154,
+    "new_passages": 1510
+  }
+}

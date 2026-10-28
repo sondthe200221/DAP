@@ -1,13 +1,13 @@
 {
   "status": {
     "status": "ok",
-    "record_count": 69154,
-    "searchable_record_count": 69145,
+    "record_count": 69878,
+    "searchable_record_count": 69869,
     "sources": {
       "anle": 1835,
       "official_court": 1,
       "official_gazette": 1,
-      "official_gazette_law": 1770,
+      "official_gazette_law": 2494,
       "phapdien": 65538
     },
     "retrieval_mode": "cpu_hybrid",
@@ -17,7 +17,7 @@
       "model_id": "minishlab/potion-multilingual-128M",
       "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
       "dimension": 256,
-      "passages": 193375
+      "passages": 194885
     },
     "cpu_reranker": {
       "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
@@ -27,17 +27,19 @@
     "generation_model": null,
     "nli_enabled": false,
     "data_quality": {
-      "as_of": "2026-10-27",
-      "reviewed_publications": 12,
-      "evidenced_relationships": 12,
+      "as_of": "2026-10-28",
+      "reviewed_publications": 21,
+      "evidenced_relationships": 25,
       "statutory_records_by_review": {
-        "unverified": 66391,
-        "relationship_crosschecked": 515,
-        "publication_date_crosschecked": 402
+        "unverified": 66166,
+        "relationship_crosschecked": 740,
+        "publication_date_crosschecked": 1126
       },
       "fully_verified_current_records": 0,
       "completeness": "bounded_review_not_exhaustive",
-      "note": "Ngày hiệu lực được đối chiếu không đồng nghĩa xác minh toàn bộ sửa đổi hoặc tính áp dụng theo tình huống. Không suy ra quan hệ từ ngày ban hành hoặc số hiệu."
+      "note": "Ngày hiệu lực được đối chiếu không đồng nghĩa xác minh toàn bộ sửa đổi hoặc tính áp dụng theo tình huống. Không suy ra quan hệ từ ngày ban hành hoặc số hiệu.",
+      "identity_proofs": 24,
+      "title_identity_crosschecked_records": 2973
     },
     "scope": [
       "precedent",
@@ -278,13 +280,14 @@
           2,
           20
         ],
-        "record_count": 2655,
+        "record_count": 2710,
         "source_subjects": [
           "An toàn, vệ sinh lao động",
           "Bảo hiểm xã hội",
           "Bảo hiểm y tế",
           "Kinh doanh bảo hiểm",
           "Lao động",
+          "Luật Việc làm",
           "Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
           "Việc làm"
         ],
@@ -294,7 +297,7 @@
         "available": true,
         "status": "partial",
         "legal_completeness_verified": false,
-        "note": "Đã bổ sung 141 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+        "note": "Đã bổ sung 196 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "fire_safety",
@@ -351,12 +354,15 @@
         "topic_numbers": [
           3
         ],
-        "record_count": 2070,
+        "record_count": 2214,
         "source_subjects": [
           "An toàn thông tin mạng",
           "Bưu chính",
           "Bảo vệ dữ liệu cá nhân",
           "Công nghệ thông tin",
+          "Luật An ninh mạng",
+          "Luật Dữ liệu — hợp nhất 16/03/2026",
+          "Luật Giao dịch điện tử",
           "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
           "Tần số vô tuyến điện"
         ],
@@ -366,7 +372,7 @@
         "available": true,
         "status": "partial",
         "legal_completeness_verified": false,
-        "note": "Đã bổ sung 81 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+        "note": "Đã bổ sung 127 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "tax",
@@ -404,10 +410,11 @@
         "topic_numbers": [
           20
         ],
-        "record_count": 1407,
+        "record_count": 1462,
         "source_subjects": [
           "An toàn, vệ sinh lao động",
           "Lao động",
+          "Luật Việc làm",
           "Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
           "Việc làm"
         ],
@@ -505,11 +512,12 @@
           22,
           9
         ],
-        "record_count": 3690,
+        "record_count": 3903,
         "source_subjects": [
           "Bảo hiểm tiền gửi",
           "Các công cụ chuyển nhượng",
           "Dân sự",
+          "Luật Các tổ chức tín dụng — hợp nhất 22/04/2026",
           "Ngoại hối",
           "Ngân hàng Nhà nước Việt Nam",
           "Quy định thi hành Bộ luật Dân sự về bảo đảm thực hiện nghĩa vụ",
@@ -519,7 +527,7 @@
         "available": true,
         "status": "partial",
         "legal_completeness_verified": false,
-        "note": "Có nguồn về NHNN, ngoại hối, công cụ chuyển nhượng, bảo hiểm tiền gửi và dân sự; chưa có đề mục Luật Các tổ chức tín dụng."
+        "note": "Đã bổ sung 213 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "digital",
@@ -528,7 +536,7 @@
           3,
           1
         ],
-        "record_count": 3966,
+        "record_count": 4110,
         "source_subjects": [
           "An ninh mạng",
           "An ninh quốc gia",
@@ -542,6 +550,9 @@
           "Công nghệ thông tin",
           "Cơ yếu",
           "Cảnh vệ",
+          "Luật An ninh mạng",
+          "Luật Dữ liệu — hợp nhất 16/03/2026",
+          "Luật Giao dịch điện tử",
           "Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại Việt Nam",
           "Phòng, chống khủng bố",
           "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
@@ -552,7 +563,7 @@
         "available": true,
         "status": "partial",
         "legal_completeness_verified": false,
-        "note": "Chưa xác nhận đủ các văn bản mới về giao dịch điện tử và dữ liệu cá nhân."
+        "note": "Đã bổ sung 98 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "technology",
@@ -626,11 +637,12 @@
           16,
           37
         ],
-        "record_count": 3576,
+        "record_count": 3642,
         "source_subjects": [
           "Hình sự",
           "Hòa giải ở cơ sở",
           "Hòa giải, đối thoại tại Tòa án",
+          "Luật Phòng, chống rửa tiền",
           "Thi hành tạm giữ, tạm giam",
           "Thủ tục bắt giữ tàu bay",
           "Thủ tục bắt giữ tàu biển",
@@ -645,7 +657,7 @@
         "available": true,
         "status": "partial",
         "legal_completeness_verified": false,
-        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+        "note": "Đã bổ sung 66 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "complaints",
@@ -781,13 +793,15 @@
           27,
           24
         ],
-        "record_count": 6181,
+        "record_count": 6382,
         "source_subjects": [
           "Bảo vệ môi trường",
           "Bảo vệ và kiểm dịch thực vật",
           "Chăn nuôi",
           "Hoạt động viễn thám",
           "Khí tượng thủy văn",
+          "Luật Tài nguyên nước — hợp nhất 27/03/2026",
+          "Luật Địa chất và khoáng sản — hợp nhất 23/03/2026",
           "Lâm nghiệp",
           "Phát triển ngành nghề nông thôn",
           "Phòng, chống thiên tai",
@@ -805,7 +819,7 @@
         "available": true,
         "status": "partial",
         "legal_completeness_verified": false,
-        "note": "Nguồn có phạm vi hẹp; chưa có đầy đủ pháp luật đất đai, khoáng sản, bảo vệ môi trường."
+        "note": "Đã bổ sung 201 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "health",
@@ -870,15 +884,16 @@
         "topic_numbers": [
           13
         ],
-        "record_count": 1544,
+        "record_count": 1589,
         "source_subjects": [
-          "Giáo dục"
+          "Giáo dục",
+          "Luật Giáo dục nghề nghiệp"
         ],
         "required_subjects": [],
         "available": true,
         "status": "partial",
         "legal_completeness_verified": false,
-        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+        "note": "Đã bổ sung 45 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "statistics",

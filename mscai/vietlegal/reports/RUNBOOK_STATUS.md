@@ -2,6 +2,13 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật 2026-10-28 — ưu tiên 3, tiếp tục văn bản nền
+
+- Thêm 724 điều/9 công bố về tín dụng, dữ liệu, an ninh mạng, nghề nghiệp, việc làm, tài nguyên nước, khoáng sản, giao dịch điện tử và rửa tiền. Runtime 69.878 bản ghi / 69.869 eligible. Giữ đủ các điều có hậu tố chữ, không nhập trùng các luật đã có chỉ vì ghi chú thiếu tên.
+- Đối chiếu 24 số hiệu/tên, sửa thiếu hụt giả; khớp 77 mục checklist nền cho 38 lĩnh vực. Không chứng nhận đầy đủ/hiện hành; 66.166 điều chưa đối chiếu hiệu lực ở các đợt này. Sổ mới 21 công bố/25 quan hệ, có bất đồng thuộc tính cổng và cảnh báo sửa đổi sau ngày hợp nhất.
+- Sửa định tuyến hải quan tường minh, giữ bộ lọc luật/chủ đề của người dùng. Main 40/52 giữ nguyên, followup 11/12 → 12/12, fresh cũ 12/16 giữ nguyên. p95 các bộ 2,37–2,67 giây; chưa đạt mọi bộ dưới mục tiêu 2,5 giây hoặc kiểm thử tải.
+- Chỉ mục v3 có 194.885 đoạn, giữ và xác minh tiền tố cũ 193.375 đoạn, thêm 1.510. 167 kiểm thử đạt; API thực tế kiểm tra đủ 724 điều và các tình huống, smoke UI/proxy/SSE đạt. Xem `PRIORITY3_FOUNDATIONS_20261028.md` và `legal_data_20261028/`. Các mô hình GPU/training vẫn hoãn.
+
 ## Cập nhật 2026-10-28 — ưu tiên 3, dữ liệu pháp lý
 
 - Thêm 363 điều từ 11 văn bản Công báo về thuế, đăng ký doanh nghiệp, bảo vệ dữ liệu cá nhân và văn bản sửa đổi/hướng dẫn; đủ 124 điều Nghị định 168 từ hai phần Công báo. Giữ nguyên 39 điều Luật 91 đã có, tránh nhập trùng. Runtime 69.154 bản ghi, 69.145 searchable.

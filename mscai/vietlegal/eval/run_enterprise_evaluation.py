@@ -98,7 +98,8 @@ def run(path,output,engine=None,measure_raw=True):
   'retrieval_config':engine.config['retrieval'],
   'source_snapshot':{'official_laws':{str(p):file_hash(Path(p) if Path(p).is_absolute() else ROOT/p)
                       for p in engine.config.get('data',{}).get('official_laws',[])},
-                     'legal_registry_sha256':file_hash(ROOT/engine.config['data']['legal_registry']) if engine.config.get('data',{}).get('legal_registry') else None},
+                     'legal_registry_sha256':file_hash(ROOT/engine.config['data']['legal_registry']) if engine.config.get('data',{}).get('legal_registry') else None,
+                     'law_identities_sha256':file_hash(ROOT/engine.config['data']['law_identities']) if engine.config.get('data',{}).get('law_identities') else None},
   'record_count':len(engine.records),'mode':engine.mode,'startup_ms':startup,'raw_search_measured':measure_raw,'top_k':5,'independent_legal_gold':False,
   'diagnostic_only':True,'legal_validity_verified':False,'label_coverage':'Selected source anchors, not exhaustive relevant-document judgments',
   'summary':summarize(results),'results':results}

@@ -11,6 +11,7 @@ from .pipeline import Pipeline, eligible_evidence
 from .retrieval import read_records
 from .official import read_official_laws
 from .legal_registry import load_registry, annotate_records, registry_summary
+from .law_identities import read_identities,annotate_identities
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -68,6 +69,11 @@ def load_snapshot():
         registry=load_registry(path.parent/config['data']['legal_registry'],records)
         records=annotate_records(records,registry)
         config['data_quality']=registry_summary(records,registry)
+    if config['data'].get('law_identities'):
+        identities=read_identities(path.parent/config['data']['law_identities'])
+        records=annotate_identities(records,identities)
+        config.setdefault('data_quality',{}).update(identity_proofs=len(identities),
+            title_identity_crosschecked_records=sum(bool(r.get('metadata',{}).get('law_identity')) for r in records))
     return records,config,manifest
 
 

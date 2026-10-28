@@ -140,6 +140,13 @@ class Pipeline:
         search_filters=filters
         domain=BY_KEY.get(scope)
         topic_numbers=tuple(topic for topic in domain.topics if topic in self.topics) if domain else ()
+        if (scope=='customs' and 26 in topic_numbers and not (filters or {}).keys() & {'law_id','topic_number'}
+                and re.search(r'\b(?:hai quan|thong quan)\b',fold(question))):
+            # Explicit customs procedures should use the customs subject instead
+            # of being displaced by generic tax rules. Cross-border trade without
+            # these cues and explicitly chosen law/topic filters keep broader scope.
+            topic_numbers=(26,)
+            result['routing_policy']='customs_procedure_primary_subject'
         if topic_numbers:
             if filters and filters.get('doc_type')=='judgment':
                 search_filters={**filters,'category':domain.categories}

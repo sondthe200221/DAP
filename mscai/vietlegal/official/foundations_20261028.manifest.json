@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "key": "credit",
+      "number": "100/VBHN-VPQH",
+      "name": "Luật Các tổ chức tín dụng — hợp nhất 22/04/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-100-vbhn-vpqh-469442.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwWBhWmGcqSJSjiDmAkKwnazBdXTSZBbd-C1wexMXVcV84yNpMtlCNBa4DWhX4RPYwbQMMFbV3c05HTmBHuJSpEw~~&file_name=2026_268_100%2fVBHN-VPQH.docx",
+          "sha256": "fe35312823f0a470ec01cb331baf11de1765205e68aa35912061020537021056",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-04-22",
+      "effective_from": null,
+      "enterprise_domain": "banking",
+      "topic_number": 22,
+      "retrieved_at": "2026-10-28T00:48:28.943209+00:00",
+      "source_page_sha256": "616116bc5124b93bb4cf5647f10a11b65e6d1dbdc175c3c49a961adb27fc100c",
+      "articles": 213,
+      "last_article": "210",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "992f5235179abc184d42cd94556ad07570407476be16454c002233bb2d3e2606"
+    },
+    {
+      "key": "data",
+      "number": "42/VBHN-VPQH",
+      "name": "Luật Dữ liệu — hợp nhất 16/03/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-42-vbhn-vpqh-469127.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw2OclhAbBLgloehksi0Zobf707jwpYQ-FBNac2doL1o-S9MLztBnz_KYN6sMRzVV5iI2kDRz2yln-HePrri44cQ~~&file_name=2026_173_42%2fVBHN-VPQH.docx",
+          "sha256": "13498764469e7a9b1caf9a1555925f56088e1f84c029ede85ae199f8ade5a633",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-03-16",
+      "effective_from": null,
+      "enterprise_domain": "personal_data",
+      "topic_number": 3,
+      "retrieved_at": "2026-10-28T00:48:29.613144+00:00",
+      "source_page_sha256": "4444f0b5d0dae0547c3274ef643d156a697dfc75e1ffbe358ed3f8914bcc3ad0",
+      "articles": 46,
+      "last_article": "46",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "2c8680cc6c324dc1d7991b01fdbee052113a4545aa23558a80803d81d33148ec"
+    },
+    {
+      "key": "cybersecurity",
+      "number": "116/2025/QH15",
+      "name": "Luật An ninh mạng",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678/61574.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwTf8x07j-6uW1xENVunB96XhaETezVTXioHskEB_njBZbY3ZzstrvzbrFIVb6MhsK&file_name=2026_35_116%2f2025%2fQH15.docx",
+          "sha256": "b3bb2ad8e013881361a7ae2325aecb660d55e41f48755ed590a6f23cb44d1150",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-10",
+      "effective_from": "2026-07-01",
+      "enterprise_domain": "digital",
+      "topic_number": 3,
+      "retrieved_at": "2026-10-28T00:48:30.019846+00:00",
+      "source_page_sha256": "464ece57e0772770c87e5d5aa58badc63f439fb1c92756a7e68cf2a9f9d8fe9f",
+      "articles": 45,
+      "last_article": "45",
+      "position_unit": "paragraph",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "781d14f317ba2b18a7f9478a1165734adc3a7e0df5ce4b14685eb65c245d410b"
+    },
+    {
+      "key": "vocational",
+      "number": "124/2025/QH15",
+      "name": "Luật Giáo dục nghề nghiệp",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-124-2025-qh15-468685.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwylmBV4RQmY1qdfE_xDbQzAKnp43p7fdQrQMKencDF8DFST77RnbMFnmkJfmJhH2H&file_name=2026_36_124%2f2025%2fQH15.docx",
+          "sha256": "f0da6dbfd3d24048851b539afbd914e4f74cc851b79512df5044c9c9b6ae8222",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-12-10",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "education",
+      "topic_number": 13,
+      "retrieved_at": "2026-10-28T00:48:30.356176+00:00",
+      "source_page_sha256": "8f37179bb8cd0e55ce2f92074fb0c8f69d14f62471e5a788bf9d94d789bb7885",
+      "articles": 45,
+      "last_article": "45",
+      "position_unit": "paragraph",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "73cf4a096065ab5c40034f56794ddd97d30f267b85313a20f2ae745943b03ca7"
+    },
+    {
+      "key": "employment",
+      "number": "74/2025/QH15",
+      "name": "Luật Việc làm",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-74-2025-qh15-45562.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRFRkwQMv8zfILwYUas_TA-ISNau_pf9cP5Ja7I7tVbI2Ct_Xpot4enFBRE2c-6mpNUnt1jIPCjj59tRW-gQt2Hg~~&file_name=2025_967+%2b+968_74-2025-QH15.pdf",
+          "sha256": "63cf9e29dc924956a1dcc6e28dab4ba9b518866241d0eaddca07f7e168761cc7",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2025-06-16",
+      "effective_from": "2026-01-01",
+      "enterprise_domain": "social_insurance",
+      "topic_number": 20,
+      "retrieved_at": "2026-10-28T00:48:33.642568+00:00",
+      "source_page_sha256": "b97a47c120f8904e0de93b729d6492c01a2320b98928da5a9f2027ea1e2e3337",
+      "articles": 55,
+      "last_article": "55",
+      "position_unit": "page",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "1e68f53c352eb098d0baa2bd88c5b5a390a86cbf554e37bb852bc997811c4dc5"
+    },
+    {
+      "key": "water",
+      "number": "86/VBHN-VPQH",
+      "name": "Luật Tài nguyên nước — hợp nhất 27/03/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-86-vbhn-vpqh-469261.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw4PMeOm-uQX4pZvad47kI4ZR6Cd_83zCLaOuhRrK0KUlNZLlC0I4MZklKDZ7gM4-VDHJwQm5wof7k0M5Y6bYB7A~~&file_name=2026_221_86%2fVBHN-VPQH.docx",
+          "sha256": "6e9f3a861c4564210ba70e49c29ebb671ca022e74c576914ecad4fc16f134c46",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-03-27",
+      "effective_from": null,
+      "enterprise_domain": "resources",
+      "topic_number": 27,
+      "retrieved_at": "2026-10-28T00:48:36.923282+00:00",
+      "source_page_sha256": "713109ece0a2ff82210e3d11266559a6a73db6edd43bc331dfdb175dbdd0c3b2",
+      "articles": 86,
+      "last_article": "86",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "7438bdce6b931284c9013124bbf4e59839417cf01ed3fa435ecc134033772693"
+    },
+    {
+      "key": "geology",
+      "number": "53/VBHN-VPQH",
+      "name": "Luật Địa chất và khoáng sản — hợp nhất 23/03/2026",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-53-vbhn-vpqh-469183.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwemh0V2lR8fBm1MinmqX9AEQGOJD_oDUJfF0828HuQlXHXcPPHtFRKgqWyXqumyAl8z74evxgJJcefbQ00oyoVA~~&file_name=2026_192_53%2fVBHN-VPQH.docx",
+          "sha256": "8e79f967f5fb4be429bdbd1779fff61278bda191351381bf7c0ff1dc6141f72c",
+          "format": "docx",
+          "part": 1
+        }
+      ],
+      "publication_date": "2026-03-23",
+      "effective_from": null,
+      "enterprise_domain": "resources",
+      "topic_number": 27,
+      "retrieved_at": "2026-10-28T00:48:38.061003+00:00",
+      "source_page_sha256": "7c977f07c447dd4b0f50ba109daabd20ec46ffebc5189ef57537216d89c00384",
+      "articles": 115,
+      "last_article": "111",
+      "position_unit": "paragraph",
+      "author": "Văn phòng Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "6a72dbc0f9995f5bbba1a7fa58f1f0f4b3c97ec59f675de78f73a82143caeb52"
+    },
+    {
+      "key": "electronic_transactions",
+      "number": "20/2023/QH15",
+      "name": "Luật Giao dịch điện tử",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-20-2023-qh15-39848/45939.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbR9G_9LHQdS0NkKuC6YA8mGgqvwopW-ex77rYxGI7Io8z4Rz4RgW0L3Acqlo15yhHWPso7zuqHvjEgk9b1r80bAg~~&file_name=2023_867+%2b+868_20-2023-QH15.pdf",
+          "sha256": "2458d01d6453cd11ab7aaddbae36e988110754bcb53a59eda729987a63882914",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2023-06-22",
+      "effective_from": "2024-07-01",
+      "enterprise_domain": "digital",
+      "topic_number": 3,
+      "retrieved_at": "2026-10-28T00:48:40.394025+00:00",
+      "source_page_sha256": "edcfdc61b84a712dfe8c69567f993c5a91ba7fda8676db1d1366a796a09c4b49",
+      "articles": 53,
+      "last_article": "53",
+      "position_unit": "page",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "74e3d94e9537c41d4b807c65fbe00d3427a7ff7d079e82c56c70e2169ce9d913"
+    },
+    {
+      "key": "anti_money_laundering",
+      "number": "14/2022/QH15",
+      "name": "Luật Phòng, chống rửa tiền",
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-14-2022-qh15-38303.htm",
+      "files": [
+        {
+          "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRtapfzrLrS_hhfKXEVDXwpoMl8dQV5MLJ8EV_KMepuNgdGatauly4DUe-JslFzcYQP0UKm5kcu_j-C8B8MWmeHA~~&file_name=2022_909+%2b+910_14-2022-QH15.pdf",
+          "sha256": "78d4b87a2a415376f18d8f3979f51cbff7a7ef2e9d27a58b045fb09760ea3a93",
+          "format": "pdf",
+          "part": 1
+        }
+      ],
+      "publication_date": "2022-11-15",
+      "effective_from": "2023-03-01",
+      "enterprise_domain": "criminal",
+      "topic_number": 16,
+      "retrieved_at": "2026-10-28T00:48:46.567776+00:00",
+      "source_page_sha256": "53cae0b50833deacfe57f3319e7d27e703d6a08edb3b8d9902ee38a5efaab757",
+      "articles": 66,
+      "last_article": "66",
+      "position_unit": "page",
+      "author": "Quốc hội",
+      "version_scope": "dated_publication_not_certified_latest",
+      "effective_date_basis": "article_text_crosscheck_required_not_portal_metadata",
+      "sha256": "b0695a50cbfbee140d0c09fbc37760e952dad84128cf739f649c7792800577ae"
+    }
+  ],
+  "records": 724,
+  "records_sha256": "7948673b1f35c044beea9b4053c52f90812e8c744b01fe23c6ca071f9339a39d",
+  "legal_validity_verified": false,
+  "note": "Published main-body text; annexes and footnotes excluded. Amendments are separate documents, never silently merged."
+}

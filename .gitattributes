@@ -2,5 +2,8 @@
 mscai/vietlegal/official/enterprise_laws.jsonl -text
 mscai/vietlegal/official/legal_updates_*.jsonl -text
 mscai/vietlegal/official/legal_registry.json -text
+mscai/vietlegal/official/legal_registry_*.json -text
+mscai/vietlegal/official/foundations_*.jsonl -text
+mscai/vietlegal/official/law_identities.json -text
 mscai/vietlegal/eval/enterprise_*.diagnostic.jsonl -text
 mscai/vietlegal/eval/enterprise_*.diagnostic.sha256 -text

@@ -1,0 +1,16 @@
+[
+  {
+    "catalog": "official/foundation_sources_20261028.json",
+    "number": "100/VBHN-VPQH",
+    "old_last_article": "37",
+    "corrected_last_article": "210",
+    "article_content_changed": false
+  },
+  {
+    "catalog": "official/legal_update_sources.json",
+    "number": "168/2025/NĐ-CP",
+    "old_last_article": "26",
+    "corrected_last_article": "124",
+    "article_content_changed": false
+  }
+]

@@ -67,6 +67,9 @@ BY_KEY={domain.key:domain for domain in DOMAINS}
 # Conversational vocabulary supplements statutory names, without selecting a law ID.
 DOMAIN_ALIASES={'bidding':('nhà thầu','bên mời thầu','mời thầu'),
                 'road_transport':('xe tải','nhà xe','xe khách'),
+                'personal_data':('luật dữ liệu','dữ liệu cốt lõi','dữ liệu quan trọng','dịch vụ dữ liệu','sàn dữ liệu','môi giới dữ liệu'),
+                'social_insurance':('luật việc làm','dịch vụ việc làm','đăng ký lao động'),
+                'resources':('địa chất','khoáng sản','đất hiếm','khai thác nước','nước dưới đất'),
                 'commerce':('mua hàng','bán hàng','tiền hàng','đòi lãi')}
 
 

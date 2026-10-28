@@ -24,13 +24,25 @@ def load_registry(path,records):
         if doc['current_validity']!='not_fully_verified':raise ValueError('Unsupported current-law certification')
         if doc.get('date_evidence') and known.get(doc['date_evidence']['record_id'],{}).get('law_id')!=doc['number']:
             raise ValueError('Legal registry date evidence identity mismatch')
+        for caution in doc.get('version_cautions',[]):
+            date.fromisoformat(caution['effective_from'])
+            if known.get(caution['evidence']['record_id'],{}).get('law_id')!=caution['amending_number']:
+                raise ValueError('Legal registry version caution evidence identity mismatch')
     for relation in value['relations']:
         if relation['kind'] not in {'repeals','replaces','repeals_with_transitional_exceptions','amends','guides'}:
             raise ValueError('Unsupported legal relationship')
         if relation.get('effective_from'):date.fromisoformat(relation['effective_from'])
         if known.get(relation['evidence']['record_id'],{}).get('law_id')!=relation['source_number']:
             raise ValueError('Legal registry relationship evidence identity mismatch')
-    for proof in [d['date_evidence'] for d in value['documents'] if d.get('date_evidence')]+[r['evidence'] for r in value['relations']]:
+        source=known.get(relation['evidence']['record_id'],{})
+        if 'VBHN' in relation['source_number'] and (not relation.get('source_publication_date') or
+                relation['source_publication_date']!=source.get('metadata',{}).get('publication_date')):
+            raise ValueError('Consolidated relationship requires dated publication identity')
+        if 'VBHN' in relation['target_number'] and not relation.get('target_publication_date'):
+            raise ValueError('Consolidated relationship target requires publication date')
+    for proof in ([d['date_evidence'] for d in value['documents'] if d.get('date_evidence')]+
+                  [c['evidence'] for d in value['documents'] for c in d.get('version_cautions',[])]+
+                  [r['evidence'] for r in value['relations']]):
         row=known.get(proof['record_id'])
         if (not row or row.get('source')!='official_gazette_law'
                 or sha256(row['content'].encode()).hexdigest()!=proof['content_sha256']
@@ -46,13 +58,18 @@ def publication_status(row,registry):
     documents=[d for d in registry['documents'] if d['number']==number and (not published or d['publication_date']==published)]
     # Reused consolidated-document numbers cannot be resolved without a publication date.
     doc=documents[0] if len(documents)==1 and ('VBHN' not in str(number) or published) else None
-    incoming=[r for r in registry['relations'] if r['target_number']==number and ('VBHN' not in str(number) or doc)]
-    outgoing=[r for r in registry['relations'] if r['source_number']==number and ('VBHN' not in str(number) or doc)]
+    incoming=[r for r in registry['relations'] if r['target_number']==number and
+              ('VBHN' not in str(number) or doc and r.get('target_publication_date')==published)]
+    outgoing=[r for r in registry['relations'] if r['source_number']==number and
+              ('VBHN' not in str(number) or doc and r.get('source_publication_date')==published)]
     affected=any(r['kind'] in {'repeals','replaces','repeals_with_transitional_exceptions'} for r in incoming)
     note=('Có văn bản quy định thay thế/hết hiệu lực; cần đối chiếu thời điểm và chuyển tiếp. Nguồn này được giữ để tra cứu lịch sử.' if affected else
           'Có văn bản sửa đổi; đọc cùng điều khoản liên quan, chưa tự hợp nhất.' if any(r['kind']=='amends' for r in incoming) else
           'Đã đối chiếu mốc hiệu lực công bố; chưa xác minh đầy đủ sửa đổi và điều kiện áp dụng.' if doc else
           'Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức.')
+    if doc and doc.get('portal_discrepancy'):note+=' '+doc['portal_discrepancy']['note']
+    if doc:
+        for caution in doc.get('version_cautions',[]):note+=' '+caution['note']
     return {'review_status':'publication_date_crosschecked' if doc else 'relationship_crosschecked' if incoming or outgoing else 'unverified',
             'current_validity':'not_fully_verified','effective_from':doc['effective_from'] if doc else None,
             'effective_to':doc.get('effective_to') if doc else None,'publication_date':doc['publication_date'] if doc else published,
