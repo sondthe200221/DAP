@@ -1,0 +1,18 @@
+{
+  "url": "http://127.0.0.1:5273/vietlegal",
+  "production_build": true,
+  "checks": {
+    "replacement_badge_before_excerpt": true,
+    "replacement_article_link_and_date_visible": true,
+    "transition_note_visible": true,
+    "amendment_badge_in_publication_library": true,
+    "copy_success_notice": true
+  },
+  "clipboard_content_readback": false,
+  "clipboard_limitation": "UI virtual clipboard did not expose copied data for paste verification.",
+  "screenshot_local": "data\\runtime\\insurance-version-proof.png",
+  "screenshot_sha256": "0f6b412fda5d6cb7096807977737cae73aa0d1e39f8e7ce785a5c6246f675c36",
+  "viewport": "desktop",
+  "mobile_tested_this_batch": false,
+  "original_user_tab_modified": false
+}

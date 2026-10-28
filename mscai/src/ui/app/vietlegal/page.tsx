@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import OfficialPublications from "./OfficialPublications";
+import LegalStatusBadge, { LegalStatus, relationText } from "./LegalStatusBadge";
 import { 
   Scale, 
   BookOpen, 
@@ -21,12 +22,6 @@ import {
   LayoutList,
   Columns
 } from "lucide-react";
-
-type LegalStatus = {
-  review_status: string; effective_from?: string | null; checked_on?: string | null;
-  note: string; date_scope: string; current_validity: string;
-  relations_in?: { source_number: string; kind: string; note: string; evidence: { record_id: string; source_url: string; article: string } }[];
-};
 
 type Evidence = { 
   id: string; 
@@ -114,7 +109,7 @@ export default function VietLegal() {
     if (!answer) return "";
     return `# VietLegal — kết quả tra cứu\n\n${resultQuestion}\n\n${STATUS_LABELS[answer.status] || answer.status}\n\n`
       + (answer.status === "answered" ? answer.answer + "\n\n" : "")
-      + Object.entries(answer.evidence).map(([id, item]) => `## [${id}] ${item.article_title}\n${item.law_name}\n${item.source_url || ""}\n${item.metadata?.legal_status ? `\nHiệu lực: ${item.metadata.legal_status.note}\nMốc hiệu lực chung đã đối chiếu: ${item.metadata.legal_status.effective_from || 'chưa xác định / bản hợp nhất'}\n` : ''}\n${item.excerpt}`).join("\n\n");
+      + Object.entries(answer.evidence).map(([id, item]) => `## [${id}] ${item.article_title}\n${item.law_name}\n${item.source_url || ""}\n${item.metadata?.legal_status ? `\nHiệu lực: ${item.metadata.legal_status.note}\nMốc hiệu lực chung đã đối chiếu: ${item.metadata.legal_status.effective_from || 'chưa xác định / bản hợp nhất'}\n${(item.metadata.legal_status.relations_in || []).map(relation => `${relationText(relation)}\n${relation.evidence.source_url}\n${relation.note}`).join('\n\n')}\n` : ''}\n${item.excerpt}`).join("\n\n");
   }
 
   async function copyResult() {
@@ -635,6 +630,7 @@ export default function VietLegal() {
                             )}
                           </div>
 
+                          <LegalStatusBadge status={item.metadata?.legal_status} />
                           {/* Card Full Content: Trải dài thoáng đãng, font size 15px, line-height 1.8 chuẩn văn bản pháp luật */}
                           <div style={{ 
                             background: "#090d16", 
@@ -660,7 +656,7 @@ export default function VietLegal() {
                             {item.metadata.legal_status.effective_from && <p style={{ margin:'4px 0' }}>Mốc hiệu lực chung đã đối chiếu: {item.metadata.legal_status.effective_from}. Cần đọc quy định riêng và chuyển tiếp.</p>}
                             {item.metadata.legal_status.date_scope === 'consolidation_has_no_independent_effective_date' && <p style={{ margin:'4px 0' }}>Bản hợp nhất không có ngày hiệu lực độc lập; ngày hợp nhất không phải ngày bắt đầu áp dụng mọi điều.</p>}
                             {(item.metadata.legal_status.relations_in || []).map((relation, index) => <p key={index} style={{ margin:'4px 0' }}>
-                              Văn bản liên quan: <a href={relation.evidence.source_url} target="_blank" rel="noopener noreferrer" style={{ color:'#7dd3fc' }}>{relation.source_number} · {relation.evidence.article}</a>. {relation.note}
+                              <a href={relation.evidence.source_url} target="_blank" rel="noopener noreferrer" style={{ color:'#7dd3fc' }}>{relationText(relation)}</a>. {relation.note}
                             </p>)}
                           </div>}
                           {item.metadata?.content_scope === 'published_precedent_excerpt_only' && <p style={{ color:'#fcd34d', fontSize:12 }}>Đây là phần nội dung được chọn làm án lệ, không phải toàn văn bản án nguồn.</p>}

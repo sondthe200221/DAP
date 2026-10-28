@@ -2,6 +2,13 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật mới nhất 2026-10-28 — phân biệt bảo hiểm và phiên bản nguồn
+
+- Sửa định tuyến BHXH/BHTN khi nêu rõ một loại bảo hiểm, giữ rộng câu so sánh và bộ lọc văn bản/chủ đề. Viết tắt BHTN không bị cụm “người lao động” lấn át. Thiếu nhóm nguồn tương ứng thì trả thiếu dữ liệu.
+- Giao diện gắn nhãn sửa đổi/thay thế trước đoạn trích và trong danh mục bản gốc; liên kết quan hệ ghi loại, điều và mốc hiệu lực, xuất kèm kết quả. Không chứng nhận hiện hành hoặc tự quyết định luật áp dụng.
+- 183 test đạt; build production, kiểm tra trình duyệt, HTTP và smoke/SSE đạt. Bộ chính trở lại 40/52, bổ sung 12/12, fresh cũ 12/16. Chạy hồi quy cuối qua chính proxy ứng dụng, không đổi nhãn. Corpus/chỉ mục giữ 70.012/70.003 bản ghi và 195.211 đoạn CPU. Xem [báo cáo đợt sửa](PRIORITY3_INSURANCE_20261028.md).
+- Ưu tiên 3 chưa hoàn tất: nguồn cũ có thể xếp trước nguồn mới; còn đối chiếu sửa đổi/hiệu lực theo ngày, hướng dẫn, phụ lục và lỗi retrieval/phạm vi khác. Qwen/training hoãn.
+
 ## Cập nhật mới nhất 2026-10-28 — nghị định hướng dẫn và bản gốc
 
 - Thêm 134 điều/4 nghị định; runtime 70.012 bản ghi / 70.003 eligible. Danh mục giao diện có 36 bản công bố, tìm không dấu/lọc loại và mở PDF/DOCX gốc; phụ lục chưa lập chỉ mục.

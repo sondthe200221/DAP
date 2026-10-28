@@ -4,7 +4,7 @@ from time import perf_counter
 from .audit import audit_citations, audit_claims
 from .retrieval import BM25Retriever, DenseRetriever, rrf, tokenize, matches
 from .local_models import LocalSequenceModel, OllamaGenerator
-from .domains import BY_KEY, detect_domain, domain_coverage, fold, clearly_nonlegal
+from .domains import BY_KEY, detect_domain, domain_coverage, fold, clearly_nonlegal, insurance_subject
 from .cpu_dense import CpuDenseRetriever
 from .cpu_reranker import CpuCrossEncoder
 
@@ -140,6 +140,17 @@ class Pipeline:
         search_filters=filters
         domain=BY_KEY.get(scope)
         topic_numbers=tuple(topic for topic in domain.topics if topic in self.topics) if domain else ()
+        insurance=insurance_subject(question) if scope=='social_insurance' else None
+        if insurance and not (filters or {}).keys() & {'law_id','topic_number'}:
+            subject,topic=insurance
+            # The corpus assigns social insurance to subject 2 and employment/
+            # unemployment insurance to 20. Do not infer the applicable law or
+            # narrow mixed-insurance questions or explicit document selections.
+            if topic not in topic_numbers:
+                result.update(status='no_evidence',answer='Chưa có nhóm nguồn bảo hiểm phù hợp với nội dung câu hỏi. Vui lòng bổ sung nguồn trước khi áp dụng.')
+                return result
+            topic_numbers=(topic,)
+            result['routing_policy']='insurance_primary_subject_'+subject
         if (scope=='customs' and 26 in topic_numbers and not (filters or {}).keys() & {'law_id','topic_number'}
                 and re.search(r'\b(?:hai quan|thong quan)\b',fold(question))):
             # Explicit customs procedures should use the customs subject instead

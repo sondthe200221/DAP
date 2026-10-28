@@ -31,7 +31,7 @@ DOMAINS=(
     Domain('real_estate','Kinh doanh bất động sản và nhà ở',(43,),('bất động sản','kinh doanh nhà ở','môi giới nhà','sàn giao dịch bất động sản'),('kinh doanh bất động sản','nhà ở')),
     Domain('construction','Xây dựng và giấy phép xây dựng',(43,),('giấy phép xây dựng','thi công','công trình xây dựng','hợp đồng xây dựng'),('xây dựng',)),
     Domain('environment_permits','Bảo vệ môi trường và giấy phép môi trường',(21,),('giấy phép môi trường','đánh giá tác động môi trường','bảo vệ môi trường','xử lý nước thải','xả thải'),('bảo vệ môi trường',)),
-    Domain('social_insurance','Bảo hiểm xã hội bắt buộc',(2,20),('bảo hiểm xã hội','bhxh','bảo hiểm thất nghiệp','chế độ thai sản'),('bảo hiểm xã hội',)),
+    Domain('social_insurance','Bảo hiểm xã hội, thất nghiệp và việc làm',(2,20),('bảo hiểm xã hội','bhxh','bảo hiểm thất nghiệp','chế độ thai sản'),('bảo hiểm xã hội',)),
     Domain('fire_safety','Phòng cháy, chữa cháy',(39,),('phòng cháy','chữa cháy','pccc','cứu nạn cứu hộ'),('phòng cháy',)),
     Domain('road_transport','Vận tải đường bộ',(14,),('vận tải đường bộ','kinh doanh vận tải ô tô','phù hiệu xe','vận tải hàng hóa bằng ô tô'),('đường bộ',)),
     Domain('personal_data','Bảo vệ dữ liệu cá nhân',(3,),('dữ liệu cá nhân','thông tin cá nhân của khách hàng'),('bảo vệ dữ liệu cá nhân',), 'Có nguồn nền về an toàn thông tin; chưa có đề mục chuyên ngành bảo vệ dữ liệu cá nhân.'),
@@ -68,7 +68,7 @@ BY_KEY={domain.key:domain for domain in DOMAINS}
 DOMAIN_ALIASES={'bidding':('nhà thầu','bên mời thầu','mời thầu'),
                 'road_transport':('xe tải','nhà xe','xe khách'),
                 'personal_data':('luật dữ liệu','dữ liệu cốt lõi','dữ liệu quan trọng','dịch vụ dữ liệu','sàn dữ liệu','môi giới dữ liệu'),
-                'social_insurance':('luật việc làm','dịch vụ việc làm','đăng ký lao động'),
+                'social_insurance':('luật việc làm','dịch vụ việc làm','đăng ký lao động','trợ cấp thất nghiệp','bhtn'),
                 'resources':('địa chất','khoáng sản','đất hiếm','khai thác nước','nước dưới đất'),
                 'commerce':('mua hàng','bán hàng','tiền hàng','đòi lãi')}
 
@@ -83,13 +83,23 @@ def clearly_nonlegal(question):
     return any(term in q for term in nonlegal) and not any(term in q for term in legal)
 
 
+def insurance_subject(question):
+    """Only disambiguate explicit single-insurance intent; mixed questions stay broad."""
+    q=fold(question)
+    social=bool(re.search(r'\b(?:bao hiem xa hoi|bhxh)\b',q))
+    unemployment=bool(re.search(r'\b(?:bao hiem that nghiep|tro cap that nghiep|bhtn)\b',q))
+    if social and not unemployment:return 'social',2
+    if unemployment and not social:return 'unemployment',20
+    return None
+
+
 def detect_domain(question,exclude=()):
     normalized=fold(question)
     if clearly_nonlegal(question): return 'out_of_scope'
     matches=[]
     for domain in DOMAINS[:-2]:
         if domain.key in exclude: continue
-        lengths=[len(fold(term))+(30 if fold(term) in {'bhxh','pccc','bhyt','fdi','ppp'} else 0)
+        lengths=[len(fold(term))+(30 if fold(term) in {'bhxh','bhtn','pccc','bhyt','fdi','ppp'} else 0)
                  for term in domain.terms+DOMAIN_ALIASES.get(domain.key,())
                  if re.search(r'(?<!\w)'+re.escape(fold(term))+
                               (r'(?!\s+ty\b)' if term=='thi công' else '')+r'(?!\w)',normalized)]

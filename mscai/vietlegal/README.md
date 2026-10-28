@@ -1,6 +1,6 @@
 # VietLegal — profile triển khai local trong mscai
 
-Cập nhật 28/10/2026: [nghị định hướng dẫn và danh mục bản gốc](reports/PRIORITY3_GUIDANCE_20261028.md), thêm 134 điều/4 nghị định. Giao diện có 36 bản công bố kèm liên kết PDF/DOCX và lưu ý chuyển tiếp. Kiểm kê [38 lĩnh vực](reports/legal_guidance_20261028/COVERAGE_GAPS.md); chưa hoàn tất hiệu lực, còn một hồi quy phân biệt BHXH/BHTN được ghi nhận.
+Cập nhật 28/10/2026: đã [sửa hồi quy BHXH/BHTN và nhãn phiên bản](reports/PRIORITY3_INSURANCE_20261028.md), bộ chính trở lại 40/52; 183 test đạt. [Đợt dữ liệu trước](reports/PRIORITY3_GUIDANCE_20261028.md) thêm 134 điều/4 nghị định; giao diện có 36 bản công bố kèm PDF/DOCX. Kiểm kê [38 lĩnh vực](reports/legal_guidance_20261028/COVERAGE_GAPS.md); hiệu lực toàn corpus và chọn phiên bản theo ngày chưa hoàn tất.
 
 Đã triển khai: ETL hai dataset, hybrid BM25 + dense CPU + MiniLM reranker và tra cứu chính xác mã án lệ, API/SSE, kiểm tra trích dẫn L1, giao diện Next.js `/vietlegal`. Nhánh Nemotron/Qdrant cũ còn bị chặn do thiếu provenance; PhoBERT/NLI và Qwen chưa bật hoặc huấn luyện. Các model CPU được dùng có sẵn, đã đo retrieval trên dữ liệu thử, chưa được kiểm định pháp lý độc lập.
 

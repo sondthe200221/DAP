@@ -31,6 +31,7 @@ def publication_library(records):
                 'source_url':key[2],'kind':'decree' if 'NĐ-CP' in key[0] else 'other',
                 'article_count':0,'attachments':attachments,'sample_record_id':row['id'],
                 'effective_from':status.get('effective_from'),'note':status.get('note','Chưa đối chiếu đầy đủ hiệu lực.'),
+                'relationship_status':status.get('relationship_status','unverified'),
                 'current_validity':'not_fully_verified','annexes_indexed':False}
         groups[key]['article_count']+=1
     return sorted(groups.values(),key=lambda x:(x['publication_date'],x['number']),reverse=True)

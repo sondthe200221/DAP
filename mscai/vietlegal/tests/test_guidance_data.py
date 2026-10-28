@@ -74,3 +74,15 @@ def test_publication_endpoint_returns_source_originals(sources):
     assert response.status_code==200 and len(response.json()['publications'])==36
     registration=next(p for p in response.json()['publications'] if p['number']=='318/2025/NĐ-CP')
     assert registration['article_count']==25 and '01/01/2027' in registration['note']
+
+def test_relationship_labels_never_certify_current_validity(sources):
+    rows,registry=sources
+    for number,expected in [('165/2025/NĐ-CP','amendment_provision'),
+                            ('74/2025/QH15','guidance_linked'),
+                            ('352/2025/NĐ-CP','dates_crosschecked'),
+                            ('86/VBHN-VPQH','amendment_provision')]:
+        row=next(r for r in rows if r['law_id']==number)
+        status=publication_status(row,registry)
+        assert status['relationship_status']==expected and status['current_validity']=='not_fully_verified'
+    old={'doc_type':'law','law_id':'23/2021/NĐ-CP','metadata':{}}
+    assert publication_status(old,registry)['relationship_status']=='replacement_provision'

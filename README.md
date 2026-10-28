@@ -4,7 +4,7 @@
 
 **Trạng thái kiểm chứng mới nhất (27/10/2026):** [báo cáo triển khai](mscai/vietlegal/reports/RUNBOOK_STATUS.md). Hai bộ câu hỏi 30/15 hiện là bản nháp AI; model GPU và chất lượng pháp lý chưa được kiểm chứng.
 
-**Tìm kiếm hiện tại:** [hybrid + reranker chạy CPU](mscai/vietlegal/reports/PRIORITY2_CPU_RETRIEVAL.md). Sau mở rộng dữ liệu, bộ chính có điều tham chiếu trong top 5 ở 39/52 câu (đợt nền trước: 40/52); bổ sung 12/12, fresh cũ 12/16. Có hồi quy BHXH/BHTN chưa xử lý, được giữ trong báo cáo mới. Đây là chẩn đoán bằng nhãn AI, chưa là độ chính xác pháp lý. Qwen và huấn luyện vẫn hoãn.
+**Tìm kiếm hiện tại:** [hybrid + reranker chạy CPU](mscai/vietlegal/reports/PRIORITY2_CPU_RETRIEVAL.md). Đã [sửa phân biệt BHXH/BHTN và nhãn phiên bản nguồn](mscai/vietlegal/reports/PRIORITY3_INSURANCE_20261028.md): bộ chính phục hồi từ 39/52 lên 40/52, bổ sung 12/12, fresh cũ 12/16. 183 kiểm thử đạt. Đây là chẩn đoán bằng nhãn AI, chưa là độ chính xác pháp lý; nguồn cũ vẫn có thể xếp trước nguồn mới và được gắn cảnh báo. Qwen và huấn luyện vẫn hoãn.
 
 **Ưu tiên hiện tại:** hoàn thiện ứng dụng tra cứu, hoãn tải/chạy Qwen và huấn luyện theo yêu cầu người dùng. [Các mốc bàn giao sản phẩm](mscai/vietlegal/docs/PRODUCT_DELIVERY.md).
 

@@ -1,0 +1,36 @@
+{
+  "diagnostic_only": true,
+  "labels_modified": false,
+  "suites": [
+    {
+      "suite": "main",
+      "before_hit_at5": 0.75,
+      "after_hit_at5": 0.7692307692307693,
+      "changed_issues": [
+        {
+          "id": "enterprise-v1-009",
+          "question": "Người làm việc theo hợp đồng lao động thuộc diện phải đóng bảo hiểm xã hội nào?",
+          "before": [
+            "anchor_not_in_top5"
+          ],
+          "after": []
+        }
+      ],
+      "http_p95_ms": 2415.9287000002223
+    },
+    {
+      "suite": "followup",
+      "before_hit_at5": 1.0,
+      "after_hit_at5": 1.0,
+      "changed_issues": [],
+      "http_p95_ms": 2675.961300000381
+    },
+    {
+      "suite": "previous_fresh",
+      "before_hit_at5": 0.75,
+      "after_hit_at5": 0.75,
+      "changed_issues": [],
+      "http_p95_ms": 2739.556399999856
+    }
+  ]
+}

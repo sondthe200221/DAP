@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LegalStatusBadge from "./LegalStatusBadge";
 
 type Publication = {
   id: string; number: string; title: string; publication_date: string; source_url: string;
-  article_count: number; kind: string; effective_from: string | null; note: string;
+  article_count: number; kind: string; effective_from: string | null; note: string; relationship_status?: string;
   attachments: { url: string; sha256: string; format: string; part: number }[];
 };
 const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
@@ -46,6 +47,7 @@ export default function OfficialPublications() {
         <div style={{ display:"grid", gap:12, maxHeight:480, overflowY:"auto", paddingRight:5 }}>
           {filtered.map(row => <article key={row.id} style={{ background:"#111827", border:"1px solid #334155", borderRadius:8, padding:14 }}>
             <strong style={{ color:"#e2e8f0" }}>{row.number} · {row.title}</strong>
+            <LegalStatusBadge status={row} />
             <p style={{ color:"#94a3b8", margin:"8px 0", lineHeight:1.6 }}>Ngày văn bản: {date(row.publication_date)} · {row.article_count} điều đã nhập<br />Mốc hiệu lực chung: {row.effective_from ? date(row.effective_from) : row.number.includes("VBHN") ? "bản hợp nhất không có mốc độc lập" : "chưa đối chiếu"}</p>
             <details style={{ marginBottom:10, lineHeight:1.7 }}>
               <summary style={{ color:"#fcd34d", cursor:"pointer" }}>Lưu ý hiệu lực và chuyển tiếp</summary>

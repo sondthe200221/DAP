@@ -67,6 +67,10 @@ def publication_status(row,registry):
     outgoing=[r for r in registry['relations'] if r['source_number']==number and
               ('VBHN' not in str(number) or doc and r.get('source_publication_date')==published)]
     affected=any(r['kind'] in {'repeals','replaces','repeals_with_transitional_exceptions'} for r in incoming)
+    relationship=('replacement_provision' if affected else
+                  'amendment_provision' if any(r['kind']=='amends' for r in incoming) or doc and doc.get('version_cautions') else
+                  'guidance_linked' if any(r['kind']=='guides' for r in incoming) else
+                  'dates_crosschecked' if doc else 'unverified')
     note=('Có văn bản quy định thay thế/hết hiệu lực; cần đối chiếu thời điểm và chuyển tiếp. Nguồn này được giữ để tra cứu lịch sử.' if affected else
           'Có văn bản sửa đổi; đọc cùng điều khoản liên quan, chưa tự hợp nhất.' if any(r['kind']=='amends' for r in incoming) else
           'Đã đối chiếu mốc hiệu lực công bố; chưa xác minh đầy đủ sửa đổi và điều kiện áp dụng.' if doc else
@@ -76,6 +80,7 @@ def publication_status(row,registry):
         for caution in doc.get('version_cautions',[]):note+=' '+caution['note']
         for caution in doc.get('applicability_notes',[]):note+=' '+caution['note']
     return {'review_status':'publication_date_crosschecked' if doc else 'relationship_crosschecked' if incoming or outgoing else 'unverified',
+            'relationship_status':relationship,
             'current_validity':'not_fully_verified','effective_from':doc['effective_from'] if doc else None,
             'effective_to':doc.get('effective_to') if doc else None,'publication_date':doc['publication_date'] if doc else published,
             'date_scope':doc['date_scope'] if doc else 'unknown','date_evidence':doc.get('date_evidence') if doc else None,

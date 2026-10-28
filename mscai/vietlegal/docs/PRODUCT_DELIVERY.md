@@ -14,6 +14,8 @@ Cập nhật 26/10/2026 theo yêu cầu của người dùng: hoàn thiện ứn
 
 ## Mốc 2 — Chất lượng tìm kiếm và câu trả lời
 
+Đợt kỹ thuật mới nhất 28/10: đã sửa phân biệt BHXH/BHTN, giữ câu hỏi so sánh và bộ lọc tường minh; nguồn có sửa đổi/thay thế được gắn nhãn trước đoạn trích. Bộ chính phục hồi 39/52 → 40/52, bổ sung 12/12, fresh cũ 12/16; 183 test đạt. [Báo cáo phân biệt bảo hiểm và nhãn phiên bản](../reports/PRIORITY3_INSURANCE_20261028.md). Ưu tiên 3 còn mở; các đoạn tiếp theo ghi lịch sử từng đợt.
+
 Cập nhật mới nhất 28/10: thêm 134 điều/4 nghị định, danh mục 36 bản công bố kèm tệp gốc và mốc áp dụng riêng. Runtime 70.012 bản ghi / 70.003 searchable; 172 test đạt. Hồi quy hiện tại 39/52, 12/12, 12/16; có một ca BHXH bị nguồn BHTN cạnh tranh, chưa sửa. Hiệu lực toàn corpus và ưu tiên 3 chưa hoàn tất. [Báo cáo nghị định hướng dẫn](../reports/PRIORITY3_GUIDANCE_20261028.md). Các số liệu ở các đợt dưới đây là lịch sử.
 
 Ưu tiên 3 về dữ liệu đã có đợt bổ sung 363 điều/11 văn bản, kiểm kê 38 lĩnh vực và sổ hiệu lực/quan hệ có chứng cứ; giao diện công khai trạng thái chưa xác minh. Phần rà soát đầy đủ văn bản nền, hướng dẫn, phụ lục và hiệu lực vẫn còn việc cần làm: [báo cáo ưu tiên 3](../reports/PRIORITY3_LEGAL_DATA.md). Không đánh dấu hoàn thành dữ liệu chỉ vì đã có nguồn ở cả 38 nhóm.
