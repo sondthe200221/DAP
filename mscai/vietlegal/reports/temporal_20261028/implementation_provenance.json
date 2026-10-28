@@ -1,0 +1,34 @@
+{
+  "scope": "final runtime implementation and staged Git source",
+  "note": "HTTP regression ran before final date-note wording/history-label polish. Pipeline and domain code are unchanged; final focused HTTP/UI checks cover the polish.",
+  "files": [
+    {
+      "file": "vietlegal\\api.py",
+      "runtime_bytes_sha256": "91ca391123c623b345147eaa8061bcdd40c3d92bc81cfc2fbe6fc51fc1756d32",
+      "git_staged_bytes_sha256": "91ca391123c623b345147eaa8061bcdd40c3d92bc81cfc2fbe6fc51fc1756d32",
+      "lf_normalized_sha256": "91ca391123c623b345147eaa8061bcdd40c3d92bc81cfc2fbe6fc51fc1756d32",
+      "only_line_endings_differ": false
+    },
+    {
+      "file": "vietlegal\\pipeline.py",
+      "runtime_bytes_sha256": "13875123b9598df15adcffd0a24cbf85d30453a8e11757d6829869a1e6960ee2",
+      "git_staged_bytes_sha256": "77ad4d13c8c803a69e78e1989fc1242268c28a9f2008ca24ff10527bb9b6d074",
+      "lf_normalized_sha256": "77ad4d13c8c803a69e78e1989fc1242268c28a9f2008ca24ff10527bb9b6d074",
+      "only_line_endings_differ": true
+    },
+    {
+      "file": "vietlegal\\legal_registry.py",
+      "runtime_bytes_sha256": "f5d07a3a22ad391f27d5d9927654b2cfdebbd1242899934eb37fd40a5f97d560",
+      "git_staged_bytes_sha256": "f5d07a3a22ad391f27d5d9927654b2cfdebbd1242899934eb37fd40a5f97d560",
+      "lf_normalized_sha256": "f5d07a3a22ad391f27d5d9927654b2cfdebbd1242899934eb37fd40a5f97d560",
+      "only_line_endings_differ": false
+    },
+    {
+      "file": "vietlegal\\temporal.py",
+      "runtime_bytes_sha256": "8dd79511844d570d8c2f8bfe98af858ecca7b9cdb2e0e3dddf5f85f34115b009",
+      "git_staged_bytes_sha256": "8dd79511844d570d8c2f8bfe98af858ecca7b9cdb2e0e3dddf5f85f34115b009",
+      "lf_normalized_sha256": "8dd79511844d570d8c2f8bfe98af858ecca7b9cdb2e0e3dddf5f85f34115b009",
+      "only_line_endings_differ": false
+    }
+  ]
+}

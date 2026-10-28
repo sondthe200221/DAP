@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import OfficialPublications from "./OfficialPublications";
 import LegalStatusBadge, { LegalStatus, relationText } from "./LegalStatusBadge";
+import TemporalNotice, { TemporalAssessment, TemporalContext, temporalExport } from "./TemporalNotice";
 import { 
   Scale, 
   BookOpen, 
@@ -31,7 +32,7 @@ type Evidence = {
   excerpt: string; 
   is_excerpt: boolean;
   doc_type?: string;
-  metadata?: { content_scope?: string; topic_number?: number | string; subject_title_vi?: string; legal_status?: LegalStatus };
+  metadata?: { content_scope?: string; topic_number?: number | string; subject_title_vi?: string; legal_status?: LegalStatus; temporal_assessment?: TemporalAssessment };
 };
 
 type CoverageArea = { key: string; label: string; status: string; available: boolean; record_count: number; note: string; source_subjects: string[] };
@@ -46,6 +47,7 @@ type Answer = {
   }; 
   timings_ms: Record<string, number>;
   coverage?: CoverageArea;
+  temporal_context?: TemporalContext;
 };
 
 const SUGGESTIONS = [
@@ -56,7 +58,7 @@ const SUGGESTIONS = [
   { label: "Miễn trách nhiệm do bất khả kháng", query: "Bên bán được miễn trách nhiệm giao hàng trễ trong trường hợp nào?" }
 ];
 
-type HistoryEntry = { id: string; question: string; answer: Answer; date: string };
+type HistoryEntry = { id: string; question: string; answer: Answer; date: string; asOf?: string };
 const HISTORY_KEY = "vietlegal.history.v1";
 const STATUS_LABELS: Record<string, string> = {
   evidence_only: "Chế độ tra cứu: đang hiển thị đoạn nguồn, chưa có mô hình tổng hợp câu trả lời.",
@@ -69,6 +71,7 @@ const STAGES: Record<string, string> = { scope: "Đã xác định phạm vi", r
 export default function VietLegal() {
   const [question, setQuestion] = useState("");
   const [kind, setKind] = useState("");
+  const [asOf, setAsOf] = useState("");
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [resultQuestion, setResultQuestion] = useState("");
   const [progress, setProgress] = useState<string[]>([]);
@@ -108,8 +111,9 @@ export default function VietLegal() {
   function outputText() {
     if (!answer) return "";
     return `# VietLegal — kết quả tra cứu\n\n${resultQuestion}\n\n${STATUS_LABELS[answer.status] || answer.status}\n\n`
+      + (answer.temporal_context ? `Ngày tình huống đã chọn: ${answer.temporal_context.as_of}\nMốc rà soát dữ liệu: ${answer.temporal_context.review_cutoff || 'chưa xác định'}\n${answer.temporal_context.note}\n\n` : "")
       + (answer.status === "answered" ? answer.answer + "\n\n" : "")
-      + Object.entries(answer.evidence).map(([id, item]) => `## [${id}] ${item.article_title}\n${item.law_name}\n${item.source_url || ""}\n${item.metadata?.legal_status ? `\nHiệu lực: ${item.metadata.legal_status.note}\nMốc hiệu lực chung đã đối chiếu: ${item.metadata.legal_status.effective_from || 'chưa xác định / bản hợp nhất'}\n${(item.metadata.legal_status.relations_in || []).map(relation => `${relationText(relation)}\n${relation.evidence.source_url}\n${relation.note}`).join('\n\n')}\n` : ''}\n${item.excerpt}`).join("\n\n");
+      + Object.entries(answer.evidence).map(([id, item]) => `## [${id}] ${item.article_title}\n${item.law_name}\n${item.source_url || ""}\n${item.metadata?.legal_status ? `\nHiệu lực: ${item.metadata.legal_status.note}\nMốc hiệu lực chung đã đối chiếu: ${item.metadata.legal_status.effective_from || 'chưa xác định / bản hợp nhất'}\n${(item.metadata.legal_status.relations_in || []).map(relation => `${relationText(relation)}\n${relation.evidence.source_url}\n${relation.note}`).join('\n\n')}\n` : ''}${temporalExport(item.metadata?.temporal_assessment)}\n${item.excerpt}`).join("\n\n");
   }
 
   async function copyResult() {
@@ -140,6 +144,7 @@ export default function VietLegal() {
   async function submit(event?: FormEvent, customQuery?: string) {
     if (event) event.preventDefault();
     const queryText = customQuery || question;
+    const requestDate = asOf;
     if (!queryText.trim() || requestRef.current) return;
     const controller = new AbortController(); requestRef.current = controller;
     let resultReceived = false;
@@ -160,7 +165,8 @@ export default function VietLegal() {
         body: JSON.stringify({ 
           message: queryText, 
           top_k: 5, 
-          filters: kind ? { doc_type: kind } : {} 
+          filters: kind ? { doc_type: kind } : {},
+          as_of: requestDate || null
         }) 
       });
 
@@ -191,14 +197,14 @@ export default function VietLegal() {
           if (type === "result") {
             resultReceived = true;
             const answer: Answer = { answer: data.answer.status === "evidence_only" ? "" : data.answer.answer,
-              status: data.answer.status, audit: data.answer.audit, timings_ms: data.answer.timings_ms, coverage: data.answer.coverage,
+              status: data.answer.status, audit: data.answer.audit, timings_ms: data.answer.timings_ms, coverage: data.answer.coverage, temporal_context: data.answer.temporal_context,
               evidence: Object.fromEntries(Object.entries(data.answer.evidence as Record<string, Evidence>).map(([id, row]) => [id, {
               id: row.id, article_title: row.article_title, law_name: row.law_name, source_url: row.source_url,
               excerpt: row.excerpt, is_excerpt: row.is_excerpt, doc_type: row.doc_type,
-              metadata: { content_scope: row.metadata?.content_scope, topic_number: row.metadata?.topic_number, subject_title_vi: row.metadata?.subject_title_vi, legal_status: row.metadata?.legal_status },
+              metadata: { content_scope: row.metadata?.content_scope, topic_number: row.metadata?.topic_number, subject_title_vi: row.metadata?.subject_title_vi, legal_status: row.metadata?.legal_status, temporal_assessment: row.metadata?.temporal_assessment },
             }])) };
             setAnswer(answer); setResultQuestion(queryText);
-            saveHistory([{ id: crypto.randomUUID(), question: queryText, answer, date: new Date().toISOString() }, ...history].slice(0, 20));
+            saveHistory([{ id: crypto.randomUUID(), question: queryText, answer, asOf: requestDate, date: new Date().toISOString() }, ...history].slice(0, 20));
           }
           if (type === "error") throw new Error(data.message);
         }
@@ -307,8 +313,8 @@ export default function VietLegal() {
             <summary style={{ cursor:'pointer' }}>Lịch sử tra cứu ({history.length}) — lưu trên trình duyệt này</summary>
             <div style={{ display:'grid', gap:8, marginTop:12, maxHeight:230, overflowY:'auto' }}>
               {history.map(entry => <button className="vl-button" style={{ textAlign:'left' }} disabled={busy} key={entry.id} onClick={() => {
-                setQuestion(entry.question); setResultQuestion(entry.question); setAnswer(entry.answer); setActiveTab('all'); setError(''); setNotice('Đây là kết quả đã lưu; bấm Tra cứu để cập nhật theo dữ liệu hiện tại.'); setExpanded({}); setFullText({});
-              }}>{entry.question}</button>)}
+                setQuestion(entry.question); setAsOf(entry.asOf || entry.answer.temporal_context?.as_of || ""); setResultQuestion(entry.question); setAnswer(entry.answer); setActiveTab('all'); setError(''); setNotice('Đây là kết quả đã lưu; bấm Tra cứu để cập nhật theo dữ liệu hiện tại.'); setExpanded({}); setFullText({});
+              }}>{entry.question}{(entry.asOf || entry.answer.temporal_context?.as_of) && <span style={{ color:'#7dd3fc' }}> · Ngày tình huống: {entry.asOf || entry.answer.temporal_context?.as_of}</span>}</button>)}
               {history.length === 0 && <p>Chưa có lượt tra cứu. Tối đa 20 lượt gần nhất được lưu tại đây.</p>}
             </div>
             {history.length > 0 && <button className="vl-button" style={{ marginTop:10 }} disabled={busy} onClick={() => { saveHistory([]); setNotice('Đã xóa lịch sử trên trình duyệt này.'); }}>Xóa lịch sử</button>}
@@ -395,6 +401,12 @@ export default function VietLegal() {
                 ))}
               </div>
 
+              <div style={{ marginTop:18, color:"#cbd5e1", fontSize:13 }}>
+                <label htmlFor="as-of" style={{ marginRight:12 }}>Ngày của tình huống (tùy chọn)</label>
+                <input id="as-of" type="date" disabled={busy} value={asOf} onChange={event => setAsOf(event.target.value)} style={{ background:"#090d16", color:"#e5e7eb", colorScheme:"dark", border:"1px solid #475569", borderRadius:8, padding:8 }} />
+                {asOf && <button type="button" className="vl-button" disabled={busy} style={{ marginLeft:10 }} onClick={() => setAsOf("")}>Bỏ ngày</button>}
+                <p style={{ color:"#94a3b8", lineHeight:1.6, marginBottom:0 }}>Đối chiếu các mốc đã có chứng cứ; chưa tự chọn luật áp dụng hoặc điều chỉnh thứ tự nguồn theo ngày.</p>
+              </div>
               {/* Controls */}
               <div className="vl-controls" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 20, paddingTop: 16, borderTop: "1px solid #1f2937" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -473,6 +485,12 @@ export default function VietLegal() {
                 <button className="vl-button" onClick={exportResult}>Tải kết quả</button>
               </div>
               {STATUS_LABELS[answer.status] && <div role="status" style={{ padding:16, marginBottom:18, border:'1px solid #475569', borderRadius:10, background:'#1e293b', color:'#cbd5e1', lineHeight:1.7 }}>{answer.status === 'no_evidence' ? answer.answer || STATUS_LABELS[answer.status] : STATUS_LABELS[answer.status]}</div>}
+              {answer.temporal_context && <div style={{ padding:16, marginBottom:18, border:"1px solid #155e75", borderRadius:10, color:"#cbd5e1", lineHeight:1.7, fontSize:13 }}>
+                <strong>Ngày tình huống: {answer.temporal_context.as_of}</strong>
+                <p style={{ margin:'5px 0' }}>Mốc rà soát dữ liệu: {answer.temporal_context.review_cutoff || 'chưa xác định'}.</p>
+                <p style={{ margin:"5px 0" }}>{answer.temporal_context.note}</p>
+                {answer.temporal_context.beyond_review_cutoff && <p style={{ color:"#fcd34d", margin:"5px 0" }}>Ngày đã chọn sau mốc rà soát {answer.temporal_context.review_cutoff}; dữ liệu chưa kiểm tra đầy đủ thay đổi phát sinh sau mốc này.</p>}
+              </div>}
               {answer.coverage?.status === 'partial' && <p style={{ color:'#fcd34d', fontSize:13, lineHeight:1.7 }}>Phạm vi nguồn {answer.coverage.label}: {answer.coverage.note}</p>}
               {answer.status === "out_of_scope" ? (
                 <div style={{ padding: "24px 28px", background: "#18181b", borderRadius: 16, border: "1px solid #3f3f46", display: "flex", gap: 18, alignItems: "flex-start" }}>
@@ -631,6 +649,7 @@ export default function VietLegal() {
                           </div>
 
                           <LegalStatusBadge status={item.metadata?.legal_status} />
+                          <TemporalNotice value={item.metadata?.temporal_assessment} />
                           {/* Card Full Content: Trải dài thoáng đãng, font size 15px, line-height 1.8 chuẩn văn bản pháp luật */}
                           <div style={{ 
                             background: "#090d16", 

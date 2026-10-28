@@ -1,0 +1,24 @@
+{
+  "diagnostic_only": true,
+  "labels_modified": false,
+  "suites": [
+    {
+      "suite": "main",
+      "same_issues_as_previous": true,
+      "hit_at5": 0.7692307692307693,
+      "p95_ms": 3573.529899999926
+    },
+    {
+      "suite": "followup",
+      "same_issues_as_previous": true,
+      "hit_at5": 1.0,
+      "p95_ms": 3504.4116999999915
+    },
+    {
+      "suite": "previous_fresh",
+      "same_issues_as_previous": true,
+      "hit_at5": 0.75,
+      "p95_ms": 2818.568300000038
+    }
+  ]
+}

@@ -84,6 +84,8 @@ def publication_status(row,registry):
             'current_validity':'not_fully_verified','effective_from':doc['effective_from'] if doc else None,
             'effective_to':doc.get('effective_to') if doc else None,'publication_date':doc['publication_date'] if doc else published,
             'date_scope':doc['date_scope'] if doc else 'unknown','date_evidence':doc.get('date_evidence') if doc else None,
+            'version_cautions':doc.get('version_cautions',[]) if doc else [],
+            'applicability_notes':doc.get('applicability_notes',[]) if doc else [],
             'document_affected_by_repeal':affected,'relations_in':incoming,'relations_out':outgoing,
             'checked_on':registry['as_of'] if doc or incoming or outgoing else None,'note':note}
 

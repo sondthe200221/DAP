@@ -7,6 +7,7 @@ from .local_models import LocalSequenceModel, OllamaGenerator
 from .domains import BY_KEY, detect_domain, domain_coverage, fold, clearly_nonlegal, insurance_subject
 from .cpu_dense import CpuDenseRetriever
 from .cpu_reranker import CpuCrossEncoder
+from .temporal import temporal_context,assess_temporal
 
 
 def eligible_evidence(row):
@@ -110,7 +111,7 @@ class Pipeline:
             results.sort(key=lambda r:(-r['rerank_score'],r['id']))
         return results[:top_k]
 
-    def answer(self, question, top_k=5, filters=None, progress=None):
+    def answer(self, question, top_k=5, filters=None, progress=None, as_of=None):
         started=perf_counter(); timings={}; previous=started
         def stage(name):
             nonlocal previous
@@ -127,6 +128,8 @@ class Pipeline:
         stage('scope')
         result={'question':question,'answer':'','status':'','scope':scope,'evidence':{},
                 'audit':{},'timings_ms':timings,'classifier':{'mode':classifier_status,'confidence':confidence}}
+        if as_of:
+            result['temporal_context']=temporal_context(as_of,self.config.get('data_quality',{}).get('as_of'))
         coverage=self.coverage_by_key.get(scope)
         if coverage: result['coverage']=coverage
         missing_domain=coverage and not coverage['available'] and scope not in {'business','commerce'}
@@ -178,6 +181,8 @@ class Pipeline:
         evidence={}
         for i,row in enumerate(hits,1):
             text,start,end=excerpt(row['content'],question,self.config['generation'].get('max_evidence_chars',1600))
+            if as_of:
+                row={**row,'metadata':{**row.get('metadata',{}),'temporal_assessment':assess_temporal(row,result['temporal_context'])}}
             evidence[f'E{i}']={**row,'excerpt':text,'excerpt_start':start,'excerpt_end':end,'is_excerpt':start>0 or end<len(row['content'])}
         result['evidence']=evidence
         if not evidence:

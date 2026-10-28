@@ -8,6 +8,8 @@
 
 **Ưu tiên hiện tại:** hoàn thiện ứng dụng tra cứu, hoãn tải/chạy Qwen và huấn luyện theo yêu cầu người dùng. [Các mốc bàn giao sản phẩm](mscai/vietlegal/docs/PRODUCT_DELIVERY.md).
 
+**Tính năng mới (28/10):** [chọn ngày tình huống và đối chiếu mốc có chứng cứ](mscai/vietlegal/reports/PRIORITY3_TEMPORAL_20261028.md), giữ ngày trong lịch sử và tệp tải. 198 kiểm thử đạt; chưa tự quyết định luật áp dụng hoặc thay đổi thứ tự nguồn theo ngày.
+
 VietLegal AI là baseline Local Legal RAG (Retrieval-Augmented Generation) cho tra cứu pháp lý doanh nghiệp và thương mại. Runtime hiện đọc dữ liệu đã xử lý từ **Cổng Pháp điển Điện tử (Bộ Tư pháp)** và các bản án nguồn; hai trích đoạn án lệ được đối chiếu riêng với văn bản công bố chính thức.
 
 ---

@@ -2,6 +2,13 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật mới nhất 2026-10-28 — đối chiếu ngày tình huống
+
+- UI/API/SSE nhận ngày tùy chọn, phân biệt ngày công bố, mốc chung, sửa đổi/thay thế và mốc riêng; bản hợp nhất không có hiệu lực độc lập. Nguồn thiếu mốc và ngày sau mốc rà soát được ghi rõ, không chứng nhận hiện hành.
+- Lịch sử/tệp tải giữ ngày và chứng cứ; lịch sử cũ tương thích. 198 test đạt, production build, trình duyệt và tệp tải thực tế đã kiểm tra; HTTP/SSE và smoke đạt.
+- Hồi quy mặc định giữ 40/52, 12/12, 12/16, không phát sinh ca lỗi mới; p95 lần này 2,82–3,57 giây, chưa đạt mục tiêu 2,5 giây mọi bộ hoặc kiểm thử tải. Corpus/chỉ mục không đổi. Xem [báo cáo đối chiếu ngày](PRIORITY3_TEMPORAL_20261028.md).
+- Ưu tiên 3 còn mở: đối chiếu cấp điều/khoản, chọn/xếp hạng phiên bản theo ngày, bổ sung hướng dẫn/phụ lục và thẩm định pháp lý. Chức năng hiện tại chỉ đối chiếu metadata có chứng cứ; Qwen/training hoãn.
+
 ## Cập nhật mới nhất 2026-10-28 — phân biệt bảo hiểm và phiên bản nguồn
 
 - Sửa định tuyến BHXH/BHTN khi nêu rõ một loại bảo hiểm, giữ rộng câu so sánh và bộ lọc văn bản/chủ đề. Viết tắt BHTN không bị cụm “người lao động” lấn át. Thiếu nhóm nguồn tương ứng thì trả thiếu dữ liệu.

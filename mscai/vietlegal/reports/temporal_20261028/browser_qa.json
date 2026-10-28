@@ -1,0 +1,20 @@
+{
+  "production_build": true,
+  "url": "http://127.0.0.1:5273/vietlegal",
+  "selected_date": "2025-12-31",
+  "checks": {
+    "native_date_input": true,
+    "live_selected_date_response": true,
+    "future_relation_note_with_evidence": true,
+    "date_in_history_label": true,
+    "restore_date_from_history": true,
+    "old_undated_history_compatible": true,
+    "clear_date_leaves_result_date_intact": true,
+    "download_date_and_evidence": true
+  },
+  "screenshot_local": "data\\runtime\\temporal-proof.png",
+  "screenshot_sha256": "e7abcb9e0c1685088895ed77e3af4b4f8dacd61fc6de3d213f517a3cb6d285c4",
+  "viewport": "desktop",
+  "mobile_tested_this_batch": false,
+  "original_user_tab_modified": false
+}

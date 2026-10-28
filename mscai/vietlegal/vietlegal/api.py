@@ -1,6 +1,8 @@
 import asyncio
 import json
 import os
+import re
+from datetime import date
 from threading import Lock
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
@@ -22,6 +24,14 @@ class ChatRequest(BaseModel):
     session_id: str | None = None
     top_k: int = Field(default=5,ge=1,le=20)
     filters: dict[str,str|int|bool] = Field(default_factory=dict)
+    as_of: date | None = None
+
+    @field_validator('as_of',mode='before')
+    @classmethod
+    def iso_date_only(cls,value):
+        if value is not None and (not isinstance(value,str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',value)):
+            raise ValueError('Use an ISO calendar date YYYY-MM-DD')
+        return value
 
     @field_validator('message')
     @classmethod
@@ -156,7 +166,8 @@ def create_app(pipeline=None):
 
     @app.post('/api/v1/legal/chat')
     def chat(request:ChatRequest):
-        return compatible(engine().answer(request.message,request.top_k,request.filters),request)
+        kwargs={'as_of':request.as_of.isoformat()} if request.as_of else {}
+        return compatible(engine().answer(request.message,request.top_k,request.filters,**kwargs),request)
 
     @app.post('/api/v1/legal/chat/stream')
     async def chat_stream(request:ChatRequest):
@@ -164,7 +175,8 @@ def create_app(pipeline=None):
         async def events():
             queue=asyncio.Queue(); loop=asyncio.get_running_loop()
             def progress(item): loop.call_soon_threadsafe(queue.put_nowait,item)
-            task=asyncio.create_task(asyncio.to_thread(p.answer,request.message,request.top_k,request.filters,progress))
+            kwargs={'as_of':request.as_of.isoformat()} if request.as_of else {}
+            task=asyncio.create_task(asyncio.to_thread(p.answer,request.message,request.top_k,request.filters,progress,**kwargs))
             def pack(event,data): return f'event: {event}\ndata: {json.dumps(data,ensure_ascii=False)}\n\n'
             try:
                 while not task.done() or not queue.empty():
