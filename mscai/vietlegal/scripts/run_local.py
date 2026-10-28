@@ -109,15 +109,21 @@ def smoke(base_url):
             if question.startswith('Khai khống thuế') and 'tax' in status['scope']:
                 evidence=list(answer['evidence'].values())
                 assert evidence and all(str(row['metadata'].get('topic_number'))=='33' for row in evidence)
-                assert evidence[0]['article']=='Điều 33.4.LQ.142'
-            checks.append({'question': question, 'expected': expected, 'actual': answer['status']})
+                # Source expansion can change rank one. Keep a substantive top-five
+                # check without requiring the old, historically applicable statute first.
+                assert any((row['law_id'],row['article']) in {
+                    ('38/2019/QH14','Điều 33.4.LQ.142'),('108/2025/QH15','Điều 45')}
+                    and 'khai sai' in row['content'].casefold() for row in evidence)
+            checks.append({'question': question, 'expected': expected, 'actual': answer['status'],
+                           'sources':[{'law_id':row['law_id'],'article':row['article']} for row in answer['evidence'].values()]})
         response = client.post('/backend-api/api/v1/legal/chat/stream', json={'message': 'Tra cứu Án lệ 44/2021/AL'})
         response.raise_for_status()
         assert 'event: result' in response.text and 'event: done' in response.text
         response = client.get('/backend-api/api/v1/legal/records/official-precedent-44-2021-al')
         response.raise_for_status(); assert response.json()['metadata']['precedent_verification'] == 'verified'
     report = {'status': status, 'transport': 'real HTTP through Next.js proxy', 'checks': checks,
-              'sse': 'passed', 'source_detail': 'passed', 'model_execution_tested': False}
+              'sse': 'passed', 'source_detail': 'passed', 'generation_model_execution_tested': False,
+              'retrieval_models_execution_tested':status['retrieval_mode'] in {'cpu_dense','cpu_hybrid'}}
     (ROOT / 'reports' / 'product_smoke.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print('PASS: UI, proxy, source detail, SSE and 6 user scenarios.')
 

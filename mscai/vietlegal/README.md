@@ -1,5 +1,7 @@
 # VietLegal — profile triển khai local trong mscai
 
+Cập nhật 28/10/2026: [hoàn thiện dữ liệu — phần đã triển khai và giới hạn](reports/PRIORITY3_LEGAL_DATA.md). Kiểm kê [38 lĩnh vực](reports/legal_data/COVERAGE_GAPS.md), thêm 363 điều/11 văn bản; nguồn có thông tin hiệu lực và quan hệ sửa đổi/thay thế khi đã đối chiếu. Chưa hoàn tất rà soát hiệu lực mọi văn bản.
+
 Đã triển khai: ETL hai dataset, hybrid BM25 + dense CPU + MiniLM reranker và tra cứu chính xác mã án lệ, API/SSE, kiểm tra trích dẫn L1, giao diện Next.js `/vietlegal`. Nhánh Nemotron/Qdrant cũ còn bị chặn do thiếu provenance; PhoBERT/NLI và Qwen chưa bật hoặc huấn luyện. Các model CPU được dùng có sẵn, đã đo retrieval trên dữ liệu thử, chưa được kiểm định pháp lý độc lập.
 
 ## Chạy ngay trên máy hiện tại, không cần Docker
@@ -29,7 +31,7 @@ Chế độ mặc định hiển thị nguyên văn đoạn trích; chưa sinh k
 - Nhập toàn bộ **65.538 điều pháp điển có nội dung** và **1.844 bản án nguồn**, tổng 67.382 bản ghi dataset. ETL đọc vector theo batch, giữ nguyên hash văn bản và provenance; không bỏ chủ đề theo phạm vi demo cũ.
 - Thêm **1.407 điều từ 12 văn bản nền Công báo**; danh mục `official/enterprise_sources.json`, manifest và SHA256 đi kèm JSONL. Đây là nội dung theo bản công bố, chưa xác minh toàn bộ sửa đổi/hiệu lực; DOCX không nhập chú thích cuối trang và phụ lục. Muốn nhập lại: cài extra `ingest`, chạy `python scripts/import_official_laws.py`.
 - Hai trích đoạn án lệ chính thức giữ nguyên. Chín bản án gắn nhãn án lệ chưa xác minh vẫn bị chặn.
-- Tổng runtime **68.791 bản ghi**, **68.782 đủ điều kiện tìm kiếm**. 38 nhóm có nguồn, một số chỉ có nguồn nền. Xem `reports/coverage_after_enterprise_expansion.md` và bảng độ phủ trên giao diện. Chỉ mục dense cũ không tương thích; không tạo vector giả cho điều luật bổ sung.
+- Tổng runtime **69.154 bản ghi**, **69.145 đủ điều kiện tìm kiếm**. Thêm 363 điều từ 11 văn bản Công báo vào bản 68.791 trước đó. Chỉ mục CPU hiện tại 193.375 đoạn, độc lập với vector Nemotron cũ. 38 nhóm có nguồn một phần; xem `reports/legal_data/COVERAGE_GAPS.md` để biết thiếu hụt và giới hạn hiệu lực.
 - Model dataset: `nvidia/Nemotron-3-Embed-8B-BF16`, 4096 chiều. Thiếu revision nguồn và chưa có đo tương thích query trên CPU. Điều này chặn nhánh Nemotron cũ; chỉ mục CPU 256-D mới độc lập và đã được kiểm tra.
 
 ## Các lệnh có thể lặp lại

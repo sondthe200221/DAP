@@ -21,6 +21,12 @@ import {
   Columns
 } from "lucide-react";
 
+type LegalStatus = {
+  review_status: string; effective_from?: string | null; checked_on?: string | null;
+  note: string; date_scope: string; current_validity: string;
+  relations_in?: { source_number: string; kind: string; note: string; evidence: { record_id: string; source_url: string; article: string } }[];
+};
+
 type Evidence = { 
   id: string; 
   article_title: string; 
@@ -29,7 +35,7 @@ type Evidence = {
   excerpt: string; 
   is_excerpt: boolean;
   doc_type?: string;
-  metadata?: { content_scope?: string; topic_number?: number | string; subject_title_vi?: string };
+  metadata?: { content_scope?: string; topic_number?: number | string; subject_title_vi?: string; legal_status?: LegalStatus };
 };
 
 type CoverageArea = { key: string; label: string; status: string; available: boolean; record_count: number; note: string; source_subjects: string[] };
@@ -107,7 +113,7 @@ export default function VietLegal() {
     if (!answer) return "";
     return `# VietLegal — kết quả tra cứu\n\n${resultQuestion}\n\n${STATUS_LABELS[answer.status] || answer.status}\n\n`
       + (answer.status === "answered" ? answer.answer + "\n\n" : "")
-      + Object.entries(answer.evidence).map(([id, item]) => `## [${id}] ${item.article_title}\n${item.law_name}\n${item.source_url || ""}\n\n${item.excerpt}`).join("\n\n");
+      + Object.entries(answer.evidence).map(([id, item]) => `## [${id}] ${item.article_title}\n${item.law_name}\n${item.source_url || ""}\n${item.metadata?.legal_status ? `\nHiệu lực: ${item.metadata.legal_status.note}\nMốc hiệu lực chung đã đối chiếu: ${item.metadata.legal_status.effective_from || 'chưa xác định / bản hợp nhất'}\n` : ''}\n${item.excerpt}`).join("\n\n");
   }
 
   async function copyResult() {
@@ -193,7 +199,7 @@ export default function VietLegal() {
               evidence: Object.fromEntries(Object.entries(data.answer.evidence as Record<string, Evidence>).map(([id, row]) => [id, {
               id: row.id, article_title: row.article_title, law_name: row.law_name, source_url: row.source_url,
               excerpt: row.excerpt, is_excerpt: row.is_excerpt, doc_type: row.doc_type,
-              metadata: { content_scope: row.metadata?.content_scope, topic_number: row.metadata?.topic_number, subject_title_vi: row.metadata?.subject_title_vi },
+              metadata: { content_scope: row.metadata?.content_scope, topic_number: row.metadata?.topic_number, subject_title_vi: row.metadata?.subject_title_vi, legal_status: row.metadata?.legal_status },
             }])) };
             setAnswer(answer); setResultQuestion(queryText);
             saveHistory([{ id: crypto.randomUUID(), question: queryText, answer, date: new Date().toISOString() }, ...history].slice(0, 20));
@@ -312,7 +318,7 @@ export default function VietLegal() {
             {history.length > 0 && <button className="vl-button" style={{ marginTop:10 }} disabled={busy} onClick={() => { saveHistory([]); setNotice('Đã xóa lịch sử trên trình duyệt này.'); }}>Xóa lịch sử</button>}
           </details>
           {runtime?.coverage && <details style={{ marginBottom:18, padding:16, border:'1px solid #334155', borderRadius:10, color:'#cbd5e1', fontSize:13 }}>
-            <summary style={{ cursor:'pointer', fontWeight:600 }}>Độ phủ lĩnh vực: {runtime.coverage.filter(area => area.available).length} nhóm có nguồn · {runtime.coverage.filter(area => !area.available).length} nhóm còn thiếu nguồn chuyên ngành</summary>
+            <summary style={{ cursor:'pointer', fontWeight:600 }}>Độ phủ lĩnh vực: {runtime.coverage.filter(area => area.available).length} nhóm có nguồn · đang rà soát độ đầy đủ và hiệu lực</summary>
             <p style={{ color:'#94a3b8', lineHeight:1.7 }}>Có nguồn không có nghĩa mọi quy định đều đầy đủ hoặc còn hiệu lực. Một văn bản có thể hỗ trợ nhiều lĩnh vực; số lượng giữa các nhóm không cộng trực tiếp với nhau.</p>
             <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(240px,1fr))', gap:10, maxHeight:430, overflowY:'auto' }}>
               {runtime.coverage.map(area => <div key={area.key} style={{ background:'#111827', border:'1px solid #334155', borderRadius:8, padding:12 }}>
@@ -646,6 +652,15 @@ export default function VietLegal() {
                               </span>
                             )}
                           </div>
+                          {item.metadata?.legal_status && <div style={{ marginTop:12, padding:12, border:'1px solid #665323', borderRadius:8, color:'#fcd34d', fontSize:12, lineHeight:1.7 }}>
+                            <strong>Hiệu lực và lịch sử văn bản</strong>
+                            <p style={{ margin:'4px 0' }}>{item.metadata.legal_status.note}</p>
+                            {item.metadata.legal_status.effective_from && <p style={{ margin:'4px 0' }}>Mốc hiệu lực chung đã đối chiếu: {item.metadata.legal_status.effective_from}. Cần đọc quy định riêng và chuyển tiếp.</p>}
+                            {item.metadata.legal_status.date_scope === 'consolidation_has_no_independent_effective_date' && <p style={{ margin:'4px 0' }}>Bản hợp nhất không có ngày hiệu lực độc lập; ngày hợp nhất không phải ngày bắt đầu áp dụng mọi điều.</p>}
+                            {(item.metadata.legal_status.relations_in || []).map((relation, index) => <p key={index} style={{ margin:'4px 0' }}>
+                              Văn bản liên quan: <a href={relation.evidence.source_url} target="_blank" rel="noopener noreferrer" style={{ color:'#7dd3fc' }}>{relation.source_number} · {relation.evidence.article}</a>. {relation.note}
+                            </p>)}
+                          </div>}
                           {item.metadata?.content_scope === 'published_precedent_excerpt_only' && <p style={{ color:'#fcd34d', fontSize:12 }}>Đây là phần nội dung được chọn làm án lệ, không phải toàn văn bản án nguồn.</p>}
                           {item.is_excerpt && <button className="vl-button" style={{ marginTop:12 }} disabled={loadingSource !== null} onClick={() => toggleSource(item)}>
                             {loadingSource === item.id ? 'Đang mở…' : expanded[item.id] ? 'Thu gọn' : 'Đọc toàn bộ bản ghi nguồn'}

@@ -3,6 +3,8 @@ data:
   manifest: data/processed/corpus_manifest.json
   official_laws:
     - official/enterprise_laws.jsonl
+    - official/legal_updates_20261027.jsonl
+  legal_registry: official/legal_registry.json
   official_precedents:
     - official/44-2021-AL.json
     - official/67-2023-AL.json

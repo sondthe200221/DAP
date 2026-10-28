@@ -10,6 +10,7 @@ import yaml
 from .pipeline import Pipeline, eligible_evidence
 from .retrieval import read_records
 from .official import read_official_laws
+from .legal_registry import load_registry, annotate_records, registry_summary
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -63,6 +64,10 @@ def load_snapshot():
         for row in read_official_laws(path.parent/relative):
             if row['id'] in known: raise ValueError('Duplicate official law ID')
             records.append(row); known.add(row['id'])
+    if config['data'].get('legal_registry'):
+        registry=load_registry(path.parent/config['data']['legal_registry'],records)
+        records=annotate_records(records,registry)
+        config['data_quality']=registry_summary(records,registry)
     return records,config,manifest
 
 
@@ -115,12 +120,17 @@ def create_app(pipeline=None):
                                 'accented_only':p.cpu_reranker.accented_only} if p.cpu_reranker else None,
                 'generation_model':p.config['generation'].get('model') if p.generator else None,
                 'nli_enabled':p.nli is not None,
+                'data_quality':p.config.get('data_quality'),
                 'scope':['precedent']+[area['key'] for area in p.coverage if area['available']],
                 'coverage':p.coverage}
 
     @app.get('/api/v1/legal/coverage')
     def coverage():
         return {'areas':engine().coverage,'note':'Phạm vi phản ánh nguồn trong corpus; không xác nhận mọi văn bản còn hiệu lực hoặc mọi lĩnh vực đều đầy đủ.'}
+
+    @app.get('/api/v1/legal/data-quality')
+    def data_quality():
+        return engine().config.get('data_quality',{'completeness':'not_audited'})
 
     @app.get('/api/v1/legal/records/{record_id}')
     def record_detail(record_id:str):

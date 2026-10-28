@@ -1,0 +1,272 @@
+[
+  {
+    "key": "tax_management",
+    "number": "108/2025/QH15",
+    "name": "Luật Quản lý thuế",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-108-2025-qh15-468670.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izw4hPXncfHJQbhdCGlxb8TQvmvpGInXk1XW_EQtJ6G5fzHZ4Ju3kkVHLOdmjON8vyu&file_name=2026_38_108%2f2025%2fQH15.docx",
+        "sha256": "76407b8b585349a714fa608ae46a183cdebeab5eb4808b6d2ceaf7838528bb15",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2025-12-10",
+    "effective_from": "2026-07-01",
+    "enterprise_domain": "tax",
+    "topic_number": 33,
+    "retrieved_at": "2026-10-27T16:33:58.735711+00:00",
+    "source_page_sha256": "e983a5c04cad52a07951d35b3373cc0b62c19d9c94efcb3972fde3f72ad96f76",
+    "articles": 53,
+    "last_article": "53",
+    "position_unit": "paragraph",
+    "author": "Quốc hội"
+  },
+  {
+    "key": "personal_data_decree",
+    "number": "356/2025/NĐ-CP",
+    "name": "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwHd-wYyyeXmF2iNK-i6pHMRr9V7r6CLUUTQpvvtAyaQJP3Rx2qJoJX1sQ8aJQ3HVp&file_name=2026_18_356%2f2025%2fN%c4%90-CP.docx",
+        "sha256": "c36a6740d034031abb2d4a3a0350b99dfe395a40f8bff1f9dd98502267f8c4de",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2025-12-31",
+    "effective_from": "2026-01-01",
+    "enterprise_domain": "personal_data",
+    "topic_number": 3,
+    "retrieved_at": "2026-10-27T16:33:58.925917+00:00",
+    "source_page_sha256": "67e7701b0ead941d585f984bcc5994c220c910357eeaeef2039ed57d82c3b8f8",
+    "articles": 42,
+    "last_article": "42",
+    "position_unit": "paragraph",
+    "author": "Chính phủ"
+  },
+  {
+    "key": "business_registration",
+    "number": "168/2025/NĐ-CP",
+    "name": "Về đăng ký doanh nghiệp",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-168-2025-nd-cp-45354/57297.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRj1RyLBgY4fo6pGjduHp6QZ6kLdgXkHsMpsXin2Z3iJJF3ggbGTb5LE6MclK-1_xW37QwhBkgoj3tpEeZvN4RKg~~&file_name=2025_885+%2b+886_168-2025-N%c4%90-CP.pdf",
+        "sha256": "1386802dd406b4b353513eea3d42748906f18d7cb0e97a293c10d03e8d30b7a8",
+        "format": "pdf",
+        "part": 1
+      },
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRDpDxuJ1ZRZd9TPQPYHcuuZx0j32hlkKe0YnkaY3YjluAEe9xRR5ncjJXxCem1sI5R-bSKwN_HalvJTAcZaEY5Q~~&file_name=2025_887+%2b+888_168-2025-N%c4%90-CP.pdf",
+        "sha256": "ce5ad272a921574ed1e53f4d4a194a00f1d9b84a95a97b930949ac9e202a4d1d",
+        "format": "pdf",
+        "part": 2
+      }
+    ],
+    "publication_date": "2025-06-30",
+    "effective_from": "2025-07-01",
+    "enterprise_domain": "business",
+    "topic_number": 12,
+    "retrieved_at": "2026-10-27T16:34:03.599917+00:00",
+    "source_page_sha256": "9ce41237a5fe711f460b7cfa2e608a8a6c26570b102960778401e947bac7ee98",
+    "articles": 124,
+    "last_article": "26",
+    "position_unit": "page",
+    "author": "Chính phủ"
+  },
+  {
+    "key": "business_registration_amendment",
+    "number": "296/2026/NĐ-CP",
+    "name": "Sửa đổi Nghị định 168/2025/NĐ-CP về đăng ký doanh nghiệp",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-296-2026-nd-cp-470177/67429.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwyH3_hq5kWDHyNabEJYRy0_6lu3YKirO5lzX2Lwh-jZgi8lLiMfDTJA3Cw9luIbISHrSllTN3mrWyfA4Uou84rw~~&file_name=2026_464_296%2f2026%2fN%c4%90-CP.docx",
+        "sha256": "1ccdb01f59b7e10c33e6f1b32cbcb13f714acb9029b7c397a745765d5c8ed537",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2026-07-23",
+    "effective_from": "2026-07-23",
+    "enterprise_domain": "business",
+    "topic_number": 12,
+    "retrieved_at": "2026-10-27T16:34:03.711386+00:00",
+    "source_page_sha256": "1c3c24c3224f6896c9244c8c5b179a0abdb43d30a2e255d86af05770ab37556f",
+    "articles": 22,
+    "last_article": "22",
+    "position_unit": "paragraph",
+    "author": "Chính phủ"
+  },
+  {
+    "key": "business_law_amendment",
+    "number": "76/2025/QH15",
+    "name": "Sửa đổi, bổ sung một số điều của Luật Doanh nghiệp",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-76-2025-qh15-45505/57568.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRLWrmQvurrqwC0KKs0o3r2AHpkrpiL6B72v0Vf6BwSXKhXSYLnt8xofJfgH9ornEBheQpWM0igrlJ-rT_2wqqyQ~~&file_name=2025_951+%2b+952_76-2025-QH15.pdf",
+        "sha256": "e6a23496a95c480b2b4a11f1e01b0873c4b1164b0be623a233ddf915e554fd98",
+        "format": "pdf",
+        "part": 1
+      }
+    ],
+    "publication_date": "2025-06-17",
+    "effective_from": "2025-07-01",
+    "enterprise_domain": "business",
+    "topic_number": 12,
+    "retrieved_at": "2026-10-27T16:34:04.069503+00:00",
+    "source_page_sha256": "3aa7069d60ed39d6f4b41edd66eddcc4170c2dc8504c1db9a647d389c5a2b9ba",
+    "articles": 3,
+    "last_article": "3",
+    "position_unit": "page",
+    "author": "Quốc hội"
+  },
+  {
+    "key": "corporate_income_tax",
+    "number": "67/2025/QH15",
+    "name": "Luật Thuế thu nhập doanh nghiệp",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-67-2025-qh15-45557/57755.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbRYfXz1M9xSrop94nVzDUnO97jdbN6JPMmf_8JSvHTVHHVdbBwbm2NiRMr6PKbBBF3gCqJ6Hvfe77ryGshVYzqbw~~&file_name=2025_965+%2b+966_67-2025-QH15.pdf",
+        "sha256": "2035cacf3a1dfa98f7f317e537768a25f0569e6d7169638133aaf35fd561d3d8",
+        "format": "pdf",
+        "part": 1
+      }
+    ],
+    "publication_date": "2025-06-14",
+    "effective_from": "2025-10-01",
+    "enterprise_domain": "tax",
+    "topic_number": 33,
+    "retrieved_at": "2026-10-27T16:34:06.766796+00:00",
+    "source_page_sha256": "e695e682b99571f9bdf69668e9cb9efd84c42e9643ca83139407c5ac89929917",
+    "articles": 20,
+    "last_article": "20",
+    "position_unit": "page",
+    "author": "Quốc hội"
+  },
+  {
+    "key": "corporate_income_tax_decree",
+    "number": "320/2025/NĐ-CP",
+    "name": "Quy định chi tiết và hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAQWsKg3tuqaY0aWypnY78U6M2BY68Ekp0Gvvr483flbR0qDCLVWonRn9IVZGSwH1N0SYtAOiUCD1MD5bo2tZUa7DFKj8ZeMzN2r02GjUIS0Tk0SbiIPQDPGmoekvGPcwHA~~&file_name=2025_1737+%2b+1738_320-2025-N%c4%90-CP.pdf",
+        "sha256": "3412b4c65ebca3190086e3ef580cc531aa54ef4f7271ebdab977d2eba0a2c68c",
+        "format": "pdf",
+        "part": 1
+      }
+    ],
+    "publication_date": "2025-12-15",
+    "effective_from": "2025-12-15",
+    "enterprise_domain": "tax",
+    "topic_number": 33,
+    "retrieved_at": "2026-10-27T16:34:11.939189+00:00",
+    "source_page_sha256": "aa383ccc968b85c412e5035d5297d381acbe7836df33fa7e8b267b1882b305d3",
+    "articles": 26,
+    "last_article": "26",
+    "position_unit": "page",
+    "author": "Chính phủ"
+  },
+  {
+    "key": "corporate_income_tax_circular",
+    "number": "20/2026/TT-BTC",
+    "name": "Quy định chi tiết Luật Thuế thu nhập doanh nghiệp và Nghị định 320/2025/NĐ-CP",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwx5nMO032MXidkXBbSzxvyEE1q6AM0478Ko-YxcXKL5ADQ-mEQQJH6exUceg3LaQfbydZ3a0kYavfv7W-dkRGRQ~~&file_name=2026_179_20%2f2026%2fTT-BTC.docx",
+        "sha256": "b3eb8ede6da8e3ae10f49a58c07f158f743d768aff16b6c6753d80a60362abfe",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2026-03-12",
+    "effective_from": "2026-03-12",
+    "enterprise_domain": "tax",
+    "topic_number": 33,
+    "retrieved_at": "2026-10-27T16:34:12.122195+00:00",
+    "source_page_sha256": "ca0bb5147fcbaf7b33b1eceed130be8482ed70352b3685ee5e2b90f74ad4bc26",
+    "articles": 10,
+    "last_article": "10",
+    "position_unit": "paragraph",
+    "author": "Bộ Tài chính"
+  },
+  {
+    "key": "corporate_income_tax_amendment",
+    "number": "141/2026/NĐ-CP",
+    "name": "Sửa đổi Nghị định 68/2026/NĐ-CP và Nghị định 320/2025/NĐ-CP",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-141-2026-nd-cp-469455.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwX6lSg2w9uB5ElIsWeMJkkcpCML6-MqpjBL59h0Nzwn1Ig9NuSQoIoJWx4boF0Yav6OJ1rYSM5cXr2nBzm210Ig~~&file_name=2026_272_141%2f2026%2fN%c4%90-CP.docx",
+        "sha256": "7b3eb42752f0cf68a6112fa89afdabb066f1609222a8572e616bf2d0ff5266fe",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2026-04-29",
+    "effective_from": "2026-01-01",
+    "enterprise_domain": "tax",
+    "topic_number": 33,
+    "retrieved_at": "2026-10-27T16:34:12.207203+00:00",
+    "source_page_sha256": "1196b3def7b4ee1746468cf6dbacca50e59a360e60195fbd823d7ccc273a728e",
+    "articles": 5,
+    "last_article": "5",
+    "position_unit": "paragraph",
+    "author": "Chính phủ"
+  },
+  {
+    "key": "vat_consolidated",
+    "number": "114/VBHN-VPQH",
+    "name": "Luật Thuế giá trị gia tăng — bản hợp nhất ngày 20/05/2026",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-114-vbhn-vpqh-469597.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwt-Ptuv2GD8FwHBmg_hkJuM2w7qIf3DfWKpfjucv686NF6yEvRUTn9LxarYNx5tIvjA5ONItAMiOxqm90M9sBqw~~&file_name=2026_305_114%2fVBHN-VPQH.docx",
+        "sha256": "9a0993acc8c40876654287bdc12dc0791168d473b222ee9d26b953966bf28e0a",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2026-05-20",
+    "effective_from": null,
+    "enterprise_domain": "tax",
+    "topic_number": 33,
+    "retrieved_at": "2026-10-27T16:34:12.299789+00:00",
+    "source_page_sha256": "60aa8789e5f08be39d477abcea1b4fcd3341bca3a3669987698afe3b34ecef96",
+    "articles": 18,
+    "last_article": "18",
+    "position_unit": "paragraph",
+    "author": "Văn phòng Quốc hội"
+  },
+  {
+    "key": "vat_decree_consolidated",
+    "number": "18/VBHN-BTC",
+    "name": "Nghị định quy định chi tiết Luật Thuế giá trị gia tăng — bản hợp nhất ngày 04/06/2026",
+    "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-18-vbhn-btc-469709/65685.htm",
+    "files": [
+      {
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwtPQKImiWwhOzVlngadGTy5-yfPT3YJDB6q2y7QWeqZCsAkLHd3SO2TdW_xykyzbwQvNxLB6u0nUtDkel0RNDug~~&file_name=2026_336_18%2fVBHN-BTC.docx",
+        "sha256": "67655ce570e181b1356bfc3822eec7570e43fd99f4104ad00c6e5e889964bb96",
+        "format": "docx",
+        "part": 1
+      }
+    ],
+    "publication_date": "2026-06-04",
+    "effective_from": null,
+    "enterprise_domain": "tax",
+    "topic_number": 33,
+    "retrieved_at": "2026-10-27T16:34:12.777598+00:00",
+    "source_page_sha256": "2006afcc46caa090e9853e56e32bbc8092ab603a586fb0de2a1d0c7496915dff",
+    "articles": 40,
+    "last_article": "40",
+    "position_unit": "paragraph",
+    "author": "Bộ Tài chính"
+  }
+]

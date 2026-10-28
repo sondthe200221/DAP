@@ -122,6 +122,7 @@ def domain_coverage(records):
             note=f"Đã bổ sung {supplements[domain.key]} điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
         result.append({'key':domain.key,'label':domain.label,'topic_numbers':list(domain.topics),
                        'record_count':count,'source_subjects':names,'required_subjects':list(domain.required_subjects),
-                       'available':available,'status':'partial' if available and note else 'available' if available else 'missing',
-                       'note':note or ('Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ.' if not available else '')})
+                       'available':available,'status':'partial' if available else 'missing',
+                       'legal_completeness_verified':False,
+                       'note':note or ('Chưa có đề mục chuyên ngành trong dữ liệu đang phục vụ.' if not available else 'Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm.')})
     return result

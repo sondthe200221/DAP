@@ -1,0 +1,13 @@
+{
+  "as_of": "2026-10-27",
+  "reviewed_publications": 12,
+  "evidenced_relationships": 12,
+  "statutory_records_by_review": {
+    "unverified": 66391,
+    "relationship_crosschecked": 515,
+    "publication_date_crosschecked": 402
+  },
+  "fully_verified_current_records": 0,
+  "completeness": "bounded_review_not_exhaustive",
+  "note": "Ngày hiệu lực được đối chiếu không đồng nghĩa xác minh toàn bộ sửa đổi hoặc tính áp dụng theo tình huống. Không suy ra quan hệ từ ngày ban hành hoặc số hiệu."
+}

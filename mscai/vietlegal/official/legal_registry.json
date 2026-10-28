@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-27",
+  "documents": [
+    {
+      "number": "108/2025/QH15",
+      "publication_date": "2025-12-10",
+      "title": "Luật Quản lý thuế",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-108-2025-qh15-468670.htm",
+      "date_evidence": {
+        "record_id": "f2220cd125d7be45ec4e86c1b4454183",
+        "content_sha256": "0f6fdc6da153881d745a52433e281c5fbebcb32c516efb0360d9ce8480fe152d",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-108-2025-qh15-468670.htm",
+        "article": "Điều 52",
+        "anchor": "Điều 52. Điều khoản thi hành\n1. Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026, trừ quy đ"
+      },
+      "date_scope": "general_with_possible_article_or_tax_period_exceptions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "356/2025/NĐ-CP",
+      "publication_date": "2025-12-31",
+      "title": "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm",
+      "date_evidence": {
+        "record_id": "33abb4d81f82340532dee3dbd2aad85c",
+        "content_sha256": "f53b52b1bab965f6ea9b17c04f23f929e13e187ff80dea91e1e0c71b4e4020e1",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm",
+        "article": "Điều 42",
+        "anchor": "Điều 42. Hiệu lực và trách nhiệm thi hành\n1. Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 "
+      },
+      "date_scope": "general_with_possible_article_or_tax_period_exceptions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "168/2025/NĐ-CP",
+      "publication_date": "2025-06-30",
+      "title": "Về đăng ký doanh nghiệp",
+      "effective_from": "2025-07-01",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-168-2025-nd-cp-45354/57297.htm",
+      "date_evidence": {
+        "record_id": "eeec49e36bb879795e998ad4750eb5e6",
+        "content_sha256": "6ba95bd02ed6b4d62c7283df07613583a841dfb95c19f7f423ce4975602f8e79",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-168-2025-nd-cp-45354/57297.htm",
+        "article": "Điều 124",
+        "anchor": "Điều 124. Điều khoản thi hành\n1. Nghị định này có hiệu lực từ ngày 01 tháng 7 năm 2025.\n2. Nghị định"
+      },
+      "date_scope": "general_with_possible_article_or_tax_period_exceptions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "296/2026/NĐ-CP",
+      "publication_date": "2026-07-23",
+      "title": "Sửa đổi Nghị định 168/2025/NĐ-CP về đăng ký doanh nghiệp",
+      "effective_from": "2026-07-23",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-296-2026-nd-cp-470177/67429.htm",
+      "date_evidence": {
+        "record_id": "c20f97c5967192fc8790c7204023cdb5",
+        "content_sha256": "e6c42380314b09482a4f30056a2e755ad014735f9b457f1b5b1a5039ebd826d1",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-296-2026-nd-cp-470177/67429.htm",
+        "article": "Điều 22",
+        "anchor": "Điều 22. Điều khoản thi hành\n1. Nghị định này có hiệu lực thi hành từ ngày 23 tháng 7 năm 2026.\n2. B"
+      },
+      "date_scope": "general_with_possible_article_or_tax_period_exceptions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "76/2025/QH15",
+      "publication_date": "2025-06-17",
+      "title": "Sửa đổi, bổ sung một số điều của Luật Doanh nghiệp",
+      "effective_from": "2025-07-01",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-76-2025-qh15-45505/57568.htm",
+      "date_evidence": {
+        "record_id": "b31dfd06b1b9c9d0a407970d74f42b8d",
+        "content_sha256": "f962c55c9096cdbb5b3f0960ba7beb8ef536b5b814b7193b00d29c7968e867cd",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-76-2025-qh15-45505/57568.htm",
+        "article": "Điều 2",
+        "anchor": "Điều 2. Hiệu lực thi hành\nLuật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025."
+      },
+      "date_scope": "general_with_possible_article_or_tax_period_exceptions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "67/2025/QH15",
+      "publication_date": "2025-06-14",
+      "title": "Luật Thuế thu nhập doanh nghiệp",
+      "effective_from": "2025-10-01",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-67-2025-qh15-45557/57755.htm",
+      "date_evidence": {
+        "record_id": "8ea54d40ad003651da163308866a22be",
+        "content_sha256": "b9ca94fc4e2514e84de1b561c8174ccc107867f0e63c54b132fe9c62020f6e0d",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-67-2025-qh15-45557/57755.htm",
+        "article": "Điều 19",
+        "anchor": "Điều 19. Hiệu lực thi hành\n1. Luật này có hi ệu lực thi hành t ừ ngày 01 tháng 10 năm 2025 và áp d ụ"
+      },
+      "date_scope": "general_with_possible_article_or_tax_period_exceptions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "320/2025/NĐ-CP",
+      "publication_date": "2025-12-15",
+      "title": "Quy định chi tiết và hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp",
+      "effective_from": "2025-12-15",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm",
+      "date_evidence": {
+        "record_id": "78113ee9f4841a9332cb412237c10fdc",
+        "content_sha256": "44f7a895c3885962cf03a7ddd05ebab80529ea00849270ce591f16eb857ee764",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm",
+        "article": "Điều 25",
+        "anchor": "Điều 25. Điều khoản chuyển tiếp\n1. Doanh nghi ệp có dự án đầu tư m ới trước ngày Luậ t Thuế thu nhập"
+      },
+      "date_scope": "general_with_possible_article_or_tax_period_exceptions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "20/2026/TT-BTC",
+      "publication_date": "2026-03-12",
+      "title": "Quy định chi tiết Luật Thuế thu nhập doanh nghiệp và Nghị định 320/2025/NĐ-CP",
+      "effective_from": "2026-03-12",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm",
+      "date_evidence": {
+        "record_id": "ed5650a378196ac7671f5cba00f62686",
+        "content_sha256": "4fe73aae6c9766a522f69a65b92df24e8f49a4b30d75e02488797a19df5413e0",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm",
+        "article": "Điều 10",
+        "anchor": "Điều 10. Hiệu lực thi hành\n1. Thông tư này có hiệu lực thi hành từ ngày 12 tháng 3 năm 2026 và áp dụ"
+      },
+      "date_scope": "general_with_possible_article_or_tax_period_exceptions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "141/2026/NĐ-CP",
+      "publication_date": "2026-04-29",
+      "title": "Sửa đổi Nghị định 68/2026/NĐ-CP và Nghị định 320/2025/NĐ-CP",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-141-2026-nd-cp-469455.htm",
+      "date_evidence": {
+        "record_id": "1042ae14e325fe5485a03b4fe996457c",
+        "content_sha256": "a1e14ba67251f0494a861d504392c0e956f4ab1a7173b3c1a57a272333c71ae9",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-141-2026-nd-cp-469455.htm",
+        "article": "Điều 3",
+        "anchor": "Điều 3. Hiệu lực thi hành\nNghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+      },
+      "date_scope": "general_with_possible_article_or_tax_period_exceptions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "114/VBHN-VPQH",
+      "publication_date": "2026-05-20",
+      "title": "Luật Thuế giá trị gia tăng — bản hợp nhất ngày 20/05/2026",
+      "effective_from": null,
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-114-vbhn-vpqh-469597.htm",
+      "date_evidence": null,
+      "date_scope": "consolidation_has_no_independent_effective_date",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "18/VBHN-BTC",
+      "publication_date": "2026-06-04",
+      "title": "Nghị định quy định chi tiết Luật Thuế giá trị gia tăng — bản hợp nhất ngày 04/06/2026",
+      "effective_from": null,
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-18-vbhn-btc-469709/65685.htm",
+      "date_evidence": null,
+      "date_scope": "consolidation_has_no_independent_effective_date",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    },
+    {
+      "number": "91/2025/QH15",
+      "publication_date": "2025-06-26",
+      "title": "Luật Bảo vệ dữ liệu cá nhân",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm",
+      "date_evidence": {
+        "record_id": "50956ef6b4388aa289b3c773404aab1e",
+        "content_sha256": "0619149d33d39fa3c8093be99b2c506a1861655aa756b05c2e3ae2a2aed9436e",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm",
+        "article": "Điều 38",
+        "anchor": "Điều 38. Hiệu lực thi hành\n1. Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.\n2. Doanh n"
+      },
+      "date_scope": "general_with_transitional_provisions",
+      "current_validity": "not_fully_verified",
+      "review_method": "ai_source_crosscheck_not_expert_certification",
+      "checked_on": "2026-10-27"
+    }
+  ],
+  "relations": [
+    {
+      "source_number": "108/2025/QH15",
+      "target_number": "38/2019/QH14",
+      "kind": "repeals_with_transitional_exceptions",
+      "effective_from": "2026-07-01",
+      "evidence": {
+        "record_id": "f2220cd125d7be45ec4e86c1b4454183",
+        "content_sha256": "0f6fdc6da153881d745a52433e281c5fbebcb32c516efb0360d9ce8480fe152d",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-108-2025-qh15-468670.htm",
+        "article": "Điều 52",
+        "anchor": "38/2019/QH14"
+      },
+      "note": "Ngoại lệ khoản 1, 3 Điều 53; Điều 51 luật cũ có mốc riêng 01/01/2026. Không loại bỏ nguồn lịch sử."
+    },
+    {
+      "source_number": "356/2025/NĐ-CP",
+      "target_number": "13/2023/NĐ-CP",
+      "kind": "repeals",
+      "effective_from": "2026-01-01",
+      "evidence": {
+        "record_id": "33abb4d81f82340532dee3dbd2aad85c",
+        "content_sha256": "f53b52b1bab965f6ea9b17c04f23f929e13e187ff80dea91e1e0c71b4e4020e1",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm",
+        "article": "Điều 42",
+        "anchor": "13/2023/NĐ-CP"
+      },
+      "note": "Điều 42 khoản 2 quy định hết hiệu lực; cần đọc cùng điều khoản chuyển tiếp của luật."
+    },
+    {
+      "source_number": "168/2025/NĐ-CP",
+      "target_number": "01/2021/NĐ-CP",
+      "kind": "replaces",
+      "effective_from": "2025-07-01",
+      "evidence": {
+        "record_id": "eeec49e36bb879795e998ad4750eb5e6",
+        "content_sha256": "6ba95bd02ed6b4d62c7283df07613583a841dfb95c19f7f423ce4975602f8e79",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-168-2025-nd-cp-45354/57297.htm",
+        "article": "Điều 124",
+        "anchor": "01/2021/NĐ-CP"
+      },
+      "note": "Có các quy định chuyển tiếp tại Điều 117–123."
+    },
+    {
+      "source_number": "168/2025/NĐ-CP",
+      "target_number": "122/2020/NĐ-CP",
+      "kind": "replaces",
+      "effective_from": "2025-07-01",
+      "evidence": {
+        "record_id": "eeec49e36bb879795e998ad4750eb5e6",
+        "content_sha256": "6ba95bd02ed6b4d62c7283df07613583a841dfb95c19f7f423ce4975602f8e79",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-168-2025-nd-cp-45354/57297.htm",
+        "article": "Điều 124",
+        "anchor": "122/2020/"
+      },
+      "note": "Số hiệu trong PDF ngắt dòng; đối chiếu Điều 124."
+    },
+    {
+      "source_number": "168/2025/NĐ-CP",
+      "target_number": "31/2021/NĐ-CP",
+      "kind": "amends",
+      "effective_from": "2025-07-01",
+      "evidence": {
+        "record_id": "eeec49e36bb879795e998ad4750eb5e6",
+        "content_sha256": "6ba95bd02ed6b4d62c7283df07613583a841dfb95c19f7f423ce4975602f8e79",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-168-2025-nd-cp-45354/57297.htm",
+        "article": "Điều 124",
+        "anchor": "31/2021/NĐ-CP"
+      },
+      "note": "Chỉ điểm a khoản 2 Điều 66; không gắn hết hiệu lực toàn văn."
+    },
+    {
+      "source_number": "76/2025/QH15",
+      "target_number": "59/2020/QH14",
+      "kind": "amends",
+      "effective_from": "2025-07-01",
+      "evidence": {
+        "record_id": "9e524a657472a80879dc6063eb4a9f92",
+        "content_sha256": "83213a328688e9b39bce5c98e12cdf3f0a915394eb5ee48e9c911600e9345acf",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-76-2025-qh15-45505/57568.htm",
+        "article": "Điều 1",
+        "anchor": "Luật Doanh nghiệp"
+      },
+      "note": "Luật sửa đổi riêng; chưa tự hợp nhất điều khoản vào văn bản gốc."
+    },
+    {
+      "source_number": "296/2026/NĐ-CP",
+      "target_number": "168/2025/NĐ-CP",
+      "kind": "amends",
+      "effective_from": "2026-07-23",
+      "evidence": {
+        "record_id": "31a6c9c24e663073823a94fe6503e431",
+        "content_sha256": "d22e798fb51781bb357acee534ddb54767df0ab7237ae495e614acbdf5e5b670",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-296-2026-nd-cp-470177/67429.htm",
+        "article": "Điều 1",
+        "anchor": "Điều 4"
+      },
+      "note": "Đọc toàn bộ 22 điều của văn bản sửa đổi; không coi bản 168 là bản hợp nhất mới."
+    },
+    {
+      "source_number": "67/2025/QH15",
+      "target_number": "14/2008/QH12",
+      "kind": "repeals",
+      "effective_from": "2025-10-01",
+      "evidence": {
+        "record_id": "8ea54d40ad003651da163308866a22be",
+        "content_sha256": "b9ca94fc4e2514e84de1b561c8174ccc107867f0e63c54b132fe9c62020f6e0d",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-67-2025-qh15-45557/57755.htm",
+        "article": "Điều 19",
+        "anchor": "14/2008/QH12"
+      },
+      "note": "Điều 20 có quy định chuyển tiếp về ưu đãi; kỳ tính thuế có thể khác ngày hiệu lực."
+    },
+    {
+      "source_number": "320/2025/NĐ-CP",
+      "target_number": "67/2025/QH15",
+      "kind": "guides",
+      "effective_from": "2025-12-15",
+      "evidence": {
+        "record_id": "c5fe8ea84d97e31a6c37b5dc68fcd3dc",
+        "content_sha256": "fda6373c2e8ed63410ad6500fc7d70676986560013df4e16ffc6ad1b84bf6fd1",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm",
+        "article": "Điều 1",
+        "anchor": "Điều 2"
+      },
+      "note": "Phạm vi điều khoản được hướng dẫn ghi tại Điều 1."
+    },
+    {
+      "source_number": "20/2026/TT-BTC",
+      "target_number": "320/2025/NĐ-CP",
+      "kind": "guides",
+      "effective_from": "2026-03-12",
+      "evidence": {
+        "record_id": "64624cf68006156ca1cd08c847d26733",
+        "content_sha256": "6a8eab8e386c04a3fcdcbc6e6500675abb4e43bc415569575704fc12e98108e7",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm",
+        "article": "Điều 1",
+        "anchor": "320/2025/NĐ-CP"
+      },
+      "note": "Chỉ phạm vi hướng dẫn của thông tư."
+    },
+    {
+      "source_number": "141/2026/NĐ-CP",
+      "target_number": "320/2025/NĐ-CP",
+      "kind": "amends",
+      "effective_from": "2026-01-01",
+      "evidence": {
+        "record_id": "98f0155b3cdd31eedf00024f46354feb",
+        "content_sha256": "2c53f93b5a3e92248f0bb754284cc2a9caef7675fd45bf314dea39236ea97715",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-141-2026-nd-cp-469455.htm",
+        "article": "Điều 2",
+        "anchor": "320/2025/NĐ-CP"
+      },
+      "note": "Mốc áp dụng hồi tố và chuyển tiếp theo Điều 3–4."
+    },
+    {
+      "source_number": "141/2026/NĐ-CP",
+      "target_number": "68/2026/NĐ-CP",
+      "kind": "amends",
+      "effective_from": "2026-01-01",
+      "evidence": {
+        "record_id": "ee6f0bf61f1473b56973c3a8124e0588",
+        "content_sha256": "2621160d0ebf9e98a80651c244877b40e1070057e7b80b9e792b655ccc9e88db",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-141-2026-nd-cp-469455.htm",
+        "article": "Điều 1",
+        "anchor": "68/2026/NĐ-CP"
+      },
+      "note": "Văn bản 68 chưa nhập bổ sung ở đợt này."
+    }
+  ],
+  "completeness": "bounded_review_not_exhaustive",
+  "legal_validity_verified": false,
+  "note": "Ngày hiệu lực được đối chiếu không đồng nghĩa xác minh toàn bộ sửa đổi hoặc tính áp dụng theo tình huống. Không suy ra quan hệ từ ngày ban hành hoặc số hiệu."
+}

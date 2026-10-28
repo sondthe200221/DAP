@@ -1,5 +1,7 @@
 # DAP - VietLegal AI: Trợ lý Cố vấn & Tra cứu Pháp lý Doanh nghiệp
 
+**Dữ liệu cập nhật (28/10/2026):** thêm 363 điều từ 11 văn bản Công báo, tổng 69.154 bản ghi / 69.145 nguồn tìm kiếm được; đã có sổ mốc hiệu lực và quan hệ có chứng cứ. [Báo cáo dữ liệu](mscai/vietlegal/reports/PRIORITY3_LEGAL_DATA.md), [thiếu hụt theo 38 lĩnh vực](mscai/vietlegal/reports/legal_data/COVERAGE_GAPS.md). Chưa xác minh đầy đủ hiệu lực toàn bộ corpus.
+
 **Trạng thái kiểm chứng mới nhất (27/10/2026):** [báo cáo triển khai](mscai/vietlegal/reports/RUNBOOK_STATUS.md). Hai bộ câu hỏi 30/15 hiện là bản nháp AI; model GPU và chất lượng pháp lý chưa được kiểm chứng.
 
 **Tìm kiếm hiện tại:** [hybrid + reranker chạy CPU, đã đo đối chứng](mscai/vietlegal/reports/PRIORITY2_CPU_RETRIEVAL.md). Bộ chính tìm được điều tham chiếu trong top 5 ở 41/52 câu (trước: 36/52), bổ sung 12/12 (trước: 11/12). Bộ fresh giữ 12/16 và cải thiện thứ hạng. Đây là chẩn đoán bằng nhãn AI, chưa là độ chính xác pháp lý. Model Qwen và huấn luyện vẫn hoãn.
@@ -22,7 +24,7 @@ Xem [kiểm kê trước mở rộng](mscai/vietlegal/reports/coverage_before_en
 
 ## 🚀 Trạng thái & Cập nhật Kỹ thuật Mới nhất
 
-* **Corpus runtime (68.791 bản ghi)**: ETL nhập mọi tài liệu có nội dung từ hai dataset, xử lý embedding theo batch; bổ sung 12 văn bản nền chính thức và hai trích đoạn án lệ. Bản trước khi mở rộng được giữ riêng trên máy.
+* **Corpus runtime (69.154 bản ghi)**: ETL nhập mọi tài liệu có nội dung từ hai dataset, xử lý embedding theo batch; bổ sung 23 văn bản chính thức và hai trích đoạn án lệ. Bản corpus/chỉ mục trước khi mở rộng được giữ riêng trên máy. Hiệu lực và quan hệ đã đối chiếu chỉ bao phủ một phần.
 * **Giao diện Web Hiện đại**:
   * Mở khóa thanh cuộn ngoài toàn trang (Native Full-Page Scroll), loại bỏ giới hạn khung chật hẹp.
   * Thẻ căn cứ pháp lý trải rộng thoáng đãng, font chữ chuẩn 15px, khoảng cách dòng 1.85 dễ đọc.

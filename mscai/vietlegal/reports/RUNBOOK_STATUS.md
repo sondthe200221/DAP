@@ -2,6 +2,14 @@
 
 **Đã có baseline chạy local; chưa hoàn thành toàn bộ runbook 6 tuần.**
 
+## Cập nhật 2026-10-28 — ưu tiên 3, dữ liệu pháp lý
+
+- Thêm 363 điều từ 11 văn bản Công báo về thuế, đăng ký doanh nghiệp, bảo vệ dữ liệu cá nhân và văn bản sửa đổi/hướng dẫn; đủ 124 điều Nghị định 168 từ hai phần Công báo. Giữ nguyên 39 điều Luật 91 đã có, tránh nhập trùng. Runtime 69.154 bản ghi, 69.145 searchable.
+- Sổ 12 công bố/12 quan hệ có ID điều, hash và URL chứng minh; hiển thị mốc chung, nguồn sửa đổi/thay thế và giới hạn trên UI, bản tải/sao chép. Không đồng nhất ngày hợp nhất với hiệu lực; không chứng nhận hiện hành toàn corpus, không loại bỏ nguồn lịch sử.
+- Kiểm kê 38 lĩnh vực, 4.464 nhóm số hiệu/ngày khi có/nguồn; checklist và thiếu hụt ở `legal_data/COVERAGE_GAPS.md`. Chưa đủ để chứng nhận nhóm nào hoàn chỉnh/hiện hành. Phụ lục và biểu mẫu còn thiếu.
+- Chỉ mục CPU mới 193.375 đoạn; xác minh và dùng lại 192.022 đoạn cũ cùng không gian, thêm 1.353 đoạn. Chỉ mục cũ được giữ. 156 kiểm thử đạt, UI production build đạt.
+- Hồi quy ID nguồn cũ: main 41/52 → 40/52; followup 12/12 → 11/12; fresh cũ 12/16 giữ nguyên. Ca thuế lên luật mới; một ca hải quan không dấu còn hồi quy xếp hạng. Giữ nguyên nhãn, không gọi thêm dữ liệu là cải thiện mọi chỉ số. Xem `PRIORITY3_LEGAL_DATA.md` và `legal_data/`.
+
 ## Cập nhật 2026-10-27 — ưu tiên 2, hybrid và reranker CPU
 
 - Đã xây chỉ mục độc lập 192.022 đoạn / 68.782 bản ghi eligible bằng Potion multilingual 256 chiều, khóa revision/hash và vị trí nguồn; không dùng lại vector Nemotron 4096-D. Runtime chặn network trong lúc nạp model/chạy bộ fresh đã kiểm tra: đạt.

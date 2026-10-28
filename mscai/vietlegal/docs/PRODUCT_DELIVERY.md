@@ -14,6 +14,8 @@ Cập nhật 26/10/2026 theo yêu cầu của người dùng: hoàn thiện ứn
 
 ## Mốc 2 — Chất lượng tìm kiếm và câu trả lời
 
+Ưu tiên 3 về dữ liệu đã có đợt bổ sung 363 điều/11 văn bản, kiểm kê 38 lĩnh vực và sổ hiệu lực/quan hệ có chứng cứ; giao diện công khai trạng thái chưa xác minh. Phần rà soát đầy đủ văn bản nền, hướng dẫn, phụ lục và hiệu lực vẫn còn việc cần làm: [báo cáo ưu tiên 3](../reports/PRIORITY3_LEGAL_DATA.md). Không đánh dấu hoàn thành dữ liệu chỉ vì đã có nguồn ở cả 38 nhóm.
+
 Đã hoàn tất nâng cấp tìm kiếm CPU ở mức kỹ thuật có đo đối chứng: [ưu tiên 2](../reports/PRIORITY2_CPU_RETRIEVAL.md). Runtime dùng hybrid + MiniLM reranker; bộ chính tăng 36/52 → 41/52, bổ sung 11/12 → 12/12; fresh 12/16 giữ nguyên và MRR tăng. Vẫn cần đánh giá pháp lý độc lập, gán nhãn nhiều nguồn hợp lệ và hoàn thiện trả lời tổng hợp.
 
 

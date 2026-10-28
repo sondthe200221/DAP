@@ -66,6 +66,7 @@ def summarize(results):
 
 
 def run(path,output,engine=None,measure_raw=True):
+ path=Path(path).resolve();output=Path(output).resolve()
  if output.exists():raise FileExistsError('Result exists; choose a new --output to preserve the baseline')
  start=perf_counter();engine=engine or load_pipeline();startup=1000*(perf_counter()-start)
  cases=read_records(path);manifest=validate_suite(path,cases,engine.records)
@@ -95,6 +96,9 @@ def run(path,output,engine=None,measure_raw=True):
   'retrieval_code_sha256':file_hash(ROOT/'vietlegal/retrieval.py'),'pipeline_code_sha256':file_hash(ROOT/'vietlegal/pipeline.py'),
   'domains_code_sha256':file_hash(ROOT/'vietlegal/domains.py'),'tokenizer':engine.config['retrieval'].get('tokenizer'),
   'retrieval_config':engine.config['retrieval'],
+  'source_snapshot':{'official_laws':{str(p):file_hash(Path(p) if Path(p).is_absolute() else ROOT/p)
+                      for p in engine.config.get('data',{}).get('official_laws',[])},
+                     'legal_registry_sha256':file_hash(ROOT/engine.config['data']['legal_registry']) if engine.config.get('data',{}).get('legal_registry') else None},
   'record_count':len(engine.records),'mode':engine.mode,'startup_ms':startup,'raw_search_measured':measure_raw,'top_k':5,'independent_legal_gold':False,
   'diagnostic_only':True,'legal_validity_verified':False,'label_coverage':'Selected source anchors, not exhaustive relevant-document judgments',
   'summary':summarize(results),'results':results}

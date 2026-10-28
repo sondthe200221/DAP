@@ -1,13 +1,13 @@
 {
   "status": {
     "status": "ok",
-    "record_count": 68791,
-    "searchable_record_count": 68782,
+    "record_count": 69154,
+    "searchable_record_count": 69145,
     "sources": {
       "anle": 1835,
       "official_court": 1,
       "official_gazette": 1,
-      "official_gazette_law": 1407,
+      "official_gazette_law": 1770,
       "phapdien": 65538
     },
     "retrieval_mode": "cpu_hybrid",
@@ -17,7 +17,7 @@
       "model_id": "minishlab/potion-multilingual-128M",
       "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
       "dimension": 256,
-      "passages": 192022
+      "passages": 193375
     },
     "cpu_reranker": {
       "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
@@ -26,6 +26,19 @@
     },
     "generation_model": null,
     "nli_enabled": false,
+    "data_quality": {
+      "as_of": "2026-10-27",
+      "reviewed_publications": 12,
+      "evidenced_relationships": 12,
+      "statutory_records_by_review": {
+        "unverified": 66391,
+        "relationship_crosschecked": 515,
+        "publication_date_crosschecked": 402
+      },
+      "fully_verified_current_records": 0,
+      "completeness": "bounded_review_not_exhaustive",
+      "note": "Ngày hiệu lực được đối chiếu không đồng nghĩa xác minh toàn bộ sửa đổi hoặc tính áp dụng theo tình huống. Không suy ra quan hệ từ ngày ban hành hoặc số hiệu."
+    },
     "scope": [
       "precedent",
       "bankruptcy",
@@ -75,7 +88,7 @@
           12,
           37
         ],
-        "record_count": 4913,
+        "record_count": 5062,
         "source_subjects": [
           "Doanh nghiệp",
           "Hòa giải ở cơ sở",
@@ -83,6 +96,8 @@
           "Hỗ trợ doanh nghiệp nhỏ và vừa",
           "Hợp tác xã",
           "Phục hồi, phá sản",
+          "Sửa đổi Nghị định 168/2025/NĐ-CP về đăng ký doanh nghiệp",
+          "Sửa đổi, bổ sung một số điều của Luật Doanh nghiệp",
           "Thi hành tạm giữ, tạm giam",
           "Thủ tục bắt giữ tàu bay",
           "Thủ tục bắt giữ tàu biển",
@@ -91,13 +106,15 @@
           "Tố tụng dân sự",
           "Tố tụng hành chính",
           "Tố tụng hình sự",
-          "Tổ chức cơ quan điều tra hình sự"
+          "Tổ chức cơ quan điều tra hình sự",
+          "Về đăng ký doanh nghiệp"
         ],
         "required_subjects": [
           "phá sản"
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 88 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -115,6 +132,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 239 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -132,6 +150,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 260 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -163,6 +182,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 98 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -188,6 +208,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 52 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -208,6 +229,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 83 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -227,6 +249,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 95 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -245,6 +268,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 171 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -269,6 +293,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 141 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -296,6 +321,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 55 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -316,6 +342,7 @@
         ],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đã bổ sung 86 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
@@ -324,12 +351,13 @@
         "topic_numbers": [
           3
         ],
-        "record_count": 2028,
+        "record_count": 2070,
         "source_subjects": [
           "An toàn thông tin mạng",
           "Bưu chính",
           "Bảo vệ dữ liệu cá nhân",
           "Công nghệ thông tin",
+          "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
           "Tần số vô tuyến điện"
         ],
         "required_subjects": [
@@ -337,7 +365,8 @@
         ],
         "available": true,
         "status": "partial",
-        "note": "Đã bổ sung 39 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 81 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "tax",
@@ -345,10 +374,17 @@
         "topic_numbers": [
           33
         ],
-        "record_count": 2361,
+        "record_count": 2533,
         "source_subjects": [
+          "Luật Quản lý thuế",
+          "Luật Thuế giá trị gia tăng — bản hợp nhất ngày 20/05/2026",
+          "Luật Thuế thu nhập doanh nghiệp",
+          "Nghị định quy định chi tiết Luật Thuế giá trị gia tăng — bản hợp nhất ngày 04/06/2026",
           "Phí và lệ phí",
+          "Quy định chi tiết Luật Thuế thu nhập doanh nghiệp và Nghị định 320/2025/NĐ-CP",
+          "Quy định chi tiết và hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp",
           "Quản lý thuế",
+          "Sửa đổi Nghị định 68/2026/NĐ-CP và Nghị định 320/2025/NĐ-CP",
           "Thuế bảo vệ môi trường",
           "Thuế sử dụng đất nông nghiệp",
           "Thuế sử dụng đất phi nông nghiệp",
@@ -358,8 +394,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 172 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "labor",
@@ -376,8 +413,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "accounting",
@@ -393,8 +431,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "insurance",
@@ -411,6 +450,7 @@
         "required_subjects": [],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Đề mục hiện có: bảo hiểm y tế, kinh doanh bảo hiểm; BHXH được kiểm tra riêng."
       },
       {
@@ -421,17 +461,24 @@
           34,
           33
         ],
-        "record_count": 8365,
+        "record_count": 8537,
         "source_subjects": [
           "Bảo vệ quyền lợi người tiêu dùng",
           "Chứng khoán",
           "Cạnh tranh",
           "Hải quan",
+          "Luật Quản lý thuế",
+          "Luật Thuế giá trị gia tăng — bản hợp nhất ngày 20/05/2026",
+          "Luật Thuế thu nhập doanh nghiệp",
           "Một số hoạt động kinh doanh đặc thù",
+          "Nghị định quy định chi tiết Luật Thuế giá trị gia tăng — bản hợp nhất ngày 04/06/2026",
           "Phí và lệ phí",
+          "Quy định chi tiết Luật Thuế thu nhập doanh nghiệp và Nghị định 320/2025/NĐ-CP",
+          "Quy định chi tiết và hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp",
           "Quản lý ngoại thương",
           "Quản lý thuế",
           "Quản lý thị trường",
+          "Sửa đổi Nghị định 68/2026/NĐ-CP và Nghị định 320/2025/NĐ-CP",
           "Thuế bảo vệ môi trường",
           "Thuế sử dụng đất nông nghiệp",
           "Thuế sử dụng đất phi nông nghiệp",
@@ -447,8 +494,9 @@
           "hải quan"
         ],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "banking",
@@ -470,6 +518,7 @@
         "required_subjects": [],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Có nguồn về NHNN, ngoại hối, công cụ chuyển nhượng, bảo hiểm tiền gửi và dân sự; chưa có đề mục Luật Các tổ chức tín dụng."
       },
       {
@@ -479,7 +528,7 @@
           3,
           1
         ],
-        "record_count": 3924,
+        "record_count": 3966,
         "source_subjects": [
           "An ninh mạng",
           "An ninh quốc gia",
@@ -495,12 +544,14 @@
           "Cảnh vệ",
           "Nhập cảnh, xuất cảnh, quá cảnh, cư trú của người nước ngoài tại Việt Nam",
           "Phòng, chống khủng bố",
+          "Quy định chi tiết Luật Bảo vệ dữ liệu cá nhân",
           "Tần số vô tuyến điện",
           "Xuất cảnh, nhập cảnh của công dân Việt Nam"
         ],
         "required_subjects": [],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Chưa xác nhận đủ các văn bản mới về giao dịch điện tử và dữ liệu cá nhân."
       },
       {
@@ -519,8 +570,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "dispute",
@@ -544,8 +596,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "enforcement",
@@ -562,8 +615,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "criminal",
@@ -589,8 +643,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "complaints",
@@ -607,8 +662,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "administrative",
@@ -632,8 +688,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "civil",
@@ -649,8 +706,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "transport",
@@ -668,6 +726,7 @@
         "required_subjects": [],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Vận tải đường bộ được kiểm tra riêng theo nguồn luật đường bộ bổ sung."
       },
       {
@@ -684,8 +743,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "agriculture",
@@ -709,8 +769,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "resources",
@@ -743,6 +804,7 @@
         "required_subjects": [],
         "available": true,
         "status": "partial",
+        "legal_completeness_verified": false,
         "note": "Nguồn có phạm vi hẹp; chưa có đầy đủ pháp luật đất đai, khoáng sản, bảo vệ môi trường."
       },
       {
@@ -766,8 +828,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "advertising_tourism",
@@ -797,8 +860,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "education",
@@ -812,8 +876,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "statistics",
@@ -827,8 +892,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "public_assets",
@@ -846,8 +912,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "immigration",
@@ -871,8 +938,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       },
       {
         "key": "business",
@@ -880,17 +948,21 @@
         "topic_numbers": [
           12
         ],
-        "record_count": 1871,
+        "record_count": 2020,
         "source_subjects": [
           "Doanh nghiệp",
           "Hỗ trợ doanh nghiệp nhỏ và vừa",
           "Hợp tác xã",
-          "Phục hồi, phá sản"
+          "Phục hồi, phá sản",
+          "Sửa đổi Nghị định 168/2025/NĐ-CP về đăng ký doanh nghiệp",
+          "Sửa đổi, bổ sung một số điều của Luật Doanh nghiệp",
+          "Về đăng ký doanh nghiệp"
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Đã bổ sung 149 điều từ văn bản nền Công báo. Chưa xác minh đầy đủ sửa đổi, văn bản hướng dẫn và hiệu lực theo thời điểm áp dụng."
       },
       {
         "key": "commerce",
@@ -912,8 +984,9 @@
         ],
         "required_subjects": [],
         "available": true,
-        "status": "available",
-        "note": ""
+        "status": "partial",
+        "legal_completeness_verified": false,
+        "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
       }
     ]
   },
@@ -922,35 +995,110 @@
     {
       "question": "Mức phạt vi phạm hợp đồng thương mại tối đa là bao nhiêu?",
       "expected": "evidence_only",
-      "actual": "evidence_only"
+      "actual": "evidence_only",
+      "sources": [
+        {
+          "law_id": "36/2005/QH11",
+          "article": "Điều 34.11.LQ.301"
+        },
+        {
+          "law_id": "23/2018/QH14",
+          "article": "Điều 34.2.LQ.111"
+        },
+        {
+          "law_id": "54/2019/QH14",
+          "article": "Điều 34.4.LQ.132"
+        },
+        {
+          "law_id": "36/2005/QH11",
+          "article": "Điều 34.11.LQ.300"
+        },
+        {
+          "law_id": "36/2005/QH11",
+          "article": "Điều 34.11.LQ.322"
+        }
+      ]
     },
     {
       "question": "Tra cứu Án lệ 44/2021/AL",
       "expected": "evidence_only",
-      "actual": "evidence_only"
+      "actual": "evidence_only",
+      "sources": [
+        {
+          "law_id": "44/2021/AL",
+          "article": "44/2021/AL"
+        }
+      ]
     },
     {
       "question": "Tra cứu Án lệ 99/2099/AL",
       "expected": "no_evidence",
-      "actual": "no_evidence"
+      "actual": "no_evidence",
+      "sources": []
     },
     {
       "question": "Thời tiết ngày mai?",
       "expected": "out_of_scope",
-      "actual": "out_of_scope"
+      "actual": "out_of_scope",
+      "sources": []
     },
     {
       "question": "Công ty sa thải người lao động có đúng không?",
       "expected": "evidence_only",
-      "actual": "evidence_only"
+      "actual": "evidence_only",
+      "sources": [
+        {
+          "law_id": "45/2019/QH14",
+          "article": "Điều 20.2.LQ.125"
+        },
+        {
+          "law_id": "45/2019/QH14",
+          "article": "Điều 20.2.LQ.177"
+        },
+        {
+          "law_id": "145/2020/NĐ-CP",
+          "article": "Điều 20.2.NĐ.3.73"
+        },
+        {
+          "law_id": "45/2019/QH14",
+          "article": "Điều 20.2.LQ.199"
+        },
+        {
+          "law_id": "45/2019/QH14",
+          "article": "Điều 20.2.LQ.128"
+        }
+      ]
     },
     {
       "question": "Khai khống thuế bị phạt như thế nào?",
       "expected": "evidence_only",
-      "actual": "evidence_only"
+      "actual": "evidence_only",
+      "sources": [
+        {
+          "law_id": "38/2019/QH14",
+          "article": "Điều 33.4.LQ.136"
+        },
+        {
+          "law_id": "108/2025/QH15",
+          "article": "Điều 44"
+        },
+        {
+          "law_id": "38/2019/QH14",
+          "article": "Điều 33.4.LQ.142"
+        },
+        {
+          "law_id": "108/2025/QH15",
+          "article": "Điều 45"
+        },
+        {
+          "law_id": "38/2019/QH14",
+          "article": "Điều 33.4.LQ.137"
+        }
+      ]
     }
   ],
   "sse": "passed",
   "source_detail": "passed",
-  "model_execution_tested": false
+  "generation_model_execution_tested": false,
+  "retrieval_models_execution_tested": true
 }
