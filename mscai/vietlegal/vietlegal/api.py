@@ -171,7 +171,7 @@ def create_app(pipeline=None):
                 'tokenizer':p.config['retrieval'].get('tokenizer','regex'),
                 'semantic_index':{'model_id':p.cpu_dense.manifest['model_id'],
                                   'revision':p.cpu_dense.manifest['revision'],
-                                  'dimension':256,'passages':len(p.cpu_dense.passages)} if p.cpu_dense else None,
+                                  'dimension':p.cpu_dense.dimension,'passages':len(p.cpu_dense.passages)} if p.cpu_dense else None,
                 'cpu_reranker':{'model_id':'cross-encoder/mmarco-mMiniLMv2-L12-H384-v1',
                                 'candidate_k':p.cpu_reranker.candidate_k,
                                 'accented_only':p.cpu_reranker.accented_only} if p.cpu_reranker else None,

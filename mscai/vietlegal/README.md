@@ -1,8 +1,28 @@
 # VietLegal — profile triển khai local trong mscai
 
+Cập nhật 30/10/2026: đã triển khai BGE-M3 + BM25 + MiniLM reranker trên snapshot
+nhập từ máy khác: **70.428 bản ghi**, **70.417 searchable**, **184.914 đoạn BGE**.
+Qwen2.5-7B Q4_K_M sinh câu trả lời qua Ollama; PhoBERT/NLI chưa có checkpoint
+huấn luyện nên vẫn tắt. Đã sửa chuẩn hóa trích dẫn `(E2)` / `(E1, E2)` thành
+`[E2]` / `[E1] [E2]` trước L1; mã giả và câu trả lời không có nguồn vẫn bị chặn.
+229 test đạt; câu hỏi thuế gây lỗi đã kiểm tra lại qua HTTP và SSE.
+Hướng dẫn profile, dữ liệu cần chuyển và cách tái lập:
+[BGE local](docs/BGE_LOCAL_PROFILE.md). Các số đo và đường dẫn phía dưới có cả
+lịch sử của các đợt trước; cấu hình mặc định hiện là `config.yaml` dùng BGE-M3.
+
+Cập nhật local 29/10/2026: `config.yaml` bật Ollama `qwen2.5:7b` Q4_K_M,
+context 4.096 token, tối đa 768 token đầu ra, 1.000 ký tự mỗi đoạn bằng chứng.
+CPU hybrid dùng Potion và MiniLM; GPU dành cho Qwen. Vector Nemotron gốc không
+được dùng trong profile này. Đây là model gốc, chưa fine-tune pháp lý.
+Khởi động Ollama với model đã cài trước khi chạy `Start-VietLegal.ps1`.
+Để dùng chế độ trích đoạn hoặc chạy smoke không LLM, chọn `config.bm25.yaml`.
+Kiểm thử LLM thật: `python scripts/smoke_ollama.py` khi ứng dụng đang chạy;
+kết quả ghi ở `reports/ollama_smoke.json`. Kiểm tra mã trích dẫn L1 vẫn bật,
+NLI chưa bật; kiểm thử này không xác nhận tính đúng đắn pháp lý.
+
 Cập nhật 28/10/2026: [nghiệm thu triển khai dữ liệu ưu tiên 3](reports/PRIORITY3_ACCEPTANCE_20261028.md): 70.428 bản ghi chính, 70.417 tìm kiếm được, 39 bản công bố chính thức và 1.746 trích đoạn bổ sung tra riêng. Đã sửa ranh giới phụ lục, liên kết lời dẫn/thành phần hợp nhất, trích lịch sử từ ghi chú Pháp điển và thêm lựa chọn ưu tiên nguồn theo ngày. Mặc định giữ độ liên quan; mọi chế độ đều hiển thị đối chiếu ngày snapshot khi có cấu hình này. 210 kiểm thử đạt. Chưa hoàn tất chứng thực hiệu lực, độ đầy đủ pháp luật toàn corpus hoặc thẩm định độc lập.
 
-Đã triển khai: ETL hai dataset, hybrid BM25 + dense CPU + MiniLM reranker và tra cứu chính xác mã án lệ, API/SSE, kiểm tra trích dẫn L1, giao diện Next.js `/vietlegal`. Nhánh Nemotron/Qdrant cũ còn bị chặn do thiếu provenance; PhoBERT/NLI và Qwen chưa bật hoặc huấn luyện. Các model CPU được dùng có sẵn, đã đo retrieval trên dữ liệu thử, chưa được kiểm định pháp lý độc lập.
+Đã triển khai: ETL hai dataset, hybrid BM25 + dense CPU + MiniLM reranker và tra cứu chính xác mã án lệ, API/SSE, kiểm tra trích dẫn L1, giao diện Next.js `/vietlegal`. Nhánh Nemotron/Qdrant cũ còn bị chặn do thiếu provenance; PhoBERT/NLI chưa bật; Qwen gốc được bật local theo cập nhật trên, chưa huấn luyện. Các model CPU được dùng có sẵn, đã đo retrieval trên dữ liệu thử, chưa được kiểm định pháp lý độc lập.
 
 ## Chạy ngay trên máy hiện tại, không cần Docker
 
@@ -23,7 +43,7 @@ npm run dev
 ```
 
 Mở http://localhost:5173/vietlegal. Health: http://127.0.0.1:8023/health.
-Chế độ mặc định hiển thị nguyên văn đoạn trích; chưa sinh kết luận pháp lý. Thẻ nguồn giữ URL, record ID và offset excerpt. NLI hiển thị trạng thái chưa bật thay vì điểm tin cậy giả.
+Chế độ mặc định local tổng hợp câu trả lời qua Ollama rồi kiểm tra mã trích dẫn. Profile `config.bm25.yaml` chỉ hiển thị đoạn trích. Thẻ nguồn giữ URL, record ID và offset excerpt. NLI hiển thị trạng thái chưa bật thay vì điểm tin cậy giả.
 
 ## Dữ liệu thực tế và điều chỉnh runbook
 

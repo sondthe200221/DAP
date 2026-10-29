@@ -1,0 +1,34 @@
+{
+  "artifact": {
+    "model_id": "minishlab/potion-multilingual-128M",
+    "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+    "license": "MIT",
+    "dimension": 256,
+    "prefix": "none",
+    "max_tokens": 512,
+    "pooling": "mean token vectors + L2; fastembed StaticTextEmbedding",
+    "files": [
+      {
+        "name": "model.safetensors",
+        "sha256": "14b5eb39cb4ce5666da8ad1f3dc6be4346e9b2d601c073302fa0a31bf7943397",
+        "bytes": 512361560
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "19f1909063da3cfe3bd83a782381f040dccea475f4816de11116444a73e1b6a1",
+        "bytes": 18616131
+      },
+      {
+        "name": "config.json",
+        "sha256": "595e4cab2093732efd5dbe084fd5c1826b5eea693b73b4c1fd971672867d2e54",
+        "bytes": 271
+      }
+    ],
+    "network_runtime": false
+  },
+  "device": "CPU static numpy",
+  "texts": 128,
+  "seconds": 0.08655800018459558,
+  "dimension": 256,
+  "training_performed": false
+}

@@ -1,31 +1,26 @@
+# BGE-M3: full imported snapshot; CPU query embeddings, Qwen on GPU.
 data:
-  records: data/processed/records.jsonl
-  manifest: data/processed/corpus_manifest.json
-  official_laws:
-    - official/enterprise_laws.jsonl
-    - official/legal_updates_20261027.jsonl
-    - official/foundations_20261028.jsonl
-    - official/guidance_20261028.jsonl
-    - official/versions_20261028.jsonl
-    - official/article_corrections_20261028.jsonl
+  records: data/imported-70428-20261029/records.jsonl
+  manifest: data/imported-70428-20261029/manifest.json
+  official_laws: []
   legal_registry: official/legal_registry_release_20261028.json
   edition_catalog: official/edition_catalog_20261028.json
   publication_audit: official/publication_page_audit_20261028.json
   supplement_records: official/supplements_20261028.jsonl
   provision_rules: official/provision_rules_20261028.json
   law_identities: official/law_identities.json
-  official_precedents:
-    - official/44-2021-AL.json
-    - official/67-2023-AL.json
+  official_precedents: []
 retrieval:
   source_policy: reviewed_date_preference
   mode: cpu_hybrid
-  tokenizer: vietnamese  # Accent-preserving BM25 plus compact folded postings for unaccented queries.
+  tokenizer: vietnamese
   candidate_k: 60
   rrf_k: 10
   cpu_dense:
-    model_path: models/cpu_potion
-    index_path: data/cpu-dense-v5-release
+    backend: bge_m3
+    model_path: models/bge_m3
+    index_path: data/bge-m3-full-20261029
+    base_url: http://127.0.0.1:11434
   cpu_reranker:
     enabled: true
     model_path: models/cpu_minilm_reranker
@@ -39,10 +34,12 @@ retrieval:
     model_path: models/nemotron_embed
     compatibility_report: reports/embedding_compat_check.json
 generation:
-  mode: extractive  # Explicit evidence-only baseline until Qwen weights are available.
+  mode: ollama
   base_url: http://127.0.0.1:11434
-  model: qwen2.5-vietlegal-7b-q8_0
-  max_evidence_chars: 1600
+  model: qwen2.5:7b
+  num_ctx: 4096
+  num_predict: 768
+  max_evidence_chars: 1000
   timeout_seconds: 120
 classifier:
   enabled: false

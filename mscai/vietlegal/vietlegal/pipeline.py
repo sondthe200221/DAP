@@ -1,11 +1,12 @@
 """Request-scoped evidence -> local generation -> citation gate -> advisory NLI."""
 import re
 from time import perf_counter
-from .audit import audit_citations, audit_claims
+from .audit import audit_citations, audit_claims, normalize_citations
 from .retrieval import BM25Retriever, DenseRetriever, rrf, tokenize, matches
 from .local_models import LocalSequenceModel, OllamaGenerator
 from .domains import BY_KEY, detect_domain, domain_coverage, fold, clearly_nonlegal, insurance_subject
 from .cpu_dense import CpuDenseRetriever
+from .bge import BgeDenseRetriever
 from .cpu_reranker import CpuCrossEncoder
 from .temporal import temporal_context,assess_temporal
 from .source_selection import prefer_sources
@@ -76,8 +77,10 @@ class Pipeline:
         self.mode=config['retrieval'].get('mode','bm25')
         if self.mode not in {'bm25','dense','hybrid','cpu_dense','cpu_hybrid'}: raise ValueError('Invalid retrieval mode')
         self.dense=DenseRetriever(records,config['retrieval']['dense'],manifest or {}) if self.mode in {'dense','hybrid'} else None
-        self.cpu_dense=CpuDenseRetriever(records,config['retrieval']['cpu_dense']) if self.mode in {'cpu_dense','cpu_hybrid'} else None
-        self.cpu_reranker=CpuCrossEncoder(config['retrieval']['cpu_reranker']) if config['retrieval'].get('cpu_reranker',{}).get('enabled') else None
+        cpu_class=BgeDenseRetriever if config['retrieval'].get('cpu_dense',{}).get('backend')=='bge_m3' else CpuDenseRetriever
+        self.cpu_dense=cpu_class(records,config['retrieval']['cpu_dense']) if self.mode in {'cpu_dense','cpu_hybrid'} else None
+        use_minilm=config['retrieval'].get('cpu_reranker',{}).get('enabled') and not config.get('reranker',{}).get('enabled')
+        self.cpu_reranker=CpuCrossEncoder(config['retrieval']['cpu_reranker']) if use_minilm else None
         self.classifier=self._model('classifier'); self.reranker=self._model('reranker'); self.nli=self._model('nli')
         mode=config['generation'].get('mode','extractive')
         if mode not in {'extractive','ollama'}: raise ValueError('Invalid generation mode')
@@ -202,7 +205,7 @@ class Pipeline:
             return result
         if self.generator:
             try:
-                answer=self.generator(question,evidence)
+                answer=normalize_citations(self.generator(question,evidence))
                 result['status']='answered'
             except (OSError, ValueError, KeyError, RuntimeError) as error:
                 result.update(status='model_unavailable',answer='Mô hình sinh câu trả lời chưa sẵn sàng. Bạn có thể đọc các đoạn nguồn bên dưới.',error_type=type(error).__name__)

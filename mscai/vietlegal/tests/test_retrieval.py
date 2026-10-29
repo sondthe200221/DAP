@@ -45,6 +45,23 @@ def test_valid_citation_not_semantic_proof():
     assert result['semantic_verified'] is False
 
 
+@pytest.mark.parametrize('draft,want',[
+    ('Theo nguồn (E2).','Theo nguồn [E2].'),
+    ('Theo nguồn (E1, E2, E5).','Theo nguồn [E1] [E2] [E5].'),
+    ('Theo nguồn [E1, E2].','Theo nguồn [E1] [E2].'),
+    ('Không có nguồn.','Không có nguồn.'),
+])
+def test_normalize_explicit_model_citation_formats(draft,want):
+    from vietlegal.audit import normalize_citations
+    assert normalize_citations(draft)==want
+
+
+@pytest.mark.parametrize('draft',['Sai (E999).','Đúng [E1], sai (E999).','Sai (E01).','Sai (E0).','Thiếu nguồn.'])
+def test_normalization_does_not_invent_or_validate_missing_sources(draft):
+    from vietlegal.audit import normalize_citations
+    assert not audit_citations(normalize_citations(draft),{'E1','E2'})['passed']
+
+
 def test_dense_blocked_by_missing_provenance():
     with pytest.raises(ValueError):
         validate_dense_gate({'model_id':'m', 'dimension':4096}, {})

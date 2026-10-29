@@ -77,6 +77,21 @@ def test_fake_citation_never_exposed():
     assert '[E999]' not in result['answer']
 
 
+def test_model_parenthesized_citation_is_displayed_after_validation():
+    p=Pipeline(ROWS,config(),generator=lambda q,e:'Theo đoạn trích (E1).')
+    result=p.answer('Mức phạt hợp đồng thương mại?')
+    assert result['status']=='answered'
+    assert result['answer']=='Theo đoạn trích [E1].'
+    assert result['audit']['l1']['passed']
+
+
+def test_unknown_parenthesized_model_citation_is_still_blocked():
+    p=Pipeline(ROWS,config(),generator=lambda q,e:'Sai (E999).')
+    result=p.answer('Mức phạt hợp đồng thương mại?')
+    assert result['status']=='citation_blocked'
+    assert 'E999' not in result['answer']
+
+
 def test_model_error_fallback_is_honest():
     def broken(q,e): raise ConnectionError('unavailable')
     result=Pipeline(ROWS,config(),generator=broken).answer('Mức phạt hợp đồng thương mại?')

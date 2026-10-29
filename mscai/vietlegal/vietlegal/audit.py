@@ -2,6 +2,13 @@
 import re
 
 
+def normalize_citations(answer):
+    """Canonicalize explicit model IDs only; never infer a supporting source."""
+    ids=r'E\d+(?:\s*[,;]\s*E\d+)*'
+    pattern=rf'\(\s*{ids}\s*\)|\[\s*{ids}\s*\]'
+    return re.sub(pattern,lambda m:' '.join(f'[{eid}]' for eid in re.findall(r'E\d+',m.group())),answer)
+
+
 def audit_citations(answer, evidence_ids):
     found = set(re.findall(r'\[(E\d+)\]', answer))
     invalid = sorted(found - set(evidence_ids))

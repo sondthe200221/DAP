@@ -64,12 +64,20 @@ def source_header(row,tokenizer):
 
 
 class CpuDenseRetriever:
+    dimension=256
+
+    def _artifact(self,path):
+        return verified_model(path)
+
+    def _encoder(self,path):
+        return load_model(path)
+
     def __init__(self,records,config):
-        self.records=records
+        self.records=records; self.config=config
         root=Path(config['index_path']);model_path=Path(config['model_path'])
         self.manifest=json.loads((root/'index_manifest.json').read_text(encoding='utf-8'))
-        artifact=verified_model(model_path)
-        if (self.manifest.get('dimension')!=256 or self.manifest.get('model_id')!=artifact['model_id']
+        artifact=self._artifact(model_path)
+        if (self.manifest.get('dimension')!=self.dimension or self.manifest.get('model_id')!=artifact['model_id']
                 or self.manifest['snapshot_sha256']!=snapshot_hash(records)
                 or self.manifest['model_artifact_sha256']!=hash_file(model_path/'artifact_manifest.json')
                 or self.manifest['revision']!=artifact['revision']):
@@ -78,7 +86,7 @@ class CpuDenseRetriever:
             if hash_file(root/name)!=self.manifest['files'][name]:raise ValueError('CPU dense index hash mismatch')
         self.vectors=np.load(root/'vectors.npy',mmap_mode='r',allow_pickle=False)
         self.passages=[json.loads(line) for line in (root/'passages.jsonl').read_text(encoding='utf-8').splitlines()]
-        if (self.vectors.shape!=(len(self.passages),256) or not np.isfinite(self.vectors).all()
+        if (self.vectors.shape!=(len(self.passages),self.dimension) or not np.isfinite(self.vectors).all()
                 or self.manifest.get('passages')!=len(self.passages) or self.manifest.get('records')!=len(records)):
             raise ValueError('Invalid CPU passage vectors')
         norms=np.sqrt(np.einsum('ij,ij->i',self.vectors,self.vectors))
@@ -93,12 +101,12 @@ class CpuDenseRetriever:
                 raise ValueError('Invalid CPU passage source offset')
             if row.get('doc_type')=='precedent' and row.get('metadata',{}).get('precedent_verification')!='verified':
                 raise ValueError('Unverified precedent in CPU index')
-        self.model=load_model(model_path)
+        self.model=self._encoder(model_path)
 
     def search(self,question,top_k=5,filters=None):
         if not 1<=top_k<=100:raise ValueError('top_k must be between 1 and 100')
         vector=np.asarray(next(self.model.query_embed(question)),dtype=np.float32)
-        if vector.shape!=(256,) or not np.isfinite(vector).all() or not np.linalg.norm(vector):return []
+        if vector.shape!=(self.dimension,) or not np.isfinite(vector).all() or not np.linalg.norm(vector):return []
         scores=self.vectors@vector
         scores[~self.valid_passages]=-np.inf
         document_scores=np.full(len(self.records),-np.inf,dtype=np.float32)
@@ -111,6 +119,6 @@ class CpuDenseRetriever:
             best=locations[np.argmax(scores[locations])]
             passage=self.passages[int(best)]
             results.append({**self.records[index],'score':float(document_scores[index]),'retrieval_source':'cpu_dense',
-                            'retrieval_embedding':{'model_id':self.manifest['model_id'],'revision':self.manifest['revision'],'dimension':256},
+                            'retrieval_embedding':{'model_id':self.manifest['model_id'],'revision':self.manifest['revision'],'dimension':self.dimension},
                             'semantic_passage':{'start':passage['start'],'end':passage['end'],'index':int(best)}})
         return results

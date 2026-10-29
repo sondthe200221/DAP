@@ -1,0 +1,45 @@
+{
+  "question": "Mức phạt khi vi phạm vấn đề thuế trong doanh nghiệp sẽ bị xử phạt như nào ?",
+  "health": {
+    "status": "ok",
+    "record_count": 70428,
+    "retrieval_mode": "cpu_hybrid",
+    "generation_mode": "ollama"
+  },
+  "http_status": "answered",
+  "l1": {
+    "passed": true,
+    "invalid": [],
+    "cited": [
+      "E1",
+      "E2",
+      "E5"
+    ],
+    "semantic_verified": false
+  },
+  "answer": "Theo đoạn trích, mức phạt khi vi phạm vấn đề thuế trong doanh nghiệp sẽ bị xử phạt như sau:\n\n- Phạt tiền: Mức phạt tiền tối đa đối với hành vi quy định tại Điều 141 của Luật này thực hiện theo quy định của pháp luật về xử lý vi phạm hành chính [E2].\n\n- Phạt tiền cụ thể: Phạt 10% tính trên số tiền thuế khai thiếu số tiền thuế phải nộp hoặc số tiền thuế khai tăng trong trường hợp được miễn, giảm, hoàn, không thu thuế [E2].\n\n- Phạt tiền khác: Phạt 20% tính trên số tiền thuế khai thiếu số tiền thuế phải nộp hoặc số tiền thuế khai tăng trong trường hợp được miễn, giảm, hoàn, không thu thuế [E2].\n\n- Phạt tiền cao nhất: Phạt từ 01 lần đến 03 lần số tiền thuế trốn đối với hành vi quy định tại Điều 143 của Luật này [E2].\n\nTheo đoạn trích, điều kiện áp dụng là vi phạm quy định về quản lý thuế [E1] [E2] [E5].",
+  "sse": "passed",
+  "sources": [
+    {
+      "id": "3a6a8692860f26979a180c758a65db15",
+      "title": "Điều 33.7.NĐ.2.21. Thẩm quyền xử lý vi phạm quy định như sau:"
+    },
+    {
+      "id": "e1b3167b319bd29239b8a64d59d0217b",
+      "title": "Điều 33.4.LQ.138. Hình thức xử phạt, mức phạt tiền và biện pháp khắc phục hậu quả"
+    },
+    {
+      "id": "a3c9bc1ea47797bf06262f1350b10f87",
+      "title": "Điều 44. Nguyên tắc xử phạt vi phạm hành chính về quản lý thuế"
+    },
+    {
+      "id": "8d4fc230ec1b9e12b95d6a312b2eb6f1",
+      "title": "Điều 33.7.NĐ.2.19. Việc xử lý các vi phạm Luật Thuế sử dụng đất nông nghiệp được quy định như sau:"
+    },
+    {
+      "id": "8aaaefc32d08fd6f2f5abb6231872d55",
+      "title": "Điều 33.4.LQ.137. Thời hiệu xử phạt vi phạm hành chính về quản lý thuế"
+    }
+  ],
+  "semantic_correctness_verified": false
+}

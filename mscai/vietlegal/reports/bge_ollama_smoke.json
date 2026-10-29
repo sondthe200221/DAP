@@ -1,0 +1,80 @@
+{
+  "health": {
+    "status": "ok",
+    "record_count": 70428,
+    "retrieval_mode": "cpu_hybrid",
+    "generation_mode": "ollama"
+  },
+  "cases": [
+    {
+      "question": "Mức phạt vi phạm hợp đồng thương mại tối đa là bao nhiêu?",
+      "expected": "answered",
+      "actual": "answered",
+      "seconds": 16.97,
+      "answer": "Theo đoạn trích, mức phạt vi phạm hợp đồng thương mại tối đa là 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp có quy định khác. [E1]",
+      "audit": {
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "l2": {
+          "status": "disabled",
+          "confidence": null,
+          "claims": [],
+          "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
+        }
+      },
+      "sources": [
+        {
+          "id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+          "title": "Điều 34.11.LQ.301. Mức phạt vi phạm"
+        },
+        {
+          "id": "3c1c9e970476cbc565afca1ce7a89803",
+          "title": "Điều 34.2.LQ.111. Phạt tiền đối với hành vi vi phạm pháp luật về cạnh tranh"
+        },
+        {
+          "id": "104824bc62d9a41643236e489d103b40",
+          "title": "Điều 34.4.LQ.132. Xử lý vi phạm"
+        },
+        {
+          "id": "b3233db2fd3b0fae8e31bbff3d7efed0",
+          "title": "Điều 34.11.LQ.300. Phạt vi phạm"
+        },
+        {
+          "id": "390385fc83bba691333de089ca08645e",
+          "title": "Điều 34.9.NĐ.2.78. Xử lý vi phạm hành chính trong thương mại điện tử"
+        }
+      ]
+    },
+    {
+      "question": "Tra cứu Án lệ 99/2099/AL",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "seconds": 0.02,
+      "answer": "Không tìm thấy căn cứ phù hợp trong phạm vi lọc hiện tại. Vui lòng bổ sung số hiệu hoặc nội dung cần tra cứu.",
+      "audit": {},
+      "sources": []
+    },
+    {
+      "question": "Thời tiết ngày mai?",
+      "expected": "out_of_scope",
+      "actual": "out_of_scope",
+      "seconds": 0.0,
+      "answer": "Câu hỏi chưa được nhận diện là vấn đề pháp lý liên quan đến doanh nghiệp. Vui lòng bổ sung tình huống hoặc thuật ngữ pháp lý cần tra cứu.",
+      "audit": {},
+      "sources": []
+    }
+  ],
+  "sse": {
+    "seconds": 1.66,
+    "done": true,
+    "status": "answered",
+    "answer": "Theo đoạn trích, yêu cầu phản tố phải tuân thủ quy định về thời hiệu khởi kiện. [E1]"
+  },
+  "legal_correctness_verified": false
+}

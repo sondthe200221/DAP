@@ -53,3 +53,16 @@ def test_experiments_do_not_inherit_the_deployed_neural_profile(monkeypatch):
  baseline=cpu_experiments.baseline_engine()
  assert baseline.mode=='bm25' and baseline.cpu_dense is None and baseline.cpu_reranker is None
  assert c['retrieval']['mode']=='cpu_hybrid' and c['retrieval']['cpu_reranker']['enabled'] is True
+
+
+def test_phobert_reranker_replaces_minilm_instead_of_loading_both(monkeypatch):
+ from test_pipeline import ROWS,config
+ import vietlegal.pipeline as module
+ def forbidden(*args,**kwargs):raise AssertionError('Do not load two rerankers')
+ monkeypatch.setattr(module,'CpuCrossEncoder',forbidden)
+ monkeypatch.setattr(module,'LocalSequenceModel',lambda *args:SimpleNamespace(predict=lambda *args:{'score':1.0}))
+ c=config();c['reranker']={'enabled':True,'model_path':'reviewed-checkpoint'}
+ c['retrieval']['cpu_reranker']={'enabled':True,'model_path':'minilm'}
+ p=module.Pipeline(ROWS,c)
+ assert p.reranker is not None and p.cpu_reranker is None
+ assert p.answer('Mức phạt hợp đồng thương mại?')['status']=='evidence_only'

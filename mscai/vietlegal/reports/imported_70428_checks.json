@@ -1,0 +1,18 @@
+{
+  "record_count": 70428,
+  "searchable_record_count": 70417,
+  "unique_ids": 70428,
+  "source_counts": {
+    "phapdien": 65538,
+    "anle": 1844,
+    "official_gazette": 1,
+    "official_court": 1,
+    "official_gazette_law": 3044
+  },
+  "supplement_record_count": 1746,
+  "supplement_publications": 39,
+  "record_sha256": "045338cc6721ffe8e47db3921da5c531fb7deb073a3a7dacbeffcb7175cac41c",
+  "annotation_checks": "passed",
+  "supplement_parent_links": "passed",
+  "legal_validity_certified": false
+}

@@ -1,0 +1,13 @@
+{
+  "0": {
+    "seconds": 4.636900600045919,
+    "passages_per_second": 3.4505807607438364,
+    "dimension": 1024
+  },
+  "99": {
+    "seconds": 17.103202300146222,
+    "passages_per_second": 0.9354973249578653,
+    "dimension": 1024
+  },
+  "min_cpu_gpu_cosine": 0.9999724626541138
+}
