@@ -24,6 +24,7 @@ from .supplements import load_supplements
 from .pipeline import excerpt
 from .documents import DocumentLibrary
 from .document_changes import history as document_history,compare as compare_documents
+from .provision_annotations import load_annotations
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -134,6 +135,8 @@ def load_snapshot():
     if config['data'].get('provision_rules'):
         config['data']['provision_rules']=str((path.parent/config['data']['provision_rules']).resolve())
         records=annotate_rules(records,config['data']['provision_rules'])
+    if config['data'].get('provision_annotations'):
+        config['data']['provision_annotations']=str((path.parent/config['data']['provision_annotations']).resolve())
     return records,config,manifest
 
 
@@ -173,10 +176,15 @@ def create_app(pipeline=None):
         if app.state.document_library is None:
             with load_lock:
                 if app.state.document_library is None:
-                    if app.state.pipeline is not None:records=app.state.pipeline.records
+                    if app.state.pipeline is not None:
+                        records=app.state.pipeline.records;config=app.state.pipeline.config
                     else:
-                        app.state.snapshot=load_snapshot();records=app.state.snapshot[0]
-                    app.state.document_library=DocumentLibrary(records)
+                        app.state.snapshot=load_snapshot();records,config,_=app.state.snapshot
+                    annotations=None
+                    if config.get('data',{}).get('provision_annotations'):
+                        notes=read_official_laws(config['data']['supplement_records'])
+                        annotations=load_annotations(config['data']['provision_annotations'],records,notes)
+                    app.state.document_library=DocumentLibrary(records,annotations)
         return app.state.document_library
 
     @app.get('/api/v1/legal/documents')

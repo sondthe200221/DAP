@@ -9,6 +9,7 @@ data:
   supplement_records: official/supplements_20261028.jsonl
   provision_rules: official/provision_rules_20261028.json
   law_identities: official/law_identities.json
+  provision_annotations: official/provision_annotations_20261030.json
   official_precedents: []
 retrieval:
   source_policy: reviewed_date_preference

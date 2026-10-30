@@ -51,8 +51,9 @@ def outline(content):
 
 
 class DocumentLibrary:
-    def __init__(self,records):
+    def __init__(self,records,annotations=None):
         self.records={r['id']:r for r in records};self.documents={};self.by_record={};self._search={}
+        self.annotations=annotations or {}
         groups={}
         for row in records:
             if eligible_evidence(row):groups.setdefault(publication_key(row),[]).append(row)
@@ -78,7 +79,10 @@ class DocumentLibrary:
                 'reading_note':'Nội dung chính đã nhập theo bản công bố; phụ lục, biểu mẫu và chú thích tra riêng. Chưa chứng nhận toàn văn hoặc hiệu lực.' if official else
                     'Các bản ghi hiện có trong cùng nguồn/đề mục; chưa xác nhận đủ toàn văn hoặc cùng phiên bản. Không tự ghép với nguồn khác.',
                 'legal_status':status,'edition_info':m.get('edition_info'),
+                'change_annotation_count':sum(len(self.annotations.get(r['id'],[])) for r in rows),
+                'annotated_section_count':sum(bool(self.annotations.get(r['id'])) for r in rows),
                 'toc':[{'record_id':r['id'],'article':r.get('article'),'title':r.get('article_title') or r.get('article',''),
+                    'change_count':len(self.annotations.get(r['id'],[])),
                     'chapter':r.get('metadata',{}).get('chapter_title') or None,'content_sha256':sha256(r['content'].encode()).hexdigest()} for r in rows]}
             nums={article_number(r)[0] for r in rows if article_number(r)}
             doc['numbering_gaps']=[n for n in range(1,min(max(nums,default=0),2000)+1) if n not in nums] if official else []
@@ -108,5 +112,10 @@ class DocumentLibrary:
     def section(self,document_id,record_id):
         if self.by_record.get(record_id)!=document_id:return None
         row=self.records[record_id]
+        annotations=[{**a,'evidence':{**a['evidence'],'source_url':safe_url(a['evidence'].get('source_url'))},
+            'amending_reference':self.resolve(a['amending_record_id']) if a.get('amending_record_id') else None}
+            for a in self.annotations.get(record_id,[])]
         return {**row,'document_id':document_id,'source_url':safe_url(row.get('source_url')),
-            'content_sha256':sha256(row['content'].encode()).hexdigest(),'outline':outline(row['content'])}
+            'content_sha256':sha256(row['content'].encode()).hexdigest(),'outline':outline(row['content']),
+            'provision_annotations':annotations,
+            'annotation_note':'Chỉ dẫn theo chú thích gắn trong bản công bố, không xác nhận độc lập hiệu lực hoặc đầy đủ lịch sử. Chưa có nhãn không có nghĩa không bị sửa đổi.'}

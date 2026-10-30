@@ -1,6 +1,6 @@
 # Mốc bàn giao sản phẩm
 
-30/10/2026: đã triển khai [thư viện và reader](DOCUMENT_READER.md), tiếp đó là [lịch sử có chứng cứ và so sánh nguyên văn](DOCUMENT_CHANGES.md). Có tìm văn bản, mục lục, nguồn/quan hệ, permalink từ trích dẫn, timeline theo snapshot và đối chiếu hai phần chọn rõ ràng. Lịch sử toàn diện, mapping tác động pháp lý, annotation và MIX còn chưa hoàn tất; cần chứng cứ/phạm vi tác động được kiểm chứng.
+30/10/2026: đã triển khai [thư viện và reader](DOCUMENT_READER.md), [lịch sử và so sánh nguyên văn](DOCUMENT_CHANGES.md), [chỉ dẫn thay đổi ngay trong nội dung](INLINE_INSTRUCTIONS.md). Có 1.358 vị trí theo chú thích gốc trên 602 điều của 17 bản công bố, bộ lọc mục lục, chứng cứ và đối chiếu mốc tương lai. Lịch sử toàn diện, mapping tác động pháp lý ngoài phần đã có chứng cứ và MIX còn chưa hoàn tất; không lấy nhãn chú thích làm chứng nhận tính áp dụng.
 
 Cập nhật 26/10/2026 theo yêu cầu của người dùng: hoàn thiện ứng dụng trước; hoãn tải/chạy Qwen 7B và huấn luyện model. Không dùng việc thẩm định thêm từng án lệ làm điều kiện chặn phát triển sản phẩm.
 

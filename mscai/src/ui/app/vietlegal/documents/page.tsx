@@ -2,15 +2,16 @@
 import {FormEvent,useEffect,useState} from 'react';
 import './reader.css';
 import HistoryCompare from './HistoryCompare';
+import ProvisionInstruction,{ProvisionAnnotation} from './ProvisionInstructions';
 
-type Toc={record_id:string;article:string;title:string;chapter:string|null;content_sha256:string};
+type Toc={record_id:string;article:string;title:string;chapter:string|null;content_sha256:string;change_count?:number};
 type Proof={article?:string;anchor?:string;source_url?:string};
 type Relation={kind:string;source_number?:string;target_number?:string;effective_from?:string;evidence?:Proof};
 type Doc={id:string;number:string;title:string;source:string;doc_type:string;publication_date:string|null;section_count:number;
- source_url:string|null;source_files?:{url:string;format:string;part:number}[];reading_note:string;identity_scope:string;numbering_gaps?:number[];numbering_note?:string;toc?:Toc[];
+ source_url:string|null;source_files?:{url:string;format:string;part:number}[];reading_note:string;identity_scope:string;numbering_gaps?:number[];numbering_note?:string;toc?:Toc[];change_annotation_count?:number;annotated_section_count?:number;
  edition_info?:{components:{number:string;effective_from:string;anchor:string}[]};
  legal_status?:{note:string;effective_from?:string;relations_in?:Relation[];relations_out?:Relation[]}};
-type Section={id:string;content:string;article_title:string;content_sha256:string;source_url:string|null;
+type Section={id:string;content:string;article_title:string;content_sha256:string;source_url:string|null;provision_annotations?:ProvisionAnnotation[];annotation_note?:string;
  outline:{id:string;kind:string;label:string;start:number}[];metadata?:{content_scope?:string}};
 const API='/backend-api/api/v1/legal';
 const names:Record<string,string>={official_gazette_law:'Công báo',phapdien:'Pháp điển',judgment:'Bản án',precedent:'Án lệ',law:'Văn bản pháp luật'};
@@ -30,6 +31,8 @@ export default function DocumentReader(){
  const [docId,setDocId]=useState('');const [selected,setSelected]=useState('');const [doc,setDoc]=useState<Doc|null>(null);
  const [section,setSection]=useState<Section|null>(null);const [error,setError]=useState('');const [message,setMessage]=useState('');
  const [tocQuery,setTocQuery]=useState('');const [find,setFind]=useState('');const [tab,setTab]=useState('text');const [retry,setRetry]=useState(0);
+ const [instructionsVisible,setInstructionsVisible]=useState(true);const [onlyAnnotated,setOnlyAnnotated]=useState(false);const [instructionDate,setInstructionDate]=useState('');
+ useEffect(()=>{const now=new Date();setInstructionDate(`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`);},[]);
  useEffect(()=>{
   const controller=new AbortController();setListBusy(true);setListError('');
   const p=new URLSearchParams({q:criteria.q,offset:String(criteria.offset),limit:'20'});if(criteria.source)p.set('source',criteria.source);if(criteria.kind)p.set('doc_type',criteria.kind);
@@ -59,14 +62,14 @@ export default function DocumentReader(){
   read(`${API}/documents/${doc.id}/sections/${encodeURIComponent(selected)}`,controller.signal).then(setSection)
    .catch(e=>{if(!controller.signal.aborted)setError(e.message);});return()=>controller.abort();
  },[doc,selected,retry]);
- useEffect(()=>{if(section&&/^#p-\d+$/.test(window.location.hash))document.getElementById(window.location.hash.slice(1))?.scrollIntoView({block:'center'});},[section]);
+ useEffect(()=>{if(section&&/^#(?:p-\d+|change-[a-f0-9]{24})$/.test(window.location.hash)){const target=document.getElementById(window.location.hash.slice(1));if(target instanceof HTMLDetailsElement)target.open=true;target?.scrollIntoView({block:'center'});}},[section]);
  function choose(id:string,record=''){
   setMessage('');setError('');setTocQuery('');setFind('');setTab('text');setDocId(id);setSelected(record);
   window.history.pushState(null,'',`/vietlegal/documents?document=${encodeURIComponent(id)}${record?`&record=${encodeURIComponent(record)}`:''}`);
  }
  function search(e:FormEvent){e.preventDefault();setCriteria({q:query.trim(),source,kind,offset:0});}
  const toc=doc?.toc||[];const position=toc.findIndex(t=>t.record_id===selected);
- const filtered=toc.filter(t=>fold(`${t.title} ${t.article}`).includes(fold(tocQuery)));
+ const filtered=toc.filter(t=>fold(`${t.title} ${t.article}`).includes(fold(tocQuery))&&(!onlyAnnotated||!!t.change_count));
  const lines: {text:string;offset:number}[]=[];let cursor=0;
  for(const line of section?.content.match(/[^\n]*\n|[^\n]+$/g)||[]){lines.push({text:line.replace(/\r?\n$/,''),offset:cursor});cursor+=Array.from(line).length;}
  return <main className="vl-reader">
@@ -89,6 +92,7 @@ export default function DocumentReader(){
   {docId&&!doc&&!error&&<p role="status">Đang mở văn bản…</p>}
   {doc&&<section>
    <div className="reader-document-heading"><h2>{doc.title}</h2><p>{doc.number} · {names[doc.source]||doc.source}{doc.publication_date?` · Ngày bản công bố: ${doc.publication_date}`:''}</p>
+    {!!doc.change_annotation_count&&<p className="reader-badge">{doc.change_annotation_count} vị trí chỉ dẫn theo chú thích · {doc.annotated_section_count} mục có nhãn</p>}
     <p className="reader-warning">{doc.reading_note}</p>
     {!!doc.numbering_gaps?.length&&<p className="reader-muted">Có khoảng số điều cần kiểm tra: {doc.numbering_gaps.slice(0,30).join(', ')}. {doc.numbering_note}</p>}
     <nav className="reader-tabs" aria-label="Nội dung đọc"><button aria-pressed={tab==='text'} onClick={()=>setTab('text')}>Nội dung đã nhập</button><button aria-pressed={tab==='source'} onClick={()=>setTab('source')}>Nguồn và quan hệ</button><button aria-pressed={tab==='history'} onClick={()=>setTab('history')}>Lịch sử và so sánh</button></nav>
@@ -101,15 +105,17 @@ export default function DocumentReader(){
     <h3>Quan hệ đã có chứng cứ</h3>{[...(doc.legal_status?.relations_in||[]),...(doc.legal_status?.relations_out||[])].map((r,i)=><div className="reader-relation" key={i}><strong>{relations[r.kind]||r.kind}</strong><p>{r.source_number} → {r.target_number} · mốc {r.effective_from||'chưa rõ'}</p><p>{r.evidence?.article}: {r.evidence?.anchor}</p>{r.evidence?.source_url&&<a href={r.evidence.source_url} target="_blank" rel="noopener noreferrer">Nguồn quan hệ ↗</a>}</div>)}
     {!doc.legal_status?.relations_in?.length&&!doc.legal_status?.relations_out?.length&&<p>Chưa có quan hệ được đối chiếu trong danh mục này; không có nghĩa văn bản không bị sửa đổi.</p>}
    </div>:<div className="reader-layout">
-    <aside className="reader-toc"><h3>Mục lục các bản ghi</h3><label>Tìm trong mục lục<input value={tocQuery} onChange={e=>setTocQuery(e.target.value)}/></label>
-     <nav aria-label="Mục lục văn bản">{filtered.map(t=><button key={t.record_id} aria-current={selected===t.record_id?'location':undefined} onClick={()=>choose(doc.id,t.record_id)}>{t.chapter&&<small>{t.chapter}</small>}{t.title}</button>)}</nav>{!filtered.length&&<p>Không có mục phù hợp.</p>}
+    <aside className="reader-toc"><h3>Mục lục các bản ghi</h3><label>Tìm trong mục lục<input value={tocQuery} onChange={e=>setTocQuery(e.target.value)}/></label><button className="instruction-filter" aria-pressed={onlyAnnotated} onClick={()=>setOnlyAnnotated(v=>!v)}>Chỉ mục có chỉ dẫn</button>
+     <nav aria-label="Mục lục văn bản">{filtered.map(t=><button key={t.record_id} aria-current={selected===t.record_id?'location':undefined} onClick={()=>choose(doc.id,t.record_id)}>{t.chapter&&<small>{t.chapter}</small>}{t.title}{!!t.change_count&&<small>{t.change_count} chỉ dẫn theo chú thích</small>}</button>)}</nav>{!filtered.length&&<p>Không có mục phù hợp.</p>}
     </aside>
     <article className="reader-text"><nav className="reader-pages" aria-label="Điều trước và sau"><button disabled={position<=0} onClick={()=>choose(doc.id,toc[position-1].record_id)}>← Mục trước</button><span>{position+1}/{toc.length}</span><button disabled={position<0||position>=toc.length-1} onClick={()=>choose(doc.id,toc[position+1].record_id)}>Mục sau →</button></nav>
      {!section?<p role="status">{error?'Không mở được nội dung.':'Đang tải nội dung…'}</p>:<>
       <h3>{section.article_title}</h3><label>Đánh dấu chữ trong mục đang đọc<input maxLength={200} value={find} onChange={e=>setFind(e.target.value)} placeholder="Nhập cụm từ cần tìm"/></label>
       <p><a href={`/vietlegal/documents?document=${doc.id}&record=${encodeURIComponent(section.id)}`}>Liên kết trực tiếp tới mục này</a>{section.source_url&&<> · <a href={section.source_url} target="_blank" rel="noopener noreferrer">Đối chiếu nguồn ↗</a></>}</p>
       {!!section.outline.length&&<details className="reader-outline"><summary>Đi tới đoạn đánh số trong mục này</summary><p className="reader-muted">Nhận diện theo bố cục dòng, chưa xác minh độc lập cấu trúc khoản/điểm.</p>{section.outline.map(p=><a key={p.id} href={`#${p.id}`}>{p.label}</a>)}</details>}
-      <div className="reader-content">{lines.map(line=><p key={line.offset} id={`p-${line.offset}`}><Highlight text={line.text||' '} query={find}/></p>)}</div>
+      <div className="instruction-toolbar"><button aria-pressed={instructionsVisible} onClick={()=>setInstructionsVisible(v=>!v)}>{instructionsVisible?'Ẩn chỉ dẫn thay đổi':'Hiện chỉ dẫn thay đổi'}</button><label>Ngày đối chiếu mốc chú thích<input type="date" value={instructionDate} onInput={e=>setInstructionDate(e.currentTarget.value)} onChange={e=>setInstructionDate(e.target.value)}/></label></div>
+      <p className="reader-muted">{section.annotation_note} Màu chỉ đánh dấu đoạn mang chú thích.{!section.provision_annotations?.length&&' Mục này chưa có chỉ dẫn đủ điều kiện gắn.'}</p>
+      <div className="reader-content">{lines.map(line=>{const annotations=instructionsVisible?(section.provision_annotations||[]).filter(a=>a.start===line.offset):[];return <div key={line.offset} className={annotations.length?'source-with-instruction':''}><p id={`p-${line.offset}`}><Highlight text={line.text||' '} query={find}/></p>{annotations.map(a=><ProvisionInstruction key={a.id} annotation={a} documentId={doc.id} asOf={instructionDate} onCompare={()=>setTab('history')}/>)}</div>;})}</div>
       <details className="reader-muted"><summary>Danh tính đoạn nguồn</summary><p>ID: {section.id}</p><p>SHA256: {section.content_sha256}</p></details>
      </>}
     </article>

@@ -40,4 +40,4 @@ Mở `http://127.0.0.1:5273/vietlegal/documents`. Đây là profile chạy phiê
 
 ## Các bước sau
 
-Đã bổ sung [lịch sử có chứng cứ và so sánh nguyên văn](DOCUMENT_CHANGES.md) trong tab mới. Có chọn hai nguồn/mục/đoạn đánh số và đọc khác biệt câu chữ. Chưa hoàn tất lịch sử đầy đủ cấp khoản, mapping pháp lý giữa các bản đánh số lại, annotation tác động sửa đổi hoặc MIX. Đối chiếu pháp lý và hợp nhất chỉ mở sau khi có mapping/phạm vi tác động được kiểm chứng.
+Đã bổ sung [lịch sử và so sánh nguyên văn](DOCUMENT_CHANGES.md), tiếp đó là [chỉ dẫn thay đổi trong nội dung](INLINE_INSTRUCTIONS.md): 1.358 vị trí theo chú thích XML gốc, trên 602 điều của 17 bản công bố. Chưa hoàn tất lịch sử đầy đủ cấp khoản, mapping pháp lý giữa các bản đánh số lại hoặc MIX. Nhãn theo chú thích không thay thế việc đối chiếu phạm vi tác động và tính áp dụng.

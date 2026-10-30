@@ -15,5 +15,6 @@ mscai/vietlegal/official/supplements_*.jsonl -text
 mscai/vietlegal/official/edition_catalog_*.json -text
 mscai/vietlegal/official/publication_page_audit_*.json -text
 mscai/vietlegal/official/provision_rules_*.json -text
+mscai/vietlegal/official/provision_annotations_*.json -text
 # Frozen JSON may retain Windows line endings; CR is not trailing content.
 mscai/vietlegal/official/*.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
