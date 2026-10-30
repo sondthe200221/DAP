@@ -11,6 +11,7 @@ data:
   law_identities: official/law_identities.json
   provision_annotations: official/provision_annotations_20261030.json
   guidance_links: official/guidance_links_20261030.json
+  controlled_mix: official/controlled_mix_20261030.json
   official_precedents: []
 retrieval:
   source_policy: reviewed_date_preference

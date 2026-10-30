@@ -4,6 +4,7 @@ import './reader.css';
 import HistoryCompare from './HistoryCompare';
 import ProvisionInstruction,{ProvisionAnnotation} from './ProvisionInstructions';
 import GuidanceReader from './GuidanceReader';
+import MixReader from './MixReader';
 
 type Toc={record_id:string;article:string;title:string;chapter:string|null;content_sha256:string;change_count?:number};
 type Proof={article?:string;anchor?:string;source_url?:string};
@@ -44,7 +45,7 @@ export default function DocumentReader(){
   let controller:AbortController;
   const restore=()=>{
    controller?.abort();controller=new AbortController();const p=new URLSearchParams(window.location.search);
-   setError('');setMessage('');setTocQuery('');setFind('');setTab(p.get('view')==='guidance'?'guidance':'text');
+   setError('');setMessage('');setTocQuery('');setFind('');setTab(p.get('view')==='mix'?'mix':p.get('view')==='guidance'?'guidance':'text');
    if(p.get('document')){setDocId(p.get('document')!);setSelected(p.get('record')||'');}
    else if(p.get('record')){read(`${API}/documents/by-record/${encodeURIComponent(p.get('record')!)}`,controller.signal).then(v=>{
     setDocId(v.document_id);setSelected(v.record_id);if(v.corrected_from)setMessage('Đã mở bản sửa ranh giới nội dung. Bản nhập cũ được giữ để kiểm toán.');
@@ -96,9 +97,9 @@ export default function DocumentReader(){
     {!!doc.change_annotation_count&&<p className="reader-badge">{doc.change_annotation_count} vị trí chỉ dẫn theo chú thích · {doc.annotated_section_count} mục có nhãn</p>}
     <p className="reader-warning">{doc.reading_note}</p>
     {!!doc.numbering_gaps?.length&&<p className="reader-muted">Có khoảng số điều cần kiểm tra: {doc.numbering_gaps.slice(0,30).join(', ')}. {doc.numbering_note}</p>}
-    <nav className="reader-tabs" aria-label="Nội dung đọc"><button aria-pressed={tab==='text'} onClick={()=>setTab('text')}>Nội dung đã nhập</button><button aria-pressed={tab==='source'} onClick={()=>setTab('source')}>Nguồn và quan hệ</button><button aria-pressed={tab==='history'} onClick={()=>setTab('history')}>Lịch sử và so sánh</button><button aria-pressed={tab==='guidance'} onClick={()=>setTab('guidance')}>Hướng dẫn thi hành</button></nav>
+    <nav className="reader-tabs" aria-label="Nội dung đọc"><button aria-pressed={tab==='text'} onClick={()=>setTab('text')}>Nội dung đã nhập</button><button aria-pressed={tab==='source'} onClick={()=>setTab('source')}>Nguồn và quan hệ</button><button aria-pressed={tab==='history'} onClick={()=>setTab('history')}>Lịch sử và so sánh</button><button aria-pressed={tab==='guidance'} onClick={()=>setTab('guidance')}>Hướng dẫn thi hành</button><button aria-pressed={tab==='mix'} onClick={()=>setTab('mix')}>MIX thử nghiệm</button></nav>
    </div>
-   {tab==='guidance'?<GuidanceReader key={doc.id+selected} document={{...doc,toc:doc.toc||[]}} initialRecord={selected}/>:tab==='history'?<HistoryCompare key={doc.id+selected} document={{...doc,toc:doc.toc||[]}} initialRecord={selected}/>:tab==='source'?<div className="reader-panel"><h3>Thông tin đối chiếu</h3><p>{doc.legal_status?.note||'Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi.'}</p>
+   {tab==='mix'?<MixReader key={doc.id+selected} document={{...doc,toc:doc.toc||[]}} initialRecord={selected}/>:tab==='guidance'?<GuidanceReader key={doc.id+selected} document={{...doc,toc:doc.toc||[]}} initialRecord={selected}/>:tab==='history'?<HistoryCompare key={doc.id+selected} document={{...doc,toc:doc.toc||[]}} initialRecord={selected}/>:tab==='source'?<div className="reader-panel"><h3>Thông tin đối chiếu</h3><p>{doc.legal_status?.note||'Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi.'}</p>
     <p>Mốc hiệu lực chung được ghi nhận: {doc.legal_status?.effective_from||'Chưa xác định hoặc bản hợp nhất không có mốc độc lập'}. Không tự kết luận áp dụng cho hồ sơ.</p>
     {doc.source_url&&<p><a href={doc.source_url} target="_blank" rel="noopener noreferrer">Mở trang nguồn ↗</a></p>}
     {doc.source_files?.map(f=><p key={f.part}><a href={f.url} target="_blank" rel="noopener noreferrer">Bản gốc {f.format?.toUpperCase()} · phần {f.part} ↗</a></p>)}

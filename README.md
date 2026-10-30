@@ -1,6 +1,6 @@
 # DAP - VietLegal AI: Trợ lý Cố vấn & Tra cứu Pháp lý Doanh nghiệp
 
-**30/10/2026:** [thư viện đọc văn bản](mscai/vietlegal/docs/DOCUMENT_READER.md), [lịch sử/so sánh](mscai/vietlegal/docs/DOCUMENT_CHANGES.md), [chỉ dẫn thay đổi](mscai/vietlegal/docs/INLINE_INSTRUCTIONS.md) và [hướng dẫn thi hành/đọc song song](mscai/vietlegal/docs/GUIDANCE_READER.md). 8 quan hệ hướng dẫn, 22 liên kết viện dẫn điều, 1.358 vị trí chú thích thay đổi; 302 kiểm thử và build production đạt. Reader không cần GPU/model; quan hệ theo snapshot chưa là chứng nhận hiệu lực hoặc bản hợp nhất tự động.
+**30/10/2026:** [thư viện đọc văn bản](mscai/vietlegal/docs/DOCUMENT_READER.md), lịch sử/so sánh, chỉ dẫn thay đổi, hướng dẫn thi hành và [MIX thử nghiệm theo thời điểm](mscai/vietlegal/docs/CONTROLLED_MIX.md). MIX hỗ trợ 4 điều/5 thao tác, có nguồn, chuyển tiếp tự khai và chặn thiếu căn cứ. 331 kiểm thử và build production đạt; reader không cần GPU/model. Phạm vi thử nghiệm chưa là hợp nhất toàn corpus hoặc chứng nhận hiệu lực.
 
 **Cập nhật 28/10/2026:** [nghiệm thu triển khai dữ liệu ưu tiên 3](mscai/vietlegal/reports/PRIORITY3_ACCEPTANCE_20261028.md): **70.428 bản ghi chính / 70.417 tìm kiếm được**, 39 bản công bố và 1.746 trích đoạn phụ lục/biểu mẫu/chú thích tra riêng. Có truy vết phiên bản, ghi chú lịch sử theo điều, ngày tình huống và sửa lỗi nhập. 210 kiểm thử Python đạt, build production và kiểm tra qua proxy.
 

@@ -1,0 +1,132 @@
+{
+  "date": "2026-10-30",
+  "feature": "Scoped controlled MIX source-composition trial",
+  "parent_commit": "d9dcb3138799a1c83ebac7f61e46901cf91d96c0",
+  "catalog": {
+    "sha256": "23c06a2a64581d0d2271475b2ade4512ec3f19f456fcdd429ee1d65345de5212",
+    "scopes": 4,
+    "operations": 5,
+    "amendment_article_inventory": 22,
+    "reviewed_through": "2026-10-28",
+    "built_on": "2026-10-30",
+    "byte_for_byte_rebuild_verified": true,
+    "git_text_conversion": "disabled_by_gitattributes",
+    "unclosed_quote_boundary_checked_in_pinned_DOCX": true
+  },
+  "python_suite": {
+    "passed": 331,
+    "failed": 0,
+    "new_mix_tests": 29,
+    "final_cutoff_mix_tests_passed": 29,
+    "note": "One existing Starlette TestClient/httpx deprecation warning"
+  },
+  "production_build": {
+    "passed": true,
+    "build_id": "FmIP64LCX4EQFWqPx83TC",
+    "command": "npm run build"
+  },
+  "proxy_acceptance": {
+    "mix_checks_passed": 72,
+    "existing_feature_regression_checks_passed": 5879,
+    "total": 5951
+  },
+  "runtime": {
+    "config": "config.bm25.yaml",
+    "backend_port": 8123,
+    "ui": "http://127.0.0.1:5273/vietlegal/documents",
+    "GPU_or_LLM_required": false,
+    "retrieval_and_generation_settings_changed": false
+  },
+  "browser_qa": {
+    "desktop_width": 1280,
+    "mobile_width": 390,
+    "mobile_height": 844,
+    "horizontal_overflow": false,
+    "javascript_console_errors": 0,
+    "scenarios_passed": [
+      "direct URL opens MIX tab with date",
+      "missing transition context has no composed text or export",
+      "received-since branch produces exact expected DOM text SHA256",
+      "replacement and insertion highlighted",
+      "pending-before ordinary branch preserves original SHA256",
+      "beyond source-review cutoff blocks composition",
+      "repealed article has distinct status without fabricated legal text",
+      "unsupported article lists four explicit pilot scopes and no mix",
+      "date cleared removes old result",
+      "original text remains byte-equivalent",
+      "downloaded JSON hash and uncertified flags verified",
+      "mobile controls fit without horizontal overflow"
+    ],
+    "mixed_dom_sha256": "452869e94b276440c540c89e6427df662e14858a6dbf500b70f6184ea38a9600",
+    "base_dom_sha256": "b60a0ac319e76568e2a5d636fbc01dc45c00a7615a6e229ee32260a676330a35",
+    "download_json_verified": true,
+    "download_file_bytes": 34479,
+    "clipboard_execution_tested": false,
+    "screenshots": [
+      "data/runtime/controlled-mix-desktop.png",
+      "data/runtime/controlled-mix-content-desktop.png",
+      "data/runtime/controlled-mix-mobile.png"
+    ]
+  },
+  "limits": {
+    "scoped_snapshot_only": true,
+    "procedure_context_is_user_declared": true,
+    "source_review_cutoff_enforced": true,
+    "applicability_certified": false,
+    "complete_legal_history_verified": false,
+    "official_consolidation": false,
+    "corpus_modified": false
+  },
+  "source_files": [
+    {
+      "path": ".gitattributes",
+      "sha256_runtime_bytes": "ecc9717fcb017872a9d4bbec5a6184a857738cc84e625144b99553f02c28bded",
+      "sha256_normalized_lf": "f5253057347c1b778590a88f3c7fa779e0166869af006803d871e1d21d5f5932"
+    },
+    {
+      "path": "mscai/vietlegal/vietlegal/controlled_mix.py",
+      "sha256_runtime_bytes": "3f856bf5a2dee961cc898c34ebfe253658fbc66a59bf6073e67db9d047a2a3d9",
+      "sha256_normalized_lf": "3f856bf5a2dee961cc898c34ebfe253658fbc66a59bf6073e67db9d047a2a3d9"
+    },
+    {
+      "path": "mscai/vietlegal/vietlegal/documents.py",
+      "sha256_runtime_bytes": "513a532214d5d7ce215333dcc39332f607481e9d379ca712110995e41f5a5906",
+      "sha256_normalized_lf": "74434cb480a4941377ac460d314fe5621cf7356b6dd2652a41a49dde4238e6b1"
+    },
+    {
+      "path": "mscai/vietlegal/vietlegal/api.py",
+      "sha256_runtime_bytes": "d9de1097f78704f7dfcb5d0fd67a8ad1ae1c51534ee923e96ff2c6d7878ce564",
+      "sha256_normalized_lf": "fff7b4bfbeb46c252329147ba04e2ae2d9f20010f635a64023fe30edcd1f76c5"
+    },
+    {
+      "path": "mscai/vietlegal/scripts/build_mix_catalog.py",
+      "sha256_runtime_bytes": "c8b0ca29c627f89ab6d67a39f9bfe54d74f6b256233d88e9275b7a769d9da0ab",
+      "sha256_normalized_lf": "c8b0ca29c627f89ab6d67a39f9bfe54d74f6b256233d88e9275b7a769d9da0ab"
+    },
+    {
+      "path": "mscai/vietlegal/scripts/check_controlled_mix.py",
+      "sha256_runtime_bytes": "f6c71e374276cbfeba7d78ae5b76e20cbf74d7416badf6a6642a1a5e650358e1",
+      "sha256_normalized_lf": "f6c71e374276cbfeba7d78ae5b76e20cbf74d7416badf6a6642a1a5e650358e1"
+    },
+    {
+      "path": "mscai/vietlegal/tests/test_controlled_mix.py",
+      "sha256_runtime_bytes": "a73cc32479b29a5c147f5a0f5becfe73efe5a88d984c3cc2122a34873f845de0",
+      "sha256_normalized_lf": "a73cc32479b29a5c147f5a0f5becfe73efe5a88d984c3cc2122a34873f845de0"
+    },
+    {
+      "path": "mscai/src/ui/app/vietlegal/documents/MixReader.tsx",
+      "sha256_runtime_bytes": "4a3996745a28815acd1b83a909e37f4978a5f1d9b522f0d0e52e25780f859022",
+      "sha256_normalized_lf": "bfe19a4106ff7141a30562020623290e496f547e0c97e043ee83efa6985bad8c"
+    },
+    {
+      "path": "mscai/src/ui/app/vietlegal/documents/page.tsx",
+      "sha256_runtime_bytes": "d2b3fa9c19ecd443a49329897416ad1580889519bb096a49646fa3cc3d5c3a94",
+      "sha256_normalized_lf": "c98ff383bce601ebab5bc721c330c31d246477ac4c90412d1232d9c7acc142a8"
+    },
+    {
+      "path": "mscai/src/ui/app/vietlegal/documents/reader.css",
+      "sha256_runtime_bytes": "ac7cb5846fb85d7908cf54c7a3bb9d5dfe69f5491bd06ac7aa710f0b33798437",
+      "sha256_normalized_lf": "766f7b121152fce110d41e7ba73e974d92f0762e9c8240119aaec5262286c4aa"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Mốc bàn giao sản phẩm
 
+30/10/2026: [MIX thử nghiệm theo thời điểm](CONTROLLED_MIX.md) hỗ trợ 4 điều/5 thao tác trong nhóm Nghị định 168–296. Có chuyển tiếp tự khai, nguồn từng segment, dấu vết, export và chặn thiếu căn cứ/ngày ngoài mốc nguồn. Đây chưa phải engine hợp nhất toàn corpus hoặc chứng nhận tính áp dụng.
+
 30/10/2026: thêm [chỉ dẫn hướng dẫn thi hành và đọc song song](GUIDANCE_READER.md), 8 quan hệ có chứng cứ và 22 liên kết viện dẫn điều. Phân biệt cấp văn bản/điều, luật gốc/bản hợp nhất, phiên bản chưa xác nhận, mốc chung và chuyển tiếp; không tự suy ra tính áp dụng.
 
 30/10/2026: đã triển khai [thư viện và reader](DOCUMENT_READER.md), [lịch sử và so sánh nguyên văn](DOCUMENT_CHANGES.md), [chỉ dẫn thay đổi ngay trong nội dung](INLINE_INSTRUCTIONS.md). Có 1.358 vị trí theo chú thích gốc trên 602 điều của 17 bản công bố, bộ lọc mục lục, chứng cứ và đối chiếu mốc tương lai. Lịch sử toàn diện, mapping tác động pháp lý ngoài phần đã có chứng cứ và MIX còn chưa hoàn tất; không lấy nhãn chú thích làm chứng nhận tính áp dụng.

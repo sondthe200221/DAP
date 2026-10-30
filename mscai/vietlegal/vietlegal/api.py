@@ -26,6 +26,7 @@ from .documents import DocumentLibrary
 from .document_changes import history as document_history,compare as compare_documents
 from .provision_annotations import load_annotations
 from .guidance import read_guidance
+from .controlled_mix import read_mix_catalog
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -140,6 +141,8 @@ def load_snapshot():
         config['data']['provision_annotations']=str((path.parent/config['data']['provision_annotations']).resolve())
     if config['data'].get('guidance_links'):
         config['data']['guidance_links']=str((path.parent/config['data']['guidance_links']).resolve())
+    if config['data'].get('controlled_mix'):
+        config['data']['controlled_mix']=str((path.parent/config['data']['controlled_mix']).resolve())
     return records,config,manifest
 
 
@@ -188,7 +191,8 @@ def create_app(pipeline=None):
                         notes=read_official_laws(config['data']['supplement_records'])
                         annotations=load_annotations(config['data']['provision_annotations'],records,notes)
                     guidance=read_guidance(config['data']['guidance_links'],records) if config.get('data',{}).get('guidance_links') else None
-                    app.state.document_library=DocumentLibrary(records,annotations,guidance)
+                    mix=read_mix_catalog(config['data']['controlled_mix'],records) if config.get('data',{}).get('controlled_mix') else None
+                    app.state.document_library=DocumentLibrary(records,annotations,guidance,mix)
         return app.state.document_library
 
     @app.get('/api/v1/legal/documents')
@@ -196,6 +200,16 @@ def create_app(pipeline=None):
                   doc_type:Literal['law','judgment','precedent']|None=None,
                   offset:int=Query(default=0,ge=0),limit:int=Query(default=20,ge=1,le=50)):
         return library().search(q,source,doc_type,offset,limit)
+
+    @app.get('/api/v1/legal/mix/scopes')
+    def mix_scopes():return library().mix.scopes()
+
+    @app.get('/api/v1/legal/documents/{document_id}/mix')
+    def mix(document_id:str,record_id:str=Query(min_length=1,max_length=200),as_of:str=Query(min_length=10,max_length=10),
+            procedure:Literal['unknown','received_since_amendment','pending_before_regular','pending_before_dissolution_or_suspension']='unknown'):
+        try:return library().mix.render(document_id,record_id,as_of,procedure)
+        except KeyError:raise HTTPException(404,'Mục nguồn không thuộc văn bản đã chọn.')
+        except ValueError as e:raise HTTPException(422,str(e))
 
     @app.get('/api/v1/legal/documents/by-record/{record_id}')
     def document_for_record(record_id:str):

@@ -51,7 +51,7 @@ def outline(content):
 
 
 class DocumentLibrary:
-    def __init__(self,records,annotations=None,guidance=None):
+    def __init__(self,records,annotations=None,guidance=None,mix=None):
         self.records={r['id']:r for r in records};self.documents={};self.by_record={};self._search={}
         self.annotations=annotations or {}
         groups={}
@@ -92,6 +92,8 @@ class DocumentLibrary:
             for r in rows:self.by_record[r['id']]=identity
         from .guidance import GuidanceIndex
         self.guidance=GuidanceIndex(self,guidance)
+        from .controlled_mix import ControlledMix
+        self.mix=ControlledMix(self,mix)
 
     def search(self,query='',source=None,doc_type=None,offset=0,limit=20):
         q=fold(query.strip());terms=q.split()

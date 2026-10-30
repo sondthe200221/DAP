@@ -16,6 +16,7 @@ data:
   law_identities: official/law_identities.json
   provision_annotations: official/provision_annotations_20261030.json
   guidance_links: official/guidance_links_20261030.json
+  controlled_mix: official/controlled_mix_20261030.json
   official_precedents:
     - official/44-2021-AL.json
     - official/67-2023-AL.json
