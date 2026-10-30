@@ -1,5 +1,7 @@
 # VietLegal — profile triển khai local trong mscai
 
+**30/10/2026 — Thư viện và reader:** [màn hình đọc văn bản](docs/DOCUMENT_READER.md) tại `/vietlegal/documents`, tìm số hiệu/tên, mục lục, permalink từ trích dẫn, nguồn và quan hệ. Reader không cần nạp model. 236 test đạt, build production và 203 kiểm tra API qua proxy; phần so sánh/MIX nằm ở các bước tiếp theo. Profile kiểm thử local là `config.bm25.yaml`, cấu hình BGE/Qwen vẫn được giữ nguyên.
+
 Cập nhật 30/10/2026: đã triển khai BGE-M3 + BM25 + MiniLM reranker trên snapshot
 nhập từ máy khác: **70.428 bản ghi**, **70.417 searchable**, **184.914 đoạn BGE**.
 Qwen2.5-7B Q4_K_M sinh câu trả lời qua Ollama; PhoBERT/NLI chưa có checkpoint

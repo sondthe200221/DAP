@@ -6,7 +6,7 @@ from datetime import date
 from typing import Literal
 from threading import Lock
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 import yaml
@@ -22,6 +22,7 @@ from .cpu_dense import hash_file
 from .provision_rules import annotate_rules
 from .supplements import load_supplements
 from .pipeline import excerpt
+from .documents import DocumentLibrary
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -124,8 +125,8 @@ def load_snapshot():
     return records,config,manifest
 
 
-def load_pipeline():
-    records,config,manifest=load_snapshot()
+def load_pipeline(snapshot=None):
+    records,config,manifest=snapshot or load_snapshot()
     p=Pipeline(records,config,manifest=manifest)
     p.supplements,p.supplement_publications,p.supplement_search=load_supplements(config,records)
     p.config.setdefault('data_quality',{}).update(corpus_hash_verified=True,
@@ -146,12 +147,49 @@ def create_app(pipeline=None):
     app=FastAPI(title='VietLegal local RAG',version='0.1.0')
     # Lazy loading permits importing app without a corpus; startup health stays explicit.
     app.state.pipeline=pipeline
+    app.state.document_library=None
+    app.state.snapshot=None
     load_lock=Lock()
     def engine():
         if app.state.pipeline is None:
             with load_lock:
-                if app.state.pipeline is None: app.state.pipeline=load_pipeline()
+                if app.state.pipeline is None:
+                    app.state.pipeline=load_pipeline(app.state.snapshot) if app.state.snapshot else load_pipeline()
         return app.state.pipeline
+
+    def library():
+        if app.state.document_library is None:
+            with load_lock:
+                if app.state.document_library is None:
+                    if app.state.pipeline is not None:records=app.state.pipeline.records
+                    else:
+                        app.state.snapshot=load_snapshot();records=app.state.snapshot[0]
+                    app.state.document_library=DocumentLibrary(records)
+        return app.state.document_library
+
+    @app.get('/api/v1/legal/documents')
+    def documents(q:str=Query(default='',max_length=300),source:str|None=Query(default=None,max_length=80),
+                  doc_type:Literal['law','judgment','precedent']|None=None,
+                  offset:int=Query(default=0,ge=0),limit:int=Query(default=20,ge=1,le=50)):
+        return library().search(q,source,doc_type,offset,limit)
+
+    @app.get('/api/v1/legal/documents/by-record/{record_id}')
+    def document_for_record(record_id:str):
+        found=library().resolve(record_id)
+        if found is None:raise HTTPException(404,'Không có nguồn đủ điều kiện đọc.')
+        return found
+
+    @app.get('/api/v1/legal/documents/{document_id}')
+    def document(document_id:str):
+        found=library().documents.get(document_id)
+        if found is None:raise HTTPException(404,'Không tìm thấy nhóm văn bản.')
+        return found
+
+    @app.get('/api/v1/legal/documents/{document_id}/sections/{record_id}')
+    def document_section(document_id:str,record_id:str):
+        found=library().section(document_id,record_id)
+        if found is None:raise HTTPException(404,'Điều không thuộc nhóm văn bản đang đọc.')
+        return found
 
     @app.get('/health')
     def health():

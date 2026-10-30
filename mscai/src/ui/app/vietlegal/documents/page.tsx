@@ -1,0 +1,119 @@
+"use client";
+import {FormEvent,useEffect,useState} from 'react';
+import './reader.css';
+
+type Toc={record_id:string;article:string;title:string;chapter:string|null;content_sha256:string};
+type Proof={article?:string;anchor?:string;source_url?:string};
+type Relation={kind:string;source_number?:string;target_number?:string;effective_from?:string;evidence?:Proof};
+type Doc={id:string;number:string;title:string;source:string;doc_type:string;publication_date:string|null;section_count:number;
+ source_url:string|null;source_files?:{url:string;format:string;part:number}[];reading_note:string;identity_scope:string;numbering_gaps?:number[];numbering_note?:string;toc?:Toc[];
+ edition_info?:{components:{number:string;effective_from:string;anchor:string}[]};
+ legal_status?:{note:string;effective_from?:string;relations_in?:Relation[];relations_out?:Relation[]}};
+type Section={id:string;content:string;article_title:string;content_sha256:string;source_url:string|null;
+ outline:{id:string;kind:string;label:string;start:number}[];metadata?:{content_scope?:string}};
+const API='/backend-api/api/v1/legal';
+const names:Record<string,string>={official_gazette_law:'Công báo',phapdien:'Pháp điển',judgment:'Bản án',precedent:'Án lệ',law:'Văn bản pháp luật'};
+const relations:Record<string,string>={amends:'Sửa đổi',guides:'Hướng dẫn',repeals:'Quy định hết hiệu lực',replaces:'Thay thế',repeals_with_transitional_exceptions:'Hết hiệu lực có chuyển tiếp'};
+const fold=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
+async function read(url:string,signal:AbortSignal){const r=await fetch(url,{signal});if(!r.ok)throw new Error(r.status===404?'Không tìm thấy nguồn phù hợp.':'Chưa tải được dữ liệu. Kiểm tra kết nối backend và cấu hình corpus.');return r.json();}
+function Highlight({text,query}:{text:string;query:string}){
+ if(!query.trim())return <>{text}</>;
+ const q=query.toLocaleLowerCase('vi');const t=text.toLocaleLowerCase('vi');const parts=[];let pos=0;let at=t.indexOf(q);
+ while(at>=0&&parts.length<400){parts.push(text.slice(pos,at),<mark key={at}>{text.slice(at,at+q.length)}</mark>);pos=at+q.length;at=t.indexOf(q,pos);}
+ parts.push(text.slice(pos));return <>{parts}</>;
+}
+export default function DocumentReader(){
+ const [query,setQuery]=useState('');const [source,setSource]=useState('');const [kind,setKind]=useState('');
+ const [criteria,setCriteria]=useState({q:'',source:'',kind:'',offset:0});const [listing,setListing]=useState<{total:number;results:Doc[]}|null>(null);
+ const [listBusy,setListBusy]=useState(false);const [listError,setListError]=useState('');
+ const [docId,setDocId]=useState('');const [selected,setSelected]=useState('');const [doc,setDoc]=useState<Doc|null>(null);
+ const [section,setSection]=useState<Section|null>(null);const [error,setError]=useState('');const [message,setMessage]=useState('');
+ const [tocQuery,setTocQuery]=useState('');const [find,setFind]=useState('');const [tab,setTab]=useState('text');const [retry,setRetry]=useState(0);
+ useEffect(()=>{
+  const controller=new AbortController();setListBusy(true);setListError('');
+  const p=new URLSearchParams({q:criteria.q,offset:String(criteria.offset),limit:'20'});if(criteria.source)p.set('source',criteria.source);if(criteria.kind)p.set('doc_type',criteria.kind);
+  read(`${API}/documents?${p}`,controller.signal).then(setListing).catch(e=>{if(!controller.signal.aborted)setListError(e.message);}).finally(()=>{if(!controller.signal.aborted)setListBusy(false);});
+  return()=>controller.abort();
+ },[criteria,retry]);
+ useEffect(()=>{
+  let controller:AbortController;
+  const restore=()=>{
+   controller?.abort();controller=new AbortController();const p=new URLSearchParams(window.location.search);
+   setError('');setMessage('');setTocQuery('');setFind('');
+   if(p.get('document')){setDocId(p.get('document')!);setSelected(p.get('record')||'');}
+   else if(p.get('record')){read(`${API}/documents/by-record/${encodeURIComponent(p.get('record')!)}`,controller.signal).then(v=>{
+    setDocId(v.document_id);setSelected(v.record_id);if(v.corrected_from)setMessage('Đã mở bản sửa ranh giới nội dung. Bản nhập cũ được giữ để kiểm toán.');
+   }).catch(e=>{if(!controller.signal.aborted)setError(e.message);});}
+   else{setDocId('');setSelected('');}
+  };
+  restore();window.addEventListener('popstate',restore);return()=>{controller?.abort();window.removeEventListener('popstate',restore);};
+ },[retry]);
+ useEffect(()=>{
+  setDoc(null);setSection(null);if(!docId)return;const controller=new AbortController();setError('');
+  read(`${API}/documents/${docId}`,controller.signal).then(v=>{setDoc(v);setSelected(old=>old||v.toc[0]?.record_id||'');})
+   .catch(e=>{if(!controller.signal.aborted)setError(e.message);});return()=>controller.abort();
+ },[docId,retry]);
+ useEffect(()=>{
+  setSection(null);if(!doc||!selected)return;const controller=new AbortController();setError('');
+  read(`${API}/documents/${doc.id}/sections/${encodeURIComponent(selected)}`,controller.signal).then(setSection)
+   .catch(e=>{if(!controller.signal.aborted)setError(e.message);});return()=>controller.abort();
+ },[doc,selected,retry]);
+ useEffect(()=>{if(section&&/^#p-\d+$/.test(window.location.hash))document.getElementById(window.location.hash.slice(1))?.scrollIntoView({block:'center'});},[section]);
+ function choose(id:string,record=''){
+  setMessage('');setError('');setTocQuery('');setFind('');setTab('text');setDocId(id);setSelected(record);
+  window.history.pushState(null,'',`/vietlegal/documents?document=${encodeURIComponent(id)}${record?`&record=${encodeURIComponent(record)}`:''}`);
+ }
+ function search(e:FormEvent){e.preventDefault();setCriteria({q:query.trim(),source,kind,offset:0});}
+ const toc=doc?.toc||[];const position=toc.findIndex(t=>t.record_id===selected);
+ const filtered=toc.filter(t=>fold(`${t.title} ${t.article}`).includes(fold(tocQuery)));
+ const lines: {text:string;offset:number}[]=[];let cursor=0;
+ for(const line of section?.content.match(/[^\n]*\n|[^\n]+$/g)||[]){lines.push({text:line.replace(/\r?\n$/,''),offset:cursor});cursor+=Array.from(line).length;}
+ return <main className="vl-reader">
+  <header className="reader-header"><div><a href="/vietlegal">← Hỏi tình huống</a><h1>Thư viện văn bản</h1><p>Tra nguồn, đọc từng điều và kiểm tra bản công bố.</p></div><span className="reader-badge">Đọc nguồn độc lập với mô hình AI</span></header>
+  <form className="reader-search" onSubmit={search}>
+   <label>Số hiệu hoặc tên văn bản<input maxLength={300} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ví dụ: 44/VBHN-VPQH, Luật Đất đai"/></label>
+   <label>Nguồn<select value={source} onChange={e=>setSource(e.target.value)}><option value="">Tất cả nguồn</option><option value="official_gazette_law">Công báo — văn bản bổ sung</option><option value="phapdien">Pháp điển</option></select></label>
+   <label>Loại nguồn<select value={kind} onChange={e=>setKind(e.target.value)}><option value="">Tất cả loại</option><option value="law">Văn bản pháp luật</option><option value="judgment">Bản án</option><option value="precedent">Án lệ đã xác minh</option></select></label>
+   <button disabled={listBusy}>{listBusy?'Đang tìm…':'Tìm văn bản'}</button>
+  </form>
+  <details className="reader-results" open={!docId}><summary>Kết quả tra cứu {listing?`· ${listing.total.toLocaleString('vi-VN')} nhóm nguồn`:''}</summary>
+   <p className="reader-muted">Nhóm nguồn không phải số văn bản duy nhất đã xác minh. Không tự ghép các bản công bố hoặc đề mục khác nhau.</p>
+   {listError&&<p role="alert">{listError} <button onClick={()=>setRetry(v=>v+1)}>Thử lại</button></p>}
+   {listBusy?<p role="status">Đang tải danh mục…</p>:listing&&<><div className="reader-list">{listing.results.map(d=><button key={d.id} className="reader-result" onClick={()=>choose(d.id)}><strong>{d.title}</strong><span>{d.number} · {names[d.source]||d.source} · {d.section_count} bản ghi{d.publication_date?` · bản ngày ${d.publication_date}`:''}</span><small>{d.identity_scope==='dated_official_publication'?'Bản công bố có ngày đối chiếu':'Phạm vi nguồn chưa xác nhận đầy đủ'}</small></button>)}</div>
+   {!listing.results.length&&<p role="status">Chưa tìm thấy. Thử số hiệu, bỏ bộ lọc hoặc dùng tên ngắn hơn.</p>}
+   <nav className="reader-pages" aria-label="Trang kết quả"><button disabled={!criteria.offset} onClick={()=>setCriteria(v=>({...v,offset:Math.max(0,v.offset-20)}))}>Trang trước</button><span>{listing.total?criteria.offset+1:0}–{Math.min(criteria.offset+20,listing.total)} / {listing.total}</span><button disabled={criteria.offset+20>=listing.total} onClick={()=>setCriteria(v=>({...v,offset:v.offset+20}))}>Trang sau</button></nav></>}
+  </details>
+  {error&&<p className="reader-warning" role="alert">{error} <button onClick={()=>setRetry(v=>v+1)}>Thử tải lại</button></p>}
+  {message&&<p className="reader-warning" role="status">{message}</p>}
+  {docId&&!doc&&!error&&<p role="status">Đang mở văn bản…</p>}
+  {doc&&<section>
+   <div className="reader-document-heading"><h2>{doc.title}</h2><p>{doc.number} · {names[doc.source]||doc.source}{doc.publication_date?` · Ngày bản công bố: ${doc.publication_date}`:''}</p>
+    <p className="reader-warning">{doc.reading_note}</p>
+    {!!doc.numbering_gaps?.length&&<p className="reader-muted">Có khoảng số điều cần kiểm tra: {doc.numbering_gaps.slice(0,30).join(', ')}. {doc.numbering_note}</p>}
+    <nav className="reader-tabs" aria-label="Nội dung đọc"><button aria-pressed={tab==='text'} onClick={()=>setTab('text')}>Nội dung đã nhập</button><button aria-pressed={tab==='source'} onClick={()=>setTab('source')}>Nguồn và quan hệ</button></nav>
+   </div>
+   {tab==='source'?<div className="reader-panel"><h3>Thông tin đối chiếu</h3><p>{doc.legal_status?.note||'Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi.'}</p>
+    <p>Mốc hiệu lực chung được ghi nhận: {doc.legal_status?.effective_from||'Chưa xác định hoặc bản hợp nhất không có mốc độc lập'}. Không tự kết luận áp dụng cho hồ sơ.</p>
+    {doc.source_url&&<p><a href={doc.source_url} target="_blank" rel="noopener noreferrer">Mở trang nguồn ↗</a></p>}
+    {doc.source_files?.map(f=><p key={f.part}><a href={f.url} target="_blank" rel="noopener noreferrer">Bản gốc {f.format?.toUpperCase()} · phần {f.part} ↗</a></p>)}
+    {!!doc.edition_info?.components.length&&<><h3>Các thành phần theo lời dẫn hợp nhất</h3><p className="reader-muted">Mốc của thành phần không tự chứng minh nội dung mọi điều đã áp dụng.</p><ul>{doc.edition_info.components.map((c,i)=><li key={i}><strong>{c.number}</strong> · mốc {c.effective_from}<details><summary>Xem chứng cứ lời dẫn</summary><p>{c.anchor}</p></details></li>)}</ul></>}
+    <h3>Quan hệ đã có chứng cứ</h3>{[...(doc.legal_status?.relations_in||[]),...(doc.legal_status?.relations_out||[])].map((r,i)=><div className="reader-relation" key={i}><strong>{relations[r.kind]||r.kind}</strong><p>{r.source_number} → {r.target_number} · mốc {r.effective_from||'chưa rõ'}</p><p>{r.evidence?.article}: {r.evidence?.anchor}</p>{r.evidence?.source_url&&<a href={r.evidence.source_url} target="_blank" rel="noopener noreferrer">Nguồn quan hệ ↗</a>}</div>)}
+    {!doc.legal_status?.relations_in?.length&&!doc.legal_status?.relations_out?.length&&<p>Chưa có quan hệ được đối chiếu trong danh mục này; không có nghĩa văn bản không bị sửa đổi.</p>}
+   </div>:<div className="reader-layout">
+    <aside className="reader-toc"><h3>Mục lục các bản ghi</h3><label>Tìm trong mục lục<input value={tocQuery} onChange={e=>setTocQuery(e.target.value)}/></label>
+     <nav aria-label="Mục lục văn bản">{filtered.map(t=><button key={t.record_id} aria-current={selected===t.record_id?'location':undefined} onClick={()=>choose(doc.id,t.record_id)}>{t.chapter&&<small>{t.chapter}</small>}{t.title}</button>)}</nav>{!filtered.length&&<p>Không có mục phù hợp.</p>}
+    </aside>
+    <article className="reader-text"><nav className="reader-pages" aria-label="Điều trước và sau"><button disabled={position<=0} onClick={()=>choose(doc.id,toc[position-1].record_id)}>← Mục trước</button><span>{position+1}/{toc.length}</span><button disabled={position<0||position>=toc.length-1} onClick={()=>choose(doc.id,toc[position+1].record_id)}>Mục sau →</button></nav>
+     {!section?<p role="status">{error?'Không mở được nội dung.':'Đang tải nội dung…'}</p>:<>
+      <h3>{section.article_title}</h3><label>Đánh dấu chữ trong mục đang đọc<input maxLength={200} value={find} onChange={e=>setFind(e.target.value)} placeholder="Nhập cụm từ cần tìm"/></label>
+      <p><a href={`/vietlegal/documents?document=${doc.id}&record=${encodeURIComponent(section.id)}`}>Liên kết trực tiếp tới mục này</a>{section.source_url&&<> · <a href={section.source_url} target="_blank" rel="noopener noreferrer">Đối chiếu nguồn ↗</a></>}</p>
+      {!!section.outline.length&&<details className="reader-outline"><summary>Đi tới đoạn đánh số trong mục này</summary><p className="reader-muted">Nhận diện theo bố cục dòng, chưa xác minh độc lập cấu trúc khoản/điểm.</p>{section.outline.map(p=><a key={p.id} href={`#${p.id}`}>{p.label}</a>)}</details>}
+      <div className="reader-content">{lines.map(line=><p key={line.offset} id={`p-${line.offset}`}><Highlight text={line.text||' '} query={find}/></p>)}</div>
+      <details className="reader-muted"><summary>Danh tính đoạn nguồn</summary><p>ID: {section.id}</p><p>SHA256: {section.content_sha256}</p></details>
+     </>}
+    </article>
+   </div>}
+  </section>}
+  {!docId&&!error&&<p className="reader-empty">Chọn một kết quả để mở mục lục và nội dung. Bạn cũng có thể mở thẳng một điều từ trích dẫn trong phần hỏi đáp.</p>}
+ </main>;
+}

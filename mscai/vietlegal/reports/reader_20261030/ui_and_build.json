@@ -1,0 +1,38 @@
+{
+  "python_tests_passed": 236,
+  "production_build_passed": true,
+  "browser_checks": [
+    "Exact number and official-source search returns one dated publication",
+    "260-entry TOC opens article 3",
+    "32 text highlights observed",
+    "Body overflow auto and document scroll available",
+    "Source and relation panel exposes preamble anchors",
+    "Reload permalink retains article 3",
+    "Mobile 390px viewport has document width 375px; override reset"
+  ],
+  "chat_to_reader_smoke": {
+    "question": "Mức phạt vi phạm hợp đồng thương mại tối đa là bao nhiêu?",
+    "status": "evidence_only",
+    "record_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+    "document_id": "886d9eaaf590b6c9eb43953b",
+    "source_text_matches": true,
+    "configured_test_profile": "config.bm25.yaml"
+  },
+  "local_test_profile": "config.bm25.yaml",
+  "default_bge_configuration_changed": false,
+  "screenshots": [
+    {
+      "path": "data/runtime/reader-desktop.png",
+      "sha256": "3e2bc66c4f8b8d9bdf961b0476898a4ca6e3d00c74a8b88769f93360ffa70d8f"
+    },
+    {
+      "path": "data/runtime/reader-mobile.png",
+      "sha256": "4a057ec7445145ad2d7973f07d9e3c1e0e524129f46723a207c943173e53989b"
+    }
+  ],
+  "implementation_sha256": {
+    "vietlegal/documents.py": "a087ad2bc56dab7b871fc7a75cc3f2d5ca3e2ebab26939ddc8e354e054c4bc8f",
+    "vietlegal/api.py": "a077a4c494a9bf0c2101261eac02eeafe0644ee94c7944bbab9bc7b0efd38cb9"
+  },
+  "production_build_id": "SiyusQ8oXWAhA5oUUaW37"
+}

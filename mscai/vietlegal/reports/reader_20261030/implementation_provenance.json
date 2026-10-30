@@ -1,0 +1,56 @@
+{
+  "base_commit": "8aef0ac25b7f78839c2ba1d040304be154fa44bf",
+  "production_build_id": "SiyusQ8oXWAhA5oUUaW37",
+  "default_config_sha256": "0e3f06e717b581a3e4721aaac495dec0c8b87e45835e83a3026583b50311b0c5",
+  "default_config_modified": false,
+  "files": [
+    {
+      "file": "mscai/src/ui/app/vietlegal/OfficialPublications.tsx",
+      "runtime_sha256": "4aec468730564683a937fe0dedb82c573de4da706d047ed82cf8c846205ff746",
+      "git_sha256": "2f67c01d97286e3350d5f2000595d1daf14d4e123ec492823a24d1ecd3720c4e",
+      "equal_after_newline_normalization": true
+    },
+    {
+      "file": "mscai/src/ui/app/vietlegal/documents/page.tsx",
+      "runtime_sha256": "16599fa1391f90a1e3c41358916082fc2e089cc7e7adfdbe6c2e55e603a9a08b",
+      "git_sha256": "16599fa1391f90a1e3c41358916082fc2e089cc7e7adfdbe6c2e55e603a9a08b",
+      "equal_after_newline_normalization": true
+    },
+    {
+      "file": "mscai/src/ui/app/vietlegal/documents/reader.css",
+      "runtime_sha256": "8e93db0392d7b04b8426ca588abc553ee5701c6a05713139de7eafd9bf8980e6",
+      "git_sha256": "8e93db0392d7b04b8426ca588abc553ee5701c6a05713139de7eafd9bf8980e6",
+      "equal_after_newline_normalization": true
+    },
+    {
+      "file": "mscai/src/ui/app/vietlegal/page.tsx",
+      "runtime_sha256": "3412606585e1935af32f8e9bb9f326ac432537c938ef605ed0318e575cd1b97d",
+      "git_sha256": "00d177d68cbf3a2d314d71081b8bdc6eb6785a3efaa3f219574457226a7ceb59",
+      "equal_after_newline_normalization": true
+    },
+    {
+      "file": "mscai/vietlegal/scripts/check_document_reader.py",
+      "runtime_sha256": "024ff0c6080f7d89bf209d17342ff5e98ee6184105d128559caab15415ecbf16",
+      "git_sha256": "024ff0c6080f7d89bf209d17342ff5e98ee6184105d128559caab15415ecbf16",
+      "equal_after_newline_normalization": true
+    },
+    {
+      "file": "mscai/vietlegal/tests/test_documents.py",
+      "runtime_sha256": "e06326aa9fb9d174b3b15b06359cf93e1757114562e61711972a1b62fc5a1748",
+      "git_sha256": "e06326aa9fb9d174b3b15b06359cf93e1757114562e61711972a1b62fc5a1748",
+      "equal_after_newline_normalization": true
+    },
+    {
+      "file": "mscai/vietlegal/vietlegal/api.py",
+      "runtime_sha256": "a077a4c494a9bf0c2101261eac02eeafe0644ee94c7944bbab9bc7b0efd38cb9",
+      "git_sha256": "90bd1756aba90b515984dc9ef4d56d9c07d2ca04a7c80fd1b356ebc92ac81f96",
+      "equal_after_newline_normalization": true
+    },
+    {
+      "file": "mscai/vietlegal/vietlegal/documents.py",
+      "runtime_sha256": "a087ad2bc56dab7b871fc7a75cc3f2d5ca3e2ebab26939ddc8e354e054c4bc8f",
+      "git_sha256": "a087ad2bc56dab7b871fc7a75cc3f2d5ca3e2ebab26939ddc8e354e054c4bc8f",
+      "equal_after_newline_normalization": true
+    }
+  ]
+}

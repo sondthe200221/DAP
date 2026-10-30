@@ -5,7 +5,7 @@ import LegalStatusBadge from "./LegalStatusBadge";
 
 type Publication = {
   id: string; number: string; title: string; publication_date: string; source_url: string;
-  article_count: number; kind: string; effective_from: string | null; note: string; relationship_status?: string;
+  article_count: number; kind: string; effective_from: string | null; note: string; relationship_status?: string; sample_record_id?:string;
   edition_info?: { components: { number: string; effective_from: string }[]; family_id: string };
   supplement_counts?: Record<string,number>;
   attachments: { url: string; sha256: string; format: string; part: number }[];
@@ -60,6 +60,7 @@ export default function OfficialPublications() {
             {!!row.edition_info?.components.length&&<details style={{marginBottom:10,lineHeight:1.7}}><summary style={{cursor:'pointer',color:'#7dd3fc'}}>Thành phần hợp nhất theo lời dẫn</summary><ul style={{paddingLeft:20}}>{row.edition_info.components.map((component,index)=><li key={index}>{component.number} · mốc {component.effective_from}</li>)}</ul></details>}
             {row.supplement_counts&&<p style={{color:'#94a3b8',lineHeight:1.7}}>Đã trích: {row.supplement_counts.form||0} mục biểu mẫu, {row.supplement_counts.annex||0} mục phụ lục, {row.supplement_counts.editorial_note||0} chú thích; các mục lục/phần dẫn được lưu riêng.</p>}
             <div style={{ display:"flex", flexWrap:"wrap", gap:12, lineHeight:1.8 }}>
+              {row.sample_record_id&&<a href={`/vietlegal/documents?record=${encodeURIComponent(row.sample_record_id)}`} style={{color:'#6ee7b7'}}>Đọc trong thư viện →</a>}
               <a href={row.source_url} target="_blank" rel="noopener noreferrer" style={{ color:"#7dd3fc" }}>Trang Công báo ↗</a>
               {row.attachments.map(file => <a key={`${file.part}-${file.sha256}`} href={file.url} target="_blank" rel="noopener noreferrer" style={{ color:"#6ee7b7" }}>Mở bản gốc {file.format.toUpperCase()}{row.attachments.length > 1 ? ` · phần ${file.part}` : ""} ↗</a>)}
             </div>

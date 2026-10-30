@@ -335,6 +335,7 @@ export default function VietLegal() {
               </div>)}
             </div>
           </details>}
+          <p style={{marginBottom:16}}><a href="/vietlegal/documents" style={{color:'#6ee7b7'}}>Mở thư viện và đọc văn bản theo mục lục →</a></p>
           <OfficialPublications />
           <SupplementSearch />
           {/* Search Box Card */}
@@ -587,7 +588,7 @@ export default function VietLegal() {
                       </div>
                       <div style={{ fontSize: 15.5, lineHeight: 1.85, color: "#f8fafc", whiteSpace: "pre-wrap" }}>
                         {answer.answer.split(/(\[E\d+\])/g).map((part,index) => /^\[E\d+\]$/.test(part) && answer.evidence[part.slice(1,-1)]
-                          ? <a key={index} href={`#source-${part.slice(1,-1)}`} onClick={() => setActiveTab('all')} style={{ color:'#38bdf8' }}>{part}</a> : <span key={index}>{part}</span>)}
+                          ? <a key={index} href={`/vietlegal/documents?record=${encodeURIComponent(answer.evidence[part.slice(1,-1)].id)}`} target="_blank" rel="noopener noreferrer" title="Đọc đúng mục nguồn trong thư viện" style={{ color:'#38bdf8' }}>{part}</a> : <span key={index}>{part}</span>)}
                       </div>
                     </div>
                   )}
@@ -655,6 +656,7 @@ export default function VietLegal() {
                             )}
                           </div>
 
+                          <p><a href={`/vietlegal/documents?record=${encodeURIComponent(item.id)}`} target="_blank" rel="noopener noreferrer" style={{color:'#6ee7b7'}}>Đọc mục này trong thư viện và xem mục lục ↗</a></p>
                           <LegalStatusBadge status={item.metadata?.legal_status} />
                           <TemporalNotice value={item.metadata?.temporal_assessment} />
                           {/* Card Full Content: Trải dài thoáng đãng, font size 15px, line-height 1.8 chuẩn văn bản pháp luật */}
