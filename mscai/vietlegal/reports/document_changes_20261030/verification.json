@@ -1,0 +1,105 @@
+{
+  "date": "2026-10-30",
+  "feature": "Evidence-linked snapshot history and explicit source text comparison",
+  "parent_commit": "e87a04272e009ea22c3d0f272662a7cb30a03641",
+  "python_suite": {
+    "passed": 250,
+    "failed": 0,
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q -p no:cacheprovider --basetemp data/runtime/pytest-document-changes-final",
+    "note": "One existing Starlette TestClient/httpx deprecation warning"
+  },
+  "production_build": {
+    "passed": true,
+    "command": "npm run build",
+    "build_id": "NRrVl5dkwXXiDAXfDm52F"
+  },
+  "proxy_acceptance": {
+    "document_changes_checks_passed": 165,
+    "existing_reader_checks_passed": 203,
+    "source_publications": 39,
+    "catalog_groups": 9654
+  },
+  "runtime": {
+    "ui": "http://127.0.0.1:5273/vietlegal/documents",
+    "backend_port": 8123,
+    "config": "config.bm25.yaml",
+    "default_model_configuration_changed": false,
+    "gpu_or_llm_required_for_feature": false
+  },
+  "browser_qa": {
+    "desktop": {
+      "viewport_width": 1280,
+      "horizontal_overflow": false
+    },
+    "mobile": {
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "horizontal_overflow": false
+    },
+    "scenarios_passed": [
+      "source timeline and provenance links",
+      "explicit same-family publication selection",
+      "full-article textual diff",
+      "whitespace-only difference label",
+      "changes-only view with surrounding context",
+      "numbered paragraph selection",
+      "identical selections result",
+      "clear stale result on selection change",
+      "empty search result",
+      "document number search",
+      "mobile stacked comparison",
+      "no JavaScript console errors"
+    ],
+    "screenshots": [
+      "data/runtime/document-changes-desktop.png",
+      "data/runtime/document-changes-mobile.png",
+      "data/runtime/document-changes-mobile-diff.png"
+    ]
+  },
+  "limits": {
+    "snapshot_only": true,
+    "not_exhaustive_legal_history": true,
+    "legal_equivalence_verified": false,
+    "automatic_consolidation": false,
+    "characters_per_side": 30000,
+    "tokens_per_side": 4000,
+    "maximum_diff_regions": 1500
+  },
+  "source_files": [
+    {
+      "path": "mscai/vietlegal/vietlegal/document_changes.py",
+      "sha256_runtime_bytes": "e3d5f8d069f0bf4dd72080aae7788660000cba5cb3232cbfb64a5874b606ce57",
+      "sha256_normalized_lf": "e3d5f8d069f0bf4dd72080aae7788660000cba5cb3232cbfb64a5874b606ce57"
+    },
+    {
+      "path": "mscai/vietlegal/vietlegal/api.py",
+      "sha256_runtime_bytes": "c03138ccb9e0ac0f7d146598a8fbf8274c5c8c565cc93e11fd57f01920b1f6b4",
+      "sha256_normalized_lf": "adc3c29619cb7e626a7004973876e6d378a973e0586a5f109edbaf6ffcf03642"
+    },
+    {
+      "path": "mscai/vietlegal/tests/test_document_changes.py",
+      "sha256_runtime_bytes": "ac4cf58c8e2ab50ba1d68c46c5e48f97e99241dd7b243ef88c1dffff1f8fd363",
+      "sha256_normalized_lf": "ac4cf58c8e2ab50ba1d68c46c5e48f97e99241dd7b243ef88c1dffff1f8fd363"
+    },
+    {
+      "path": "mscai/vietlegal/scripts/check_document_changes.py",
+      "sha256_runtime_bytes": "56c958790bf5cf703cd870020fbe38f72fc2409fa0d5af86cbb0010e6e889c42",
+      "sha256_normalized_lf": "e3d509db4381248aac7a0a2780f9bdccfecebf110a43a710cc5e066fffd61b6f"
+    },
+    {
+      "path": "mscai/src/ui/app/vietlegal/documents/HistoryCompare.tsx",
+      "sha256_runtime_bytes": "80b794f1ac2e5c414fd26835257316a1f0797cbf7009796c692ec900884e48a8",
+      "sha256_normalized_lf": "f680c2b21b0cf0a7b4edcb8b15e184ff0f7cfa26585c35e17612694a9162c765"
+    },
+    {
+      "path": "mscai/src/ui/app/vietlegal/documents/page.tsx",
+      "sha256_runtime_bytes": "da8c9810e37751773ef2e2725e210d88f8bb1ed28c3ca4fa932668d14eb04732",
+      "sha256_normalized_lf": "da8c9810e37751773ef2e2725e210d88f8bb1ed28c3ca4fa932668d14eb04732"
+    },
+    {
+      "path": "mscai/src/ui/app/vietlegal/documents/reader.css",
+      "sha256_runtime_bytes": "4b66214ddca360c14838042e5a65e621bcd2f7265ed54da0e22a6fa8034f3aea",
+      "sha256_normalized_lf": "7e2f6eb8053762fa47e90159ba6f26ac03bb8dbe9ea62a608d93f17b8813a106"
+    }
+  ]
+}

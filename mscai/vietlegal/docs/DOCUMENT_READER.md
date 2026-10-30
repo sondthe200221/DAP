@@ -40,4 +40,4 @@ Mở `http://127.0.0.1:5273/vietlegal/documents`. Đây là profile chạy phiê
 
 ## Các bước sau
 
-Đã có nền reader và màn hình nguồn/quan hệ hiện có; chưa hoàn tất timeline lịch sử cấp khoản, so sánh hai văn bản, annotation sửa đổi hoặc MIX. Tiếp theo là timeline có chứng cứ và diff chữ giữa hai bản chọn rõ ràng. Đối chiếu pháp lý và hợp nhất chỉ mở sau khi có mapping/phạm vi tác động được kiểm chứng. Không coi reader hiện tại là engine hợp nhất luật.
+Đã bổ sung [lịch sử có chứng cứ và so sánh nguyên văn](DOCUMENT_CHANGES.md) trong tab mới. Có chọn hai nguồn/mục/đoạn đánh số và đọc khác biệt câu chữ. Chưa hoàn tất lịch sử đầy đủ cấp khoản, mapping pháp lý giữa các bản đánh số lại, annotation tác động sửa đổi hoặc MIX. Đối chiếu pháp lý và hợp nhất chỉ mở sau khi có mapping/phạm vi tác động được kiểm chứng.

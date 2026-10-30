@@ -23,6 +23,7 @@ from .provision_rules import annotate_rules
 from .supplements import load_supplements
 from .pipeline import excerpt
 from .documents import DocumentLibrary
+from .document_changes import history as document_history,compare as compare_documents
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -66,6 +67,17 @@ class SupplementRequest(BaseModel):
     def nonblank(cls,value):
         if not value.strip():raise ValueError('Blank supplement query')
         return value.strip()
+
+
+class CompareSide(BaseModel):
+    document_id: str = Field(min_length=1,max_length=100)
+    record_id: str = Field(min_length=1,max_length=200)
+    anchor_id: str | None = Field(default=None,max_length=60)
+
+
+class CompareRequest(BaseModel):
+    left: CompareSide
+    right: CompareSide
 
 
 def load_snapshot():
@@ -184,6 +196,17 @@ def create_app(pipeline=None):
         found=library().documents.get(document_id)
         if found is None:raise HTTPException(404,'Không tìm thấy nhóm văn bản.')
         return found
+
+    @app.get('/api/v1/legal/documents/{document_id}/history')
+    def history(document_id:str,record_id:str|None=Query(default=None,max_length=200)):
+        try:return document_history(library(),document_id,record_id)
+        except KeyError:raise HTTPException(404,'Không tìm thấy văn bản hoặc mục nguồn tương ứng.')
+
+    @app.post('/api/v1/legal/documents/compare')
+    def compare(request:CompareRequest):
+        try:return compare_documents(library(),request.left.model_dump(),request.right.model_dump())
+        except KeyError:raise HTTPException(404,'Mục nguồn không thuộc văn bản đã chọn.')
+        except ValueError as e:raise HTTPException(422,str(e))
 
     @app.get('/api/v1/legal/documents/{document_id}/sections/{record_id}')
     def document_section(document_id:str,record_id:str):

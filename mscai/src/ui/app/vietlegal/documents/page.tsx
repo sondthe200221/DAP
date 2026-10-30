@@ -1,6 +1,7 @@
 "use client";
 import {FormEvent,useEffect,useState} from 'react';
 import './reader.css';
+import HistoryCompare from './HistoryCompare';
 
 type Toc={record_id:string;article:string;title:string;chapter:string|null;content_sha256:string};
 type Proof={article?:string;anchor?:string;source_url?:string};
@@ -90,9 +91,9 @@ export default function DocumentReader(){
    <div className="reader-document-heading"><h2>{doc.title}</h2><p>{doc.number} · {names[doc.source]||doc.source}{doc.publication_date?` · Ngày bản công bố: ${doc.publication_date}`:''}</p>
     <p className="reader-warning">{doc.reading_note}</p>
     {!!doc.numbering_gaps?.length&&<p className="reader-muted">Có khoảng số điều cần kiểm tra: {doc.numbering_gaps.slice(0,30).join(', ')}. {doc.numbering_note}</p>}
-    <nav className="reader-tabs" aria-label="Nội dung đọc"><button aria-pressed={tab==='text'} onClick={()=>setTab('text')}>Nội dung đã nhập</button><button aria-pressed={tab==='source'} onClick={()=>setTab('source')}>Nguồn và quan hệ</button></nav>
+    <nav className="reader-tabs" aria-label="Nội dung đọc"><button aria-pressed={tab==='text'} onClick={()=>setTab('text')}>Nội dung đã nhập</button><button aria-pressed={tab==='source'} onClick={()=>setTab('source')}>Nguồn và quan hệ</button><button aria-pressed={tab==='history'} onClick={()=>setTab('history')}>Lịch sử và so sánh</button></nav>
    </div>
-   {tab==='source'?<div className="reader-panel"><h3>Thông tin đối chiếu</h3><p>{doc.legal_status?.note||'Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi.'}</p>
+   {tab==='history'?<HistoryCompare key={doc.id+selected} document={{...doc,toc:doc.toc||[]}} initialRecord={selected}/>:tab==='source'?<div className="reader-panel"><h3>Thông tin đối chiếu</h3><p>{doc.legal_status?.note||'Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi.'}</p>
     <p>Mốc hiệu lực chung được ghi nhận: {doc.legal_status?.effective_from||'Chưa xác định hoặc bản hợp nhất không có mốc độc lập'}. Không tự kết luận áp dụng cho hồ sơ.</p>
     {doc.source_url&&<p><a href={doc.source_url} target="_blank" rel="noopener noreferrer">Mở trang nguồn ↗</a></p>}
     {doc.source_files?.map(f=><p key={f.part}><a href={f.url} target="_blank" rel="noopener noreferrer">Bản gốc {f.format?.toUpperCase()} · phần {f.part} ↗</a></p>)}

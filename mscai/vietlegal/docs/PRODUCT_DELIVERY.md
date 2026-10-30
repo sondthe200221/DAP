@@ -1,6 +1,6 @@
 # Mốc bàn giao sản phẩm
 
-30/10/2026: đã triển khai [thư viện và reader](DOCUMENT_READER.md) — bước đầu của lộ trình học từ LuatVietnam: tìm văn bản, mục lục, nguồn/quan hệ và permalink từ trích dẫn. 236 test đạt và kiểm tra production theo báo cáo reader. Bước tiếp theo là lịch sử có chứng cứ và so sánh văn bản; MIX vẫn là phạm vi thử nghiệm sau khi có mapping được kiểm chứng. Không coi các bước sau đã hoàn thành.
+30/10/2026: đã triển khai [thư viện và reader](DOCUMENT_READER.md), tiếp đó là [lịch sử có chứng cứ và so sánh nguyên văn](DOCUMENT_CHANGES.md). Có tìm văn bản, mục lục, nguồn/quan hệ, permalink từ trích dẫn, timeline theo snapshot và đối chiếu hai phần chọn rõ ràng. Lịch sử toàn diện, mapping tác động pháp lý, annotation và MIX còn chưa hoàn tất; cần chứng cứ/phạm vi tác động được kiểm chứng.
 
 Cập nhật 26/10/2026 theo yêu cầu của người dùng: hoàn thiện ứng dụng trước; hoãn tải/chạy Qwen 7B và huấn luyện model. Không dùng việc thẩm định thêm từng án lệ làm điều kiện chặn phát triển sản phẩm.
 
