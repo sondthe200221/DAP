@@ -1,5 +1,7 @@
 # Mốc bàn giao sản phẩm
 
+30/10/2026: [tích hợp đọc và kiểm tra nguồn ngay trong hỏi đáp](UNIFIED_SOURCE_WORKSPACE.md). Bấm mã trích dẫn/căn cứ mở khung đọc cạnh kết quả, dùng chung reader và đủ các công cụ đối chiếu hiện có. Giữ câu hỏi, ngày tình huống và URL; có chuyển nguồn, mở rộng, toàn màn hình trên điện thoại và thao tác bàn phím. Thư viện độc lập vẫn phục vụ tra cứu trực tiếp số hiệu/tên văn bản.
+
 30/10/2026: [MIX thử nghiệm theo thời điểm](CONTROLLED_MIX.md) hỗ trợ 4 điều/5 thao tác trong nhóm Nghị định 168–296. Có chuyển tiếp tự khai, nguồn từng segment, dấu vết, export và chặn thiếu căn cứ/ngày ngoài mốc nguồn. Đây chưa phải engine hợp nhất toàn corpus hoặc chứng nhận tính áp dụng.
 
 30/10/2026: thêm [chỉ dẫn hướng dẫn thi hành và đọc song song](GUIDANCE_READER.md), 8 quan hệ có chứng cứ và 22 liên kết viện dẫn điều. Phân biệt cấp văn bản/điều, luật gốc/bản hợp nhất, phiên bản chưa xác nhận, mốc chung và chuyển tiếp; không tự suy ra tính áp dụng.

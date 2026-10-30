@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import SourceWorkspace, {SourceTarget} from "./SourceWorkspace";
+import "./source-workspace.css";
 import OfficialPublications from "./OfficialPublications";
 import LegalStatusBadge, { LegalStatus, relationText } from "./LegalStatusBadge";
 import TemporalNotice, { TemporalAssessment, TemporalContext, temporalExport } from "./TemporalNotice";
@@ -83,9 +85,18 @@ export default function VietLegal() {
   const [runtime, setRuntime] = useState<{ searchable_record_count: number; generation_mode: string; scope: string[]; coverage?: CoverageArea[] } | null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [notice, setNotice] = useState("");
-  const [fullText, setFullText] = useState<Record<string, string>>({});
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-  const [loadingSource, setLoadingSource] = useState<string | null>(null);
+  const [readerTarget,setReaderTarget]=useState<SourceTarget|null>(null);
+  const readerSequence=useRef(0);
+  const readerTrigger=useRef<HTMLElement|null>(null);
+  const workspaceBackground=useRef<HTMLDivElement>(null);
+  function openSource(recordId:string,trigger?:HTMLElement){
+    if(trigger&&!trigger.closest('.source-workspace')){
+      readerTrigger.current=trigger;
+      requestAnimationFrame(()=>trigger.isConnected&&trigger.scrollIntoView({block:'center'}));
+    }
+    setReaderTarget({recordId,key:++readerSequence.current,asOf:answer?.temporal_context?.date_origin==='selected'?answer.temporal_context.as_of:undefined});
+  }
+  function closeSource(){setReaderTarget(null);requestAnimationFrame(()=>readerTrigger.current?.isConnected&&readerTrigger.current.focus({preventScroll:true}));}
   const requestRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -129,21 +140,6 @@ export default function VietLegal() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  async function toggleSource(item: Evidence) {
-    if (expanded[item.id]) { setExpanded(old => ({ ...old, [item.id]: false })); return; }
-    if (fullText[item.id]) { setExpanded(old => ({ ...old, [item.id]: true })); return; }
-    setLoadingSource(item.id);
-    try {
-      const response = await fetch(`/backend-api/api/v1/legal/records/${encodeURIComponent(item.id)}`);
-      if (!response.ok) throw new Error("Nguồn chưa có trong corpus hiện tại. Hãy dùng liên kết văn bản gốc.");
-      const row = await response.json();
-      if (typeof row.content !== "string") throw new Error("Không đọc được nội dung nguồn.");
-      if(row.metadata?.retrieval_status==='superseded_extraction')setNotice('Đây là bản trích cũ đã được hiệu chỉnh ranh giới phụ lục; đang mở bản lưu để truy vết. Hãy tra cứu lại để lấy bản trích đã sửa.');
-      setFullText(old => ({ ...old, [item.id]: row.content })); setExpanded(old => ({ ...old, [item.id]: true }));
-    } catch (cause) { setNotice(cause instanceof TypeError ? 'Mất kết nối tới dịch vụ tra cứu. Vui lòng thử lại.' : cause instanceof Error ? cause.message : "Không mở được nguồn."); }
-    finally { setLoadingSource(null); }
-  }
-
   async function submit(event?: FormEvent, customQuery?: string) {
     if (event) event.preventDefault();
     const queryText = customQuery || question;
@@ -152,7 +148,7 @@ export default function VietLegal() {
     if (!queryText.trim() || requestRef.current) return;
     const controller = new AbortController(); requestRef.current = controller;
     let resultReceived = false;
-    setNotice(""); setExpanded({}); setFullText({});
+    setNotice(""); setReaderTarget(null);
     
     if (customQuery) setQuestion(queryText);
     setBusy(true); 
@@ -269,6 +265,8 @@ export default function VietLegal() {
           min-height: 100vh !important;
           background-color: #0b0f17 !important;
         }
+        html { overflow-x: clip !important; }
+        body { overflow: visible !important; }
         ::-webkit-scrollbar {
           width: 10px;
         }
@@ -289,7 +287,8 @@ export default function VietLegal() {
         @media(max-width:700px) { .vl-header { flex-wrap:wrap; gap:14px; } .vl-controls { flex-wrap:wrap; gap:12px; } .vl-source-header { flex-wrap:wrap; } .vl-source { padding:18px !important; } }
       `}} />
 
-      <div style={{ minHeight: "100vh", background: "#0b0f17", color: "#f1f5f9", fontFamily: "Inter, system-ui, -apple-system, sans-serif", paddingBottom: 80 }}>
+      <div className={readerTarget?"vl-app vl-app--reading":"vl-app"} style={{ minHeight: "100vh", background: "#0b0f17", color: "#f1f5f9", fontFamily: "Inter, system-ui, -apple-system, sans-serif", paddingBottom: 80 }}>
+        <div ref={workspaceBackground}>
         {/* Header Bar */}
         <header style={{ borderBottom: "1px solid #1e293b", background: "#0f172a", padding: "16px 24px", position: "sticky", top: 0, zIndex: 100, backdropFilter: "blur(8px)" }}>
           <div className="vl-header" style={{ maxWidth: 1160, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -313,12 +312,12 @@ export default function VietLegal() {
         </header>
 
         {/* Main Content Area */}
-        <main style={{ maxWidth: 1160, margin: "0 auto", padding: "32px 20px" }}>
+        <main className="vl-query-main" style={{ maxWidth: 1160, margin: "0 auto", padding: "32px 20px" }}>
           <details style={{ marginBottom:18, color:'#94a3b8', fontSize:13 }}>
             <summary style={{ cursor:'pointer' }}>Lịch sử tra cứu ({history.length}) — lưu trên trình duyệt này</summary>
             <div style={{ display:'grid', gap:8, marginTop:12, maxHeight:230, overflowY:'auto' }}>
               {history.map(entry => <button className="vl-button" style={{ textAlign:'left' }} disabled={busy} key={entry.id} onClick={() => {
-                setQuestion(entry.question); setAsOf(entry.asOf !== undefined ? entry.asOf : entry.answer.temporal_context?.date_origin === 'review_snapshot' ? '' : entry.answer.temporal_context?.as_of || ''); setPreferByDate(entry.preferByDate ?? false); setResultQuestion(entry.question); setAnswer(entry.answer); setActiveTab('all'); setError(''); setNotice('Đây là kết quả đã lưu; bấm Tra cứu để cập nhật theo dữ liệu hiện tại.'); setExpanded({}); setFullText({});
+                setQuestion(entry.question); setAsOf(entry.asOf !== undefined ? entry.asOf : entry.answer.temporal_context?.date_origin === 'review_snapshot' ? '' : entry.answer.temporal_context?.as_of || ''); setPreferByDate(entry.preferByDate ?? false); setResultQuestion(entry.question); setAnswer(entry.answer); setActiveTab('all'); setError(''); setNotice('Đây là kết quả đã lưu; bấm Tra cứu để cập nhật theo dữ liệu hiện tại.'); setReaderTarget(null);
               }}>{entry.question}{entry.answer.temporal_context?.date_origin === 'review_snapshot' ? <span style={{ color:'#94a3b8' }}> · Snapshot {entry.answer.temporal_context.as_of}</span> : (entry.asOf || entry.answer.temporal_context?.as_of) && <span style={{ color:'#7dd3fc' }}> · Ngày tình huống: {entry.asOf || entry.answer.temporal_context?.as_of}</span>}</button>)}
               {history.length === 0 && <p>Chưa có lượt tra cứu. Tối đa 20 lượt gần nhất được lưu tại đây.</p>}
             </div>
@@ -336,7 +335,7 @@ export default function VietLegal() {
             </div>
           </details>}
           <p style={{marginBottom:16}}><a href="/vietlegal/documents" style={{color:'#6ee7b7'}}>Mở thư viện và đọc văn bản theo mục lục →</a></p>
-          <OfficialPublications />
+          <OfficialPublications onRead={openSource} />
           <SupplementSearch />
           {/* Search Box Card */}
           <section style={{ background: "#111827", borderRadius: 16, border: "1px solid #1f2937", padding: "24px 28px", boxShadow: "0 10px 30px -10px rgba(0,0,0,0.5)" }}>
@@ -410,7 +409,7 @@ export default function VietLegal() {
 
               <div style={{ marginTop:18, color:"#cbd5e1", fontSize:13 }}>
                 <label htmlFor="as-of" style={{ marginRight:12 }}>Ngày của tình huống (tùy chọn)</label>
-                <input id="as-of" type="date" disabled={busy} value={asOf} onChange={event => setAsOf(event.target.value)} style={{ background:"#090d16", color:"#e5e7eb", colorScheme:"dark", border:"1px solid #475569", borderRadius:8, padding:8 }} />
+                <input id="as-of" type="date" disabled={busy} value={asOf} onInput={event => setAsOf(event.currentTarget.value)} onChange={event => setAsOf(event.target.value)} style={{ background:"#090d16", color:"#e5e7eb", colorScheme:"dark", border:"1px solid #475569", borderRadius:8, padding:8 }} />
                 {asOf && <button type="button" className="vl-button" disabled={busy} style={{ marginLeft:10 }} onClick={() => setAsOf("")}>Bỏ ngày</button>}
                 <label style={{ display:'block', marginTop:10 }}><input type="checkbox" checked={preferByDate} disabled={busy} onChange={event => setPreferByDate(event.target.checked)} /> Ưu tiên nguồn theo các mốc đã đối chiếu</label>
                 <p style={{ color:"#94a3b8", lineHeight:1.6, marginBottom:0 }}>Để trống ngày sẽ dùng mốc rà soát snapshot khi ưu tiên nguồn. Giữ nguồn chưa rõ ngày và chuyển tiếp để kiểm tra; chưa tự kết luận luật áp dụng.</p>
@@ -588,7 +587,7 @@ export default function VietLegal() {
                       </div>
                       <div style={{ fontSize: 15.5, lineHeight: 1.85, color: "#f8fafc", whiteSpace: "pre-wrap" }}>
                         {answer.answer.split(/(\[E\d+\])/g).map((part,index) => /^\[E\d+\]$/.test(part) && answer.evidence[part.slice(1,-1)]
-                          ? <a key={index} href={`/vietlegal/documents?record=${encodeURIComponent(answer.evidence[part.slice(1,-1)].id)}`} target="_blank" rel="noopener noreferrer" title="Đọc đúng mục nguồn trong thư viện" style={{ color:'#38bdf8' }}>{part}</a> : <span key={index}>{part}</span>)}
+                          ? <a key={index} href={`/vietlegal/documents?record=${encodeURIComponent(answer.evidence[part.slice(1,-1)].id)}`} target="_blank" rel="noopener noreferrer" onClick={event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openSource(answer.evidence[part.slice(1,-1)].id,event.currentTarget);}}} title="Đọc và kiểm tra nguồn ngay tại đây" style={{ color:'#38bdf8' }}>{part}</a> : <span key={index}>{part}</span>)}
                       </div>
                     </div>
                   )}
@@ -619,7 +618,7 @@ export default function VietLegal() {
                                   {badge.label}
                                 </span>
                                 <span style={{ fontSize: 13, color: "#9ca3af", fontWeight: 700 }}>
-                                  Căn cứ #{index + 1} • Mã trích dẫn [{id}]
+                                  Căn cứ #{index + 1} • Mã trích dẫn <button className="vl-citation" aria-controls="source-workspace" onClick={event=>openSource(item.id,event.currentTarget)} title="Đọc và kiểm tra nguồn">[{id}]</button>
                                 </span>
                               </div>
                               <h3 style={{ fontSize: 18, fontWeight: 800, color: "#38bdf8", margin: "4px 0", lineHeight: 1.4 }}>
@@ -656,7 +655,7 @@ export default function VietLegal() {
                             )}
                           </div>
 
-                          <p><a href={`/vietlegal/documents?record=${encodeURIComponent(item.id)}`} target="_blank" rel="noopener noreferrer" style={{color:'#6ee7b7'}}>Đọc mục này trong thư viện và xem mục lục ↗</a></p>
+                          <p><button className="vl-button vl-read-source" aria-controls="source-workspace" aria-expanded={readerTarget?.recordId===item.id} onClick={event=>openSource(item.id,event.currentTarget)}>Đọc và kiểm tra nguồn →</button></p>
                           <LegalStatusBadge status={item.metadata?.legal_status} />
                           <TemporalNotice value={item.metadata?.temporal_assessment} />
                           {/* Card Full Content: Trải dài thoáng đãng, font size 15px, line-height 1.8 chuẩn văn bản pháp luật */}
@@ -671,10 +670,10 @@ export default function VietLegal() {
                             whiteSpace: "pre-wrap",
                             wordBreak: "break-word"
                           }}>
-                            {expanded[item.id] ? fullText[item.id] : item.excerpt}
-                            {item.is_excerpt && !expanded[item.id] && (
+                            {item.excerpt}
+                            {item.is_excerpt && (
                               <span style={{ color: "#94a3b8", fontStyle: "italic" }}>
-                                {" "}[...Xem chi tiết văn bản đầy đủ qua nút Mở văn bản gốc phía trên...]
+                                {" "}[...Bấm Đọc và kiểm tra nguồn để xem toàn bộ mục đã nhập...]
                               </span>
                             )}
                           </div>
@@ -688,9 +687,6 @@ export default function VietLegal() {
                             </p>)}
                           </div>}
                           {item.metadata?.content_scope === 'published_precedent_excerpt_only' && <p style={{ color:'#fcd34d', fontSize:12 }}>Đây là phần nội dung được chọn làm án lệ, không phải toàn văn bản án nguồn.</p>}
-                          {item.is_excerpt && <button className="vl-button" style={{ marginTop:12 }} disabled={loadingSource !== null} onClick={() => toggleSource(item)}>
-                            {loadingSource === item.id ? 'Đang mở…' : expanded[item.id] ? 'Thu gọn' : 'Đọc toàn bộ bản ghi nguồn'}
-                          </button>}
                         </article>
                       );
                     })}
@@ -709,6 +705,8 @@ export default function VietLegal() {
             </section>
           )}
         </main>
+        </div>
+        {readerTarget&&<SourceWorkspace target={readerTarget} evidence={Object.entries(answer?.evidence||{}).map(([label,item])=>({label,recordId:item.id,title:item.article_title}))} background={workspaceBackground} onOpen={openSource} onClose={closeSource}/>}
       </div>
     </>
   );

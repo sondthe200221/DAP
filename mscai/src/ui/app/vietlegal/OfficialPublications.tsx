@@ -13,7 +13,7 @@ type Publication = {
 const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 const date = (value: string) => value.split("-").reverse().join("/");
 
-export default function OfficialPublications() {
+export default function OfficialPublications({onRead}:{onRead?:(recordId:string,trigger?:HTMLElement)=>void}) {
   const [reviewAsOf,setReviewAsOf]=useState('2026-10-28');
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<Publication[] | null>(null);
@@ -60,7 +60,7 @@ export default function OfficialPublications() {
             {!!row.edition_info?.components.length&&<details style={{marginBottom:10,lineHeight:1.7}}><summary style={{cursor:'pointer',color:'#7dd3fc'}}>Thành phần hợp nhất theo lời dẫn</summary><ul style={{paddingLeft:20}}>{row.edition_info.components.map((component,index)=><li key={index}>{component.number} · mốc {component.effective_from}</li>)}</ul></details>}
             {row.supplement_counts&&<p style={{color:'#94a3b8',lineHeight:1.7}}>Đã trích: {row.supplement_counts.form||0} mục biểu mẫu, {row.supplement_counts.annex||0} mục phụ lục, {row.supplement_counts.editorial_note||0} chú thích; các mục lục/phần dẫn được lưu riêng.</p>}
             <div style={{ display:"flex", flexWrap:"wrap", gap:12, lineHeight:1.8 }}>
-              {row.sample_record_id&&<a href={`/vietlegal/documents?record=${encodeURIComponent(row.sample_record_id)}`} style={{color:'#6ee7b7'}}>Đọc trong thư viện →</a>}
+              {row.sample_record_id&&(onRead?<button className="vl-button" onClick={event=>onRead(row.sample_record_id!,event.currentTarget)}>Đọc và kiểm tra nguồn →</button>:<a href={`/vietlegal/documents?record=${encodeURIComponent(row.sample_record_id)}`} style={{color:'#6ee7b7'}}>Đọc trong thư viện →</a>)}
               <a href={row.source_url} target="_blank" rel="noopener noreferrer" style={{ color:"#7dd3fc" }}>Trang Công báo ↗</a>
               {row.attachments.map(file => <a key={`${file.part}-${file.sha256}`} href={file.url} target="_blank" rel="noopener noreferrer" style={{ color:"#6ee7b7" }}>Mở bản gốc {file.format.toUpperCase()}{row.attachments.length > 1 ? ` · phần ${file.part}` : ""} ↗</a>)}
             </div>

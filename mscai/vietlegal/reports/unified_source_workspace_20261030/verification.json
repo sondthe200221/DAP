@@ -1,0 +1,72 @@
+{
+  "date": "2026-10-30",
+  "feature": "Unified question and source-reading workspace",
+  "parent_commit": "e1921571947dd2076ec840e4d9857317526fdf7a",
+  "production_build": {
+    "command": "npm run build",
+    "passed": true,
+    "build_id": "RTnxtGKo2tLsp3gRRugRx",
+    "warnings": 0,
+    "question_route_first_load_js_kB": 118
+  },
+  "api_regression": {
+    "transport": "production Next.js proxy",
+    "reader": 203,
+    "guidance": 121,
+    "mix": 72,
+    "total_passed": 396
+  },
+  "browser_qa": {
+    "observations": 25,
+    "desktop_width": 1280,
+    "mobile_viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "main_console_errors": 0,
+    "final_long_page_sticky_verified": true,
+    "source_hashes_match": true,
+    "mobile_modal_inert_focus_wrap_escape_and_restore_verified": true,
+    "standalone_missing_source_retry_and_corrected_extraction_verified": true,
+    "standalone_annotation_deep_link_verified": true,
+    "build_sequence_note": "Functional tool checks ran on B1zd0Pg2cyvJUfYhanvgN. The final RTnxtGKo2tLsp3gRRugRx build changes scroll containment only; desktop long-page stickiness, mobile accessibility, rapid citation switching, new query/history reset, standalone correction/deep link and 396 proxy checks were verified again on the final build.",
+    "screenshots": [
+      "data/runtime/unified-source-desktop.png",
+      "data/runtime/unified-source-mobile.png"
+    ],
+    "evidence_file": "browser_checks.json"
+  },
+  "runtime": {
+    "config": "config.bm25.yaml",
+    "ui": "http://127.0.0.1:5273/vietlegal",
+    "backend_port": 8123,
+    "generation": "extractive",
+    "gpu_required": false,
+    "model_or_retrieval_settings_changed": false
+  },
+  "scope": {
+    "dataset_modified": false,
+    "legal_coverage_increased": false,
+    "mix_scopes": 4,
+    "mix_operations": 5,
+    "full_corpus_consolidation": false,
+    "applicability_certified": false,
+    "new_keyword_search_engine": false
+  },
+  "source_files_sha256_normalized_LF": {
+    "app/vietlegal/page.tsx": "0331236bc115eeade8e2468eea1c703437ac68d3b11667401686443d43e80e1a",
+    "app/vietlegal/SourceWorkspace.tsx": "63e5e60ca5f03c0cf380881668c2f7e41f75b1dc76ae713198224b83ee513f5c",
+    "app/vietlegal/source-workspace.css": "aae33c32d4d28206cbfef03d17fa1933541138635de21cf158598f1a8f0bffdd",
+    "app/vietlegal/OfficialPublications.tsx": "aa803fb52e465d2102585380765182388f90f17b16d0845708838972f2ee07a5",
+    "app/vietlegal/documents/page.tsx": "a58de753564acbf24a6a41fbf1ad77a7f27b49b4bbc8f02619006a9e2a414a62",
+    "app/vietlegal/documents/DocumentReader.tsx": "b4e211166df8af27aa8873acaa2e54ab959e634e353fddfb31540e3b98296106",
+    "app/vietlegal/documents/reader.css": "11caba967e5b242d84f871864eb4b7c4c19989de26a82f9b8325451bc7e6ef27",
+    "app/vietlegal/documents/GuidanceReader.tsx": "de348b15d863212524fa8f48d0eb597040729cb7c45ab11a4aa6119a0b458944",
+    "app/vietlegal/documents/MixReader.tsx": "48077744b806cffbe8415d2ef7c32efedbf61305974807ce99b1236f75c7d8d4"
+  },
+  "python_suite": {
+    "prior_main_baseline_passed": 331,
+    "rerun_this_frontend_change": false,
+    "reason": "No Python or API implementation changed; verified the deployed proxy and real UI flows."
+  }
+}

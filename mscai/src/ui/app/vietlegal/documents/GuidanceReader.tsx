@@ -28,7 +28,7 @@ function Text({section,documentId}:{section:Section;documentId:string}){
   {section.metadata?.provision_date_rules?.map((rule,i)=><p className="reader-warning" key={i}>{rule.note}{rule.not_before?' Mốc riêng: '+rule.not_before:''}</p>)}
   <pre className="guidance-source-text">{section.content}</pre><details><summary>Danh tính phần nguồn</summary><p className="guidance-hash">SHA256: {section.content_sha256}</p></details></>;
 }
-export default function GuidanceReader({document,initialRecord}:{document:Doc;initialRecord:string}){
+export default function GuidanceReader({document,initialRecord,initialAsOf}:{document:Doc;initialRecord:string;initialAsOf?:string}){
  const [left,setLeft]=useState(initialRecord||document.toc[0]?.record_id||'');
  const [leftSection,setLeftSection]=useState<Section|null>(null);const [leftError,setLeftError]=useState('');
  const [links,setLinks]=useState<Links|null>(null);const [error,setError]=useState('');const [retry,setRetry]=useState(0);
@@ -36,7 +36,7 @@ export default function GuidanceReader({document,initialRecord}:{document:Doc;in
  const [rightSection,setRightSection]=useState<Section|null>(null);const [rightError,setRightError]=useState('');
  const [asOf,setAsOf]=useState('');const [onlyDirect,setOnlyDirect]=useState(false);
  const reading=useRef<HTMLDivElement>(null);
- useEffect(()=>{const d=new Date();setAsOf(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);},[]);
+ useEffect(()=>{const d=new Date();setAsOf(initialAsOf||`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);},[initialAsOf]);
  useEffect(()=>{const c=new AbortController();setLinks(null);setError('');setChoice(null);
   read(`${API}/${document.id}/guidance?record_id=${encodeURIComponent(left)}`,c.signal).then(v=>{if(!c.signal.aborted)setLinks(v);}).catch(e=>{if(!c.signal.aborted)setError(e.message);});return()=>c.abort();
  },[document.id,left,retry]);

@@ -1,0 +1,160 @@
+[
+  {
+    "asOf": "2026-07-23",
+    "overflow": false,
+    "question": "Chi phí được trừ khi tính thuế thu nhập doanh nghiệp theo Điều 9 Luật 67/2025/QH15",
+    "record": "/vietlegal/documents?record=4ad3fefcb23102cebb84692f8d0e1b60",
+    "test": "citation_context",
+    "url": "http://127.0.0.1:5273/vietlegal"
+  },
+  {
+    "test": "highlight",
+    "matches": 13
+  },
+  {
+    "test": "parallel_source_hashes",
+    "sha256": [
+      "d712f3a7e6c9c095920114367682aa2f291f3229fe12d8d871b28cb65dea6bdf",
+      "5f57f4e1fd6e0808c20fa82710547a7dd923e9e6e3b6834e281295fbca1f0a00"
+    ]
+  },
+  {
+    "test": "guidance_date",
+    "value": "2026-07-23"
+  },
+  {
+    "bodyScroll": 0,
+    "record": "/vietlegal/documents?record=7c9f8c1a78cb4372225d216bac0d2b24",
+    "test": "internal_reader_navigation",
+    "url": "http://127.0.0.1:5273/vietlegal"
+  },
+  {
+    "test": "compare_rendered",
+    "output": "Hai phần giống nguyên văn\n\nSo sánh nguyên văn phần đã chọn. Khác chữ, trùng số điều hoặc không có đoạn tương ứng không tự chứng minh sửa đổi, tương đương hay bãi bỏ pháp lý.\n\nBên A · 67/2025/QH15\n\nĐiều 9. Các khoản chi được trừ và không được trừ khi xác định thu nhập\n\nNgày bản công bố: 2025-06-14\n\nMở phần nguồn ↗ · Trang công bố ↗\nHash phần so sánh\nBên B · 67/2025/QH15\n\nĐiều 9. Các khoản chi được trừ và không được trừ khi xác định thu nhập\n\nNgày bản công bố: 2025-06-14\n\nMở phần nguồn ↗ · Trang công bố ↗\nHash phần so sánh\nChỉ hiện phần khác nhau\n\n0 vùng khác biệt. Màu đánh dấu chỉ thể hiện câu chữ.\n\nGiống nguyên văn\nĐiều 9. Các khoản chi được "
+  },
+  {
+    "test": "mix_unsupported",
+    "text": "Điều 16. Chuyển lỗ\nĐiều 17. Trích lập Quỹ phát triển khoa học và công nghệ\nĐiều 18. Điều kiện áp dụng ưu đãi thuế\nĐiều 19. Hiệu lực thi hành\nĐiều 20. Điều khoản chuyển tiếp\nNgày đối chiếu MIX\nNhánh hồ sơ tự khai · Điều 20 Nghị định 296\nChưa xác định nhóm hồ sơ\nHồ sơ tiếp nhận từ ngày 23/07/2026\nHồ sơ doanh nghiệp nhận trước mốc, còn chờ; không phải giải thể/tạm ngừng\nHồ sơ giải thể/tạm ngừng của doanh nghiệp nhận trước mốc, còn chờ\nChưa có phạm vi MIX được đối chiếu\n\nMIX thử nghiệm chỉ ghép phần đã đối chiếu trong tập nguồn này. Không phải văn bản hợp nhất chính thức hoặc kết luận quy định áp dụng cho hồ sơ.\n\nMục này chưa có mapping MIX được đối chiếu. Chọn phạm vi thử nghiệm hoặc đọc nguyên văn; không tự ghép theo số điều hay chú thích.\n\nMốc rà soát: 2026-10-28. Nhóm hồ sơ do người dùng chọn, chưa xác minh độc lập.\n\nXem bản gốc chưa ghép"
+  },
+  {
+    "test": "mix_transition_guard",
+    "blocked": true
+  },
+  {
+    "test": "mix_supported",
+    "sha256": "452869e94b276440c540c89e6427df662e14858a6dbf500b70f6184ea38a9600",
+    "url": "http://127.0.0.1:5273/vietlegal"
+  },
+  {
+    "test": "mix_cutoff_guard",
+    "heading": true,
+    "mixedContentCount": 0
+  },
+  {
+    "open": true,
+    "test": "inline_annotation_navigation",
+    "url": "http://127.0.0.1:5273/vietlegal",
+    "warning": "Chưa tới mốc ghi trong chú thích"
+  },
+  {
+    "formDate": "2026-07-22",
+    "overflow": false,
+    "readerDate": "2026-07-23",
+    "test": "result_date_independent_of_form",
+    "viewport": 1280
+  },
+  {
+    "height": 844,
+    "horizontalOverflow": false,
+    "inert": true,
+    "modal": "true",
+    "overflow": "hidden",
+    "panel": {
+      "bottom": 844,
+      "height": 844,
+      "left": 0,
+      "right": 390.3999938964844,
+      "top": 0,
+      "width": 390.3999938964844,
+      "x": 0,
+      "y": 0
+    },
+    "test": "mobile_modal",
+    "width": 390
+  },
+  {
+    "focus": "Danh tính đoạn nguồn",
+    "inside": true,
+    "test": "mobile_focus_wrap"
+  },
+  {
+    "bodyOverflow": "visible",
+    "panelBottom": 704,
+    "panelTop": 16,
+    "scrollY": 4847.2001953125,
+    "test": "final_build_sticky_after_long_scroll",
+    "url": "http://127.0.0.1:5273/vietlegal"
+  },
+  {
+    "height": 844,
+    "horizontalOverflow": false,
+    "inert": true,
+    "modal": "true",
+    "overflow": "hidden",
+    "test": "final_mobile_modal",
+    "width": 390
+  },
+  {
+    "focus": "Danh tính đoạn nguồn",
+    "inside": true,
+    "test": "final_mobile_tab_wrap"
+  },
+  {
+    "focus": "[E3]",
+    "inert": false,
+    "overflow": "visible",
+    "question": "Chi phí được trừ khi tính thuế thu nhập doanh nghiệp theo Điều 9 Luật 67/2025/QH15",
+    "readerOpen": false,
+    "test": "final_mobile_close"
+  },
+  {
+    "busy": true,
+    "open": false,
+    "test": "new_query_closes_previous_source"
+  },
+  {
+    "test": "standalone_missing_source",
+    "error": "Không tìm thấy nguồn phù hợp. Thử tải lại"
+  },
+  {
+    "test": "standalone_corrected_source",
+    "message": "Đã mở bản sửa ranh giới nội dung. Bản nhập cũ được giữ để kiểm toán."
+  },
+  {
+    "bodyOverflow": "visible",
+    "open": true,
+    "test": "standalone_deep_link",
+    "tocOpen": true,
+    "url": "http://127.0.0.1:5273/vietlegal/documents?document=575fc208da335878b03257d0&record=e59fae2e44731173333588ac1c518f73#change-a9d8489357c3a224c4d60ef1"
+  },
+  {
+    "open": false,
+    "question": "Chi phí được trừ khi tính thuế thu nhập doanh nghiệp theo Điều 9 Luật 67/2025/QH15",
+    "test": "history_change_closes_source"
+  },
+  {
+    "date": "2026-07-23",
+    "inert": false,
+    "panelTop": 16,
+    "record": "/vietlegal/documents?record=4ad3fefcb23102cebb84692f8d0e1b60",
+    "test": "final_rapid_source_switch",
+    "title": "Điều 9. Các khoản chi được trừ và không được trừ khi xác định thu nhập",
+    "url": "http://127.0.0.1:5273/vietlegal"
+  },
+  {
+    "inert": true,
+    "modal": "true",
+    "overflow": "hidden",
+    "test": "final_expanded_reader"
+  }
+]
