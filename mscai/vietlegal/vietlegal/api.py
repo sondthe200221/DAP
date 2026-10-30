@@ -25,6 +25,7 @@ from .pipeline import excerpt
 from .documents import DocumentLibrary
 from .document_changes import history as document_history,compare as compare_documents
 from .provision_annotations import load_annotations
+from .guidance import read_guidance
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -137,6 +138,8 @@ def load_snapshot():
         records=annotate_rules(records,config['data']['provision_rules'])
     if config['data'].get('provision_annotations'):
         config['data']['provision_annotations']=str((path.parent/config['data']['provision_annotations']).resolve())
+    if config['data'].get('guidance_links'):
+        config['data']['guidance_links']=str((path.parent/config['data']['guidance_links']).resolve())
     return records,config,manifest
 
 
@@ -184,7 +187,8 @@ def create_app(pipeline=None):
                     if config.get('data',{}).get('provision_annotations'):
                         notes=read_official_laws(config['data']['supplement_records'])
                         annotations=load_annotations(config['data']['provision_annotations'],records,notes)
-                    app.state.document_library=DocumentLibrary(records,annotations)
+                    guidance=read_guidance(config['data']['guidance_links'],records) if config.get('data',{}).get('guidance_links') else None
+                    app.state.document_library=DocumentLibrary(records,annotations,guidance)
         return app.state.document_library
 
     @app.get('/api/v1/legal/documents')
@@ -208,6 +212,11 @@ def create_app(pipeline=None):
     @app.get('/api/v1/legal/documents/{document_id}/history')
     def history(document_id:str,record_id:str|None=Query(default=None,max_length=200)):
         try:return document_history(library(),document_id,record_id)
+        except KeyError:raise HTTPException(404,'Không tìm thấy văn bản hoặc mục nguồn tương ứng.')
+
+    @app.get('/api/v1/legal/documents/{document_id}/guidance')
+    def guidance(document_id:str,record_id:str|None=Query(default=None,max_length=200)):
+        try:return library().guidance.for_document(document_id,record_id)
         except KeyError:raise HTTPException(404,'Không tìm thấy văn bản hoặc mục nguồn tương ứng.')
 
     @app.post('/api/v1/legal/documents/compare')

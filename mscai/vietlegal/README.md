@@ -1,6 +1,6 @@
 # VietLegal — profile triển khai local trong mscai
 
-**30/10/2026 — Reader, lịch sử và chỉ dẫn thay đổi:** [màn hình đọc](docs/DOCUMENT_READER.md) tại `/vietlegal/documents`, [so sánh nguyên văn](docs/DOCUMENT_CHANGES.md), [nhãn theo chú thích gốc](docs/INLINE_INSTRUCTIONS.md) tại 1.358 vị trí/602 điều/17 bản công bố. 279 test, build production và 5.758 kiểm tra API đạt. Reader không cần model; profile local kiểm tra là `config.bm25.yaml`. Cấu hình BGE/Qwen được giữ nguyên. Chưa tự hợp nhất/MIX hoặc chứng nhận tính áp dụng.
+**30/10/2026 — Reader và chỉ dẫn pháp lý:** [màn hình đọc](docs/DOCUMENT_READER.md), [lịch sử/so sánh](docs/DOCUMENT_CHANGES.md), [chỉ dẫn thay đổi](docs/INLINE_INSTRUCTIONS.md) và [hướng dẫn thi hành/đọc song song](docs/GUIDANCE_READER.md). Có 8 quan hệ hướng dẫn, 22 liên kết viện dẫn điều và 1.358 vị trí chú thích thay đổi. 302 test, build production và 5.879 kiểm tra API đạt. Reader không cần GPU/model; profile kiểm tra local là `config.bm25.yaml`. Cấu hình BGE/Qwen được giữ nguyên. Chưa tự hợp nhất/MIX hoặc chứng nhận tính áp dụng.
 
 Cập nhật 30/10/2026: đã triển khai BGE-M3 + BM25 + MiniLM reranker trên snapshot
 nhập từ máy khác: **70.428 bản ghi**, **70.417 searchable**, **184.914 đoạn BGE**.

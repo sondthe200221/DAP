@@ -51,7 +51,7 @@ def outline(content):
 
 
 class DocumentLibrary:
-    def __init__(self,records,annotations=None):
+    def __init__(self,records,annotations=None,guidance=None):
         self.records={r['id']:r for r in records};self.documents={};self.by_record={};self._search={}
         self.annotations=annotations or {}
         groups={}
@@ -90,6 +90,8 @@ class DocumentLibrary:
             self.documents[identity]=doc
             self._search[identity]=fold(' '.join([doc['number'],title,*[r.get('law_name','') for r in rows]]))
             for r in rows:self.by_record[r['id']]=identity
+        from .guidance import GuidanceIndex
+        self.guidance=GuidanceIndex(self,guidance)
 
     def search(self,query='',source=None,doc_type=None,offset=0,limit=20):
         q=fold(query.strip());terms=q.split()

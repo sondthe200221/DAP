@@ -1,5 +1,7 @@
 # Thư viện và màn hình đọc văn bản — 30/10/2026
 
+Reader hiện có thêm [hướng dẫn thi hành và đọc song song](GUIDANCE_READER.md), cạnh các tab nguồn, lịch sử và so sánh. Quan hệ cấp văn bản và viện dẫn tới điều cụ thể được ghi riêng.
+
 Đợt đầu của lộ trình tham khảo LuatVietnam đã triển khai tại `/vietlegal/documents`. Có tìm số hiệu/tên, lọc nguồn/loại, phân trang, mục lục điều, đọc nguyên văn từng bản ghi, đi tới đoạn đánh số, đánh dấu cụm từ, permalink và bản gốc. Trích dẫn AI và thẻ nguồn mở reader theo đúng record ID; thư viện Công báo cũng có liên kết đọc.
 
 ## Phạm vi dữ liệu

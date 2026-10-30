@@ -3,6 +3,7 @@ import {FormEvent,useEffect,useState} from 'react';
 import './reader.css';
 import HistoryCompare from './HistoryCompare';
 import ProvisionInstruction,{ProvisionAnnotation} from './ProvisionInstructions';
+import GuidanceReader from './GuidanceReader';
 
 type Toc={record_id:string;article:string;title:string;chapter:string|null;content_sha256:string;change_count?:number};
 type Proof={article?:string;anchor?:string;source_url?:string};
@@ -43,7 +44,7 @@ export default function DocumentReader(){
   let controller:AbortController;
   const restore=()=>{
    controller?.abort();controller=new AbortController();const p=new URLSearchParams(window.location.search);
-   setError('');setMessage('');setTocQuery('');setFind('');
+   setError('');setMessage('');setTocQuery('');setFind('');setTab(p.get('view')==='guidance'?'guidance':'text');
    if(p.get('document')){setDocId(p.get('document')!);setSelected(p.get('record')||'');}
    else if(p.get('record')){read(`${API}/documents/by-record/${encodeURIComponent(p.get('record')!)}`,controller.signal).then(v=>{
     setDocId(v.document_id);setSelected(v.record_id);if(v.corrected_from)setMessage('Đã mở bản sửa ranh giới nội dung. Bản nhập cũ được giữ để kiểm toán.');
@@ -95,9 +96,9 @@ export default function DocumentReader(){
     {!!doc.change_annotation_count&&<p className="reader-badge">{doc.change_annotation_count} vị trí chỉ dẫn theo chú thích · {doc.annotated_section_count} mục có nhãn</p>}
     <p className="reader-warning">{doc.reading_note}</p>
     {!!doc.numbering_gaps?.length&&<p className="reader-muted">Có khoảng số điều cần kiểm tra: {doc.numbering_gaps.slice(0,30).join(', ')}. {doc.numbering_note}</p>}
-    <nav className="reader-tabs" aria-label="Nội dung đọc"><button aria-pressed={tab==='text'} onClick={()=>setTab('text')}>Nội dung đã nhập</button><button aria-pressed={tab==='source'} onClick={()=>setTab('source')}>Nguồn và quan hệ</button><button aria-pressed={tab==='history'} onClick={()=>setTab('history')}>Lịch sử và so sánh</button></nav>
+    <nav className="reader-tabs" aria-label="Nội dung đọc"><button aria-pressed={tab==='text'} onClick={()=>setTab('text')}>Nội dung đã nhập</button><button aria-pressed={tab==='source'} onClick={()=>setTab('source')}>Nguồn và quan hệ</button><button aria-pressed={tab==='history'} onClick={()=>setTab('history')}>Lịch sử và so sánh</button><button aria-pressed={tab==='guidance'} onClick={()=>setTab('guidance')}>Hướng dẫn thi hành</button></nav>
    </div>
-   {tab==='history'?<HistoryCompare key={doc.id+selected} document={{...doc,toc:doc.toc||[]}} initialRecord={selected}/>:tab==='source'?<div className="reader-panel"><h3>Thông tin đối chiếu</h3><p>{doc.legal_status?.note||'Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi.'}</p>
+   {tab==='guidance'?<GuidanceReader key={doc.id+selected} document={{...doc,toc:doc.toc||[]}} initialRecord={selected}/>:tab==='history'?<HistoryCompare key={doc.id+selected} document={{...doc,toc:doc.toc||[]}} initialRecord={selected}/>:tab==='source'?<div className="reader-panel"><h3>Thông tin đối chiếu</h3><p>{doc.legal_status?.note||'Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi.'}</p>
     <p>Mốc hiệu lực chung được ghi nhận: {doc.legal_status?.effective_from||'Chưa xác định hoặc bản hợp nhất không có mốc độc lập'}. Không tự kết luận áp dụng cho hồ sơ.</p>
     {doc.source_url&&<p><a href={doc.source_url} target="_blank" rel="noopener noreferrer">Mở trang nguồn ↗</a></p>}
     {doc.source_files?.map(f=><p key={f.part}><a href={f.url} target="_blank" rel="noopener noreferrer">Bản gốc {f.format?.toUpperCase()} · phần {f.part} ↗</a></p>)}
@@ -111,7 +112,7 @@ export default function DocumentReader(){
     <article className="reader-text"><nav className="reader-pages" aria-label="Điều trước và sau"><button disabled={position<=0} onClick={()=>choose(doc.id,toc[position-1].record_id)}>← Mục trước</button><span>{position+1}/{toc.length}</span><button disabled={position<0||position>=toc.length-1} onClick={()=>choose(doc.id,toc[position+1].record_id)}>Mục sau →</button></nav>
      {!section?<p role="status">{error?'Không mở được nội dung.':'Đang tải nội dung…'}</p>:<>
       <h3>{section.article_title}</h3><label>Đánh dấu chữ trong mục đang đọc<input maxLength={200} value={find} onChange={e=>setFind(e.target.value)} placeholder="Nhập cụm từ cần tìm"/></label>
-      <p><a href={`/vietlegal/documents?document=${doc.id}&record=${encodeURIComponent(section.id)}`}>Liên kết trực tiếp tới mục này</a>{section.source_url&&<> · <a href={section.source_url} target="_blank" rel="noopener noreferrer">Đối chiếu nguồn ↗</a></>}</p>
+      <p><a href={`/vietlegal/documents?document=${doc.id}&record=${encodeURIComponent(section.id)}`}>Liên kết trực tiếp tới mục này</a>{section.source_url&&<> · <a href={section.source_url} target="_blank" rel="noopener noreferrer">Đối chiếu nguồn ↗</a></>}</p><button onClick={()=>setTab('guidance')}>Xem hướng dẫn cho mục này</button>
       {!!section.outline.length&&<details className="reader-outline"><summary>Đi tới đoạn đánh số trong mục này</summary><p className="reader-muted">Nhận diện theo bố cục dòng, chưa xác minh độc lập cấu trúc khoản/điểm.</p>{section.outline.map(p=><a key={p.id} href={`#${p.id}`}>{p.label}</a>)}</details>}
       <div className="instruction-toolbar"><button aria-pressed={instructionsVisible} onClick={()=>setInstructionsVisible(v=>!v)}>{instructionsVisible?'Ẩn chỉ dẫn thay đổi':'Hiện chỉ dẫn thay đổi'}</button><label>Ngày đối chiếu mốc chú thích<input type="date" value={instructionDate} onInput={e=>setInstructionDate(e.currentTarget.value)} onChange={e=>setInstructionDate(e.target.value)}/></label></div>
       <p className="reader-muted">{section.annotation_note} Màu chỉ đánh dấu đoạn mang chú thích.{!section.provision_annotations?.length&&' Mục này chưa có chỉ dẫn đủ điều kiện gắn.'}</p>

@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-30",
+  "applicability_certified": false,
+  "review_level": "pinned_source_scope_and_explicit_reference_crosscheck_not_expert_certification",
+  "relationships": [
+    {
+      "id": "77dc6765840a05cfdd51069f",
+      "source": {
+        "number": "320/2025/NĐ-CP",
+        "publication_date": "2025-12-15",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm"
+      },
+      "target": {
+        "number": "67/2025/QH15",
+        "publication_date": "2025-06-14",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-67-2025-qh15-45557/57755.htm"
+      },
+      "target_record_id": "3404dbc98d815871f57bffade9aded5c",
+      "target_title_anchor": "Luật Thuế thu nhập",
+      "origin": "registry_guides_relation",
+      "evidence": {
+        "record_id": "c5fe8ea84d97e31a6c37b5dc68fcd3dc",
+        "article": "Điều 1",
+        "content_sha256": "fda6373c2e8ed63410ad6500fc7d70676986560013df4e16ffc6ad1b84bf6fd1",
+        "anchor": "Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng\n1. Phạm vi điều chỉnh\na) Quy đ ịnh chi tiế t một số điều của Luật Thuế thu nhập doanh nghi ệp, bao\ngồm: Điều 2; Điều 3; Điều 4; Điề u 8; Điều 9; khoản 3 Điều 10; khoản 2 Điều 11;\ncác khoản 2, 3 và 4 Điều 12; khoản 1 Điều 13; khoản 6 Điều 14; Điều 15; Điều 16;\ncác khoản 1, 3 và 5 Điều 18; khoản 3 Điều 19;\nb) Quy định các biện pháp để tổ chức, hướng dẫn thi hành Luật Thuế thu nhập\ndoanh nghiệp, bao gồm: Xác định thu nh ập tính thuế; căn c ứ tính thuế; thuế suất;\nphương pháp tính thuế; nguyên t ắc, đối tượng áp dụng ưu đãi thuế thu nhập doanh\nnghiệp; thuế suất ưu đãi; miễn thuế, giảm thuế; điều kiện áp dụng ưu đãi thuế; trích\nlập Quỹ phát triển khoa học và công nghệ của doanh nghiệp; hiệu lực thi hành.\n2. Đối tượng áp dụng\nNghị định này áp dụ ng đối với các tổ chức, cá nhân có liên quan đ ến phạm vi\nđiều chỉnh quy định tại khoản 1 Điều này.",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm"
+      },
+      "effective_from": "2025-12-15",
+      "date_evidence": {
+        "record_id": "78113ee9f4841a9332cb412237c10fdc",
+        "content_sha256": "44f7a895c3885962cf03a7ddd05ebab80529ea00849270ce591f16eb857ee764",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm",
+        "article": "Điều 25",
+        "anchor": "Điều 25. Điều khoản chuyển tiếp\n1. Doanh nghi ệp có dự án đầu tư m ới trước ngày Luậ t Thuế thu nhập"
+      },
+      "mappings": [
+        {
+          "source_record_id": "e16ae3a80d29eb65d4e4bef2cea7eb0a",
+          "target_record_id": "92caaeb907d484265de7f951bea417f6",
+          "target_content_sha256": "42b727d810781e5a29328c1b24c1d7a385385b5b970df70e5d8c032c3fe19da5",
+          "reference_text": "Điều 2",
+          "evidence": {
+            "record_id": "e16ae3a80d29eb65d4e4bef2cea7eb0a",
+            "article": "Điều 2",
+            "content_sha256": "16c8f363fa832624c5860f59fa4da08691ac45f3ab0753e43d9344cc6fbc9183",
+            "anchor": "1. Người nộp thuế theo quy định tại khoản 1 Điều 2 Luật Thuế thu nhập doanh",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        }
+      ]
+    },
+    {
+      "id": "d314414f2731ab927f0e5c4e",
+      "source": {
+        "number": "20/2026/TT-BTC",
+        "publication_date": "2026-03-12",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+      },
+      "target": {
+        "number": "320/2025/NĐ-CP",
+        "publication_date": "2025-12-15",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-320-2025-nd-cp-46841.htm"
+      },
+      "target_record_id": "c5fe8ea84d97e31a6c37b5dc68fcd3dc",
+      "target_title_anchor": "320/2025/NĐ-CP",
+      "origin": "registry_guides_relation",
+      "evidence": {
+        "record_id": "64624cf68006156ca1cd08c847d26733",
+        "article": "Điều 1",
+        "content_sha256": "6a8eab8e386c04a3fcdcbc6e6500675abb4e43bc415569575704fc12e98108e7",
+        "anchor": "Điều 1. Phạm vi điều chỉnh\nThông tư này quy định về:\n1. Hồ sơ của khoản chi được tính vào chi phí được trừ quy định tại điểm b và điểm c khoản 1 Điều 9 của Luật Thuế thu nhập doanh nghiệp.\n2. Hồ sơ hưởng ưu đãi thuế đối với các trường hợp quy định tại các điều 4, 13, 14 và 15 của Luật Thuế thu nhập doanh nghiệp.\n3. Thời điểm xác định doanh thu tính thuế thu nhập doanh nghiệp trong một số trường hợp quy định tại điểm c khoản 2 Điều 8 và khoản 3 Điều 12 của Nghị định số 320/2025/NĐ-CP ngày 15 tháng 12 năm 2025 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp (sau đây gọi chung là Nghị định số 320/2025/NĐ-CP).\n4. Hồ sơ kê khai và nộp thuế của doanh nghiệp Việt Nam đầu tư ra nước ngoài đối với khoản thu nhập từ dự án đầu tư tại nước ngoài quy định tại khoản 2 Điều 12 của Nghị định số 320/2025/NĐ-CP.\n5. Thuế thu nhập doanh nghiệp đối với doanh nghiệp nước ngoài kinh doanh tại Việt Nam quy định tại Điều 2, khoản 4 Điều 3 và khoản 3 Điều 12 của Nghị định số 320/2025/NĐ-CP.\n6. Việc đăng ký số vốn đầu tư để thực hiện dự án đầu tư mở rộng của doanh nghiệp quy định tại Điều 20 của Nghị định số 320/2025/NĐ-CP.\n7. Nghĩa vụ thuế trong trường hợp tài sản cố định đã được hình thành từ nguồn Quỹ phát triển khoa học và công nghệ của doanh nghiệp để phục vụ cho hoạt động nghiên cứu khoa học và công nghệ chưa hết hao mòn mà được doanh nghiệp chuyển sang phục vụ hoạt động sản xuất, kinh doanh của doanh nghiệp và mẫu Báo cáo trích lập, sử dụng Quỹ phát triển khoa học và công nghệ của doanh nghiệp quy định tại khoản 4 Điều 22 của Nghị định số 320/2025/NĐ-CP.",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+      },
+      "effective_from": "2026-03-12",
+      "date_evidence": {
+        "record_id": "ed5650a378196ac7671f5cba00f62686",
+        "content_sha256": "4fe73aae6c9766a522f69a65b92df24e8f49a4b30d75e02488797a19df5413e0",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm",
+        "article": "Điều 10",
+        "anchor": "Điều 10. Hiệu lực thi hành\n1. Thông tư này có hiệu lực thi hành từ ngày 12 tháng 3 năm 2026 và áp dụ"
+      },
+      "mappings": [
+        {
+          "source_record_id": "035e5a0b88095dd4e62f3bd943a935b8",
+          "target_record_id": "fc7be8cb123d6838cc2b31ea1b4fb0af",
+          "target_content_sha256": "98d1503f22efbec10b9b027a73fd58bc2c7ad2c4822c7cb5e52d1e09039d7a02",
+          "reference_text": "Điều 8",
+          "evidence": {
+            "record_id": "035e5a0b88095dd4e62f3bd943a935b8",
+            "article": "Điều 5",
+            "content_sha256": "698e5d35bd7f26324e7d6512f5e0c81280a16333f270b308a10348fe81a23431",
+            "anchor": "Điều 5. Thời điểm xác định doanh thu tính thuế thu nhập doanh nghiệp trong một số trường hợp quy định tại điểm c khoản 2 Điều 8 và khoản 3 Điều 12 của Nghị định số 320/2025/NĐ-CP",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "035e5a0b88095dd4e62f3bd943a935b8",
+          "target_record_id": "7429224f4806b92c4cb91d281f414434",
+          "target_content_sha256": "9efae8b1e8e2473121310bc0ee35773635990c55e0d3b4452ee8f74f2ae76228",
+          "reference_text": "Điều 12",
+          "evidence": {
+            "record_id": "035e5a0b88095dd4e62f3bd943a935b8",
+            "article": "Điều 5",
+            "content_sha256": "698e5d35bd7f26324e7d6512f5e0c81280a16333f270b308a10348fe81a23431",
+            "anchor": "Điều 5. Thời điểm xác định doanh thu tính thuế thu nhập doanh nghiệp trong một số trường hợp quy định tại điểm c khoản 2 Điều 8 và khoản 3 Điều 12 của Nghị định số 320/2025/NĐ-CP",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "c37d5db597f8d5d36c761abbc9d20cad",
+          "target_record_id": "7429224f4806b92c4cb91d281f414434",
+          "target_content_sha256": "9efae8b1e8e2473121310bc0ee35773635990c55e0d3b4452ee8f74f2ae76228",
+          "reference_text": "Điều 12",
+          "evidence": {
+            "record_id": "c37d5db597f8d5d36c761abbc9d20cad",
+            "article": "Điều 6",
+            "content_sha256": "c80cd2a49c6ca88c0ca5760ec326a5e93213e95d491f9cd9f89371ead7d5c0fe",
+            "anchor": "Điều 6. Hồ sơ kê khai và nộp thuế của doanh nghiệp Việt Nam đầu tư ra nước ngoài đối với khoản thu nhập từ dự án đầu tư tại nước ngoài quy định tại khoản 2 Điều 12 của Nghị định số 320/2025/NĐ-CP",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "c1f4a9d2f489de4babfd487cfa1edaec",
+          "target_record_id": "e16ae3a80d29eb65d4e4bef2cea7eb0a",
+          "target_content_sha256": "16c8f363fa832624c5860f59fa4da08691ac45f3ab0753e43d9344cc6fbc9183",
+          "reference_text": "Điều 2",
+          "evidence": {
+            "record_id": "c1f4a9d2f489de4babfd487cfa1edaec",
+            "article": "Điều 7",
+            "content_sha256": "e2a92418ce762d6dfe97798fa02c72fe894306e33e8f1b59cf4834c1de601fd0",
+            "anchor": "Điều 7. Thuế thu nhập doanh nghiệp đối với doanh nghiệp nước ngoài kinh doanh tại Việt Nam quy định tại Điều 2, khoản 4 Điều 3 và khoản 3 Điều 12 của Nghị định số 320/2025/NĐ-CP",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "c1f4a9d2f489de4babfd487cfa1edaec",
+          "target_record_id": "840e3ede174bb1d609a8ed396a358f21",
+          "target_content_sha256": "061dd649163547f6ceae20b5d51e800511694b805dc56ba5b13dd2c48f33273f",
+          "reference_text": "Điều 3",
+          "evidence": {
+            "record_id": "c1f4a9d2f489de4babfd487cfa1edaec",
+            "article": "Điều 7",
+            "content_sha256": "e2a92418ce762d6dfe97798fa02c72fe894306e33e8f1b59cf4834c1de601fd0",
+            "anchor": "Điều 7. Thuế thu nhập doanh nghiệp đối với doanh nghiệp nước ngoài kinh doanh tại Việt Nam quy định tại Điều 2, khoản 4 Điều 3 và khoản 3 Điều 12 của Nghị định số 320/2025/NĐ-CP",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "c1f4a9d2f489de4babfd487cfa1edaec",
+          "target_record_id": "7429224f4806b92c4cb91d281f414434",
+          "target_content_sha256": "9efae8b1e8e2473121310bc0ee35773635990c55e0d3b4452ee8f74f2ae76228",
+          "reference_text": "Điều 12",
+          "evidence": {
+            "record_id": "c1f4a9d2f489de4babfd487cfa1edaec",
+            "article": "Điều 7",
+            "content_sha256": "e2a92418ce762d6dfe97798fa02c72fe894306e33e8f1b59cf4834c1de601fd0",
+            "anchor": "Điều 7. Thuế thu nhập doanh nghiệp đối với doanh nghiệp nước ngoài kinh doanh tại Việt Nam quy định tại Điều 2, khoản 4 Điều 3 và khoản 3 Điều 12 của Nghị định số 320/2025/NĐ-CP",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "248fb87e055bfb8a95629b572fb7a148",
+          "target_record_id": "f35e022e7e87cade5e9ccee2437618d3",
+          "target_content_sha256": "a681ed25784b642d2b5abf0150dc416f03d325c876323f872c7dd97e8caa03c8",
+          "reference_text": "Điều 20",
+          "evidence": {
+            "record_id": "248fb87e055bfb8a95629b572fb7a148",
+            "article": "Điều 8",
+            "content_sha256": "a056185bfb7fc190621b5400bec6a123ef7a9ed07b3115c75e8ad2202ff7a26c",
+            "anchor": "Điều 8. Đăng ký số vốn đầu tư để thực hiện dự án đầu tư mở rộng của doanh nghiệp quy định tại Điều 20 của Nghị định số 320/2025/NĐ-CP",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "fbc03ef55fce68ca6d6e261cde9007b7",
+          "target_record_id": "d8225496e0e710cdac355ad6162b198a",
+          "target_content_sha256": "f0f537285807bb49f83742e5e52275e99860e9c4f49c4ee89a01cd9d5562e155",
+          "reference_text": "Điều 22",
+          "evidence": {
+            "record_id": "fbc03ef55fce68ca6d6e261cde9007b7",
+            "article": "Điều 9",
+            "content_sha256": "bbe01603439c7b286bbabf03ecd5f16e78b42f2fb30e38d92ee2034692951e31",
+            "anchor": "Điều 9. Nghĩa vụ thuế trong trường hợp tài sản cố định đã được hình thành từ nguồn Quỹ phát triển khoa học và công nghệ của doanh nghiệp để phục vụ cho hoạt động nghiên cứu khoa học và công nghệ chưa hết hao mòn mà được doanh nghiệp chuyển giao cho hoạt động sản xuất, kinh doanh của doanh nghiệp và mẫu Báo cáo trích lập, sử dụng Quỹ phát triển khoa học và công nghệ của doanh nghiệp quy định tại khoản 4 Điều 22 của Nghị định số 320/2025/NĐ-CP",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        }
+      ]
+    },
+    {
+      "id": "97acd5c347ce0433441d9588",
+      "source": {
+        "number": "165/2025/NĐ-CP",
+        "publication_date": "2025-06-30",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-165-2025-nd-cp-45395.htm"
+      },
+      "target": {
+        "number": "60/2024/QH15",
+        "publication_date": null,
+        "source_url": null
+      },
+      "target_record_id": null,
+      "target_title_anchor": "Luật Dữ liệu",
+      "origin": "registry_guides_relation",
+      "evidence": {
+        "record_id": "1b2f21a541504a29d33211a8ee56476e",
+        "article": "Điều 1",
+        "content_sha256": "e01af2b94ca91ea0d63656fa8ce138960bcd2a17b734a5c39514dfdc7c4a20e5",
+        "anchor": "Điều 1. Phạm vi điều chỉnh\nNghị định này quy định chi tiết khoản 3 Điều 13, khoản 5 Điều 14, khoản 5\nĐiều 15, khoản 3 Điều 16, khoản 4 Điều 17, khoản 4 Điều 18, khoản 3 Điều 20,\nkhoản 5 Điều 21, khoản 5 Điều 22, khoản 4 Điều 23, khoản 5 Điều 25, khoản 4\nĐiều 26, khoản 4 Điều 27, khoản 3 Điều 30, khoản 8 Điều 31, khoản 5 Điều 35,\nkhoản 4 Điều 36, khoản 3 Điều 37 của Luật Dữ liệu và việc xây dựng, phát triển,\nbảo vệ, quản trị, xử lý, sử dụng dữ liệu; việc bảo đảm nguồn lực cho hoạt động của\nTrung tâm dữ liệu quốc gia; trách nhiệm của cơ quan, tổ chức, cá nhân có liên\nquan đến hoạt động về dữ liệu.",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-165-2025-nd-cp-45395.htm"
+      },
+      "effective_from": "2025-07-01",
+      "date_evidence": {
+        "record_id": "36a7c5aeb2bd3e290323a41c06420d10",
+        "content_sha256": "d159d2ccd5cbd46025cc4368cfbe5d9b32e1e2caa31ede57e92b74f7af95cfcc",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-165-2025-nd-cp-45395.htm",
+        "article": "Điều 33",
+        "anchor": "hiệu lực thi hành từ ngày"
+      },
+      "mappings": []
+    },
+    {
+      "id": "60c9221a2271d5e0c33a80e0",
+      "source": {
+        "number": "318/2025/NĐ-CP",
+        "publication_date": "2025-12-12",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-318-2025-nd-cp-46804/60300.htm"
+      },
+      "target": {
+        "number": "74/2025/QH15",
+        "publication_date": "2025-06-16",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-74-2025-qh15-45562.htm"
+      },
+      "target_record_id": "4432ecafd3fde51287f1f169e94b4c2c",
+      "target_title_anchor": "Luật Việc làm",
+      "origin": "registry_guides_relation",
+      "evidence": {
+        "record_id": "35a3b53dedb1b3d0b271db3e7117c47a",
+        "article": "Điều 1",
+        "content_sha256": "4df8b4e97c823ff4668fecb06ec6e165a696a1b348653ab30b62aca09bebf949",
+        "anchor": "Điều 1. Phạm vi điều chỉnh\nNghị định này quy định về đăng ký lao động và hệ thống thông tin thị trường\nlao động theo các điều khoản sau đây của Luật Việc làm số 74/2025/QH15:\n1. Thông tin đăng ký lao động và cơ sở dữ liệu về người lao động; quy định hồ\nsơ, trình tự, thủ tục, nơi đăng ký lao động; quy định việc tiếp nhận, quản lý, khai\nthác, kết nối, chia sẻ, sử dụng cơ sở dữ liệu về người lao động quy định tại khoản 6\nĐiều 17 Luật số 74/2025/QH15.\n2. Hệ thống thông tin thị trường lao động, thông tin thị trường lao động quy\nđịnh tại khoản 3 Điều 19, khoản 3 Điều 20 Luật số 74/2025/QH15.",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-318-2025-nd-cp-46804/60300.htm"
+      },
+      "effective_from": "2026-01-01",
+      "date_evidence": {
+        "record_id": "4a7ca7ed221fd61a6a5905147f8a3e7f",
+        "content_sha256": "2bdb3f2572c1ba8e1942976b087a559f53db456b3a27b9b398b1bf3e47cae855",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-318-2025-nd-cp-46804/60300.htm",
+        "article": "Điều 25",
+        "anchor": "hiệu lực thi hành từ ngày"
+      },
+      "mappings": []
+    },
+    {
+      "id": "65c8a3bf08152b2b7ddab929",
+      "source": {
+        "number": "352/2025/NĐ-CP",
+        "publication_date": "2025-12-30",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-352-2025-nd-cp-468351.htm"
+      },
+      "target": {
+        "number": "74/2025/QH15",
+        "publication_date": "2025-06-16",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-74-2025-qh15-45562.htm"
+      },
+      "target_record_id": "4432ecafd3fde51287f1f169e94b4c2c",
+      "target_title_anchor": "Luật Việc làm",
+      "origin": "registry_guides_relation",
+      "evidence": {
+        "record_id": "9aae73db891554eee01756ff6be95e19",
+        "article": "Điều 1",
+        "content_sha256": "bc154fdcee74bf43f400712f08e184b6b5d09f5d7080db2f47b9911126f989af",
+        "anchor": "Điều 1. Phạm vi điều chỉnh\nNghị định này quy định chi tiết một số nội dung về dịch vụ việc làm tại khoản 5 Điều 27, khoản 5 Điều 28 của Luật Việc làm số 74/2025/QH15 và sàn giao dịch việc làm quốc gia, rút tiền ký quỹ của hoạt động dịch vụ việc làm.",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-352-2025-nd-cp-468351.htm"
+      },
+      "effective_from": "2026-01-01",
+      "date_evidence": {
+        "record_id": "ad3ab9b7ed678107297a4fb4e6a27fc1",
+        "content_sha256": "cee3270034050f454c172eaf15cdab10f572f96915462248167e9d319da3173c",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-352-2025-nd-cp-468351.htm",
+        "article": "Điều 27",
+        "anchor": "hiệu lực thi hành từ ngày"
+      },
+      "mappings": []
+    },
+    {
+      "id": "44dc3e431a9484d1b755ebfa",
+      "source": {
+        "number": "374/2025/NĐ-CP",
+        "publication_date": "2025-12-31",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm"
+      },
+      "target": {
+        "number": "74/2025/QH15",
+        "publication_date": "2025-06-16",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-74-2025-qh15-45562.htm"
+      },
+      "target_record_id": "4432ecafd3fde51287f1f169e94b4c2c",
+      "target_title_anchor": "Luật Việc làm",
+      "origin": "registry_guides_relation",
+      "evidence": {
+        "record_id": "51a05296e9ef07762135051163640ccc",
+        "article": "Điều 1",
+        "content_sha256": "8d1cd59926d00c3992872c6c28668898a93f196963c1b353fa56db52e914da0f",
+        "anchor": "Điều 1. Phạm vi điều chỉnh\nNghị định này quy định chi tiết một số điều, khoản của Luật Việc làm về bảo hiểm thất nghiệp, bao gồm: khoản 9 Điều 33, khoản 5 Điều 34, khoản 4 Điều 35, khoản 2 Điều 36, khoản 5 Điều 37, khoản 2 Điều 38, khoản 5 Điều 39, khoản 2 Điều 40, khoản 6 Điều 41, khoản 4 Điều 42, khoản 5 Điều 46, khoản 3 Điều 47, khoản 4 Điều 48 của Luật Việc làm.",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm"
+      },
+      "effective_from": "2026-01-01",
+      "date_evidence": {
+        "record_id": "a8e7e7cc91a724a244a1fd1038f0d490",
+        "content_sha256": "b1683635ce80b58c4702a97f2ed834cdb9217a908b56e7855365266f728a72ec",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm",
+        "article": "Điều 45",
+        "anchor": "hiệu lực thi hành từ ngày"
+      },
+      "mappings": [
+        {
+          "source_record_id": "6b563b6591fef68cd6f316dcd19c3000",
+          "target_record_id": "ab1c60c383074029077eb2af099b007e",
+          "target_content_sha256": "c217940d800d9c7788e50ce2f1bbb11c2d4dd979176835bf85d2416086781a83",
+          "reference_text": "Điều 36 và Điều 38",
+          "evidence": {
+            "record_id": "6b563b6591fef68cd6f316dcd19c3000",
+            "article": "Điều 3",
+            "content_sha256": "db6f842b71f0cc813e2883dea5161962e6ea5b8b9ac1e4a1a3d9e3b6ac35733f",
+            "anchor": "Người lao động được xác định là đang đóng bảo hiểm thất nghiệp theo quy định tại Điều 36 và Điều 38 Luật Việc làm khi thuộc một trong các trường hợp sau:",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "6b563b6591fef68cd6f316dcd19c3000",
+          "target_record_id": "7fc2b0d5b84737d1b5ba13c3f28f0ff6",
+          "target_content_sha256": "3b1498cdc78e025842cd85e9b583ebe5227a5730624ca9bc62be55486934888e",
+          "reference_text": "Điều 36 và Điều 38",
+          "evidence": {
+            "record_id": "6b563b6591fef68cd6f316dcd19c3000",
+            "article": "Điều 3",
+            "content_sha256": "db6f842b71f0cc813e2883dea5161962e6ea5b8b9ac1e4a1a3d9e3b6ac35733f",
+            "anchor": "Người lao động được xác định là đang đóng bảo hiểm thất nghiệp theo quy định tại Điều 36 và Điều 38 Luật Việc làm khi thuộc một trong các trường hợp sau:",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "f4f11c374d4680144985bf83a151ad10",
+          "target_record_id": "9cb215a072f1881391b81cc708fb08a9",
+          "target_content_sha256": "eace24948fad9927ae02ba6e77e6c993c44ab8afc4cf15d01af0abace038b2fa",
+          "reference_text": "Điều 34",
+          "evidence": {
+            "record_id": "f4f11c374d4680144985bf83a151ad10",
+            "article": "Điều 7",
+            "content_sha256": "529422625b9e4068588e4ef76a8d606101ad28d361e9605046a79c4189cccb43",
+            "anchor": "1. Tiền lương làm căn cứ đóng bảo hiểm thất nghiệp đối với người lao động thuộc đối tượng thực hiện chế độ tiền lương do Nhà nước quy định thực hiện theo quy định tại điểm a khoản 1 Điều 34 của Luật Việc làm.",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "c6109b6895b30aab37a60c17d115dae4",
+          "target_record_id": "4e721d5ad690e2a786ecb442d965f9ca",
+          "target_content_sha256": "cd3e5f826b7bce4a8a08478f75cc8b0d4963b016c189ddff37cbc56469470947",
+          "reference_text": "Điều 41",
+          "evidence": {
+            "record_id": "c6109b6895b30aab37a60c17d115dae4",
+            "article": "Điều 8",
+            "content_sha256": "7b37b5e143c4ae0458f6085113cda2c6a3f904bf337b983138b74ef39b4e926d",
+            "anchor": "Người lao động bị chấm dứt hưởng trợ cấp thất nghiệp thuộc các trường hợp được bảo lưu thời gian đóng bảo hiểm thất nghiệp theo quy định tại khoản 5 Điều 41 Luật Việc làm thì thời gian đóng bảo hiểm thất nghiệp được bảo lưu là thời gian đã đóng bảo hiểm thất nghiệp mà chưa hưởng trợ cấp thất nghiệp.",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-374-2025-nd-cp-468724.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        }
+      ]
+    },
+    {
+      "id": "2009ce4dfcf349e7447c1c41",
+      "source": {
+        "number": "20/2026/TT-BTC",
+        "publication_date": "2026-03-12",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+      },
+      "target": {
+        "number": "67/2025/QH15",
+        "publication_date": "2025-06-14",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-67-2025-qh15-45557/57755.htm"
+      },
+      "target_record_id": "3404dbc98d815871f57bffade9aded5c",
+      "target_title_anchor": "Luật Thuế thu nhập doanh nghiệp",
+      "origin": "scope_article_crosscheck",
+      "evidence": {
+        "record_id": "64624cf68006156ca1cd08c847d26733",
+        "article": "Điều 1",
+        "content_sha256": "6a8eab8e386c04a3fcdcbc6e6500675abb4e43bc415569575704fc12e98108e7",
+        "anchor": "Điều 1. Phạm vi điều chỉnh\nThông tư này quy định về:\n1. Hồ sơ của khoản chi được tính vào chi phí được trừ quy định tại điểm b và điểm c khoản 1 Điều 9 của Luật Thuế thu nhập doanh nghiệp.\n2. Hồ sơ hưởng ưu đãi thuế đối với các trường hợp quy định tại các điều 4, 13, 14 và 15 của Luật Thuế thu nhập doanh nghiệp.\n3. Thời điểm xác định doanh thu tính thuế thu nhập doanh nghiệp trong một số trường hợp quy định tại điểm c khoản 2 Điều 8 và khoản 3 Điều 12 của Nghị định số 320/2025/NĐ-CP ngày 15 tháng 12 năm 2025 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Thuế thu nhập doanh nghiệp (sau đây gọi chung là Nghị định số 320/2025/NĐ-CP).\n4. Hồ sơ kê khai và nộp thuế của doanh nghiệp Việt Nam đầu tư ra nước ngoài đối với khoản thu nhập từ dự án đầu tư tại nước ngoài quy định tại khoản 2 Điều 12 của Nghị định số 320/2025/NĐ-CP.\n5. Thuế thu nhập doanh nghiệp đối với doanh nghiệp nước ngoài kinh doanh tại Việt Nam quy định tại Điều 2, khoản 4 Điều 3 và khoản 3 Điều 12 của Nghị định số 320/2025/NĐ-CP.\n6. Việc đăng ký số vốn đầu tư để thực hiện dự án đầu tư mở rộng của doanh nghiệp quy định tại Điều 20 của Nghị định số 320/2025/NĐ-CP.\n7. Nghĩa vụ thuế trong trường hợp tài sản cố định đã được hình thành từ nguồn Quỹ phát triển khoa học và công nghệ của doanh nghiệp để phục vụ cho hoạt động nghiên cứu khoa học và công nghệ chưa hết hao mòn mà được doanh nghiệp chuyển sang phục vụ hoạt động sản xuất, kinh doanh của doanh nghiệp và mẫu Báo cáo trích lập, sử dụng Quỹ phát triển khoa học và công nghệ của doanh nghiệp quy định tại khoản 4 Điều 22 của Nghị định số 320/2025/NĐ-CP.",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+      },
+      "effective_from": "2026-03-12",
+      "date_evidence": {
+        "record_id": "ed5650a378196ac7671f5cba00f62686",
+        "content_sha256": "4fe73aae6c9766a522f69a65b92df24e8f49a4b30d75e02488797a19df5413e0",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm",
+        "article": "Điều 10",
+        "anchor": "Điều 10. Hiệu lực thi hành\n1. Thông tư này có hiệu lực thi hành từ ngày 12 tháng 3 năm 2026 và áp dụ"
+      },
+      "mappings": [
+        {
+          "source_record_id": "7c9f8c1a78cb4372225d216bac0d2b24",
+          "target_record_id": "4ad3fefcb23102cebb84692f8d0e1b60",
+          "target_content_sha256": "d712f3a7e6c9c095920114367682aa2f291f3229fe12d8d871b28cb65dea6bdf",
+          "reference_text": "Điều 9",
+          "evidence": {
+            "record_id": "7c9f8c1a78cb4372225d216bac0d2b24",
+            "article": "Điều 3",
+            "content_sha256": "5f57f4e1fd6e0808c20fa82710547a7dd923e9e6e3b6834e281295fbca1f0a00",
+            "anchor": "Điều 3. Hồ sơ của khoản chi được tính vào chi phí được trừ quy định tại điểm b và điểm c khoản 1 Điều 9 của Luật Thuế thu nhập doanh nghiệp",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "6084f33ef8943a9996b1829aa6ec56bb",
+          "target_record_id": "9b0240b7df1079cd521b3729aa922b32",
+          "target_content_sha256": "b4a486dfedf019af7c2b2b497bd09a3177effb9fa4b68ea52d29458d8fd02be2",
+          "reference_text": "các điều 4, 13, 14 và 15",
+          "evidence": {
+            "record_id": "6084f33ef8943a9996b1829aa6ec56bb",
+            "article": "Điều 4",
+            "content_sha256": "df393c608b630b17d95f920a1cb9e6c3137d960220cd09805c4402f2fe203869",
+            "anchor": "Điều 4. Hồ sơ hưởng ưu đãi thuế quy định tại các điều 4, 13, 14 và 15 của Luật Thuế thu nhập doanh nghiệp",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "6084f33ef8943a9996b1829aa6ec56bb",
+          "target_record_id": "5894570b268c021f798327a0e6c05338",
+          "target_content_sha256": "a047586598b22086cdfc25b046c905e22e66b11f0c7a6e658871b2d9c188b80d",
+          "reference_text": "các điều 4, 13, 14 và 15",
+          "evidence": {
+            "record_id": "6084f33ef8943a9996b1829aa6ec56bb",
+            "article": "Điều 4",
+            "content_sha256": "df393c608b630b17d95f920a1cb9e6c3137d960220cd09805c4402f2fe203869",
+            "anchor": "Điều 4. Hồ sơ hưởng ưu đãi thuế quy định tại các điều 4, 13, 14 và 15 của Luật Thuế thu nhập doanh nghiệp",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "6084f33ef8943a9996b1829aa6ec56bb",
+          "target_record_id": "2e146863a74d09ff4126ce48d940b215",
+          "target_content_sha256": "798a421424f618723b87887ac2a050598bd26e8258c97387648bc85381b85be3",
+          "reference_text": "các điều 4, 13, 14 và 15",
+          "evidence": {
+            "record_id": "6084f33ef8943a9996b1829aa6ec56bb",
+            "article": "Điều 4",
+            "content_sha256": "df393c608b630b17d95f920a1cb9e6c3137d960220cd09805c4402f2fe203869",
+            "anchor": "Điều 4. Hồ sơ hưởng ưu đãi thuế quy định tại các điều 4, 13, 14 và 15 của Luật Thuế thu nhập doanh nghiệp",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "6084f33ef8943a9996b1829aa6ec56bb",
+          "target_record_id": "35a5fffaa9b7a0549ca4de3cfe3916e6",
+          "target_content_sha256": "2862b6710cac345e00d65169935bb2c1fcbee1999c33a0461b9d6b52dfac0d36",
+          "reference_text": "các điều 4, 13, 14 và 15",
+          "evidence": {
+            "record_id": "6084f33ef8943a9996b1829aa6ec56bb",
+            "article": "Điều 4",
+            "content_sha256": "df393c608b630b17d95f920a1cb9e6c3137d960220cd09805c4402f2fe203869",
+            "anchor": "Điều 4. Hồ sơ hưởng ưu đãi thuế quy định tại các điều 4, 13, 14 và 15 của Luật Thuế thu nhập doanh nghiệp",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-20-2026-tt-btc-469144.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        }
+      ]
+    },
+    {
+      "id": "99257be108b2840c3c77ad83",
+      "source": {
+        "number": "356/2025/NĐ-CP",
+        "publication_date": "2025-12-31",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm"
+      },
+      "target": {
+        "number": "91/2025/QH15",
+        "publication_date": "2025-06-26",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578.htm"
+      },
+      "target_record_id": "58287518db8a550c809fd75ad4bc1418",
+      "target_title_anchor": "Luật Bảo vệ dữ liệu cá nhân",
+      "origin": "scope_article_crosscheck",
+      "evidence": {
+        "record_id": "8ea5bcebd76795d322985930ea17f62a",
+        "article": "Điều 1",
+        "content_sha256": "f622ddd44a9949794a984024fc037d703276edc460a5bde09b7ceb01b91b7030",
+        "anchor": "Điều 1. Phạm vi điều chỉnh\nNghị định này quy định chi tiết khoản 2, khoản 3 Điều 2; khoản 5 Điều 4; khoản 3 Điều 6; khoản 5 Điều 9; khoản 3 Điều 17; khoản 7 Điều 20; khoản 7 Điều 21; khoản 4 Điều 22; khoản 5 Điều 23; khoản 3 Điều 27; khoản 6 Điều 30; điểm b khoản 4 Điều 31; khoản 3 Điều 33; Điều 35; khoản 4 Điều 38 Luật Bảo vệ dữ liệu cá nhân và quy định các biện pháp để tổ chức thi hành Luật về nghiên cứu, phát triển các giải pháp bảo vệ dữ liệu cá nhân, cơ quan chuyên trách bảo vệ dữ liệu cá nhân, Cổng thông tin quốc gia về bảo vệ dữ liệu cá nhân; trách nhiệm của các bộ, ngành, địa phương trong bảo vệ dữ liệu cá nhân; kinh phí bảo đảm hoạt động bảo vệ dữ liệu cá nhân.",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm"
+      },
+      "effective_from": "2026-01-01",
+      "date_evidence": {
+        "record_id": "33abb4d81f82340532dee3dbd2aad85c",
+        "content_sha256": "f53b52b1bab965f6ea9b17c04f23f929e13e187ff80dea91e1e0c71b4e4020e1",
+        "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm",
+        "article": "Điều 42",
+        "anchor": "Điều 42. Hiệu lực và trách nhiệm thi hành\n1. Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 "
+      },
+      "mappings": [
+        {
+          "source_record_id": "6bd056e51a146feb82cafb6877dbd0c1",
+          "target_record_id": "a9a1b3b74bca5ec96474954c828a0197",
+          "target_content_sha256": "d036adeae32926aee5f534959fa653ca2c161cb2da8dd7c2f12dd41066a541eb",
+          "reference_text": "Điều 4",
+          "evidence": {
+            "record_id": "6bd056e51a146feb82cafb6877dbd0c1",
+            "article": "Điều 5",
+            "content_sha256": "4292ff5d3d10bde4b7400cabb6f8bf84eea77a88f584fc2c78554cf2d55d337e",
+            "anchor": "1. Bên kiểm soát dữ liệu cá nhân, bên kiểm soát và xử lý dữ liệu cá nhân phải xây dựng quy trình, thủ tục, biểu mẫu rõ ràng để thực hiện các quyền của chủ thể dữ liệu cá nhân phù hợp với hoạt động xử lý dữ liệu cá nhân và trách nhiệm các bộ phận có liên quan; đảm bảo chủ thể dữ liệu cá nhân được biết về thủ tục thực hiện các quyền quy định tại khoản 1 Điều 4 của Luật Bảo vệ dữ liệu cá nhân.",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "514ca8dfced40da1addc94fd2825fd11",
+          "target_record_id": "edbd71293da033060258ae81538ccf96",
+          "target_content_sha256": "0afc29fd61c093a9079d5cf814d1daa54cb5693a1ba7a8245e817ca5a80391a0",
+          "reference_text": "Điều 17",
+          "evidence": {
+            "record_id": "514ca8dfced40da1addc94fd2825fd11",
+            "article": "Điều 7",
+            "content_sha256": "cddd325861028e544cc9947d98a63e8307eb5df8bbe3f4ec6b9fd7cf4b03e150",
+            "anchor": "1. Tổ chức, cá nhân chuyển giao dữ liệu cá nhân theo điểm a, điểm c, điểm d khoản 1 Điều 17 của Luật Bảo vệ dữ liệu cá nhân phải xác lập thỏa thuận về việc chuyển giao dữ liệu cá nhân với bên nhận dữ liệu cá nhân, trong đó nêu rõ các nội dung sau:",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "60bdb811508d46eb37e65559a647323a",
+          "target_record_id": "48e4d9671ed2b75bdac3dfab21072f68",
+          "target_content_sha256": "48ba1415eb91d0c8e2b0468806ef2733245003552167efa4cb867949feb0be33",
+          "reference_text": "Điều 20",
+          "evidence": {
+            "record_id": "60bdb811508d46eb37e65559a647323a",
+            "article": "Điều 17",
+            "content_sha256": "4dc152b7be744b5bcae13b022df2fea58813d310e9614fca6dafb7cf11846c0f",
+            "anchor": "3. Các trường hợp khác ngoài các trường hợp theo quy định tại điểm a, b, c khoản 6 Điều 20 Luật Bảo vệ dữ liệu cá nhân không phải thực hiện quy định về đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới bao gồm:",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        },
+        {
+          "source_record_id": "5c2b51a90cb98a60c63048f61ccd8b0c",
+          "target_record_id": "48e4d9671ed2b75bdac3dfab21072f68",
+          "target_content_sha256": "48ba1415eb91d0c8e2b0468806ef2733245003552167efa4cb867949feb0be33",
+          "reference_text": "Điều 20",
+          "evidence": {
+            "record_id": "5c2b51a90cb98a60c63048f61ccd8b0c",
+            "article": "Điều 18",
+            "content_sha256": "0727466c32c8b6530424fe1381b6f1fa326af2dd6ec3bfe976d229c094ac74a3",
+            "anchor": "1. Cơ quan, tổ chức, cá nhân có hoạt động chuyển dữ liệu cá nhân xuyên biên giới theo quy định tại khoản 1 Điều 20 Luật Bảo vệ dữ liệu cá nhân phải lập hồ sơ đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới theo quy định tại Điều này.",
+            "source_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371/61065.htm"
+          },
+          "scope": "explicit_article_reference_not_full_article_equivalence"
+        }
+      ]
+    }
+  ]
+}
