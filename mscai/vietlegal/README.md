@@ -1,5 +1,7 @@
 # VietLegal — profile triển khai local trong mscai
 
+**02/11/2026 — không cần GPU/model:** bấm `Start-VietLegal-CPU.cmd` tại repository root, hoặc `Start-VietLegal.ps1 -Cpu`. Thêm tìm toàn văn theo cụm từ/mã điều, bộ lọc và đoạn khớp ngay trong màn hình tra cứu; có công cụ backup/restore/diff dữ liệu và thử khôi phục trên môi trường Python mới. [Hướng dẫn CPU](docs/CPU_PRODUCT_RELEASE.md).
+
 **30/10/2026 — Reader và MIX thử nghiệm:** [màn hình đọc](docs/DOCUMENT_READER.md), [lịch sử/so sánh](docs/DOCUMENT_CHANGES.md), [chỉ dẫn thay đổi](docs/INLINE_INSTRUCTIONS.md), [hướng dẫn/đọc song song](docs/GUIDANCE_READER.md) và [MIX có kiểm soát](docs/CONTROLLED_MIX.md) cho 4 điều/5 thao tác trong nhóm Nghị định 168–296. 331 test, build production và 5.951 kiểm tra API đạt. Reader/MIX không cần GPU/model; profile local kiểm tra là `config.bm25.yaml`, giữ nguyên cấu hình BGE/Qwen. Chưa tự hợp nhất toàn corpus hoặc chứng nhận tính áp dụng.
 
 Cập nhật 30/10/2026: đã triển khai BGE-M3 + BM25 + MiniLM reranker trên snapshot

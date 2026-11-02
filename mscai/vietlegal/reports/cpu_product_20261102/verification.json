@@ -1,0 +1,359 @@
+{
+  "date": "2026-11-02",
+  "feature": "CPU product release: source text search, safe data bundles, CPU startup, evaluation and clean-install acceptance",
+  "parent_commit": "36dcad77183227fbe96912dad1eda5a34f71e7ef",
+  "python_tests": {
+    "passed": 363,
+    "failed": 0,
+    "warnings": 1,
+    "warning": "Existing Starlette TestClient/httpx deprecation",
+    "command": "python -m pytest -q"
+  },
+  "production_build": {
+    "passed": true,
+    "warnings": 0,
+    "build_id": "uv39mWSGkZFUHdCMuwNYY",
+    "first_load_question_route_js_kB": 120
+  },
+  "api_checks": {
+    "new_text_search": 511,
+    "existing_reader_guidance_mix": 396,
+    "total_passed": 907,
+    "source_sections_checked_by_new_search": 87,
+    "final_text_report": "text_search_http_final.json"
+  },
+  "browser_qa": {
+    "observations": 13,
+    "desktop_width": 1280,
+    "mobile_width": 390,
+    "mobile_height": 844,
+    "no_horizontal_overflow": true,
+    "final_main_console_errors": 0,
+    "checks": "phrase and metadata filters, publication date range, no result, invalid range clears stale data, correct reader record/line anchor, sticky source label, retained mode state, group/section pagination, mobile focus trap and focus restoration",
+    "build_note": "Initial search/error/date checks ran before the final sticky identity label. Correct source identity, anchor, pagination, retained state and mobile accessibility were rechecked on final uv39mWSGkZFUHdCMuwNYY.",
+    "screenshots": [
+      "data/runtime/cpu-search-desktop-20261102.png",
+      "data/runtime/cpu-search-mobile-20261102.png"
+    ]
+  },
+  "text_index": {
+    "index": {
+      "indexed_records": 70417,
+      "sources": [
+        "anle",
+        "official_court",
+        "official_gazette",
+        "official_gazette_law",
+        "phapdien"
+      ],
+      "areas": [
+        {
+          "key": "bankruptcy",
+          "label": "Phá sản và phục hồi doanh nghiệp"
+        },
+        {
+          "key": "ip",
+          "label": "Sở hữu trí tuệ"
+        },
+        {
+          "key": "land",
+          "label": "Đất đai"
+        },
+        {
+          "key": "bidding",
+          "label": "Đấu thầu và mua sắm công"
+        },
+        {
+          "key": "investment",
+          "label": "Đầu tư và dự án đầu tư"
+        },
+        {
+          "key": "real_estate",
+          "label": "Kinh doanh bất động sản và nhà ở"
+        },
+        {
+          "key": "construction",
+          "label": "Xây dựng và giấy phép xây dựng"
+        },
+        {
+          "key": "environment_permits",
+          "label": "Bảo vệ môi trường và giấy phép môi trường"
+        },
+        {
+          "key": "social_insurance",
+          "label": "Bảo hiểm xã hội, thất nghiệp và việc làm"
+        },
+        {
+          "key": "fire_safety",
+          "label": "Phòng cháy, chữa cháy"
+        },
+        {
+          "key": "road_transport",
+          "label": "Vận tải đường bộ"
+        },
+        {
+          "key": "personal_data",
+          "label": "Bảo vệ dữ liệu cá nhân"
+        },
+        {
+          "key": "tax",
+          "label": "Thuế, phí, lệ phí"
+        },
+        {
+          "key": "labor",
+          "label": "Lao động và an toàn, vệ sinh lao động"
+        },
+        {
+          "key": "accounting",
+          "label": "Kế toán và kiểm toán"
+        },
+        {
+          "key": "insurance",
+          "label": "Bảo hiểm y tế và kinh doanh bảo hiểm"
+        },
+        {
+          "key": "customs",
+          "label": "Hải quan và thủ tục xuất nhập khẩu"
+        },
+        {
+          "key": "banking",
+          "label": "Ngân hàng, tiền tệ và ngoại hối"
+        },
+        {
+          "key": "digital",
+          "label": "Công nghệ thông tin và an toàn, an ninh mạng"
+        },
+        {
+          "key": "technology",
+          "label": "Chuyển giao công nghệ, chất lượng và tiêu chuẩn"
+        },
+        {
+          "key": "dispute",
+          "label": "Tố tụng, trọng tài và hòa giải"
+        },
+        {
+          "key": "enforcement",
+          "label": "Thi hành án và thu hồi nghĩa vụ sau bản án"
+        },
+        {
+          "key": "criminal",
+          "label": "Trách nhiệm hình sự trong hoạt động kinh doanh"
+        },
+        {
+          "key": "complaints",
+          "label": "Khiếu nại, tố cáo và phòng chống tham nhũng"
+        },
+        {
+          "key": "administrative",
+          "label": "Xử phạt hành chính, con dấu và điều kiện an ninh trật tự"
+        },
+        {
+          "key": "civil",
+          "label": "Dân sự, tài sản và bảo đảm nghĩa vụ"
+        },
+        {
+          "key": "transport",
+          "label": "Hàng hải, hàng không và đường thủy"
+        },
+        {
+          "key": "industry",
+          "label": "Công nghiệp, dầu khí và năng lượng"
+        },
+        {
+          "key": "agriculture",
+          "label": "Nông nghiệp, thủy sản và lâm nghiệp"
+        },
+        {
+          "key": "resources",
+          "label": "Tài nguyên, biển và đa dạng sinh học"
+        },
+        {
+          "key": "health",
+          "label": "An toàn thực phẩm, y tế, dược và mỹ phẩm"
+        },
+        {
+          "key": "advertising_tourism",
+          "label": "Quảng cáo, du lịch và kinh doanh văn hóa"
+        },
+        {
+          "key": "education",
+          "label": "Kinh doanh và hoạt động giáo dục"
+        },
+        {
+          "key": "statistics",
+          "label": "Thống kê và báo cáo thống kê"
+        },
+        {
+          "key": "public_assets",
+          "label": "Tài sản công, nợ công và dự trữ nhà nước"
+        },
+        {
+          "key": "immigration",
+          "label": "Xuất nhập cảnh và cư trú của người nước ngoài"
+        },
+        {
+          "key": "business",
+          "label": "Doanh nghiệp và hợp tác xã"
+        },
+        {
+          "key": "commerce",
+          "label": "Thương mại, cạnh tranh và người tiêu dùng"
+        }
+      ],
+      "dated_records": 3044,
+      "undated_records": 67373,
+      "snapshot": "07cff1387d8c50fb427c2728dae3cb472e515c1914edc70cf8af4b98dfaec649",
+      "note": "Lĩnh vực theo metadata/chủ đề nguồn. Ngày lọc là ngày bản công bố đã biết, không phải ngày hiệu lực; nguồn chưa rõ ngày bị loại khi lọc ngày."
+    },
+    "elapsed_seconds": 62.29,
+    "cache_bytes": 90238976,
+    "note": "Final exact article normalization preserves numeric components (Điều 1.1 differs from Điều 11)."
+  },
+  "data_backup": {
+    "archive": "F:\\DAP\\github-publish\\mscai\\vietlegal\\data\\runtime\\vietlegal-cpu-data-20261102.zip",
+    "sha256": "935c404d3ff0ae9ebde05c4b4ee1814a5ebeb6a4719436d5c80a5ab47d8276bb",
+    "files": 35,
+    "base_corpus_records": 67382,
+    "bytes": 47775225
+  },
+  "restored_snapshot": {
+    "fresh_restore_loaded": true,
+    "main_records": 70428,
+    "eligible_records": 70417,
+    "source_groups": 9654,
+    "models_loaded": false,
+    "mix_scopes": 4
+  },
+  "clean_environment": {
+    "python_dependencies_installed_fresh": true,
+    "neural_packages_installed": false,
+    "fresh_restored_runtime_http_passed": true,
+    "node_dependencies_installed_fresh": true,
+    "fresh_ui_build": {
+      "npm_ci_succeeded": true,
+      "fresh_node_modules": true,
+      "production_build_succeeded": true,
+      "source_files_identical": 23,
+      "build_id": "QgcreEnJQhRlGqTQDklye"
+    },
+    "fresh_ui_proxy": {
+      "fresh_ui_http_status": 200,
+      "full_text_mode_rendered": true,
+      "proxy_indexed_records": 70417,
+      "api_config": "config.bm25.yaml"
+    },
+    "full_clean_operating_system_tested": false
+  },
+  "retrieval_evaluation": {
+    "profile": "config.bm25.yaml",
+    "generation": "extractive",
+    "question_cases_before": 110,
+    "question_cases_after": 110,
+    "comparison": [
+      {
+        "suite": "main",
+        "before": {
+          "hits": 36,
+          "scored": 52,
+          "scope_correct": 68,
+          "total_cases": 68,
+          "p95_ms": 818.2316999991599
+        },
+        "after": {
+          "hits": 36,
+          "scored": 52,
+          "scope_correct": 68,
+          "total_cases": 68,
+          "p95_ms": 833.3805999973265
+        }
+      },
+      {
+        "suite": "followup",
+        "before": {
+          "hits": 11,
+          "scored": 12,
+          "scope_correct": 20,
+          "total_cases": 20,
+          "p95_ms": 819.6083000002545
+        },
+        "after": {
+          "hits": 11,
+          "scored": 12,
+          "scope_correct": 20,
+          "total_cases": 20,
+          "p95_ms": 815.9113000001526
+        }
+      },
+      {
+        "suite": "previous_fresh",
+        "before": {
+          "hits": 12,
+          "scored": 16,
+          "scope_correct": 20,
+          "total_cases": 22,
+          "p95_ms": 718.4252999977616
+        },
+        "after": {
+          "hits": 13,
+          "scored": 16,
+          "scope_correct": 22,
+          "total_cases": 22,
+          "p95_ms": 712.1593000010762
+        }
+      }
+    ],
+    "independent_legal_gold": false,
+    "question_labels_modified": false,
+    "latency_note": "Real UI proxy, warm backend, startup excluded; some developer QA and clean-install work ran on the same machine. Not a capacity/SLA certification."
+  },
+  "scope": {
+    "model_execution": false,
+    "gpu_required": false,
+    "training_performed": false,
+    "existing_BGE_Qwen_configs_modified": false,
+    "corpus_modified": false,
+    "record_count": 70428,
+    "searchable_record_count": 70417,
+    "supplements": 1746,
+    "mix_scopes_still": 4,
+    "mix_operations_still": 5,
+    "realtime_legal_crawler_added": false,
+    "full_legal_validity_certified": false,
+    "internet_multiuser_deployment": false
+  },
+  "limitations": [
+    "BM25 diagnostic hits remain 36/52, 11/12, 13/16; source finding and legal correctness are different acceptance criteria.",
+    "The source text index searches eligible main records; supplements remain in their existing separate tool.",
+    "Publication date filters exclude 67,373 undated eligible records and do not determine effective law.",
+    "Backups cover serving data/configs, not application code, model weights, browser history or pinned original PDF/DOCX cache.",
+    "Internal hashes establish integrity, not authenticity of an untrusted bundle. Restore can also validate an external SHA256.",
+    "Legal histories, guidance and MIX still cover a bounded evidenced snapshot, not all legal changes."
+  ],
+  "source_sha256_normalized_LF": {
+    "vietlegal/text_search.py": "c7eec62ef5d9aefaac6928ab040214ffb7cdbe8bb7b3414a126599d3b6bce733",
+    "vietlegal/data_bundle.py": "17f43dafcce2b5fee0cec59f90a80211ffa3de3be4a747111ac3fcacb1e9ee5a",
+    "vietlegal/api.py": "29d0e5a9bba17c996954c0699b4852c4d3ace15b6ebf0f9a91cbbeb73d633462",
+    "vietlegal/domains.py": "a697a770b5e40a862f9eb58346c7a776da86aa1204102c215036c46c051509c8",
+    "scripts/run_local.py": "5379a8e97ff2d468c0711196bfb44d78ea740f9ca83296416d14d9b221a932a3",
+    "scripts/data_release.py": "cb7ddd1644a2760ae675ade642aac83c719329e546b6e8dccf5ebf45a746fb04",
+    "scripts/check_text_search.py": "5c46cb520e09472b258499b13f29181377ca5b6db8c82e13223c93132c408832",
+    "eval/run_http_regression.py": "2be60ad14560dffb987d5d16fb0a403b2ea9f625263406c18c9741fd4ab50d95",
+    "eval/run_enterprise_evaluation.py": "ec9d4b4e6e61fe95bc4bbaf2663d2d2521b329ef3c2e40faafddfb60300ccaf5",
+    "../src/ui/app/vietlegal/CorpusSearch.tsx": "b8334efdedd2705b49f3b32f57d0d3975e5e0135d0ae6a275a8b826736fdc150",
+    "../src/ui/app/vietlegal/corpus-search.css": "f7828f20bac9a0b4da14a5521e9a233f6bd84beeefdc20845ce10c07d1ae4ed1",
+    "../src/ui/app/vietlegal/page.tsx": "4baa6bec5b69c4c4351dca60033921abf7afb239cd5a0053b57cf7c8037d4c41",
+    "../src/ui/app/vietlegal/SourceWorkspace.tsx": "a659168bc0cad9ec317e46907adecdf856f18c29c2be6d065e05987da50b1b88",
+    "../src/ui/app/vietlegal/source-workspace.css": "9abd0d203a1d1170ecad8c463e081b5f220530d4de61de9a468a9e8d0e59ff74",
+    "../src/ui/app/vietlegal/documents/DocumentReader.tsx": "afa109baae164c3f3a499d8ae60bea9b39ef7a43e4a47433bc2965531ed2e02e"
+  },
+  "text_load_probe": {
+    "requests": 28,
+    "concurrency": 4,
+    "errors": 0,
+    "p50_ms": 191.8,
+    "p95_ms": 1230.76,
+    "includes_network_and_json_response": true,
+    "includes_initial_index_build": false,
+    "production_capacity_certified": false
+  }
+}

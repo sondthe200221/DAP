@@ -26,9 +26,9 @@ function Highlight({text,query}:{text:string;query:string}){
  while(at>=0&&parts.length<400){parts.push(text.slice(pos,at),<mark key={at}>{text.slice(at,at+q.length)}</mark>);pos=at+q.length;at=t.indexOf(q,pos);}
  parts.push(text.slice(pos));return <>{parts}</>;
 }
-type Props={embedded?:boolean;recordId?:string;initialAsOf?:string;onRecordChange?:(record:string)=>void};
-type Destination={document:string;record:string;view:string;hash:string;asOf?:string;procedure?:string};
-export default function DocumentReader({embedded=false,recordId='',initialAsOf,onRecordChange}:Props){
+type Props={embedded?:boolean;recordId?:string;initialAsOf?:string;initialAnchor?:string;initialFind?:string;onRecordChange?:(record:string,label:string)=>void};
+type Destination={document:string;record:string;view:string;hash:string;asOf?:string;procedure?:string;find?:string};
+export default function DocumentReader({embedded=false,recordId='',initialAsOf,initialAnchor='',initialFind='',onRecordChange}:Props){
  const root=useRef<HTMLDivElement>(null);
  const [destination,setDestination]=useState<Destination|null>(null);
  const [anchor,setAnchor]=useState('');
@@ -50,13 +50,13 @@ export default function DocumentReader({embedded=false,recordId='',initialAsOf,o
   return()=>controller.abort();
  },[criteria,retry,embedded]);
  useEffect(()=>{
-  if(embedded){setDestination({document:'',record:recordId,view:'text',hash:'',asOf:initialAsOf});return;}
-  const restore=()=>{const p=new URLSearchParams(window.location.search);setDestination({document:p.get('document')||'',record:p.get('record')||'',view:p.get('view')||'text',hash:window.location.hash,asOf:p.get('as_of')||undefined,procedure:p.get('procedure')||undefined});};
+  if(embedded){setDestination({document:'',record:recordId,view:'text',hash:initialAnchor,asOf:initialAsOf,find:initialFind});return;}
+  const restore=()=>{const p=new URLSearchParams(window.location.search);setDestination({document:p.get('document')||'',record:p.get('record')||'',view:p.get('view')||'text',hash:window.location.hash,asOf:p.get('as_of')||undefined,procedure:p.get('procedure')||undefined,find:p.get('find')||''});};
   restore();window.addEventListener('popstate',restore);return()=>window.removeEventListener('popstate',restore);
- },[embedded,recordId,initialAsOf]);
+ },[embedded,recordId,initialAsOf,initialAnchor,initialFind]);
  useEffect(()=>{
   if(!destination)return;
-  const controller=new AbortController();setError('');setMessage('');setTocQuery('');setFind('');
+  const controller=new AbortController();setError('');setMessage('');setTocQuery('');setFind(destination.find||'');
   setTab(['text','source','history','guidance','mix'].includes(destination.view)?destination.view:'text');
   setAnchor(destination.hash);setContextDate(destination.asOf);setContextProcedure(destination.procedure);
   if(destination.asOf)setInstructionDate(destination.asOf);
@@ -70,7 +70,7 @@ export default function DocumentReader({embedded=false,recordId='',initialAsOf,o
   }else{setDocId('');setSelected('');}
   return()=>controller.abort();
  },[destination,retry]);
- useEffect(()=>{if(doc&&selected)onRecordChange?.(selected);},[doc,selected,onRecordChange]);
+ useEffect(()=>{const item=doc?.toc?.find(t=>t.record_id===selected);if(doc&&doc.id===docId&&item)onRecordChange?.(selected,`${doc.number} · ${item.title}`);},[doc,docId,selected,onRecordChange]);
  useEffect(()=>{
   setDoc(null);setSection(null);if(!docId)return;const controller=new AbortController();setError('');
   read(`${API}/documents/${docId}`,controller.signal).then(v=>{if(controller.signal.aborted)return;setDoc(v);setSelected(old=>old||v.toc[0]?.record_id||'');})
@@ -152,7 +152,7 @@ export default function DocumentReader({embedded=false,recordId='',initialAsOf,o
       {!!section.outline.length&&<details className="reader-outline"><summary>Đi tới đoạn đánh số trong mục này</summary><p className="reader-muted">Nhận diện theo bố cục dòng, chưa xác minh độc lập cấu trúc khoản/điểm.</p>{section.outline.map(p=><a key={p.id} href={`#${p.id}`}>{p.label}</a>)}</details>}
       <div className="instruction-toolbar"><button aria-pressed={instructionsVisible} onClick={()=>setInstructionsVisible(v=>!v)}>{instructionsVisible?'Ẩn chỉ dẫn thay đổi':'Hiện chỉ dẫn thay đổi'}</button><label>Ngày đối chiếu mốc chú thích<input type="date" value={instructionDate} onInput={e=>setInstructionDate(e.currentTarget.value)} onChange={e=>setInstructionDate(e.target.value)}/></label></div>
       <p className="reader-muted">{section.annotation_note} Màu chỉ đánh dấu đoạn mang chú thích.{!section.provision_annotations?.length&&' Mục này chưa có chỉ dẫn đủ điều kiện gắn.'}</p>
-      <div className="reader-content">{lines.map(line=>{const annotations=instructionsVisible?(section.provision_annotations||[]).filter(a=>a.start===line.offset):[];return <div key={line.offset} className={annotations.length?'source-with-instruction':''}><p id={`p-${line.offset}`}><Highlight text={line.text||' '} query={find}/></p>{annotations.map(a=><ProvisionInstruction key={a.id} annotation={a} documentId={doc.id} asOf={instructionDate} onCompare={()=>setTab('history')}/>)}</div>;})}</div>
+      <div className="reader-content">{lines.map(line=>{const annotations=instructionsVisible?(section.provision_annotations||[]).filter(a=>a.start===line.offset):[];return <div key={line.offset} className={annotations.length?'source-with-instruction':''}><p id={`p-${line.offset}`} className={anchor===`#p-${line.offset}`?'reader-anchor-active':undefined}><Highlight text={line.text||' '} query={find}/></p>{annotations.map(a=><ProvisionInstruction key={a.id} annotation={a} documentId={doc.id} asOf={instructionDate} onCompare={()=>setTab('history')}/>)}</div>;})}</div>
       <details className="reader-muted"><summary>Danh tính đoạn nguồn</summary><p>ID: {section.id}</p><p>SHA256: {section.content_sha256}</p></details>
      </>}
     </article>

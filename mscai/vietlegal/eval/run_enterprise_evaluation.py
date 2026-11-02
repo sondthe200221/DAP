@@ -65,7 +65,7 @@ def summarize(results):
  'failures':dict(Counter(issue for r in results for issue in r['issues']))}
 
 
-def run(path,output,engine=None,measure_raw=True):
+def run(path,output,engine=None,measure_raw=True,config_path=None):
  path=Path(path).resolve();output=Path(output).resolve()
  if output.exists():raise FileExistsError('Result exists; choose a new --output to preserve the baseline')
  start=perf_counter();engine=engine or load_pipeline();startup=1000*(perf_counter()-start)
@@ -92,7 +92,7 @@ def run(path,output,engine=None,measure_raw=True):
    'presented_anchor':presented,'raw_hits':concise(raw),'routed_hits':concise(hits),
    'raw_latency_ms':raw_ms,'routed_latency_ms':routed_ms,'issues':issues,'missing_facts':c.get('missing_facts')})
   print(c['id']+': '+(', '.join(issues) or 'checked'),flush=True)
- result={'suite':str(path.relative_to(ROOT)),'suite_manifest':manifest,'config_sha256':file_hash(ROOT/'config.yaml'),
+ result={'suite':str(path.relative_to(ROOT)),'suite_manifest':manifest,'config_sha256':file_hash(config_path or ROOT/'config.yaml'),
   'retrieval_code_sha256':file_hash(ROOT/'vietlegal/retrieval.py'),'pipeline_code_sha256':file_hash(ROOT/'vietlegal/pipeline.py'),
   'domains_code_sha256':file_hash(ROOT/'vietlegal/domains.py'),'tokenizer':engine.config['retrieval'].get('tokenizer'),
   'retrieval_config':engine.config['retrieval'],

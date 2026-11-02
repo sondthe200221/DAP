@@ -6,6 +6,7 @@ import "./source-workspace.css";
 import OfficialPublications from "./OfficialPublications";
 import LegalStatusBadge, { LegalStatus, relationText } from "./LegalStatusBadge";
 import TemporalNotice, { TemporalAssessment, TemporalContext, temporalExport } from "./TemporalNotice";
+import CorpusSearch from "./CorpusSearch";
 import SupplementSearch from './SupplementSearch';
 import { 
   Scale, 
@@ -72,6 +73,8 @@ const STATUS_LABELS: Record<string, string> = {
 const STAGES: Record<string, string> = { scope: "Đã xác định phạm vi", retrieval: "Đã tra cứu nguồn — đang chuẩn bị kết quả", generation: "Đã chuẩn bị câu trả lời", audit: "Đã kiểm tra mã trích dẫn" };
 
 export default function VietLegal() {
+  const [searchMode,setSearchMode]=useState('situation');
+  const [textSearchVisited,setTextSearchVisited]=useState(false);
   const [question, setQuestion] = useState("");
   const [kind, setKind] = useState("");
   const [asOf, setAsOf] = useState("");
@@ -89,12 +92,12 @@ export default function VietLegal() {
   const readerSequence=useRef(0);
   const readerTrigger=useRef<HTMLElement|null>(null);
   const workspaceBackground=useRef<HTMLDivElement>(null);
-  function openSource(recordId:string,trigger?:HTMLElement){
+  function openSource(recordId:string,trigger?:HTMLElement,anchor?:string,find?:string,useAnswerDate=true){
     if(trigger&&!trigger.closest('.source-workspace')){
       readerTrigger.current=trigger;
       requestAnimationFrame(()=>trigger.isConnected&&trigger.scrollIntoView({block:'center'}));
     }
-    setReaderTarget({recordId,key:++readerSequence.current,asOf:answer?.temporal_context?.date_origin==='selected'?answer.temporal_context.as_of:undefined});
+    setReaderTarget({recordId,key:++readerSequence.current,anchor,find,asOf:useAnswerDate&&answer?.temporal_context?.date_origin==='selected'?answer.temporal_context.as_of:undefined});
   }
   function closeSource(){setReaderTarget(null);requestAnimationFrame(()=>readerTrigger.current?.isConnected&&readerTrigger.current.focus({preventScroll:true}));}
   const requestRef = useRef<AbortController | null>(null);
@@ -317,7 +320,7 @@ export default function VietLegal() {
             <summary style={{ cursor:'pointer' }}>Lịch sử tra cứu ({history.length}) — lưu trên trình duyệt này</summary>
             <div style={{ display:'grid', gap:8, marginTop:12, maxHeight:230, overflowY:'auto' }}>
               {history.map(entry => <button className="vl-button" style={{ textAlign:'left' }} disabled={busy} key={entry.id} onClick={() => {
-                setQuestion(entry.question); setAsOf(entry.asOf !== undefined ? entry.asOf : entry.answer.temporal_context?.date_origin === 'review_snapshot' ? '' : entry.answer.temporal_context?.as_of || ''); setPreferByDate(entry.preferByDate ?? false); setResultQuestion(entry.question); setAnswer(entry.answer); setActiveTab('all'); setError(''); setNotice('Đây là kết quả đã lưu; bấm Tra cứu để cập nhật theo dữ liệu hiện tại.'); setReaderTarget(null);
+                setSearchMode('situation');setQuestion(entry.question); setAsOf(entry.asOf !== undefined ? entry.asOf : entry.answer.temporal_context?.date_origin === 'review_snapshot' ? '' : entry.answer.temporal_context?.as_of || ''); setPreferByDate(entry.preferByDate ?? false); setResultQuestion(entry.question); setAnswer(entry.answer); setActiveTab('all'); setError(''); setNotice('Đây là kết quả đã lưu; bấm Tra cứu để cập nhật theo dữ liệu hiện tại.'); setReaderTarget(null);
               }}>{entry.question}{entry.answer.temporal_context?.date_origin === 'review_snapshot' ? <span style={{ color:'#94a3b8' }}> · Snapshot {entry.answer.temporal_context.as_of}</span> : (entry.asOf || entry.answer.temporal_context?.as_of) && <span style={{ color:'#7dd3fc' }}> · Ngày tình huống: {entry.asOf || entry.answer.temporal_context?.as_of}</span>}</button>)}
               {history.length === 0 && <p>Chưa có lượt tra cứu. Tối đa 20 lượt gần nhất được lưu tại đây.</p>}
             </div>
@@ -339,7 +342,9 @@ export default function VietLegal() {
           <SupplementSearch />
           {/* Search Box Card */}
           <section style={{ background: "#111827", borderRadius: 16, border: "1px solid #1f2937", padding: "24px 28px", boxShadow: "0 10px 30px -10px rgba(0,0,0,0.5)" }}>
-            <form onSubmit={e => submit(e)}>
+            <nav className="vl-search-modes" aria-label="Cách tra cứu"><button aria-pressed={searchMode==='situation'} onClick={()=>{setSearchMode('situation');setReaderTarget(null);}}>Hỏi tình huống pháp lý</button><button aria-pressed={searchMode==='text'} onClick={()=>{setTextSearchVisited(true);setSearchMode('text');setReaderTarget(null);}}>Tìm trong văn bản</button></nav>
+            {textSearchVisited&&<div hidden={searchMode!=='text'}><CorpusSearch onOpen={(record,trigger,anchor,find)=>openSource(record,trigger,anchor,find,false)} onSearch={()=>setReaderTarget(null)}/></div>}
+            <form hidden={searchMode!=='situation'} onSubmit={e => submit(e)}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
                 <Search size={19} color="#38bdf8" />
                 <label htmlFor="question" style={{ fontSize: 15, fontWeight: 700, color: "#f3f4f6" }}>
@@ -484,7 +489,7 @@ export default function VietLegal() {
           {notice && <p role="status" style={{ color:'#fcd34d', fontSize:13 }}>{notice}</p>}
 
           {/* Results Display */}
-          {answer && (
+          {answer && searchMode==='situation' && (
             <section style={{ marginTop: 32 }}>
               <div style={{ display:'flex', flexWrap:'wrap', gap:10, alignItems:'center', marginBottom:16 }}>
                 <span style={{ flex:1, color:'#94a3b8', fontSize:13 }}>Kết quả cho: {resultQuestion}</span>

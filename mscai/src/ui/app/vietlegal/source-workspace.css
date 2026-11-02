@@ -13,6 +13,7 @@
 .source-workspace-context [aria-pressed=true]{border-color:#62dac2;background:#17413e;color:#adf7df}
 .source-workspace-context a{color:#a6ddf5;text-underline-offset:3px}
 .source-workspace-context p{margin:0;color:#b5c8d8;width:100%}
+.source-workspace-context .source-workspace-identity{font-weight:600;color:#c4f4e5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .source-workspace-body{flex:1;min-height:0;overflow:auto;padding:0 16px 24px;overscroll-behavior:contain;container-type:inline-size;container-name:reader-workspace;scrollbar-gutter:stable}
 .vl-reader--embedded{min-height:0;padding:0!important;background:transparent}
 .vl-reader--embedded .reader-document-heading{margin-top:18px}

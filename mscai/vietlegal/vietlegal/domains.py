@@ -66,6 +66,7 @@ BY_KEY={domain.key:domain for domain in DOMAINS}
 
 # Conversational vocabulary supplements statutory names, without selecting a law ID.
 DOMAIN_ALIASES={'bidding':('nhà thầu','bên mời thầu','mời thầu'),
+                'land':('sử dụng đất','thửa đất','ranh giới đất'),
                 'road_transport':('xe tải','nhà xe','xe khách'),
                 'personal_data':('luật dữ liệu','dữ liệu cốt lõi','dữ liệu quan trọng','dịch vụ dữ liệu','sàn dữ liệu','môi giới dữ liệu'),
                 'social_insurance':('luật việc làm','dịch vụ việc làm','đăng ký lao động','trợ cấp thất nghiệp','bhtn'),
@@ -102,7 +103,7 @@ def detect_domain(question,exclude=()):
         lengths=[len(fold(term))+(30 if fold(term) in {'bhxh','bhtn','pccc','bhyt','fdi','ppp'} else 0)
                  for term in domain.terms+DOMAIN_ALIASES.get(domain.key,())
                  if re.search(r'(?<!\w)'+re.escape(fold(term))+
-                              (r'(?!\s+ty\b)' if term=='thi công' else '')+r'(?!\w)',normalized)]
+                              (r'(?!\s+ty\b)' if fold(term) in {'thi cong','no cong','tai san cong'} else '')+r'(?!\w)',normalized)]
         if lengths: matches.append((max(lengths),domain.key))
     if matches: return max(matches,key=lambda item:item[0])[1]
     for domain in (BY_KEY['commerce'],BY_KEY['business']):

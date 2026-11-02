@@ -2,7 +2,7 @@
 import {RefObject,useCallback,useEffect,useRef,useState} from 'react';
 import DocumentReader from './documents/DocumentReader';
 
-export type SourceTarget={recordId:string;key:number;asOf?:string};
+export type SourceTarget={recordId:string;key:number;asOf?:string;anchor?:string;find?:string};
 type Evidence={label:string;recordId:string;title:string};
 type Props={target:SourceTarget;evidence:Evidence[];background:RefObject<HTMLDivElement>;onOpen:(record:string,trigger?:HTMLElement)=>void;onClose:()=>void};
 
@@ -13,11 +13,12 @@ export default function SourceWorkspace({target,evidence,background,onOpen,onClo
  const [expanded,setExpanded]=useState(false);
  const [mobile,setMobile]=useState(false);
  const [record,setRecord]=useState(target.recordId);
- const recordChanged=useCallback((value:string)=>{setRecord(value);body.current?.scrollTo({top:0});},[]);
+ const [sourceLabel,setSourceLabel]=useState('');
+ const recordChanged=useCallback((value:string,label:string)=>{setRecord(value);setSourceLabel(label);body.current?.scrollTo({top:0});},[]);
  const modal=mobile||expanded;
  const closeAction=useRef(onClose);closeAction.current=onClose;
  useEffect(()=>{const media=window.matchMedia('(max-width:1050px)');const update=()=>setMobile(media.matches);update();media.addEventListener('change',update);return()=>media.removeEventListener('change',update);},[]);
- useEffect(()=>{setRecord(target.recordId);body.current?.scrollTo({top:0});close.current?.focus({preventScroll:true});},[target.key,target.recordId]);
+ useEffect(()=>{setRecord(target.recordId);setSourceLabel('');body.current?.scrollTo({top:0});close.current?.focus({preventScroll:true});},[target.key,target.recordId]);
  useEffect(()=>{
   const element=background.current;if(!modal||!element)return;
   element.inert=true;return()=>{element.inert=false;};
@@ -43,10 +44,11 @@ export default function SourceWorkspace({target,evidence,background,onOpen,onClo
    </div>
   </header>
   <div className="source-workspace-context">
+   {sourceLabel&&<p className="source-workspace-identity" title={sourceLabel}>{sourceLabel}</p>}
    {!!evidence.length&&<nav aria-label="Nguồn trong kết quả">{evidence.map(item=><button key={item.label} title={item.title} aria-pressed={record===item.recordId} onClick={event=>onOpen(item.recordId,event.currentTarget)}>[{item.label}]</button>)}</nav>}
-   <a href={`/vietlegal/documents?record=${encodeURIComponent(record)}`} target="_blank" rel="noopener noreferrer">Mở nguồn toàn trang ↗</a>
+   <a href={`/vietlegal/documents?record=${encodeURIComponent(record)}${record===target.recordId&&target.find?`&find=${encodeURIComponent(target.find)}`:''}${record===target.recordId?target.anchor||'':''}`} target="_blank" rel="noopener noreferrer">Mở nguồn toàn trang ↗</a>
    {target.asOf&&<p>Ngày tình huống: {target.asOf}. Các công cụ đối chiếu được điền sẵn mốc này; bạn có thể đổi ngày để kiểm tra.</p>}
   </div>
-  <div ref={body} className="source-workspace-body"><DocumentReader key={target.key} embedded recordId={target.recordId} initialAsOf={target.asOf} onRecordChange={recordChanged}/></div>
+  <div ref={body} className="source-workspace-body"><DocumentReader key={target.key} embedded recordId={target.recordId} initialAsOf={target.asOf} initialAnchor={target.anchor} initialFind={target.find} onRecordChange={recordChanged}/></div>
  </aside>;
 }

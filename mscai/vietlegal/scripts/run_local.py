@@ -130,7 +130,9 @@ def smoke(base_url):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, default=ROOT / 'config.yaml')
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument('--config', type=Path)
+    profile.add_argument('--cpu', action='store_true', help='BM25 and source excerpts only; no model execution')
     parser.add_argument('--backend-port', type=int, default=8023)
     parser.add_argument('--ui-port', type=int, default=5173)
     parser.add_argument('--dev', action='store_true', help='Use development server instead of production build')
@@ -138,7 +140,7 @@ def main():
     parser.add_argument('--check', action='store_true', help='Check setup without starting any service')
     parser.add_argument('--smoke', action='store_true', help='Start, run HTTP acceptance checks, then stop owned services')
     args = parser.parse_args()
-    config_path = args.config.resolve()
+    config_path = (ROOT/'config.bm25.yaml' if args.cpu else args.config or ROOT/'config.yaml').resolve()
     config, node, next_cli = preflight(config_path)
     for port in (args.backend_port, args.ui_port):
         if not 1024 <= port <= 65535: raise ValueError('Ports must be in 1024..65535')

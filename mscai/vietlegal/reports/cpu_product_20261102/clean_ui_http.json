@@ -1,0 +1,6 @@
+{
+  "fresh_ui_http_status": 200,
+  "full_text_mode_rendered": true,
+  "proxy_indexed_records": 70417,
+  "api_config": "config.bm25.yaml"
+}

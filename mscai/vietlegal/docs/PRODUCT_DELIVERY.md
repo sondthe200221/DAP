@@ -1,5 +1,7 @@
 # Mốc bàn giao sản phẩm
 
+02/11/2026: [đợt hoàn thiện không GPU](CPU_PRODUCT_RELEASE.md) thêm tìm nội dung theo cụm từ/mã điều, bộ lọc và kết quả gom theo nguồn ngay trong màn hình chính; mở đúng đoạn khớp bằng reader dùng chung. Có chế độ khởi động CPU rõ ràng, gói backup/restore/diff không ghi đè bản đang dùng và kiểm thử môi trường Python mới với dữ liệu khôi phục. Phạm vi dữ liệu/hiệu lực và MIX không tự mở rộng chỉ bằng việc thêm công cụ phát hành.
+
 30/10/2026: [tích hợp đọc và kiểm tra nguồn ngay trong hỏi đáp](UNIFIED_SOURCE_WORKSPACE.md). Bấm mã trích dẫn/căn cứ mở khung đọc cạnh kết quả, dùng chung reader và đủ các công cụ đối chiếu hiện có. Giữ câu hỏi, ngày tình huống và URL; có chuyển nguồn, mở rộng, toàn màn hình trên điện thoại và thao tác bàn phím. Thư viện độc lập vẫn phục vụ tra cứu trực tiếp số hiệu/tên văn bản.
 
 30/10/2026: [MIX thử nghiệm theo thời điểm](CONTROLLED_MIX.md) hỗ trợ 4 điều/5 thao tác trong nhóm Nghị định 168–296. Có chuyển tiếp tự khai, nguồn từng segment, dấu vết, export và chặn thiếu căn cứ/ngày ngoài mốc nguồn. Đây chưa phải engine hợp nhất toàn corpus hoặc chứng nhận tính áp dụng.

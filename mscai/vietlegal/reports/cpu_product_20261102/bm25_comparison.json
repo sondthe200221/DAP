@@ -1,0 +1,53 @@
+[
+  {
+    "suite": "main",
+    "before": {
+      "hits": 36,
+      "scored": 52,
+      "scope_correct": 68,
+      "total_cases": 68,
+      "p95_ms": 818.2316999991599
+    },
+    "after": {
+      "hits": 36,
+      "scored": 52,
+      "scope_correct": 68,
+      "total_cases": 68,
+      "p95_ms": 833.3805999973265
+    }
+  },
+  {
+    "suite": "followup",
+    "before": {
+      "hits": 11,
+      "scored": 12,
+      "scope_correct": 20,
+      "total_cases": 20,
+      "p95_ms": 819.6083000002545
+    },
+    "after": {
+      "hits": 11,
+      "scored": 12,
+      "scope_correct": 20,
+      "total_cases": 20,
+      "p95_ms": 815.9113000001526
+    }
+  },
+  {
+    "suite": "previous_fresh",
+    "before": {
+      "hits": 12,
+      "scored": 16,
+      "scope_correct": 20,
+      "total_cases": 22,
+      "p95_ms": 718.4252999977616
+    },
+    "after": {
+      "hits": 13,
+      "scored": 16,
+      "scope_correct": 22,
+      "total_cases": 22,
+      "p95_ms": 712.1593000010762
+    }
+  }
+]

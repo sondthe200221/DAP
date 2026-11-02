@@ -27,6 +27,7 @@ from .document_changes import history as document_history,compare as compare_doc
 from .provision_annotations import load_annotations
 from .guidance import read_guidance
 from .controlled_mix import read_mix_catalog
+from .text_search import TextSearch
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -170,7 +171,9 @@ def create_app(pipeline=None):
     app.state.pipeline=pipeline
     app.state.document_library=None
     app.state.snapshot=None
+    app.state.text_search=None
     load_lock=Lock()
+    search_lock=Lock()
     def engine():
         if app.state.pipeline is None:
             with load_lock:
@@ -194,6 +197,25 @@ def create_app(pipeline=None):
                     mix=read_mix_catalog(config['data']['controlled_mix'],records) if config.get('data',{}).get('controlled_mix') else None
                     app.state.document_library=DocumentLibrary(records,annotations,guidance,mix)
         return app.state.document_library
+
+    def text_index():
+        lib=library()
+        with search_lock:
+            if app.state.text_search is None:
+                app.state.text_search=TextSearch(lib,ROOT/'data/runtime/text-search')
+        return app.state.text_search
+
+    @app.get('/api/v1/legal/search/options')
+    def text_search_options():return text_index().options()
+
+    @app.get('/api/v1/legal/search')
+    def text_search(q:str=Query(default='',max_length=300),mode:Literal['phrase','all']='phrase',
+                    source:str|None=Query(default=None,max_length=80),doc_type:Literal['law','judgment','precedent']|None=None,
+                    area:str|None=Query(default=None,max_length=80),article:str|None=Query(default=None,max_length=100),
+                    published_from:str|None=None,published_to:str|None=None,document_id:str|None=Query(default=None,max_length=100),
+                    offset:int=Query(default=0,ge=0),limit:int=Query(default=10,ge=1,le=20),section_offset:int=Query(default=0,ge=0)):
+        try:return text_index().search(q,mode,source,doc_type,area,published_from,published_to,article,document_id,offset,limit,section_offset)
+        except ValueError as e:raise HTTPException(422,str(e))
 
     @app.get('/api/v1/legal/documents')
     def documents(q:str=Query(default='',max_length=300),source:str|None=Query(default=None,max_length=80),

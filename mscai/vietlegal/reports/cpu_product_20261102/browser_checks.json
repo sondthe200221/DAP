@@ -1,0 +1,81 @@
+[
+  {
+    "activeParagraph": "p-4779",
+    "fullLink": "/vietlegal/documents?record=4ad3fefcb23102cebb84692f8d0e1b60&find=chi%20ph%C3%AD%20%C4%91%C6%B0%E1%BB%A3c%20tr%E1%BB%AB#p-4779",
+    "groups": "3 mục khớp · 3 nhóm nguồn/bản công bố",
+    "marks": 3,
+    "overflow": false,
+    "query": "chi phí được trừ",
+    "readerText": "thì phần chi phí vượt trên mức do Chính phủ quy định không được tính vào chi phí",
+    "test": "phrase_filters_and_reader",
+    "url": "http://127.0.0.1:5273/vietlegal"
+  },
+  {
+    "test": "no_result",
+    "text": "0 mục khớp · 0 nhóm nguồn/bản công bố\n\nKhớp từ có/không dấu, không phân biệt hoa thường. Cụm từ khớp các từ liên tiếp qua dấu câu/xuống dòng. Nhóm theo đúng nguồn/bản công bố, chưa chứng nhận hiệu lực hoặc đầy đủ toàn văn.\n\nChưa có kết quả khớp. Thử “Có tất cả các từ”, cụm ngắn hơn hoặc bỏ bớt bộ lọc."
+  },
+  {
+    "draft": "Câu hỏi đang soạn để kiểm tra giữ trạng thái",
+    "query": "chi phí được trừ",
+    "result": "3 mục khớp · 3 nhóm nguồn/bản công bố",
+    "test": "switch_modes_preserves_state"
+  },
+  {
+    "test": "invalid_date_range",
+    "text": "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc. Thử tìm lại",
+    "oldGroups": 0
+  },
+  {
+    "test": "publication_date_filter",
+    "text": "1 mục khớp · 1 nhóm nguồn/bản công bố\n\nKhớp từ có/không dấu, không phân biệt hoa thường. Cụm từ khớp các từ liên tiếp qua dấu câu/xuống dòng. Nhóm theo đúng nguồn/bản công bố, chưa chứng nhận hiệu lực hoặc đầy đủ toàn văn.\n\nQuy định chi tiết Luật Thuế thu nhập doanh nghiệp và Nghị định 320/2025/NĐ-CP\n\n20/2026/TT-BTC · Công báo · Văn bản pháp luật\n\nNgày bản công bố: 2026-03-12 · 1 mục khớp\n\nĐiều 9. Nghĩa vụ thuế trong trường hợp tài sản cố định đã được hình thành từ nguồn Quỹ phát triển khoa học và công nghệ của doanh nghiệp để phục vụ cho hoạt động nghiên cứu khoa học và công nghệ chưa hết hao mòn mà được doanh nghiệp chuyển giao cho hoạt độn"
+  },
+  {
+    "anchor": "p-4779",
+    "label": "67/2025/QH15 · Điều 9. Các khoản chi được trừ và không được trừ khi xác định thu nhập",
+    "overflow": false,
+    "readerTop": 16,
+    "test": "final_source_identity_and_anchor",
+    "url": "http://127.0.0.1:5273/vietlegal"
+  },
+  {
+    "columns": "283.2px",
+    "overflow": false,
+    "test": "mobile_search_layout",
+    "width": 390
+  },
+  {
+    "anchor": "p-4779",
+    "inert": true,
+    "label": "67/2025/QH15 · Điều 9. Các khoản chi được trừ và không được trừ khi xác định thu nhập",
+    "modal": "true",
+    "overflow": false,
+    "test": "mobile_source_modal"
+  },
+  {
+    "inside": true,
+    "test": "mobile_focus_trap"
+  },
+  {
+    "focus": "Đọc đúng vị trí khớp →",
+    "inert": false,
+    "panel": false,
+    "results": "3 mục khớp · 3 nhóm nguồn/bản công bố",
+    "test": "mobile_close_restores_result"
+  },
+  {
+    "groups": 1,
+    "hits": 20,
+    "page": "Mục khớp trước21–40 / 124Mục khớp sau",
+    "test": "drilldown_section_pagination"
+  },
+  {
+    "page": "Bản công bố trước11–20 / 1538Bản công bố sau",
+    "test": "group_pagination"
+  },
+  {
+    "draft": "Giữ câu hỏi đang soạn",
+    "page": "Bản công bố trước11–20 / 1538Bản công bố sau",
+    "query": "doanh nghiệp",
+    "test": "final_mode_state_preserved"
+  }
+]

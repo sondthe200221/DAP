@@ -64,3 +64,15 @@ def test_missing_legal_area_is_not_rejected_as_outside_enterprise_scope():
 
 def test_unaccented_land_rental_is_not_tax():
     assert rule_scope("Doanh nghiep thue dat tra tien hang nam?")=="land"
+
+
+@pytest.mark.parametrize('question,expected',[
+    ('Thành viên TNHH chịu trách nhiệm về nợ công ty thế nào?','business'),
+    ('Tai san cong ty TNHH duoc quan ly the nao?','business'),
+    ('Công ty có nghĩa vụ bảo vệ ranh giới thửa đất đang sử dụng không?','land'),
+    ('Cong ty dang su dung dat phai lam gi?','land'),
+    ('Nợ công của quốc gia được quản lý như thế nào?','public_assets'),
+    ('Công ty được thuê tài sản công của Nhà nước không?','public_assets'),
+])
+def test_company_nouns_do_not_collide_with_public_assets(question,expected):
+    assert rule_scope(question)==expected

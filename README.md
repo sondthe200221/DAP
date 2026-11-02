@@ -1,5 +1,7 @@
 # DAP - VietLegal AI: Trợ lý Cố vấn & Tra cứu Pháp lý Doanh nghiệp
 
+**02/11/2026 — bản dùng hoàn toàn trên CPU:** thêm **Tìm trong văn bản** (cụm từ/mã điều, bộ lọc, đoạn khớp, gom theo bản công bố và mở đúng vị trí trong reader), launcher `Start-VietLegal-CPU.cmd`, sao lưu/khôi phục/so sánh gói dữ liệu. Giữ nguyên cấu hình BGE/Qwen. [Cách dùng và bàn giao CPU](mscai/vietlegal/docs/CPU_PRODUCT_RELEASE.md).
+
 **30/10/2026 — luồng tra cứu thống nhất:** bấm mã trích dẫn hoặc **Đọc và kiểm tra nguồn** để mở nguyên văn, chỉ dẫn thay đổi, lịch sử/so sánh, hướng dẫn thi hành và MIX ngay cạnh kết quả hỏi đáp. Có mở rộng và toàn màn hình trên điện thoại, giữ câu hỏi/ngày tình huống. [Hướng dẫn sử dụng](mscai/vietlegal/docs/UNIFIED_SOURCE_WORKSPACE.md).
 
 **30/10/2026:** [thư viện đọc văn bản](mscai/vietlegal/docs/DOCUMENT_READER.md), lịch sử/so sánh, chỉ dẫn thay đổi, hướng dẫn thi hành và [MIX thử nghiệm theo thời điểm](mscai/vietlegal/docs/CONTROLLED_MIX.md). MIX hỗ trợ 4 điều/5 thao tác, có nguồn, chuyển tiếp tự khai và chặn thiếu căn cứ. 331 kiểm thử và build production đạt; reader không cần GPU/model. Phạm vi thử nghiệm chưa là hợp nhất toàn corpus hoặc chứng nhận hiệu lực.

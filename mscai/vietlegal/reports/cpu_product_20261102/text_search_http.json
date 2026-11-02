@@ -1,0 +1,90 @@
+{
+  "checks_passed": 509,
+  "transport": "http://127.0.0.1:5273/backend-api",
+  "indexed_records": 70417,
+  "distinct_source_sections_verified": 87,
+  "samples": [
+    {
+      "params": {
+        "q": "chi phí được trừ",
+        "source": "official_gazette_law",
+        "article": "Điều 9",
+        "area": "tax"
+      },
+      "total_sections": 3,
+      "total_groups": 3,
+      "elapsed_ms": 47.02
+    },
+    {
+      "params": {
+        "q": "chi phi duoc tru",
+        "source": "official_gazette_law",
+        "article": "Điều 9",
+        "area": "tax"
+      },
+      "total_sections": 3,
+      "total_groups": 3,
+      "elapsed_ms": 45.41
+    },
+    {
+      "params": {
+        "q": "thanh toán không dùng tiền mặt",
+        "source": "official_gazette_law",
+        "area": "tax"
+      },
+      "total_sections": 14,
+      "total_groups": 4,
+      "elapsed_ms": 183.04
+    },
+    {
+      "params": {
+        "article": "Điều 33.4.LQ.142",
+        "source": "phapdien"
+      },
+      "total_sections": 1,
+      "total_groups": 1,
+      "elapsed_ms": 23.7
+    },
+    {
+      "params": {
+        "q": "ngân hàng",
+        "published_from": "2026-09-01",
+        "published_to": "2026-09-30"
+      },
+      "total_sections": 192,
+      "total_groups": 4,
+      "elapsed_ms": 42.03
+    },
+    {
+      "params": {
+        "q": "hợp đồng",
+        "mode": "all",
+        "doc_type": "law"
+      },
+      "total_sections": 25899,
+      "total_groups": 3874,
+      "elapsed_ms": 223.06
+    },
+    {
+      "params": {
+        "q": "doanh nghiệp",
+        "limit": 2
+      },
+      "total_sections": 8454,
+      "total_groups": 1538,
+      "elapsed_ms": 57.36
+    }
+  ],
+  "load_probe": {
+    "requests": 28,
+    "concurrency": 4,
+    "errors": 0,
+    "p50_ms": 212.64,
+    "p95_ms": 1261.36,
+    "includes_network_and_json_response": true,
+    "includes_initial_index_build": false,
+    "production_capacity_certified": false
+  },
+  "models_required": false,
+  "legal_correctness_certified": false
+}

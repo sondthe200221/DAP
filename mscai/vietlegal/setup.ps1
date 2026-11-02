@@ -1,4 +1,4 @@
-param([string]$DatasetRoot = 'F:\DAP', [string]$Python = '')
+param([string]$DatasetRoot = 'F:\DAP', [string]$Python = '', [switch]$Cpu)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 if (-not (Test-Path -LiteralPath '.venv/Scripts/python.exe')) {
@@ -12,7 +12,8 @@ if (-not (Test-Path -LiteralPath '.venv/Scripts/python.exe')) {
 }
 uv pip install --python .venv/Scripts/python.exe -r pyproject.toml --extra test
 if ($LASTEXITCODE -ne 0) { throw 'dependencies failed' }
-$cpuNeeded = & .venv/Scripts/python.exe -c "import yaml; r=yaml.safe_load(open('config.yaml',encoding='utf-8'))['retrieval']; print(int(r['mode'] in ('cpu_dense','cpu_hybrid') or r.get('cpu_reranker',{}).get('enabled',False)))"
+$configFile = if ($Cpu) { 'config.bm25.yaml' } else { 'config.yaml' }
+$cpuNeeded = & .venv/Scripts/python.exe -c "import yaml; r=yaml.safe_load(open('$configFile',encoding='utf-8'))['retrieval']; print(int(r['mode'] in ('cpu_dense','cpu_hybrid') or r.get('cpu_reranker',{}).get('enabled',False)))"
 if ($cpuNeeded -eq '1') {
     uv pip install --python .venv/Scripts/python.exe -r pyproject.toml --extra test --extra cpu-retrieval
     if ($LASTEXITCODE -ne 0) { throw 'CPU retrieval dependencies failed' }
@@ -30,3 +31,4 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'UI dependency installation failed' }
 } finally { Pop-Location }
 Write-Host 'Ready. Run Start-VietLegal.ps1 in the repository root (or double-click Start-VietLegal.cmd).'
+if ($Cpu) { Write-Host 'CPU-only: Start-VietLegal.ps1 -Cpu. No BGE, Qwen or PhoBERT models required.' }

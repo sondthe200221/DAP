@@ -1,0 +1,172 @@
+{
+  "index": {
+    "indexed_records": 70417,
+    "sources": [
+      "anle",
+      "official_court",
+      "official_gazette",
+      "official_gazette_law",
+      "phapdien"
+    ],
+    "areas": [
+      {
+        "key": "bankruptcy",
+        "label": "Phá sản và phục hồi doanh nghiệp"
+      },
+      {
+        "key": "ip",
+        "label": "Sở hữu trí tuệ"
+      },
+      {
+        "key": "land",
+        "label": "Đất đai"
+      },
+      {
+        "key": "bidding",
+        "label": "Đấu thầu và mua sắm công"
+      },
+      {
+        "key": "investment",
+        "label": "Đầu tư và dự án đầu tư"
+      },
+      {
+        "key": "real_estate",
+        "label": "Kinh doanh bất động sản và nhà ở"
+      },
+      {
+        "key": "construction",
+        "label": "Xây dựng và giấy phép xây dựng"
+      },
+      {
+        "key": "environment_permits",
+        "label": "Bảo vệ môi trường và giấy phép môi trường"
+      },
+      {
+        "key": "social_insurance",
+        "label": "Bảo hiểm xã hội, thất nghiệp và việc làm"
+      },
+      {
+        "key": "fire_safety",
+        "label": "Phòng cháy, chữa cháy"
+      },
+      {
+        "key": "road_transport",
+        "label": "Vận tải đường bộ"
+      },
+      {
+        "key": "personal_data",
+        "label": "Bảo vệ dữ liệu cá nhân"
+      },
+      {
+        "key": "tax",
+        "label": "Thuế, phí, lệ phí"
+      },
+      {
+        "key": "labor",
+        "label": "Lao động và an toàn, vệ sinh lao động"
+      },
+      {
+        "key": "accounting",
+        "label": "Kế toán và kiểm toán"
+      },
+      {
+        "key": "insurance",
+        "label": "Bảo hiểm y tế và kinh doanh bảo hiểm"
+      },
+      {
+        "key": "customs",
+        "label": "Hải quan và thủ tục xuất nhập khẩu"
+      },
+      {
+        "key": "banking",
+        "label": "Ngân hàng, tiền tệ và ngoại hối"
+      },
+      {
+        "key": "digital",
+        "label": "Công nghệ thông tin và an toàn, an ninh mạng"
+      },
+      {
+        "key": "technology",
+        "label": "Chuyển giao công nghệ, chất lượng và tiêu chuẩn"
+      },
+      {
+        "key": "dispute",
+        "label": "Tố tụng, trọng tài và hòa giải"
+      },
+      {
+        "key": "enforcement",
+        "label": "Thi hành án và thu hồi nghĩa vụ sau bản án"
+      },
+      {
+        "key": "criminal",
+        "label": "Trách nhiệm hình sự trong hoạt động kinh doanh"
+      },
+      {
+        "key": "complaints",
+        "label": "Khiếu nại, tố cáo và phòng chống tham nhũng"
+      },
+      {
+        "key": "administrative",
+        "label": "Xử phạt hành chính, con dấu và điều kiện an ninh trật tự"
+      },
+      {
+        "key": "civil",
+        "label": "Dân sự, tài sản và bảo đảm nghĩa vụ"
+      },
+      {
+        "key": "transport",
+        "label": "Hàng hải, hàng không và đường thủy"
+      },
+      {
+        "key": "industry",
+        "label": "Công nghiệp, dầu khí và năng lượng"
+      },
+      {
+        "key": "agriculture",
+        "label": "Nông nghiệp, thủy sản và lâm nghiệp"
+      },
+      {
+        "key": "resources",
+        "label": "Tài nguyên, biển và đa dạng sinh học"
+      },
+      {
+        "key": "health",
+        "label": "An toàn thực phẩm, y tế, dược và mỹ phẩm"
+      },
+      {
+        "key": "advertising_tourism",
+        "label": "Quảng cáo, du lịch và kinh doanh văn hóa"
+      },
+      {
+        "key": "education",
+        "label": "Kinh doanh và hoạt động giáo dục"
+      },
+      {
+        "key": "statistics",
+        "label": "Thống kê và báo cáo thống kê"
+      },
+      {
+        "key": "public_assets",
+        "label": "Tài sản công, nợ công và dự trữ nhà nước"
+      },
+      {
+        "key": "immigration",
+        "label": "Xuất nhập cảnh và cư trú của người nước ngoài"
+      },
+      {
+        "key": "business",
+        "label": "Doanh nghiệp và hợp tác xã"
+      },
+      {
+        "key": "commerce",
+        "label": "Thương mại, cạnh tranh và người tiêu dùng"
+      }
+    ],
+    "dated_records": 3044,
+    "undated_records": 67373,
+    "snapshot": "07cff1387d8c50fb427c2728dae3cb472e515c1914edc70cf8af4b98dfaec649",
+    "note": "Lĩnh vực theo metadata/chủ đề nguồn. Ngày lọc là ngày bản công bố đã biết, không phải ngày hiệu lực; nguồn chưa rõ ngày bị loại khi lọc ngày."
+  },
+  "elapsed_seconds": 62.29,
+  "cache_bytes": 90238976
+}
