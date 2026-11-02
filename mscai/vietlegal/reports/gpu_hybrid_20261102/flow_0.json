@@ -1,0 +1,1739 @@
+{
+  "question": "Mức phạt vi phạm hợp đồng thương mại tối đa là bao nhiêu?",
+  "answer": "Theo đoạn trích, mức phạt vi phạm hợp đồng thương mại tối đa là 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp có quy định khác. [E1]",
+  "status": "answered",
+  "scope": "commerce",
+  "evidence": {
+    "E1": {
+      "id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "36/2005/QH11",
+      "law_name": "(Điều 301 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+      "article": "Điều 34.11.LQ.301",
+      "article_title": "Điều 34.11.LQ.301. Mức phạt vi phạm",
+      "content": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+      "chapter": "Chương VII - CHẾ TÀI TRONG THƯƠNG MẠI VÀ GIẢI QUYẾT TRANH CHẤP TRONG THƯƠNG MẠI - Mục 1 - CHẾ TÀI TRONG THƯƠNG MẠI",
+      "metadata": {
+        "record_id": "12fb48fa6dacf944",
+        "subject_id": "60e61f6a-bddb-4e43-94a0-59e153947e7a",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 13,
+        "subject_title": "Commerce",
+        "subject_title_vi": "Thương mại",
+        "article_id": "Điều 34.11.LQ.301",
+        "article_anchor": "#340110000000000070000010000000000000000030100000000000000000",
+        "article_title": "Điều 34.11.LQ.301. Mức phạt vi phạm",
+        "chapter_title": "Chương VII - CHẾ TÀI TRONG THƯƠNG MẠI VÀ GIẢI QUYẾT TRANH CHẤP TRONG THƯƠNG MẠI - Mục 1 - CHẾ TÀI TRONG THƯƠNG MẠI",
+        "source_note_text": "(Điều 301 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+        "source_links": [
+          {
+            "text": "(Điều 301 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=26117#Chuong_VII_Muc_1_Dieu_301"
+          }
+        ],
+        "related_note_text": "",
+        "content_char_len": 234,
+        "content_word_count": 52,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "9ccf499a7db693c92c43027691c3589a",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Luật Thương mại."
+        },
+        "law_identity": {
+          "number": "36/2005/QH11",
+          "title": "Luật Thương mại",
+          "document_kind": "law",
+          "source_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=14765",
+          "page_sha256": "24c1beef3cb4a0c98f9956cda28eea1e28c79e2393f039707affa08e1913a465",
+          "heading": "Luật số 36/2005/QH11 của Quốc hội: Luật Thương mại",
+          "checked_on": "2026-10-28",
+          "retrieved_at": "2026-10-28T00:51:44.772412+00:00",
+          "scope": "number_title_only_not_content_or_validity_verification"
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+          "note_sha256": "b0d10d6960fee8191a791de34d2f37d5c0c92c4004f4b2077a9f01aff8afe22a",
+          "content_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+          "primary_date_claim": {
+            "number": "36/2005/QH11",
+            "date": "2006-01-01",
+            "anchor": "36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006",
+            "start": 18,
+            "end": 74
+          },
+          "change_date_claims": [],
+          "has_change_wording": false,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2006-01-01",
+              "number": "36/2005/QH11",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+                "article": "Điều 34.11.LQ.301",
+                "anchor": "36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.17424242424242425,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 0,
+        "end": 234,
+        "index": 91513
+      },
+      "rerank_score": 1.7328850030899048,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "excerpt_start": 0,
+      "excerpt_end": 234,
+      "is_excerpt": false
+    },
+    "E2": {
+      "id": "3c1c9e970476cbc565afca1ce7a89803",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "23/2018/QH14",
+      "law_name": "(Điều 111 Luật số 23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+      "article": "Điều 34.2.LQ.111",
+      "article_title": "Điều 34.2.LQ.111. Phạt tiền đối với hành vi vi phạm pháp luật về cạnh tranh",
+      "content": "1. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về thỏa thuận hạn chế cạnh tranh, lạm dụng vị trí thống lĩnh thị trường, lạm dụng vị trí độc quyền là 10% tổng doanh thu của doanh nghiệp có hành vi vi phạm trên thị trường liên quan trong năm tài chính liền kề trước năm thực hiện hành vi vi phạm, nhưng thấp hơn mức phạt tiền thấp nhất đối với các hành vi vi phạm được quy định trong Bộ luật Hình sự.\n2. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về tập trung kinh tế là 05% tổng doanh thu của doanh nghiệp vi phạm trên thị trường liên quan trong năm tài chính liền kề trước năm thực hiện hành vi vi phạm.\n3. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về cạnh tranh không lành mạnh là 2.000.000.000 đồng.\n4. Mức phạt tiền tối đa đối với hành vi khác vi phạm quy định của Luật này là 200.000.000 đồng.\n5. Mức phạt tiền tối đa quy định tại các khoản 1, 2, 3 và 4 Điều này áp dụng đối với hành vi vi phạm của tổ chức; đối với cá nhân có cùng hành vi vi phạm pháp luật về cạnh tranh, mức phạt tiền tối đa bằng một phần hai mức phạt tiền tối đa đối với tổ chức.\n6. Chính phủ quy định chi tiết mức phạt tiền đối với hành vi vi phạm quy định của Luật này.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6b408d5f-24e1-4144-8bf6-123e3225f567&mapc=1#3400200000000000900011100000000000000000",
+      "chapter": "Chương IX - XỬ LÝ VI PHẠM PHÁP LUẬT VỀ CẠNH TRANH",
+      "metadata": {
+        "record_id": "4ae9b1493287b5cf",
+        "subject_id": "6b408d5f-24e1-4144-8bf6-123e3225f567",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 2,
+        "subject_title": "Competition",
+        "subject_title_vi": "Cạnh tranh",
+        "article_id": "Điều 34.2.LQ.111",
+        "article_anchor": "#3400200000000000900011100000000000000000",
+        "article_title": "Điều 34.2.LQ.111. Phạt tiền đối với hành vi vi phạm pháp luật về cạnh tranh",
+        "chapter_title": "Chương IX - XỬ LÝ VI PHẠM PHÁP LUẬT VỀ CẠNH TRANH",
+        "source_note_text": "(Điều 111 Luật số 23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+        "source_links": [
+          {
+            "text": "(Điều 111 Luật số 23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=132959#Chuong_IX_Dieu_111"
+          }
+        ],
+        "related_note_text": "",
+        "content_char_len": 1178,
+        "content_word_count": 265,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6b408d5f-24e1-4144-8bf6-123e3225f567&mapc=1#3400200000000000900011100000000000000000",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "308da370b0c0d9b1e83dedaf9df5f93a",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Luật Cạnh tranh."
+        },
+        "law_identity": {
+          "number": "23/2018/QH14",
+          "title": "Luật Cạnh tranh",
+          "document_kind": "law",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-23-2018-qh14-26888.htm",
+          "page_sha256": "73729b46042fb66c34f508f14558ad49f48a7f2559ece9fd4a9576eea83e3ebc",
+          "heading": "Luật số 23/2018/QH14 luật Cạnh tranh.",
+          "checked_on": "2026-10-28",
+          "retrieved_at": "2026-10-28T00:51:45.667766+00:00",
+          "scope": "number_title_only_not_content_or_validity_verification"
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6b408d5f-24e1-4144-8bf6-123e3225f567&mapc=1#3400200000000000900011100000000000000000",
+          "note_sha256": "6dfc4a6bf392c7a05936df29aa59f2fb12f54ef41a5dfad44097a42636760002",
+          "content_sha256": "308da370b0c0d9b1e83dedaf9df5f93a39230a230e5deedff62dd2f61f8377b9",
+          "primary_date_claim": {
+            "number": "23/2018/QH14",
+            "date": "2019-07-01",
+            "anchor": "23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019",
+            "start": 18,
+            "end": 74
+          },
+          "change_date_claims": [],
+          "has_change_wording": false,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2019-07-01",
+              "number": "23/2018/QH14",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6b408d5f-24e1-4144-8bf6-123e3225f567&mapc=1#3400200000000000900011100000000000000000",
+                "article": "Điều 34.2.LQ.111",
+                "anchor": "23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.14646464646464646,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 0,
+        "end": 1035,
+        "index": 83764
+      },
+      "rerank_score": 0.3601458668708801,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "1. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về thỏa thuận hạn chế cạnh tranh, lạm dụng vị trí thống lĩnh thị trường, lạm dụng vị trí độc quyền là 10% tổng doanh thu của doanh nghiệp có hành vi vi phạm trên thị trường liên quan trong năm tài chính liền kề trước năm thực hiện hành vi vi phạm, nhưng thấp hơn mức phạt tiền thấp nhất đối với các hành vi vi phạm được quy định trong Bộ luật Hình sự.\n2. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về tập trung kinh tế là 05% tổng doanh thu của doanh nghiệp vi phạm trên thị trường liên quan trong năm tài chính liền kề trước năm thực hiện hành vi vi phạm.\n3. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về cạnh tranh không lành mạnh là 2.000.000.000 đồng.\n4. Mức phạt tiền tối đa đối với hành vi khác vi phạm quy định của Luật này là 200.000.000 đồng.\n5. Mức phạt tiền tối đa quy định tại các khoản 1, 2, 3 và 4 Điều này áp dụng đối với hành vi vi phạm của tổ chức; đối với cá nhân có cùng hành vi vi phạm pháp luật về",
+      "excerpt_start": 0,
+      "excerpt_end": 997,
+      "is_excerpt": true
+    },
+    "E3": {
+      "id": "104824bc62d9a41643236e489d103b40",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "54/2019/QH14",
+      "law_name": "(Điều 132 Luật số 54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+      "article": "Điều 34.4.LQ.132",
+      "article_title": "Điều 34.4.LQ.132. Xử lý vi phạm",
+      "content": "1. Tổ chức, cá nhân có hành vi vi phạm quy định của Luật này và quy định khác của pháp luật có liên quan đến hoạt động chứng khoán và thị trường chứng khoán thì tùy theo tính chất, mức độ vi phạm mà bị xử phạt hành chính hoặc bị truy cứu trách nhiệm hình sự; nếu gây thiệt hại thì phải bồi thường theo quy định của pháp luật.\n2. Việc xử phạt vi phạm hành chính thực hiện theo quy định của Luật này và pháp luật về xử lý vi phạm hành chính.\n3. Mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với hành vi vi phạm quy định tại khoản 2 và khoản 3 Điều 12 của Luật này là 10 lần khoản thu trái pháp luật có được từ hành vi vi phạm. Trường hợp không có khoản thu trái pháp luật hoặc mức phạt tính theo khoản thu trái pháp luật thấp hơn mức phạt tiền tối đa quy định tại khoản 4 Điều này thì áp dụng mức phạt tiền tối đa quy định tại khoản 4 Điều này. Bộ trưởng Bộ Tài chính quy định phương pháp tính khoản thu trái pháp luật có được từ việc thực hiện hành vi vi phạm pháp luật về chứng khoán và thị trường chứng khoán.\n4. Mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với các hành vi vi phạm khác trong lĩnh vực chứng khoán là 03 tỷ đồng.\n5. Mức phạt tiền tối đa quy định tại khoản 3 và khoản 4 Điều này được áp dụng đối với tổ chức; cá nhân thực hiện cùng hành vi vi phạm thì mức phạt tiền tối đa bằng một phần hai mức phạt tiền tối đa đối với tổ chức.\n6. Chủ tịch Ủy ban Chứng khoán Nhà nước, Chánh Thanh tra, Trưởng đoàn thanh tra chuyên ngành chứng khoán có thẩm quyền xử phạt vi phạm hành chính trong lĩnh vực chứng khoán.\n7. Chính phủ quy định thẩm quyền, mức phạt và hình thức xử phạt đối với từng hành vi vi phạm hành chính trong lĩnh vực chứng khoán.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#3400400000000000900013200000000000000000",
+      "chapter": "Chương IX - THANH TRA, XỬ LÝ VI PHẠM, GIẢI QUYẾT TRANH CHẤP VÀ BỒI THƯỜNG THIỆT HẠI",
+      "metadata": {
+        "record_id": "57b5ac10d1a572b1",
+        "subject_id": "a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 4,
+        "subject_title": "Securities",
+        "subject_title_vi": "Chứng khoán",
+        "article_id": "Điều 34.4.LQ.132",
+        "article_anchor": "#3400400000000000900013200000000000000000",
+        "article_title": "Điều 34.4.LQ.132. Xử lý vi phạm",
+        "chapter_title": "Chương IX - THANH TRA, XỬ LÝ VI PHẠM, GIẢI QUYẾT TRANH CHẤP VÀ BỒI THƯỜNG THIỆT HẠI",
+        "source_note_text": "(Điều 132 Luật số 54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+        "source_links": [
+          {
+            "text": "(Điều 132 Luật số 54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=139885#Chuong_IX_Dieu_132"
+          }
+        ],
+        "related_note_text": "(Điều này có nội dung liên quan đến Điều 16.1.LQ.209. Tội cố ý công bố thông tin sai lệch hoặc che giấu thông tin trong hoạt động chứng khoán ; Điều 16.1.LQ.210. Tội sử dụng thông tin nội bộ để mua bán chứng khoán ; Điều 16.1.LQ.211. Tội thao túng thị trường chứng khoán ; Điều 16.1.LQ.212. Tội làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán ; Điều 34.4.LQ.12. Các hành vi bị nghiêm cấm trong hoạt động về chứng khoán và thị trường chứng khoán ; Điều 39.13.NĐ.88.1. Phạm vi điều chỉnh ; Điều 39.13.TT.58.1. Phạm vi điều chỉnh )",
+        "content_char_len": 1675,
+        "content_word_count": 371,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#3400400000000000900013200000000000000000",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "24eb5a32f31d3ffdebcc2f53c0585abe",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức."
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#3400400000000000900013200000000000000000",
+          "note_sha256": "a687cc8450e75cd5a10fa41dfcdf468e03f0bbd8a170a60f66f46e8120818479",
+          "content_sha256": "24eb5a32f31d3ffdebcc2f53c0585abee3fd7bb9ce861b1857244e84853a5b2c",
+          "primary_date_claim": {
+            "number": "54/2019/QH14",
+            "date": "2021-01-01",
+            "anchor": "54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021",
+            "start": 18,
+            "end": 74
+          },
+          "change_date_claims": [],
+          "has_change_wording": false,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2021-01-01",
+              "number": "54/2019/QH14",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#3400400000000000900013200000000000000000",
+                "article": "Điều 34.4.LQ.132",
+                "anchor": "54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.16025641025641024,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 962,
+        "end": 1675,
+        "index": 88526
+      },
+      "rerank_score": -1.0015703439712524,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "1. Tổ chức, cá nhân có hành vi vi phạm quy định của Luật này và quy định khác của pháp luật có liên quan đến hoạt động chứng khoán và thị trường chứng khoán thì tùy theo tính chất, mức độ vi phạm mà bị xử phạt hành chính hoặc bị truy cứu trách nhiệm hình sự; nếu gây thiệt hại thì phải bồi thường theo quy định của pháp luật.\n2. Việc xử phạt vi phạm hành chính thực hiện theo quy định của Luật này và pháp luật về xử lý vi phạm hành chính.\n3. Mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với hành vi vi phạm quy định tại khoản 2 và khoản 3 Điều 12 của Luật này là 10 lần khoản thu trái pháp luật có được từ hành vi vi phạm. Trường hợp không có khoản thu trái pháp luật hoặc mức phạt tính theo khoản thu trái pháp luật thấp hơn mức phạt tiền tối đa quy định tại khoản 4 Điều này thì áp dụng mức phạt tiền tối đa quy định tại khoản 4 Điều này. Bộ trưởng Bộ Tài chính quy định phương pháp tính khoản thu trái pháp luật có được từ việc thực hiện hành vi vi phạm pháp luật về chứng khoán và",
+      "excerpt_start": 0,
+      "excerpt_end": 998,
+      "is_excerpt": true
+    },
+    "E4": {
+      "id": "b3233db2fd3b0fae8e31bbff3d7efed0",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "36/2005/QH11",
+      "law_name": "(Điều 300 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+      "article": "Điều 34.11.LQ.300",
+      "article_title": "Điều 34.11.LQ.300. Phạt vi phạm",
+      "content": "Phạt vi phạm là việc bên bị vi phạm yêu cầu bên vi phạm trả một khoản tiền phạt do vi phạm hợp đồng nếu trong hợp đồng có thỏa thuận, trừ các trường hợp miễn trách nhiệm quy định tại Điều 294 của Luật này.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030000000000000000000",
+      "chapter": "Chương VII - CHẾ TÀI TRONG THƯƠNG MẠI VÀ GIẢI QUYẾT TRANH CHẤP TRONG THƯƠNG MẠI - Mục 1 - CHẾ TÀI TRONG THƯƠNG MẠI",
+      "metadata": {
+        "record_id": "1e30e38cef30ba2f",
+        "subject_id": "60e61f6a-bddb-4e43-94a0-59e153947e7a",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 13,
+        "subject_title": "Commerce",
+        "subject_title_vi": "Thương mại",
+        "article_id": "Điều 34.11.LQ.300",
+        "article_anchor": "#340110000000000070000010000000000000000030000000000000000000",
+        "article_title": "Điều 34.11.LQ.300. Phạt vi phạm",
+        "chapter_title": "Chương VII - CHẾ TÀI TRONG THƯƠNG MẠI VÀ GIẢI QUYẾT TRANH CHẤP TRONG THƯƠNG MẠI - Mục 1 - CHẾ TÀI TRONG THƯƠNG MẠI",
+        "source_note_text": "(Điều 300 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+        "source_links": [
+          {
+            "text": "(Điều 300 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=26117#Chuong_VII_Muc_1_Dieu_300"
+          }
+        ],
+        "related_note_text": "",
+        "content_char_len": 205,
+        "content_word_count": 46,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030000000000000000000",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "9ddba686d00e8a85553d95b469d4f565",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Luật Thương mại."
+        },
+        "law_identity": {
+          "number": "36/2005/QH11",
+          "title": "Luật Thương mại",
+          "document_kind": "law",
+          "source_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=14765",
+          "page_sha256": "24c1beef3cb4a0c98f9956cda28eea1e28c79e2393f039707affa08e1913a465",
+          "heading": "Luật số 36/2005/QH11 của Quốc hội: Luật Thương mại",
+          "checked_on": "2026-10-28",
+          "retrieved_at": "2026-10-28T00:51:44.772412+00:00",
+          "scope": "number_title_only_not_content_or_validity_verification"
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030000000000000000000",
+          "note_sha256": "67e3e0d3f954165c62ee1853c18cebc31d4255a04ef514df8399eb44a7c5a880",
+          "content_sha256": "9ddba686d00e8a85553d95b469d4f565aab1f65aa7aebe859d2557f7948c0094",
+          "primary_date_claim": {
+            "number": "36/2005/QH11",
+            "date": "2006-01-01",
+            "anchor": "36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006",
+            "start": 18,
+            "end": 74
+          },
+          "change_date_claims": [],
+          "has_change_wording": false,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2006-01-01",
+              "number": "36/2005/QH11",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030000000000000000000",
+                "article": "Điều 34.11.LQ.300",
+                "anchor": "36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.08739495798319327,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 0,
+        "end": 205,
+        "index": 91512
+      },
+      "rerank_score": -3.2305636405944824,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "Phạt vi phạm là việc bên bị vi phạm yêu cầu bên vi phạm trả một khoản tiền phạt do vi phạm hợp đồng nếu trong hợp đồng có thỏa thuận, trừ các trường hợp miễn trách nhiệm quy định tại Điều 294 của Luật này.",
+      "excerpt_start": 0,
+      "excerpt_end": 205,
+      "is_excerpt": false
+    },
+    "E5": {
+      "id": "390385fc83bba691333de089ca08645e",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "52/2013/NĐ-CP",
+      "law_name": "( Điều 78 Nghị định số 52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013, có nội dung bị bãi bỏ bởi Điều 2 Nghị định số 85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022)",
+      "article": "Điều 34.9.NĐ.2.78",
+      "article_title": "Điều 34.9.NĐ.2.78. Xử lý vi phạm hành chính trong thương mại điện tử",
+      "content": "1. Thương nhân, tổ chức, cá nhân có hành vi vi phạm sau đây thì tùy theo tính chất, mức độ vi phạm mà bị xử phạt vi phạm hành chính theo quy định của pháp luật về xử lý vi phạm hành chính trong lĩnh vực thương mại điện tử:\na) Vi phạm quy định về các hành vi bị cấm trong hoạt động thương mại điện tử tại Điều 4 Nghị định này;\nb) Vi phạm quy định về giao kết hợp đồng trong thương mại điện tử;\nc) Vi phạm quy định về trách nhiệm của các chủ thể trong thương mại điện tử;\nd) Vi phạm quy định về thông báo thiết lập website thương mại điện tử bán hàng;\nđ) Vi phạm quy định về đăng ký website cung cấp dịch vụ thương mại điện tử;\ne) Vi phạm quy định về hoạt động đánh giá và chứng thực trong thương mại điện tử;\ng) Vi phạm quy định về bảo vệ thông tin cá nhân trong thương mại điện tử;\nh) Vi phạm quy định về an toàn thanh toán trong thương mại điện tử;\ni) Không chấp hành các yêu cầu của cơ quan nhà nước có thẩm quyền khi tiến hành thanh tra, kiểm tra theo quy định của pháp luật;\nk) Tiếp tục hoạt động sau khi thương nhân, tổ chức đã bị chấm dứt đăng ký cung cấp dịch vụ thương mại điện tử;\nl) Tiếp tục hoạt động sau khi đã chấm dứt hoặc bị hủy bỏ đăng ký, hoạt động đánh giá, giám sát và chứng thực trong thương mại điện tử;\nm) Vi phạm các quy định khác của Nghị định này.\n2. Ngoài việc xử phạt vi phạm hành chính, cơ quan quản lý xem xét tùy theo tính chất, mức độ vi phạm của thương nhân, tổ chức để ra quyết định đình chỉ hoạt động hoặc hủy bỏ đăng ký website cung cấp dịch vụ thương mại điện tử đối với các vi phạm quy định tại Khoản 1 Điều này.\n3. Trường hợp thương nhân, tổ chức, cá nhân vi phạm gây thiệt hại đến lợi ích vật chất của thương nhân, tổ chức, cá nhân khác thì phải bồi thường theo quy định của pháp luật.\n4. Nguyên tắc xử phạt, thời hiệu xử phạt, thủ tục xử phạt vi phạm hành chính trong hoạt động thương mại điện tử được thực hiện theo quy định của Luật xử lý vi phạm hành chính và các văn bản có liên quan.\n5. Thanh tra Bộ Công Thương, Cơ quan quản lý thị trường, Thanh tra Sở Công Thương các tỉnh, thành phố trực thuộc Trung ương và các cơ quan nhà nước khác có quyền xử phạt vi phạm hành chính trong hoạt động thương mại điện tử theo thẩm quyền quy định tại Luật xử lý vi phạm hành chính và các văn bản có liên quan.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+      "chapter": "Chương III - QUY ĐỊNH VỀ THƯƠNG MẠI ĐIỆN TỬ - Mục 1 - NHỮNG QUY ĐỊNH CHUNG - Mục 2 - GIAO KẾT HỢP ĐỒNG TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - CHỨNG TỪ ĐIỆN TỬ TRONG GIAO DỊCH THƯƠNG MẠI - Tiểu mục 2 - GIAO KẾT HỢP ĐỒNG SỬ DỤNG CHỨC NĂNG ĐẶT HÀNG TRỰC TUYẾN TRÊN WEBSITE THƯƠNG MẠI ĐIỆN TỬ - Mục 3 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 2 - HOẠT ĐỘNG CỦA WEBSITE THƯƠNG MẠI ĐIỆN TỬ BÁN HÀNG - Tiểu mục 3 - HOẠT ĐỘNG CỦA SÀN GIAO DỊCH THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 4 - HOẠT ĐỘNG CỦA WEBSITE ĐẤU GIÁ TRỰC TUYẾN - Mục 4 - QUẢN LÝ HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - QUẢN LÝ WEBSITE THƯƠNG MẠI ĐIỆN TỬ BÁN HÀNG - Tiểu mục 2 - QUẢN LÝ WEBSITE CUNG CẤP DỊCH VỤ THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 3 - HOẠT ĐỘNG ĐÁNH GIÁ, GIÁM SÁT VÀ CHỨNG THỰC TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 4 - CỔNG THÔNG TIN QUẢN LÝ HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 5 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ CỦA THƯƠNG NHÂN, TỔ CHỨC NƯỚC NGOÀI - Mục 5 - AN TOÀN, AN NINH TRONG GIAO DỊCH THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - BẢO VỆ THÔNG TIN CÁ NHÂN TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 2 - AN TOÀN THANH TOÁN TRONG THƯƠNG MẠI ĐIỆN TỬ - Mục 6 - GIẢI QUYẾT TRANH CHẤP, THANH TRA, KIỂM TRA VÀ XỬ LÝ VI PHẠM",
+      "metadata": {
+        "record_id": "351aae3d2c12b706",
+        "subject_id": "3bcee07e-6c24-43df-9c31-c8850ed610a8",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 10,
+        "subject_title": "Selected specialised business activities",
+        "subject_title_vi": "Một số hoạt động kinh doanh đặc thù",
+        "article_id": "Điều 34.9.NĐ.2.78",
+        "article_anchor": "#340090000000000025000060000000000000000000402472800520007800",
+        "article_title": "Điều 34.9.NĐ.2.78. Xử lý vi phạm hành chính trong thương mại điện tử",
+        "chapter_title": "Chương III - QUY ĐỊNH VỀ THƯƠNG MẠI ĐIỆN TỬ - Mục 1 - NHỮNG QUY ĐỊNH CHUNG - Mục 2 - GIAO KẾT HỢP ĐỒNG TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - CHỨNG TỪ ĐIỆN TỬ TRONG GIAO DỊCH THƯƠNG MẠI - Tiểu mục 2 - GIAO KẾT HỢP ĐỒNG SỬ DỤNG CHỨC NĂNG ĐẶT HÀNG TRỰC TUYẾN TRÊN WEBSITE THƯƠNG MẠI ĐIỆN TỬ - Mục 3 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 2 - HOẠT ĐỘNG CỦA WEBSITE THƯƠNG MẠI ĐIỆN TỬ BÁN HÀNG - Tiểu mục 3 - HOẠT ĐỘNG CỦA SÀN GIAO DỊCH THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 4 - HOẠT ĐỘNG CỦA WEBSITE ĐẤU GIÁ TRỰC TUYẾN - Mục 4 - QUẢN LÝ HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - QUẢN LÝ WEBSITE THƯƠNG MẠI ĐIỆN TỬ BÁN HÀNG - Tiểu mục 2 - QUẢN LÝ WEBSITE CUNG CẤP DỊCH VỤ THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 3 - HOẠT ĐỘNG ĐÁNH GIÁ, GIÁM SÁT VÀ CHỨNG THỰC TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 4 - CỔNG THÔNG TIN QUẢN LÝ HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 5 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ CỦA THƯƠNG NHÂN, TỔ CHỨC NƯỚC NGOÀI - Mục 5 - AN TOÀN, AN NINH TRONG GIAO DỊCH THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - BẢO VỆ THÔNG TIN CÁ NHÂN TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 2 - AN TOÀN THANH TOÁN TRONG THƯƠNG MẠI ĐIỆN TỬ - Mục 6 - GIẢI QUYẾT TRANH CHẤP, THANH TRA, KIỂM TRA VÀ XỬ LÝ VI PHẠM",
+        "source_note_text": "( Điều 78 Nghị định số 52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013, có nội dung bị bãi bỏ bởi Điều 2 Nghị định số 85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022)",
+        "source_links": [
+          {
+            "text": "Điều 78",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=30470#Chuong_VI_Dieu_78"
+          },
+          {
+            "text": "Điều 2",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=150735#Dieu_2"
+          }
+        ],
+        "related_note_text": "(Chương này có nội dung liên quan đến của )",
+        "content_char_len": 2240,
+        "content_word_count": 496,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "f06cd1e6fda0344e481691762bb5f067",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức."
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+          "note_sha256": "05e50480b570ebe18ecd142b91fe0cad1720f67b65d0a34e093650d1df250a60",
+          "content_sha256": "f06cd1e6fda0344e481691762bb5f067b8e6f9b44eded4da0087f6b47fc43380",
+          "primary_date_claim": {
+            "number": "52/2013/NĐ-CP",
+            "date": "2013-07-01",
+            "anchor": "52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013",
+            "start": 23,
+            "end": 80
+          },
+          "change_date_claims": [
+            {
+              "number": "85/2021/NĐ-CP",
+              "date": "2022-01-01",
+              "anchor": "85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022",
+              "start": 128,
+              "end": 184
+            }
+          ],
+          "has_change_wording": true,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2013-07-01",
+              "number": "52/2013/NĐ-CP",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+                "article": "Điều 34.9.NĐ.2.78",
+                "anchor": "52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013"
+              }
+            },
+            {
+              "code": "source_note_revision_by_date",
+              "note": "Ghi chú Pháp điển nêu văn bản thay đổi có mốc không muộn hơn ngày đã chọn; cần đọc đúng phần bị tác động. Chưa đối chiếu độc lập.",
+              "date": "2022-01-01",
+              "number": "85/2021/NĐ-CP",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+                "article": "Điều 34.9.NĐ.2.78",
+                "anchor": "85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.11428571428571428,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 0,
+        "end": 1032,
+        "index": 89127
+      },
+      "rerank_score": -3.2650442123413086,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "1. Thương nhân, tổ chức, cá nhân có hành vi vi phạm sau đây thì tùy theo tính chất, mức độ vi phạm mà bị xử phạt vi phạm hành chính theo quy định của pháp luật về xử lý vi phạm hành chính trong lĩnh vực thương mại điện tử:\na) Vi phạm quy định về các hành vi bị cấm trong hoạt động thương mại điện tử tại Điều 4 Nghị định này;\nb) Vi phạm quy định về giao kết hợp đồng trong thương mại điện tử;\nc) Vi phạm quy định về trách nhiệm của các chủ thể trong thương mại điện tử;\nd) Vi phạm quy định về thông báo thiết lập website thương mại điện tử bán hàng;\nđ) Vi phạm quy định về đăng ký website cung cấp dịch vụ thương mại điện tử;\ne) Vi phạm quy định về hoạt động đánh giá và chứng thực trong thương mại điện tử;\ng) Vi phạm quy định về bảo vệ thông tin cá nhân trong thương mại điện tử;\nh) Vi phạm quy định về an toàn thanh toán trong thương mại điện tử;\ni) Không chấp hành các yêu cầu của cơ quan nhà nước có thẩm quyền khi tiến hành thanh tra, kiểm tra theo quy định của pháp luật;\nk) Tiếp tục hoạt",
+      "excerpt_start": 0,
+      "excerpt_end": 995,
+      "is_excerpt": true
+    }
+  },
+  "retrieval_trace": {
+    "mode": "cpu_hybrid",
+    "stages": [
+      {
+        "stage": "bm25",
+        "elapsed_ms": 362.57,
+        "count": 60,
+        "ids": [
+          "b15f0c3e3c26e2c9f70076f1b68f7778",
+          "104824bc62d9a41643236e489d103b40",
+          "71786e2363224645290bf3ee007d4b0d",
+          "b3bf8b29050308dcd32f275092a0ae68",
+          "390385fc83bba691333de089ca08645e",
+          "75823a5379354cca0d847ebe984e4bca",
+          "b3233db2fd3b0fae8e31bbff3d7efed0",
+          "3c1c9e970476cbc565afca1ce7a89803",
+          "5712a05df58ddf3d03ce5d991b77ee65",
+          "9ba3e3aab00cf340659d17b7095db3ee",
+          "37e77f6583e9b0c951b4e15cc728fdb3",
+          "30520dbac8bb0dc63ae4efb54f4ea17d",
+          "50a59a2fad7573ddb5308427e2d2aa99",
+          "06d07a93fea61c0d2302b89f2b1abbb3",
+          "2a273263b158d75efccb5e751aacbf74",
+          "f7974101dba1f2482f53dcde3495a365",
+          "4cc373debbb93463af0496c5e6fdba19",
+          "442ff34e63429717791b431b373ab34b",
+          "b70dac3841b515e04bfea953a089e515",
+          "6bc3ab74896661681a9b271f1151c1ef",
+          "d7eb30ff9232e2a702c343a396e3b880",
+          "80574467f1dfb1544db6044209e88d21",
+          "f049c340f44270f05249c2a26582afb0",
+          "e1ca1756e8784cb7c1dbf22484026131",
+          "684f11c04aaf56ea5b510ea163abbb4c",
+          "5b58d36a5ca5412ea49c48c4c77bc446",
+          "f912538ce82acf077fcb4558bbc7f2f6",
+          "1455aa252059aec350db4aa8f96a78f2",
+          "7a8a46f1353cfcd8a0f792795b5e8aff",
+          "454a3ab49cc4d41d2fbdb8401c78536b",
+          "e4a3e6d0ba373a826ec01ac4a367670b",
+          "fc3f74ad8f59304217edbc743140e4b6",
+          "5d3d3761454c9815c5e7776607cf8423",
+          "2cade2db45cd4e892cca2c1711d60858",
+          "1e35edefeb5e307fe560c8a2989d8e4a",
+          "68420ab7fa6ba13bde1067b5814dc278",
+          "5c63933b73c461465d44cf80f057aa7d",
+          "02b0d8b95b19f986499b38ed831b59c9",
+          "a27a11123bfd2385908a596f9f9186e1",
+          "c8a7697098c58c7054fac5c276c3df22",
+          "25c3665f0450e0ab54632678293d3be9",
+          "02aea4b973a143ea941383d39b230eba",
+          "d894a614ec54885448e32d0241948a6b",
+          "57b52e9c970034b89ce91af63e53b606",
+          "337a649573016f0b50112d0e07e0e33c",
+          "8a02dcf127c56a0caf8cb8223eb61d6b",
+          "0a8c3b40670c640928c52b374fff639c",
+          "f32475f6e7fc42fcbbb433b1975d2a68",
+          "deb4f814f328f25ed67b370c17416c56",
+          "0f34db2e9e32f49d7c7cf528353779d8",
+          "55ec0cdc01f2df4075e993f13c6ca869",
+          "e9d66a151318335ba4ecbd05d37d6675",
+          "c3d461451fab17a9641bb2c6cda3288d",
+          "8f5ff09187646b3ad42a52fd18085cef",
+          "fde25f8f0a03f59aa80ef2ba56918505",
+          "5d7a12a6783cba2cd8f2fef46d4e964b",
+          "e21ec3efcb9de75dffc2a09122051383",
+          "f793c3c769c433e7e6c0018d7b63d398",
+          "fdb959b2ad472b6d6c59780347c20aa6",
+          "280b5a5ef0591ee5ac697fd8233d7043"
+        ]
+      },
+      {
+        "stage": "bge",
+        "elapsed_ms": 2794.58,
+        "count": 60,
+        "ids": [
+          "3c1c9e970476cbc565afca1ce7a89803",
+          "b15f0c3e3c26e2c9f70076f1b68f7778",
+          "104824bc62d9a41643236e489d103b40",
+          "b70dac3841b515e04bfea953a089e515",
+          "d7eb30ff9232e2a702c343a396e3b880",
+          "191d70db842b2ea2ae2f61b2f290073d",
+          "25c3665f0450e0ab54632678293d3be9",
+          "60f138529440213ee2d4f7259668dd48",
+          "30520dbac8bb0dc63ae4efb54f4ea17d",
+          "e9d66a151318335ba4ecbd05d37d6675",
+          "390385fc83bba691333de089ca08645e",
+          "37e77f6583e9b0c951b4e15cc728fdb3",
+          "71786e2363224645290bf3ee007d4b0d",
+          "a27a11123bfd2385908a596f9f9186e1",
+          "7b306fec16eb74d5c5e3801b4462da7a",
+          "75823a5379354cca0d847ebe984e4bca",
+          "e4a3e6d0ba373a826ec01ac4a367670b",
+          "d82cd3bbe4791d159eb92a6c4a74e174",
+          "5b2d74b2938ef26b3add5a0d39cf6684",
+          "f93837b961c0c806d414c84b2d4e7235",
+          "addd65f2524decd44ca9fbb8330f7e54",
+          "9c7709bedf0da0f25bed832a314d84db",
+          "28a03ff12cb3ccb3f20d3c211e15b7a1",
+          "6b63b71d5fc18829b8d7daa325bad2f5",
+          "b3233db2fd3b0fae8e31bbff3d7efed0",
+          "ab5aed438b6494d5e81aa087b4bc4627",
+          "6be38138da3c8768ea687ab1a86bc498",
+          "9a137e09aa6cf1caee3548146ef947f5",
+          "69ac42bf9eea8c684318691a503bc4b3",
+          "7d53e6bc9e0efb4577efc8021d6c7381",
+          "93b2c2f86ae82b54938d0e58b4d879f9",
+          "471d7ad9cce1de6b51c177b3c22a6344",
+          "6b158fbd54aad2aac7e40c3722f4f079",
+          "ef978be9270de1eea6883f2819e6865e",
+          "d5b038be6c5ecd2b345773958f7c0920",
+          "c9d15e5740e0cfbd70399be6a23b2d0c",
+          "1e35edefeb5e307fe560c8a2989d8e4a",
+          "3867c55c412b2ffed6375563a63a0bc0",
+          "050d458c6353b802669671490fea024b",
+          "3f5420abf4db3111ac80919c06d1547c",
+          "fc3f74ad8f59304217edbc743140e4b6",
+          "9777c58e833baa0ee6e2061bdf68a1db",
+          "247baef40efbc2d34bde1c36b0ab81f2",
+          "3da9d76ace315592a521bd64b8e3c611",
+          "2ce0c246baf57b827bcedb5ca09958e5",
+          "a0f16e36a4657c3effae623939ab763c",
+          "8a93f84452cceab9724e96b162d86191",
+          "fde25f8f0a03f59aa80ef2ba56918505",
+          "f92fda8c982d3c36201787304e99302d",
+          "c9269e2db99b29c1fffa15042b6b81a5",
+          "11d31511cd808b2bd49424166ad1aed6",
+          "fbff3c02bc8bb735aada97eef4b9fb7e",
+          "2a273263b158d75efccb5e751aacbf74",
+          "e5210b8e12c6a596ecdc362c1468171a",
+          "3dbace378b4ffaa2b79ffc557f6b5183",
+          "5c63933b73c461465d44cf80f057aa7d",
+          "3aa39cf0c5cc6b34ef842dc43c9a2bc2",
+          "23d7d1b91d6a99c1ecf6811c57c106a2",
+          "fb199861d9bfce7d02f35709720a1b29",
+          "4706368e54ca0ae2b7936d267d645ee2"
+        ]
+      },
+      {
+        "stage": "rrf",
+        "elapsed_ms": 0.15,
+        "count": 60,
+        "ids": [
+          "b15f0c3e3c26e2c9f70076f1b68f7778",
+          "104824bc62d9a41643236e489d103b40",
+          "3c1c9e970476cbc565afca1ce7a89803",
+          "71786e2363224645290bf3ee007d4b0d",
+          "390385fc83bba691333de089ca08645e",
+          "b70dac3841b515e04bfea953a089e515",
+          "75823a5379354cca0d847ebe984e4bca",
+          "d7eb30ff9232e2a702c343a396e3b880",
+          "30520dbac8bb0dc63ae4efb54f4ea17d",
+          "37e77f6583e9b0c951b4e15cc728fdb3",
+          "b3233db2fd3b0fae8e31bbff3d7efed0",
+          "25c3665f0450e0ab54632678293d3be9",
+          "b3bf8b29050308dcd32f275092a0ae68",
+          "e9d66a151318335ba4ecbd05d37d6675",
+          "191d70db842b2ea2ae2f61b2f290073d",
+          "a27a11123bfd2385908a596f9f9186e1",
+          "e4a3e6d0ba373a826ec01ac4a367670b",
+          "2a273263b158d75efccb5e751aacbf74",
+          "60f138529440213ee2d4f7259668dd48",
+          "5712a05df58ddf3d03ce5d991b77ee65",
+          "9ba3e3aab00cf340659d17b7095db3ee",
+          "1e35edefeb5e307fe560c8a2989d8e4a",
+          "50a59a2fad7573ddb5308427e2d2aa99",
+          "fc3f74ad8f59304217edbc743140e4b6",
+          "06d07a93fea61c0d2302b89f2b1abbb3",
+          "7b306fec16eb74d5c5e3801b4462da7a",
+          "f7974101dba1f2482f53dcde3495a365",
+          "4cc373debbb93463af0496c5e6fdba19",
+          "5c63933b73c461465d44cf80f057aa7d",
+          "442ff34e63429717791b431b373ab34b",
+          "d82cd3bbe4791d159eb92a6c4a74e174",
+          "5b2d74b2938ef26b3add5a0d39cf6684",
+          "6bc3ab74896661681a9b271f1151c1ef",
+          "f93837b961c0c806d414c84b2d4e7235",
+          "fde25f8f0a03f59aa80ef2ba56918505",
+          "addd65f2524decd44ca9fbb8330f7e54",
+          "80574467f1dfb1544db6044209e88d21",
+          "9c7709bedf0da0f25bed832a314d84db",
+          "28a03ff12cb3ccb3f20d3c211e15b7a1",
+          "f049c340f44270f05249c2a26582afb0",
+          "6b63b71d5fc18829b8d7daa325bad2f5",
+          "e1ca1756e8784cb7c1dbf22484026131",
+          "684f11c04aaf56ea5b510ea163abbb4c",
+          "5b58d36a5ca5412ea49c48c4c77bc446",
+          "ab5aed438b6494d5e81aa087b4bc4627",
+          "6be38138da3c8768ea687ab1a86bc498",
+          "f912538ce82acf077fcb4558bbc7f2f6",
+          "1455aa252059aec350db4aa8f96a78f2",
+          "9a137e09aa6cf1caee3548146ef947f5",
+          "69ac42bf9eea8c684318691a503bc4b3",
+          "7a8a46f1353cfcd8a0f792795b5e8aff",
+          "454a3ab49cc4d41d2fbdb8401c78536b",
+          "7d53e6bc9e0efb4577efc8021d6c7381",
+          "93b2c2f86ae82b54938d0e58b4d879f9",
+          "471d7ad9cce1de6b51c177b3c22a6344",
+          "5d3d3761454c9815c5e7776607cf8423",
+          "6b158fbd54aad2aac7e40c3722f4f079",
+          "2cade2db45cd4e892cca2c1711d60858",
+          "ef978be9270de1eea6883f2819e6865e",
+          "d5b038be6c5ecd2b345773958f7c0920"
+        ]
+      },
+      {
+        "stage": "minilm",
+        "elapsed_ms": 556.48,
+        "count": 16,
+        "ids": [
+          "b15f0c3e3c26e2c9f70076f1b68f7778",
+          "3c1c9e970476cbc565afca1ce7a89803",
+          "104824bc62d9a41643236e489d103b40",
+          "b3233db2fd3b0fae8e31bbff3d7efed0",
+          "390385fc83bba691333de089ca08645e",
+          "30520dbac8bb0dc63ae4efb54f4ea17d",
+          "191d70db842b2ea2ae2f61b2f290073d",
+          "37e77f6583e9b0c951b4e15cc728fdb3",
+          "71786e2363224645290bf3ee007d4b0d",
+          "25c3665f0450e0ab54632678293d3be9",
+          "75823a5379354cca0d847ebe984e4bca",
+          "e9d66a151318335ba4ecbd05d37d6675",
+          "d7eb30ff9232e2a702c343a396e3b880",
+          "b70dac3841b515e04bfea953a089e515",
+          "a27a11123bfd2385908a596f9f9186e1",
+          "b3bf8b29050308dcd32f275092a0ae68"
+        ],
+        "rerank_status": [
+          "applied"
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "l1": {
+      "passed": true,
+      "invalid": [],
+      "cited": [
+        "E1"
+      ],
+      "semantic_verified": false
+    },
+    "l2": {
+      "status": "disabled",
+      "confidence": null,
+      "claims": [],
+      "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
+    }
+  },
+  "timings_ms": {
+    "scope": 7.61,
+    "retrieval": 3733.08,
+    "generation": 47767.51,
+    "audit": 0.11,
+    "total": 51508.31
+  },
+  "classifier": {
+    "mode": "rule_fallback",
+    "confidence": null
+  },
+  "temporal_context": {
+    "as_of": "2026-10-28",
+    "review_cutoff": "2026-10-28",
+    "beyond_review_cutoff": false,
+    "mode": "evidenced_metadata_comparison_only",
+    "ranking_changed": false,
+    "note": "Đối chiếu ngày và quan hệ đã có chứng cứ; chưa xác định đầy đủ hiệu lực từng điều, chuyển tiếp hoặc pháp luật áp dụng cho hồ sơ. Thứ tự tìm kiếm chưa được điều chỉnh theo ngày.",
+    "date_origin": "review_snapshot"
+  },
+  "coverage": {
+    "key": "commerce",
+    "label": "Thương mại, cạnh tranh và người tiêu dùng",
+    "topic_numbers": [
+      34
+    ],
+    "record_count": 4616,
+    "source_subjects": [
+      "Bảo vệ quyền lợi người tiêu dùng",
+      "Chứng khoán",
+      "Cạnh tranh",
+      "Một số hoạt động kinh doanh đặc thù",
+      "Quản lý ngoại thương",
+      "Quản lý thị trường",
+      "Thương mại",
+      "Đấu thầu",
+      "Đầu tư"
+    ],
+    "required_subjects": [],
+    "available": true,
+    "status": "partial",
+    "legal_completeness_verified": false,
+    "note": "Có dữ liệu nền; chưa rà soát đầy đủ văn bản hướng dẫn, sửa đổi và hiệu lực theo thời điểm."
+  },
+  "selected_articles": [
+    {
+      "id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "36/2005/QH11",
+      "law_name": "(Điều 301 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+      "article": "Điều 34.11.LQ.301",
+      "article_title": "Điều 34.11.LQ.301. Mức phạt vi phạm",
+      "content": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+      "chapter": "Chương VII - CHẾ TÀI TRONG THƯƠNG MẠI VÀ GIẢI QUYẾT TRANH CHẤP TRONG THƯƠNG MẠI - Mục 1 - CHẾ TÀI TRONG THƯƠNG MẠI",
+      "metadata": {
+        "record_id": "12fb48fa6dacf944",
+        "subject_id": "60e61f6a-bddb-4e43-94a0-59e153947e7a",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 13,
+        "subject_title": "Commerce",
+        "subject_title_vi": "Thương mại",
+        "article_id": "Điều 34.11.LQ.301",
+        "article_anchor": "#340110000000000070000010000000000000000030100000000000000000",
+        "article_title": "Điều 34.11.LQ.301. Mức phạt vi phạm",
+        "chapter_title": "Chương VII - CHẾ TÀI TRONG THƯƠNG MẠI VÀ GIẢI QUYẾT TRANH CHẤP TRONG THƯƠNG MẠI - Mục 1 - CHẾ TÀI TRONG THƯƠNG MẠI",
+        "source_note_text": "(Điều 301 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+        "source_links": [
+          {
+            "text": "(Điều 301 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=26117#Chuong_VII_Muc_1_Dieu_301"
+          }
+        ],
+        "related_note_text": "",
+        "content_char_len": 234,
+        "content_word_count": 52,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "9ccf499a7db693c92c43027691c3589a",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Luật Thương mại."
+        },
+        "law_identity": {
+          "number": "36/2005/QH11",
+          "title": "Luật Thương mại",
+          "document_kind": "law",
+          "source_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=14765",
+          "page_sha256": "24c1beef3cb4a0c98f9956cda28eea1e28c79e2393f039707affa08e1913a465",
+          "heading": "Luật số 36/2005/QH11 của Quốc hội: Luật Thương mại",
+          "checked_on": "2026-10-28",
+          "retrieved_at": "2026-10-28T00:51:44.772412+00:00",
+          "scope": "number_title_only_not_content_or_validity_verification"
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+          "note_sha256": "b0d10d6960fee8191a791de34d2f37d5c0c92c4004f4b2077a9f01aff8afe22a",
+          "content_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+          "primary_date_claim": {
+            "number": "36/2005/QH11",
+            "date": "2006-01-01",
+            "anchor": "36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006",
+            "start": 18,
+            "end": 74
+          },
+          "change_date_claims": [],
+          "has_change_wording": false,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2006-01-01",
+              "number": "36/2005/QH11",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+                "article": "Điều 34.11.LQ.301",
+                "anchor": "36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.17424242424242425,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 0,
+        "end": 234,
+        "index": 91513
+      },
+      "rerank_score": 1.7328850030899048,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "excerpt_start": 0,
+      "excerpt_end": 234,
+      "is_excerpt": false,
+      "article_id": "b15f0c3e3c26e2c9f70076f1b68f7778"
+    },
+    {
+      "id": "3c1c9e970476cbc565afca1ce7a89803",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "23/2018/QH14",
+      "law_name": "(Điều 111 Luật số 23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+      "article": "Điều 34.2.LQ.111",
+      "article_title": "Điều 34.2.LQ.111. Phạt tiền đối với hành vi vi phạm pháp luật về cạnh tranh",
+      "content": "1. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về thỏa thuận hạn chế cạnh tranh, lạm dụng vị trí thống lĩnh thị trường, lạm dụng vị trí độc quyền là 10% tổng doanh thu của doanh nghiệp có hành vi vi phạm trên thị trường liên quan trong năm tài chính liền kề trước năm thực hiện hành vi vi phạm, nhưng thấp hơn mức phạt tiền thấp nhất đối với các hành vi vi phạm được quy định trong Bộ luật Hình sự.\n2. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về tập trung kinh tế là 05% tổng doanh thu của doanh nghiệp vi phạm trên thị trường liên quan trong năm tài chính liền kề trước năm thực hiện hành vi vi phạm.\n3. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về cạnh tranh không lành mạnh là 2.000.000.000 đồng.\n4. Mức phạt tiền tối đa đối với hành vi khác vi phạm quy định của Luật này là 200.000.000 đồng.\n5. Mức phạt tiền tối đa quy định tại các khoản 1, 2, 3 và 4 Điều này áp dụng đối với hành vi vi phạm của tổ chức; đối với cá nhân có cùng hành vi vi phạm pháp luật về cạnh tranh, mức phạt tiền tối đa bằng một phần hai mức phạt tiền tối đa đối với tổ chức.\n6. Chính phủ quy định chi tiết mức phạt tiền đối với hành vi vi phạm quy định của Luật này.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6b408d5f-24e1-4144-8bf6-123e3225f567&mapc=1#3400200000000000900011100000000000000000",
+      "chapter": "Chương IX - XỬ LÝ VI PHẠM PHÁP LUẬT VỀ CẠNH TRANH",
+      "metadata": {
+        "record_id": "4ae9b1493287b5cf",
+        "subject_id": "6b408d5f-24e1-4144-8bf6-123e3225f567",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 2,
+        "subject_title": "Competition",
+        "subject_title_vi": "Cạnh tranh",
+        "article_id": "Điều 34.2.LQ.111",
+        "article_anchor": "#3400200000000000900011100000000000000000",
+        "article_title": "Điều 34.2.LQ.111. Phạt tiền đối với hành vi vi phạm pháp luật về cạnh tranh",
+        "chapter_title": "Chương IX - XỬ LÝ VI PHẠM PHÁP LUẬT VỀ CẠNH TRANH",
+        "source_note_text": "(Điều 111 Luật số 23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+        "source_links": [
+          {
+            "text": "(Điều 111 Luật số 23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=132959#Chuong_IX_Dieu_111"
+          }
+        ],
+        "related_note_text": "",
+        "content_char_len": 1178,
+        "content_word_count": 265,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6b408d5f-24e1-4144-8bf6-123e3225f567&mapc=1#3400200000000000900011100000000000000000",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "308da370b0c0d9b1e83dedaf9df5f93a",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Luật Cạnh tranh."
+        },
+        "law_identity": {
+          "number": "23/2018/QH14",
+          "title": "Luật Cạnh tranh",
+          "document_kind": "law",
+          "source_url": "https://congbao.chinhphu.vn/van-ban/luat-so-23-2018-qh14-26888.htm",
+          "page_sha256": "73729b46042fb66c34f508f14558ad49f48a7f2559ece9fd4a9576eea83e3ebc",
+          "heading": "Luật số 23/2018/QH14 luật Cạnh tranh.",
+          "checked_on": "2026-10-28",
+          "retrieved_at": "2026-10-28T00:51:45.667766+00:00",
+          "scope": "number_title_only_not_content_or_validity_verification"
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6b408d5f-24e1-4144-8bf6-123e3225f567&mapc=1#3400200000000000900011100000000000000000",
+          "note_sha256": "6dfc4a6bf392c7a05936df29aa59f2fb12f54ef41a5dfad44097a42636760002",
+          "content_sha256": "308da370b0c0d9b1e83dedaf9df5f93a39230a230e5deedff62dd2f61f8377b9",
+          "primary_date_claim": {
+            "number": "23/2018/QH14",
+            "date": "2019-07-01",
+            "anchor": "23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019",
+            "start": 18,
+            "end": 74
+          },
+          "change_date_claims": [],
+          "has_change_wording": false,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2019-07-01",
+              "number": "23/2018/QH14",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=6b408d5f-24e1-4144-8bf6-123e3225f567&mapc=1#3400200000000000900011100000000000000000",
+                "article": "Điều 34.2.LQ.111",
+                "anchor": "23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.14646464646464646,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 0,
+        "end": 1035,
+        "index": 83764
+      },
+      "rerank_score": 0.3601458668708801,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "1. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về thỏa thuận hạn chế cạnh tranh, lạm dụng vị trí thống lĩnh thị trường, lạm dụng vị trí độc quyền là 10% tổng doanh thu của doanh nghiệp có hành vi vi phạm trên thị trường liên quan trong năm tài chính liền kề trước năm thực hiện hành vi vi phạm, nhưng thấp hơn mức phạt tiền thấp nhất đối với các hành vi vi phạm được quy định trong Bộ luật Hình sự.\n2. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về tập trung kinh tế là 05% tổng doanh thu của doanh nghiệp vi phạm trên thị trường liên quan trong năm tài chính liền kề trước năm thực hiện hành vi vi phạm.\n3. Mức phạt tiền tối đa đối với hành vi vi phạm quy định về cạnh tranh không lành mạnh là 2.000.000.000 đồng.\n4. Mức phạt tiền tối đa đối với hành vi khác vi phạm quy định của Luật này là 200.000.000 đồng.\n5. Mức phạt tiền tối đa quy định tại các khoản 1, 2, 3 và 4 Điều này áp dụng đối với hành vi vi phạm của tổ chức; đối với cá nhân có cùng hành vi vi phạm pháp luật về",
+      "excerpt_start": 0,
+      "excerpt_end": 997,
+      "is_excerpt": true,
+      "article_id": "3c1c9e970476cbc565afca1ce7a89803"
+    },
+    {
+      "id": "104824bc62d9a41643236e489d103b40",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "54/2019/QH14",
+      "law_name": "(Điều 132 Luật số 54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+      "article": "Điều 34.4.LQ.132",
+      "article_title": "Điều 34.4.LQ.132. Xử lý vi phạm",
+      "content": "1. Tổ chức, cá nhân có hành vi vi phạm quy định của Luật này và quy định khác của pháp luật có liên quan đến hoạt động chứng khoán và thị trường chứng khoán thì tùy theo tính chất, mức độ vi phạm mà bị xử phạt hành chính hoặc bị truy cứu trách nhiệm hình sự; nếu gây thiệt hại thì phải bồi thường theo quy định của pháp luật.\n2. Việc xử phạt vi phạm hành chính thực hiện theo quy định của Luật này và pháp luật về xử lý vi phạm hành chính.\n3. Mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với hành vi vi phạm quy định tại khoản 2 và khoản 3 Điều 12 của Luật này là 10 lần khoản thu trái pháp luật có được từ hành vi vi phạm. Trường hợp không có khoản thu trái pháp luật hoặc mức phạt tính theo khoản thu trái pháp luật thấp hơn mức phạt tiền tối đa quy định tại khoản 4 Điều này thì áp dụng mức phạt tiền tối đa quy định tại khoản 4 Điều này. Bộ trưởng Bộ Tài chính quy định phương pháp tính khoản thu trái pháp luật có được từ việc thực hiện hành vi vi phạm pháp luật về chứng khoán và thị trường chứng khoán.\n4. Mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với các hành vi vi phạm khác trong lĩnh vực chứng khoán là 03 tỷ đồng.\n5. Mức phạt tiền tối đa quy định tại khoản 3 và khoản 4 Điều này được áp dụng đối với tổ chức; cá nhân thực hiện cùng hành vi vi phạm thì mức phạt tiền tối đa bằng một phần hai mức phạt tiền tối đa đối với tổ chức.\n6. Chủ tịch Ủy ban Chứng khoán Nhà nước, Chánh Thanh tra, Trưởng đoàn thanh tra chuyên ngành chứng khoán có thẩm quyền xử phạt vi phạm hành chính trong lĩnh vực chứng khoán.\n7. Chính phủ quy định thẩm quyền, mức phạt và hình thức xử phạt đối với từng hành vi vi phạm hành chính trong lĩnh vực chứng khoán.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#3400400000000000900013200000000000000000",
+      "chapter": "Chương IX - THANH TRA, XỬ LÝ VI PHẠM, GIẢI QUYẾT TRANH CHẤP VÀ BỒI THƯỜNG THIỆT HẠI",
+      "metadata": {
+        "record_id": "57b5ac10d1a572b1",
+        "subject_id": "a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 4,
+        "subject_title": "Securities",
+        "subject_title_vi": "Chứng khoán",
+        "article_id": "Điều 34.4.LQ.132",
+        "article_anchor": "#3400400000000000900013200000000000000000",
+        "article_title": "Điều 34.4.LQ.132. Xử lý vi phạm",
+        "chapter_title": "Chương IX - THANH TRA, XỬ LÝ VI PHẠM, GIẢI QUYẾT TRANH CHẤP VÀ BỒI THƯỜNG THIỆT HẠI",
+        "source_note_text": "(Điều 132 Luật số 54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+        "source_links": [
+          {
+            "text": "(Điều 132 Luật số 54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=139885#Chuong_IX_Dieu_132"
+          }
+        ],
+        "related_note_text": "(Điều này có nội dung liên quan đến Điều 16.1.LQ.209. Tội cố ý công bố thông tin sai lệch hoặc che giấu thông tin trong hoạt động chứng khoán ; Điều 16.1.LQ.210. Tội sử dụng thông tin nội bộ để mua bán chứng khoán ; Điều 16.1.LQ.211. Tội thao túng thị trường chứng khoán ; Điều 16.1.LQ.212. Tội làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán ; Điều 34.4.LQ.12. Các hành vi bị nghiêm cấm trong hoạt động về chứng khoán và thị trường chứng khoán ; Điều 39.13.NĐ.88.1. Phạm vi điều chỉnh ; Điều 39.13.TT.58.1. Phạm vi điều chỉnh )",
+        "content_char_len": 1675,
+        "content_word_count": 371,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#3400400000000000900013200000000000000000",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "24eb5a32f31d3ffdebcc2f53c0585abe",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức."
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#3400400000000000900013200000000000000000",
+          "note_sha256": "a687cc8450e75cd5a10fa41dfcdf468e03f0bbd8a170a60f66f46e8120818479",
+          "content_sha256": "24eb5a32f31d3ffdebcc2f53c0585abee3fd7bb9ce861b1857244e84853a5b2c",
+          "primary_date_claim": {
+            "number": "54/2019/QH14",
+            "date": "2021-01-01",
+            "anchor": "54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021",
+            "start": 18,
+            "end": 74
+          },
+          "change_date_claims": [],
+          "has_change_wording": false,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2021-01-01",
+              "number": "54/2019/QH14",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=a1df366a-8d87-4f3f-9aa9-2a14ab8c2a3a&mapc=1#3400400000000000900013200000000000000000",
+                "article": "Điều 34.4.LQ.132",
+                "anchor": "54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.16025641025641024,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 962,
+        "end": 1675,
+        "index": 88526
+      },
+      "rerank_score": -1.0015703439712524,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "1. Tổ chức, cá nhân có hành vi vi phạm quy định của Luật này và quy định khác của pháp luật có liên quan đến hoạt động chứng khoán và thị trường chứng khoán thì tùy theo tính chất, mức độ vi phạm mà bị xử phạt hành chính hoặc bị truy cứu trách nhiệm hình sự; nếu gây thiệt hại thì phải bồi thường theo quy định của pháp luật.\n2. Việc xử phạt vi phạm hành chính thực hiện theo quy định của Luật này và pháp luật về xử lý vi phạm hành chính.\n3. Mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với hành vi vi phạm quy định tại khoản 2 và khoản 3 Điều 12 của Luật này là 10 lần khoản thu trái pháp luật có được từ hành vi vi phạm. Trường hợp không có khoản thu trái pháp luật hoặc mức phạt tính theo khoản thu trái pháp luật thấp hơn mức phạt tiền tối đa quy định tại khoản 4 Điều này thì áp dụng mức phạt tiền tối đa quy định tại khoản 4 Điều này. Bộ trưởng Bộ Tài chính quy định phương pháp tính khoản thu trái pháp luật có được từ việc thực hiện hành vi vi phạm pháp luật về chứng khoán và",
+      "excerpt_start": 0,
+      "excerpt_end": 998,
+      "is_excerpt": true,
+      "article_id": "104824bc62d9a41643236e489d103b40"
+    },
+    {
+      "id": "b3233db2fd3b0fae8e31bbff3d7efed0",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "36/2005/QH11",
+      "law_name": "(Điều 300 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+      "article": "Điều 34.11.LQ.300",
+      "article_title": "Điều 34.11.LQ.300. Phạt vi phạm",
+      "content": "Phạt vi phạm là việc bên bị vi phạm yêu cầu bên vi phạm trả một khoản tiền phạt do vi phạm hợp đồng nếu trong hợp đồng có thỏa thuận, trừ các trường hợp miễn trách nhiệm quy định tại Điều 294 của Luật này.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030000000000000000000",
+      "chapter": "Chương VII - CHẾ TÀI TRONG THƯƠNG MẠI VÀ GIẢI QUYẾT TRANH CHẤP TRONG THƯƠNG MẠI - Mục 1 - CHẾ TÀI TRONG THƯƠNG MẠI",
+      "metadata": {
+        "record_id": "1e30e38cef30ba2f",
+        "subject_id": "60e61f6a-bddb-4e43-94a0-59e153947e7a",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 13,
+        "subject_title": "Commerce",
+        "subject_title_vi": "Thương mại",
+        "article_id": "Điều 34.11.LQ.300",
+        "article_anchor": "#340110000000000070000010000000000000000030000000000000000000",
+        "article_title": "Điều 34.11.LQ.300. Phạt vi phạm",
+        "chapter_title": "Chương VII - CHẾ TÀI TRONG THƯƠNG MẠI VÀ GIẢI QUYẾT TRANH CHẤP TRONG THƯƠNG MẠI - Mục 1 - CHẾ TÀI TRONG THƯƠNG MẠI",
+        "source_note_text": "(Điều 300 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+        "source_links": [
+          {
+            "text": "(Điều 300 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=26117#Chuong_VII_Muc_1_Dieu_300"
+          }
+        ],
+        "related_note_text": "",
+        "content_char_len": 205,
+        "content_word_count": 46,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030000000000000000000",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "9ddba686d00e8a85553d95b469d4f565",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Luật Thương mại."
+        },
+        "law_identity": {
+          "number": "36/2005/QH11",
+          "title": "Luật Thương mại",
+          "document_kind": "law",
+          "source_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=14765",
+          "page_sha256": "24c1beef3cb4a0c98f9956cda28eea1e28c79e2393f039707affa08e1913a465",
+          "heading": "Luật số 36/2005/QH11 của Quốc hội: Luật Thương mại",
+          "checked_on": "2026-10-28",
+          "retrieved_at": "2026-10-28T00:51:44.772412+00:00",
+          "scope": "number_title_only_not_content_or_validity_verification"
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030000000000000000000",
+          "note_sha256": "67e3e0d3f954165c62ee1853c18cebc31d4255a04ef514df8399eb44a7c5a880",
+          "content_sha256": "9ddba686d00e8a85553d95b469d4f565aab1f65aa7aebe859d2557f7948c0094",
+          "primary_date_claim": {
+            "number": "36/2005/QH11",
+            "date": "2006-01-01",
+            "anchor": "36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006",
+            "start": 18,
+            "end": 74
+          },
+          "change_date_claims": [],
+          "has_change_wording": false,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2006-01-01",
+              "number": "36/2005/QH11",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030000000000000000000",
+                "article": "Điều 34.11.LQ.300",
+                "anchor": "36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.08739495798319327,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 0,
+        "end": 205,
+        "index": 91512
+      },
+      "rerank_score": -3.2305636405944824,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "Phạt vi phạm là việc bên bị vi phạm yêu cầu bên vi phạm trả một khoản tiền phạt do vi phạm hợp đồng nếu trong hợp đồng có thỏa thuận, trừ các trường hợp miễn trách nhiệm quy định tại Điều 294 của Luật này.",
+      "excerpt_start": 0,
+      "excerpt_end": 205,
+      "is_excerpt": false,
+      "article_id": "b3233db2fd3b0fae8e31bbff3d7efed0"
+    },
+    {
+      "id": "390385fc83bba691333de089ca08645e",
+      "source": "phapdien",
+      "doc_type": "law",
+      "law_id": "52/2013/NĐ-CP",
+      "law_name": "( Điều 78 Nghị định số 52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013, có nội dung bị bãi bỏ bởi Điều 2 Nghị định số 85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022)",
+      "article": "Điều 34.9.NĐ.2.78",
+      "article_title": "Điều 34.9.NĐ.2.78. Xử lý vi phạm hành chính trong thương mại điện tử",
+      "content": "1. Thương nhân, tổ chức, cá nhân có hành vi vi phạm sau đây thì tùy theo tính chất, mức độ vi phạm mà bị xử phạt vi phạm hành chính theo quy định của pháp luật về xử lý vi phạm hành chính trong lĩnh vực thương mại điện tử:\na) Vi phạm quy định về các hành vi bị cấm trong hoạt động thương mại điện tử tại Điều 4 Nghị định này;\nb) Vi phạm quy định về giao kết hợp đồng trong thương mại điện tử;\nc) Vi phạm quy định về trách nhiệm của các chủ thể trong thương mại điện tử;\nd) Vi phạm quy định về thông báo thiết lập website thương mại điện tử bán hàng;\nđ) Vi phạm quy định về đăng ký website cung cấp dịch vụ thương mại điện tử;\ne) Vi phạm quy định về hoạt động đánh giá và chứng thực trong thương mại điện tử;\ng) Vi phạm quy định về bảo vệ thông tin cá nhân trong thương mại điện tử;\nh) Vi phạm quy định về an toàn thanh toán trong thương mại điện tử;\ni) Không chấp hành các yêu cầu của cơ quan nhà nước có thẩm quyền khi tiến hành thanh tra, kiểm tra theo quy định của pháp luật;\nk) Tiếp tục hoạt động sau khi thương nhân, tổ chức đã bị chấm dứt đăng ký cung cấp dịch vụ thương mại điện tử;\nl) Tiếp tục hoạt động sau khi đã chấm dứt hoặc bị hủy bỏ đăng ký, hoạt động đánh giá, giám sát và chứng thực trong thương mại điện tử;\nm) Vi phạm các quy định khác của Nghị định này.\n2. Ngoài việc xử phạt vi phạm hành chính, cơ quan quản lý xem xét tùy theo tính chất, mức độ vi phạm của thương nhân, tổ chức để ra quyết định đình chỉ hoạt động hoặc hủy bỏ đăng ký website cung cấp dịch vụ thương mại điện tử đối với các vi phạm quy định tại Khoản 1 Điều này.\n3. Trường hợp thương nhân, tổ chức, cá nhân vi phạm gây thiệt hại đến lợi ích vật chất của thương nhân, tổ chức, cá nhân khác thì phải bồi thường theo quy định của pháp luật.\n4. Nguyên tắc xử phạt, thời hiệu xử phạt, thủ tục xử phạt vi phạm hành chính trong hoạt động thương mại điện tử được thực hiện theo quy định của Luật xử lý vi phạm hành chính và các văn bản có liên quan.\n5. Thanh tra Bộ Công Thương, Cơ quan quản lý thị trường, Thanh tra Sở Công Thương các tỉnh, thành phố trực thuộc Trung ương và các cơ quan nhà nước khác có quyền xử phạt vi phạm hành chính trong hoạt động thương mại điện tử theo thẩm quyền quy định tại Luật xử lý vi phạm hành chính và các văn bản có liên quan.",
+      "author": "Bộ Tư pháp",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+      "chapter": "Chương III - QUY ĐỊNH VỀ THƯƠNG MẠI ĐIỆN TỬ - Mục 1 - NHỮNG QUY ĐỊNH CHUNG - Mục 2 - GIAO KẾT HỢP ĐỒNG TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - CHỨNG TỪ ĐIỆN TỬ TRONG GIAO DỊCH THƯƠNG MẠI - Tiểu mục 2 - GIAO KẾT HỢP ĐỒNG SỬ DỤNG CHỨC NĂNG ĐẶT HÀNG TRỰC TUYẾN TRÊN WEBSITE THƯƠNG MẠI ĐIỆN TỬ - Mục 3 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 2 - HOẠT ĐỘNG CỦA WEBSITE THƯƠNG MẠI ĐIỆN TỬ BÁN HÀNG - Tiểu mục 3 - HOẠT ĐỘNG CỦA SÀN GIAO DỊCH THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 4 - HOẠT ĐỘNG CỦA WEBSITE ĐẤU GIÁ TRỰC TUYẾN - Mục 4 - QUẢN LÝ HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - QUẢN LÝ WEBSITE THƯƠNG MẠI ĐIỆN TỬ BÁN HÀNG - Tiểu mục 2 - QUẢN LÝ WEBSITE CUNG CẤP DỊCH VỤ THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 3 - HOẠT ĐỘNG ĐÁNH GIÁ, GIÁM SÁT VÀ CHỨNG THỰC TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 4 - CỔNG THÔNG TIN QUẢN LÝ HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 5 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ CỦA THƯƠNG NHÂN, TỔ CHỨC NƯỚC NGOÀI - Mục 5 - AN TOÀN, AN NINH TRONG GIAO DỊCH THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - BẢO VỆ THÔNG TIN CÁ NHÂN TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 2 - AN TOÀN THANH TOÁN TRONG THƯƠNG MẠI ĐIỆN TỬ - Mục 6 - GIẢI QUYẾT TRANH CHẤP, THANH TRA, KIỂM TRA VÀ XỬ LÝ VI PHẠM",
+      "metadata": {
+        "record_id": "351aae3d2c12b706",
+        "subject_id": "3bcee07e-6c24-43df-9c31-c8850ed610a8",
+        "topic_id": "717625a2-281b-4307-b21b-68b1c73d2207",
+        "topic_number": 34,
+        "topic_title": "Trade, investment, and securities",
+        "topic_title_vi": "Thương mại, đầu tư, chứng khoán",
+        "subject_number": 10,
+        "subject_title": "Selected specialised business activities",
+        "subject_title_vi": "Một số hoạt động kinh doanh đặc thù",
+        "article_id": "Điều 34.9.NĐ.2.78",
+        "article_anchor": "#340090000000000025000060000000000000000000402472800520007800",
+        "article_title": "Điều 34.9.NĐ.2.78. Xử lý vi phạm hành chính trong thương mại điện tử",
+        "chapter_title": "Chương III - QUY ĐỊNH VỀ THƯƠNG MẠI ĐIỆN TỬ - Mục 1 - NHỮNG QUY ĐỊNH CHUNG - Mục 2 - GIAO KẾT HỢP ĐỒNG TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - CHỨNG TỪ ĐIỆN TỬ TRONG GIAO DỊCH THƯƠNG MẠI - Tiểu mục 2 - GIAO KẾT HỢP ĐỒNG SỬ DỤNG CHỨC NĂNG ĐẶT HÀNG TRỰC TUYẾN TRÊN WEBSITE THƯƠNG MẠI ĐIỆN TỬ - Mục 3 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 2 - HOẠT ĐỘNG CỦA WEBSITE THƯƠNG MẠI ĐIỆN TỬ BÁN HÀNG - Tiểu mục 3 - HOẠT ĐỘNG CỦA SÀN GIAO DỊCH THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 4 - HOẠT ĐỘNG CỦA WEBSITE ĐẤU GIÁ TRỰC TUYẾN - Mục 4 - QUẢN LÝ HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - QUẢN LÝ WEBSITE THƯƠNG MẠI ĐIỆN TỬ BÁN HÀNG - Tiểu mục 2 - QUẢN LÝ WEBSITE CUNG CẤP DỊCH VỤ THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 3 - HOẠT ĐỘNG ĐÁNH GIÁ, GIÁM SÁT VÀ CHỨNG THỰC TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 4 - CỔNG THÔNG TIN QUẢN LÝ HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 5 - HOẠT ĐỘNG THƯƠNG MẠI ĐIỆN TỬ CỦA THƯƠNG NHÂN, TỔ CHỨC NƯỚC NGOÀI - Mục 5 - AN TOÀN, AN NINH TRONG GIAO DỊCH THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 1 - BẢO VỆ THÔNG TIN CÁ NHÂN TRONG THƯƠNG MẠI ĐIỆN TỬ - Tiểu mục 2 - AN TOÀN THANH TOÁN TRONG THƯƠNG MẠI ĐIỆN TỬ - Mục 6 - GIẢI QUYẾT TRANH CHẤP, THANH TRA, KIỂM TRA VÀ XỬ LÝ VI PHẠM",
+        "source_note_text": "( Điều 78 Nghị định số 52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013, có nội dung bị bãi bỏ bởi Điều 2 Nghị định số 85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022)",
+        "source_links": [
+          {
+            "text": "Điều 78",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=30470#Chuong_VI_Dieu_78"
+          },
+          {
+            "text": "Điều 2",
+            "href": "http://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=150735#Dieu_2"
+          }
+        ],
+        "related_note_text": "(Chương này có nội dung liên quan đến của )",
+        "content_char_len": 2240,
+        "content_word_count": 496,
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+        "scraped_at": "2026-07-21T10:01:16+00:00",
+        "embedding_provenance": {
+          "embedding_dim": 4096,
+          "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+          "embedding_text_hash": "f06cd1e6fda0344e481691762bb5f067",
+          "embedding_chunks_used": 1,
+          "embedding_chunking": "none"
+        },
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức."
+        },
+        "provision_history": {
+          "schema_version": 1,
+          "review_level": "original_source_note_only_not_independently_crosschecked",
+          "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+          "note_sha256": "05e50480b570ebe18ecd142b91fe0cad1720f67b65d0a34e093650d1df250a60",
+          "content_sha256": "f06cd1e6fda0344e481691762bb5f067b8e6f9b44eded4da0087f6b47fc43380",
+          "primary_date_claim": {
+            "number": "52/2013/NĐ-CP",
+            "date": "2013-07-01",
+            "anchor": "52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013",
+            "start": 23,
+            "end": 80
+          },
+          "change_date_claims": [
+            {
+              "number": "85/2021/NĐ-CP",
+              "date": "2022-01-01",
+              "anchor": "85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022",
+              "start": 128,
+              "end": 184
+            }
+          ],
+          "has_change_wording": true,
+          "historical_text_reconstructed": false
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2013-07-01",
+              "number": "52/2013/NĐ-CP",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+                "article": "Điều 34.9.NĐ.2.78",
+                "anchor": "52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013"
+              }
+            },
+            {
+              "code": "source_note_revision_by_date",
+              "note": "Ghi chú Pháp điển nêu văn bản thay đổi có mốc không muộn hơn ngày đã chọn; cần đọc đúng phần bị tác động. Chưa đối chiếu độc lập.",
+              "date": "2022-01-01",
+              "number": "85/2021/NĐ-CP",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=3bcee07e-6c24-43df-9c31-c8850ed610a8&mapc=1#340090000000000025000060000000000000000000402472800520007800",
+                "article": "Điều 34.9.NĐ.2.78",
+                "anchor": "85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      "embedding_dim": 4096,
+      "embedding_model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "score": 0.11428571428571428,
+      "retrieval_source": "hybrid+cpu_rerank",
+      "retrieval_embedding": {
+        "model_id": "BAAI/bge-m3",
+        "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimension": 1024
+      },
+      "semantic_passage": {
+        "start": 0,
+        "end": 1032,
+        "index": 89127
+      },
+      "rerank_score": -3.2650442123413086,
+      "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "rerank_status": "applied",
+      "excerpt": "1. Thương nhân, tổ chức, cá nhân có hành vi vi phạm sau đây thì tùy theo tính chất, mức độ vi phạm mà bị xử phạt vi phạm hành chính theo quy định của pháp luật về xử lý vi phạm hành chính trong lĩnh vực thương mại điện tử:\na) Vi phạm quy định về các hành vi bị cấm trong hoạt động thương mại điện tử tại Điều 4 Nghị định này;\nb) Vi phạm quy định về giao kết hợp đồng trong thương mại điện tử;\nc) Vi phạm quy định về trách nhiệm của các chủ thể trong thương mại điện tử;\nd) Vi phạm quy định về thông báo thiết lập website thương mại điện tử bán hàng;\nđ) Vi phạm quy định về đăng ký website cung cấp dịch vụ thương mại điện tử;\ne) Vi phạm quy định về hoạt động đánh giá và chứng thực trong thương mại điện tử;\ng) Vi phạm quy định về bảo vệ thông tin cá nhân trong thương mại điện tử;\nh) Vi phạm quy định về an toàn thanh toán trong thương mại điện tử;\ni) Không chấp hành các yêu cầu của cơ quan nhà nước có thẩm quyền khi tiến hành thanh tra, kiểm tra theo quy định của pháp luật;\nk) Tiếp tục hoạt",
+      "excerpt_start": 0,
+      "excerpt_end": 995,
+      "is_excerpt": true,
+      "article_id": "390385fc83bba691333de089ca08645e"
+    }
+  ],
+  "relevant_docs": [
+    "36/2005/QH11|(Điều 301 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+    "23/2018/QH14|(Điều 111 Luật số 23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)",
+    "54/2019/QH14|(Điều 132 Luật số 54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)",
+    "36/2005/QH11|(Điều 300 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)",
+    "52/2013/NĐ-CP|( Điều 78 Nghị định số 52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013, có nội dung bị bãi bỏ bởi Điều 2 Nghị định số 85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022)"
+  ],
+  "relevant_articles": [
+    "36/2005/QH11|(Điều 301 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)|Điều 34.11.LQ.301",
+    "23/2018/QH14|(Điều 111 Luật số 23/2018/QH14, có hiệu lực thi hành kể từ ngày 01/07/2019)|Điều 34.2.LQ.111",
+    "54/2019/QH14|(Điều 132 Luật số 54/2019/QH14, có hiệu lực thi hành kể từ ngày 01/01/2021)|Điều 34.4.LQ.132",
+    "36/2005/QH11|(Điều 300 Luật số 36/2005/QH11, có hiệu lực thi hành kể từ ngày 01/01/2006)|Điều 34.11.LQ.300",
+    "52/2013/NĐ-CP|( Điều 78 Nghị định số 52/2013/NĐ-CP, có hiệu lực thi hành kể từ ngày 01/07/2013, có nội dung bị bãi bỏ bởi Điều 2 Nghị định số 85/2021/NĐ-CP có hiệu lực thi hành kể từ ngày 01/01/2022)|Điều 34.9.NĐ.2.78"
+  ],
+  "debug": {
+    "status": "answered",
+    "audit": {
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "l2": {
+        "status": "disabled",
+        "confidence": null,
+        "claims": [],
+        "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
+      }
+    },
+    "timings_ms": {
+      "scope": 7.61,
+      "retrieval": 3733.08,
+      "generation": 47767.51,
+      "audit": 0.11,
+      "total": 51508.31
+    }
+  }
+}

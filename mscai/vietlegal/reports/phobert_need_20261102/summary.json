@@ -1,0 +1,68 @@
+{
+  "classifier": {
+    "semantic_intent_or_routing_improvement_needed": true,
+    "phobert_superiority_measured": false,
+    "new_original_probes": {
+      "cases": 52,
+      "accepted_domain": 35,
+      "legal_scope_correct": 42,
+      "legal_rejected": 3,
+      "nonlegal_accepted": 7
+    },
+    "paired_unaccented_probes": {
+      "cases": 52,
+      "accepted_domain": 35,
+      "legal_scope_correct": 42,
+      "legal_rejected": 3,
+      "nonlegal_accepted": 7
+    },
+    "current_phobert_labels": 4,
+    "rule_domain_count": 38,
+    "live_cases_confirmed": 6
+  },
+  "reranker": {
+    "improvement_needed": true,
+    "phobert_replacement_justified": false,
+    "measured_saved_http_trace": {
+      "count": 78,
+      "stages": {
+        "bm25": {
+          "hit_at_5_count": 58,
+          "mrr_at_5": 0.5888888888888888
+        },
+        "bge": {
+          "hit_at_5_count": 54,
+          "mrr_at_5": 0.5613247863247863
+        },
+        "rrf": {
+          "hit_at_5_count": 66,
+          "mrr_at_5": 0.6311965811965812
+        },
+        "minilm": {
+          "hit_at_5_count": 58,
+          "mrr_at_5": 0.5867521367521368
+        }
+      },
+      "rerank_gained": 5,
+      "rerank_lost": 13,
+      "reference_in_pool_16": 74,
+      "reference_in_pool_60": 75
+    }
+  },
+  "nli": {
+    "grounding_verification_needed": true,
+    "priority": 1,
+    "phobert_superiority_measured": false,
+    "textual_diagnostic_cases": 12,
+    "l1_passed_all": true,
+    "negative_cases_passing_l1": 8,
+    "test_double_contradiction_output_status": "answered"
+  },
+  "phobert_checkpoints_present": false,
+  "phobert_inference_performed": false,
+  "training_performed": false,
+  "runtime_configuration_changed": false,
+  "independent_expert_review": false,
+  "hook_tests_passed": 41,
+  "report": "ASSESSMENT.md"
+}

@@ -1,6 +1,7 @@
 "use client";
 import {RefObject,useCallback,useEffect,useRef,useState} from 'react';
 import DocumentReader from './documents/DocumentReader';
+import {sourceName} from './friendly-language';
 
 export type SourceTarget={recordId:string;key:number;asOf?:string;anchor?:string;find?:string};
 type Evidence={label:string;recordId:string;title:string};
@@ -45,7 +46,7 @@ export default function SourceWorkspace({target,evidence,background,onOpen,onClo
   </header>
   <div className="source-workspace-context">
    {sourceLabel&&<p className="source-workspace-identity" title={sourceLabel}>{sourceLabel}</p>}
-   {!!evidence.length&&<nav aria-label="Nguồn trong kết quả">{evidence.map(item=><button key={item.label} title={item.title} aria-pressed={record===item.recordId} onClick={event=>onOpen(item.recordId,event.currentTarget)}>[{item.label}]</button>)}</nav>}
+   {!!evidence.length&&<nav aria-label="Nguồn trong kết quả">{evidence.map(item=><button key={item.label} title={item.title} aria-pressed={record===item.recordId} onClick={event=>onOpen(item.recordId,event.currentTarget)}>{sourceName(item.label)}</button>)}</nav>}
    <a href={`/vietlegal/documents?record=${encodeURIComponent(record)}${record===target.recordId&&target.find?`&find=${encodeURIComponent(target.find)}`:''}${record===target.recordId?target.anchor||'':''}`} target="_blank" rel="noopener noreferrer">Mở nguồn toàn trang ↗</a>
    {target.asOf&&<p>Ngày tình huống: {target.asOf}. Các công cụ đối chiếu được điền sẵn mốc này; bạn có thể đổi ngày để kiểm tra.</p>}
   </div>

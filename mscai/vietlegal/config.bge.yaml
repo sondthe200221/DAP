@@ -31,7 +31,7 @@ retrieval:
     candidate_k: 16
     max_tokens: 256
     threads: 4
-    accented_only: true
+    accented_only: false  # Full hybrid for accented and unaccented questions.
   dense:
     path: data/qdrant-v2
     model_path: models/nemotron_embed
@@ -52,5 +52,18 @@ reranker:
   enabled: false
   model_path: models/phobert_reranker
 nli:
-  enabled: false
-  model_path: models/phobert_nli
+  enabled: true
+  backend: onnx_cpu
+  model_path: models/cpu_nli_fp32
+  artifact_sha256: f8cf1ba1eae2374e0fc600326360b27e03e0642bd3937afce917638fb95df118
+  policy: enforce
+  entailment_threshold: 0.8
+  contradiction_threshold: 0.8
+  max_tokens: 384
+  max_claim_tokens: 160
+  overlap_tokens: 32
+  max_windows: 8
+  max_claims: 12
+  max_pairs: 24
+  repair_attempts: 1
+  threads: 4

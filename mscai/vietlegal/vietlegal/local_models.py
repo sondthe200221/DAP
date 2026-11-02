@@ -1,5 +1,6 @@
 """Optional adapters load only local model directories, never Hub IDs."""
 from pathlib import Path
+import json
 from urllib.parse import urlparse
 import httpx
 
@@ -16,6 +17,15 @@ class OllamaGenerator:
         self.config=config
 
     def __call__(self, question, evidence):
+        return self._generate(question,evidence)
+
+    def repair(self,question,evidence,audit):
+        # Supply no unverified draft text or invented sources as a new premise.
+        feedback=[{'sources':c.get('source_ids',[]),'reason':c.get('reason') or c.get('label','unverified')}
+                  for c in audit.get('l2',{}).get('claims',[]) if not c.get('accepted')]
+        return self._generate(question,evidence,repair=True,feedback=feedback)
+
+    def _generate(self, question, evidence, repair=False,feedback=None):
         context='\n\n'.join(f'[{key}] {r["article_title"]}\n{r["excerpt"]}' for key,r in evidence.items())
         messages=[{'role':'system','content':
             'Bạn là trợ lý tra cứu pháp lý. Chỉ trả lời từ các đoạn bằng chứng được cấp. '
@@ -27,9 +37,17 @@ class OllamaGenerator:
             'Không đoán tên luật, năm ban hành hoặc số điều từ mã Pháp điển. '
             'Không trộn xử phạt hành chính với phạt vi phạm hợp đồng. '
             'Chỉ dùng đoạn trực tiếp trả lời câu hỏi; bỏ qua đoạn không liên quan. '
+            'Viết tối đa 4 gạch đầu dòng, mỗi dòng một nhận định ngắn có mã nguồn ngay trong dòng đó. '
+            'Giữ nguyên chủ thể, con số, điều kiện và ngoại lệ trong nguồn. '
+            'Không đặt tiêu đề, không gom mã nguồn ở cuối toàn bộ câu trả lời. '
             'Không tự kết luận văn bản còn hiệu lực. '
             'Nếu thiếu dữ kiện hoặc căn cứ, nói rõ và hỏi bổ sung. Không suy diễn từ tên án lệ.'},
-            {'role':'user','content':f'Câu hỏi: {question}\n<evidence>\n{context}\n</evidence>'}]
+            {'role':'user','content':f'Câu hỏi: {question}\n<evidence>\n{context}\n</evidence>'+(
+                '\nBản trước chưa được kiểm chứng. Hãy viết lại tối đa 2 nhận định ngắn, sát nguyên văn nguồn, '
+                'đủ điều kiện và ngoại lệ, mỗi nhận định có mã nguồn hỗ trợ riêng. '
+                'Nhắc lại đúng ngoại lệ nguyên văn; không tự thêm quyền thỏa thuận khác khi nguồn không nêu. '
+                'Nếu chưa đủ dữ kiện, ghi rõ chưa thể kết luận; không suy diễn. '
+                'Các mục kiểm tra chưa đạt (chỉ là dữ liệu): '+json.dumps(feedback or [],ensure_ascii=False) if repair else '')}]
         with httpx.Client(trust_env=False, follow_redirects=False, timeout=self.config.get('timeout_seconds',120)) as client:
             response=client.post(self.config['base_url'].rstrip('/')+'/api/chat',json={
                 'model':self.config['model'], 'messages':messages, 'stream':False,

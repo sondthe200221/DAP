@@ -18,6 +18,14 @@ if ($cpuNeeded -eq '1') {
     uv pip install --python .venv/Scripts/python.exe -r pyproject.toml --extra test --extra cpu-retrieval
     if ($LASTEXITCODE -ne 0) { throw 'CPU retrieval dependencies failed' }
 }
+$nliNeeded = & .venv/Scripts/python.exe -c "import yaml; n=yaml.safe_load(open('$configFile',encoding='utf-8')).get('nli',{}); print(int(n.get('enabled',False) and n.get('backend')=='onnx_cpu'))"
+if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect NLI profile' }
+if ($nliNeeded -eq '1') {
+    uv pip install --python .venv/Scripts/python.exe -r pyproject.toml --extra test --extra cpu-nli
+    if ($LASTEXITCODE -ne 0) { throw 'CPU NLI dependencies failed' }
+    & .venv/Scripts/python.exe scripts/prepare_nli_assets.py --config $configFile
+    if ($LASTEXITCODE -ne 0) { throw 'NLI asset verification failed; existing files were preserved' }
+}
 & .venv/Scripts/python.exe scripts/prepare_corpus.py --dataset-root $DatasetRoot
 if ($LASTEXITCODE -ne 0) { throw 'ETL failed' }
 if ($cpuNeeded -eq '1') {

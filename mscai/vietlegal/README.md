@@ -1,5 +1,7 @@
 # VietLegal — profile triển khai local trong mscai
 
+**02/11/2026 — L2 đã bật thử nghiệm trên BGE + Qwen:** dùng NLI mDeBERTa đã huấn luyện sẵn, ONNX FP32 trên CPU; kiểm tra từng nhận định với đoạn được trích dẫn, giữ lại đầu ra chưa đủ hỗ trợ, cho phép tối đa một lần viết lại qua cả L1/L2. PhoBERT chưa có checkpoint và vẫn tắt. Điểm model chưa hiệu chỉnh thành xác suất đúng pháp lý. [Cách chạy L2 và giới hạn](docs/L2_RUNTIME.md), [nghiệm thu triển khai](reports/l2_20261102/ACCEPTANCE.md).
+
 **02/11/2026 — không cần GPU/model:** bấm `Start-VietLegal-CPU.cmd` tại repository root, hoặc `Start-VietLegal.ps1 -Cpu`. Thêm tìm toàn văn theo cụm từ/mã điều, bộ lọc và đoạn khớp ngay trong màn hình tra cứu; có công cụ backup/restore/diff dữ liệu và thử khôi phục trên môi trường Python mới. [Hướng dẫn CPU](docs/CPU_PRODUCT_RELEASE.md).
 
 **30/10/2026 — Reader và MIX thử nghiệm:** [màn hình đọc](docs/DOCUMENT_READER.md), [lịch sử/so sánh](docs/DOCUMENT_CHANGES.md), [chỉ dẫn thay đổi](docs/INLINE_INSTRUCTIONS.md), [hướng dẫn/đọc song song](docs/GUIDANCE_READER.md) và [MIX có kiểm soát](docs/CONTROLLED_MIX.md) cho 4 điều/5 thao tác trong nhóm Nghị định 168–296. 331 test, build production và 5.951 kiểm tra API đạt. Reader/MIX không cần GPU/model; profile local kiểm tra là `config.bm25.yaml`, giữ nguyên cấu hình BGE/Qwen. Chưa tự hợp nhất toàn corpus hoặc chứng nhận tính áp dụng.
@@ -47,7 +49,7 @@ npm run dev
 ```
 
 Mở http://localhost:5173/vietlegal. Health: http://127.0.0.1:8023/health.
-Chế độ mặc định local tổng hợp câu trả lời qua Ollama rồi kiểm tra mã trích dẫn. Profile `config.bm25.yaml` chỉ hiển thị đoạn trích. Thẻ nguồn giữ URL, record ID và offset excerpt. NLI hiển thị trạng thái chưa bật thay vì điểm tin cậy giả.
+Chế độ mặc định local tổng hợp câu trả lời qua Ollama rồi kiểm tra mã trích dẫn L1 và nội dung L2. Profile `config.bm25.yaml` chỉ hiển thị đoạn trích và không bật NLI. Thẻ nguồn giữ URL, record ID và offset excerpt. Giao diện nêu rõ trạng thái L2 của từng kết quả; lịch sử cũ cần chạy tra cứu lại.
 
 ## Dữ liệu thực tế và điều chỉnh runbook
 
@@ -107,7 +109,7 @@ Loader dùng transaction + upsert theo ID TEXT trong database riêng `vietlegal`
 
 ## Giới hạn hiện tại
 
-Classifier rule-based chỉ nhận một tập từ khóa; có thể từ chối nhầm câu trong phạm vi. BM25 regex có thể trả tài liệu liên quan yếu; cần benchmark và so sánh underthesea/dense/reranker. L1 chỉ kiểm tra mã trích dẫn tồn tại, không kiểm tra ý nghĩa. NLI nếu bật chỉ cảnh báo theo thiết kế cầu chì. Excerpt dài có thể bỏ ngữ cảnh pháp lý; phải mở toàn văn nguồn.
+Classifier rule-based chỉ nhận một tập từ khóa; có thể từ chối nhầm câu trong phạm vi. BM25 regex có thể trả tài liệu liên quan yếu; cần benchmark và so sánh underthesea/dense/reranker. L1 chỉ kiểm tra mã trích dẫn tồn tại, không kiểm tra ý nghĩa. L2 ONNX đang chạy thử nghiệm theo `policy: enforce`: chưa xác nhận được thì giữ lại câu trả lời, vẫn hiển thị nguồn. Các cấu hình NLI cũ không khai báo policy vẫn là advisory. Model có thể bỏ sót hoặc chặn nhầm; chưa được chuyên gia pháp lý kiểm chứng độc lập. Excerpt dài có thể bỏ ngữ cảnh pháp lý; phải mở toàn văn nguồn.
 
 GraphRAG, multi-hop và self-correction chưa bật: đây là hướng phát triển từ PDF, không thuộc baseline kiến trúc runbook đang kiểm chứng.
 

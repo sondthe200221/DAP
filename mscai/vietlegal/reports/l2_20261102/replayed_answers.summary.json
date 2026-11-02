@@ -1,0 +1,9 @@
+{
+  "answers": 78,
+  "decisions": {
+    "block": 78
+  },
+  "known_reversed_deposit_case": "block",
+  "regeneration_performed": false,
+  "independent_legal_gold": false
+}

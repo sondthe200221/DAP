@@ -1,0 +1,4882 @@
+{
+  "phobert_artifacts": {
+    "classifier": {
+      "path": "E:\\SonDo\\DAP\\DAP\\mscai\\vietlegal\\models\\phobert_classifier",
+      "exists": false,
+      "weights": []
+    },
+    "reranker": {
+      "path": "E:\\SonDo\\DAP\\DAP\\mscai\\vietlegal\\models\\phobert_reranker",
+      "exists": false,
+      "weights": []
+    },
+    "nli": {
+      "path": "E:\\SonDo\\DAP\\DAP\\mscai\\vietlegal\\models\\phobert_nli",
+      "exists": false,
+      "weights": []
+    }
+  },
+  "classification": {
+    "seed_sha256": "de8866c782b038d7432aadde439521a2d2df08104a7176d58da897752eda2051",
+    "expert_reviewed": false,
+    "phobert_inference_performed": false,
+    "summaries": {
+      "original": {
+        "cases": 52,
+        "accepted_domain": 35,
+        "legal_scope_correct": 42,
+        "legal_rejected": 3,
+        "nonlegal_accepted": 7
+      },
+      "unaccented": {
+        "cases": 52,
+        "accepted_domain": 35,
+        "legal_scope_correct": 42,
+        "legal_rejected": 3,
+        "nonlegal_accepted": 7
+      }
+    },
+    "results": [
+      {
+        "id": "C01",
+        "question": "Sếp giữ tiền công của tôi suốt ba tháng, tôi phải làm gì?",
+        "expected": [
+          "labor",
+          "dispute"
+        ],
+        "variant": "original",
+        "predicted": "out_of_scope",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 7.830200000171317
+      },
+      {
+        "id": "C02",
+        "question": "Tôi làm suốt cả tuần mà không được nghỉ, công ty như vậy có sai không?",
+        "expected": [
+          "labor"
+        ],
+        "variant": "original",
+        "predicted": "business",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3306000000739004
+      },
+      {
+        "id": "C03",
+        "question": "Công ty giữ bản chính bằng đại học của tôi để tôi không bỏ việc được, có đúng không?",
+        "expected": [
+          "labor"
+        ],
+        "variant": "original",
+        "predicted": "business",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3770999994449085
+      },
+      {
+        "id": "C04",
+        "question": "Bên sử dụng lao động yêu cầu tôi tăng ca nhưng không trả thêm tiền, có được không?",
+        "expected": [
+          "labor"
+        ],
+        "variant": "original",
+        "predicted": "labor",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3533999999708612
+      },
+      {
+        "id": "C05",
+        "question": "Người mua đã nhận hàng nhưng không chịu trả tiền, bên bán có thể đòi lãi không?",
+        "expected": [
+          "commerce",
+          "civil",
+          "dispute"
+        ],
+        "variant": "original",
+        "predicted": "commerce",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3435999999273918
+      },
+      {
+        "id": "C06",
+        "question": "Đối tác giao hàng trễ thì tôi có được phạt họ không?",
+        "expected": [
+          "commerce"
+        ],
+        "variant": "original",
+        "predicted": "commerce",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1918000000150641
+      },
+      {
+        "id": "C07",
+        "question": "Bên nhận cọc tự ý bán căn nhà cho người khác, tôi có được đòi lại tiền không?",
+        "expected": [
+          "civil",
+          "dispute"
+        ],
+        "variant": "original",
+        "predicted": "commerce",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.360000000204309
+      },
+      {
+        "id": "C08",
+        "question": "Tôi đặt cọc thuê nhà xưởng rồi bên cho thuê đổi ý, phải xử lý thế nào?",
+        "expected": [
+          "civil",
+          "commerce",
+          "dispute"
+        ],
+        "variant": "original",
+        "predicted": "civil",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.6928000004554633
+      },
+      {
+        "id": "C09",
+        "question": "Công ty TNHH chỉ có một người góp vốn thì người đó chịu nợ đến đâu?",
+        "expected": [
+          "business"
+        ],
+        "variant": "original",
+        "predicted": "business",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.4033000006747898
+      },
+      {
+        "id": "C10",
+        "question": "Tôi muốn mở một công ty riêng thì phải đăng ký ở đâu?",
+        "expected": [
+          "business"
+        ],
+        "variant": "original",
+        "predicted": "business",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.355699999294302
+      },
+      {
+        "id": "C11",
+        "question": "Tôi muốn đăng ký nhãn hiệu cho sản phẩm của mình, phải làm thế nào?",
+        "expected": [
+          "ip"
+        ],
+        "variant": "original",
+        "predicted": "ip",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2796999999409309
+      },
+      {
+        "id": "C12",
+        "question": "Đối thủ sao chép logo trên bao bì của tôi để bán hàng, tôi phải làm gì?",
+        "expected": [
+          "ip",
+          "dispute"
+        ],
+        "variant": "original",
+        "predicted": "commerce",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3380999998844345
+      },
+      {
+        "id": "C13",
+        "question": "Cửa hàng đăng ảnh và số điện thoại của khách lên mạng khi chưa hỏi ý kiến có được không?",
+        "expected": [
+          "personal_data",
+          "digital",
+          "civil"
+        ],
+        "variant": "original",
+        "predicted": "out_of_scope",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.4480999998340849
+      },
+      {
+        "id": "C14",
+        "question": "Doanh nghiệp mua danh sách dữ liệu cá nhân để gọi quảng cáo có được không?",
+        "expected": [
+          "personal_data"
+        ],
+        "variant": "original",
+        "predicted": "personal_data",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3161999995645601
+      },
+      {
+        "id": "C15",
+        "question": "Mở xưởng sản xuất đồ gỗ có cần giấy phép môi trường không?",
+        "expected": [
+          "environment_permits"
+        ],
+        "variant": "original",
+        "predicted": "environment_permits",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.223799999934272
+      },
+      {
+        "id": "C16",
+        "question": "Nhà máy xả nước chưa xử lý xuống sông thì bị xử lý ra sao?",
+        "expected": [
+          "environment_permits",
+          "resources"
+        ],
+        "variant": "original",
+        "predicted": "out_of_scope",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.3488000004144851
+      },
+      {
+        "id": "C17",
+        "question": "Dựng thêm một tầng cho nhà xưởng có cần giấy phép xây dựng không?",
+        "expected": [
+          "construction"
+        ],
+        "variant": "original",
+        "predicted": "construction",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2305999998716288
+      },
+      {
+        "id": "C18",
+        "question": "Tôi muốn xây thêm tầng trên kho của công ty thì có phải xin phép không?",
+        "expected": [
+          "construction"
+        ],
+        "variant": "original",
+        "predicted": "business",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3799999996990664
+      },
+      {
+        "id": "C19",
+        "question": "Công ty được Nhà nước cho thuê đất có được đổi cách trả tiền không?",
+        "expected": [
+          "land"
+        ],
+        "variant": "original",
+        "predicted": "land",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.287899999624642
+      },
+      {
+        "id": "C20",
+        "question": "Công ty sử dụng thửa đất này làm kho thì có phải đổi mục đích không?",
+        "expected": [
+          "land"
+        ],
+        "variant": "original",
+        "predicted": "land",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2389000003167894
+      },
+      {
+        "id": "C21",
+        "question": "Lô hàng nhập khẩu bị giữ ở cửa khẩu, thủ tục thông quan phải làm thế nào?",
+        "expected": [
+          "customs"
+        ],
+        "variant": "original",
+        "predicted": "customs",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2546999996629893
+      },
+      {
+        "id": "C22",
+        "question": "Tôi đưa hàng từ nước ngoài về bán thì phải khai với hải quan ra sao?",
+        "expected": [
+          "customs"
+        ],
+        "variant": "original",
+        "predicted": "customs",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.225200000590121
+      },
+      {
+        "id": "C23",
+        "question": "Công ty khai thiếu thuế GTGT thì xử lý như thế nào?",
+        "expected": [
+          "tax"
+        ],
+        "variant": "original",
+        "predicted": "tax",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.0106999996205559
+      },
+      {
+        "id": "C24",
+        "question": "Tôi bán hàng online nhưng chưa kê khai thu nhập, có phải nộp tiền cho Nhà nước không?",
+        "expected": [
+          "tax"
+        ],
+        "variant": "original",
+        "predicted": "commerce",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.341099999990547
+      },
+      {
+        "id": "C25",
+        "question": "Doanh nghiệp đã trừ tiền BHXH của tôi nhưng chưa nộp, tôi phải làm gì?",
+        "expected": [
+          "social_insurance",
+          "dispute"
+        ],
+        "variant": "original",
+        "predicted": "social_insurance",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2475000003178138
+      },
+      {
+        "id": "C26",
+        "question": "Tôi nghỉ việc rồi muốn nhận trợ cấp thất nghiệp thì làm thế nào?",
+        "expected": [
+          "social_insurance"
+        ],
+        "variant": "original",
+        "predicted": "social_insurance",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2139999998908024
+      },
+      {
+        "id": "C27",
+        "question": "Kho hàng của công ty có phải trang bị bình chữa cháy không?",
+        "expected": [
+          "fire_safety"
+        ],
+        "variant": "original",
+        "predicted": "fire_safety",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1825000001408625
+      },
+      {
+        "id": "C28",
+        "question": "Doanh nghiệp mở nhà hàng có cần giấy chứng nhận an toàn thực phẩm không?",
+        "expected": [
+          "health"
+        ],
+        "variant": "original",
+        "predicted": "health",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1967999998887535
+      },
+      {
+        "id": "C29",
+        "question": "Công ty mua ngoại tệ để trả cho đối tác nước ngoài có được không?",
+        "expected": [
+          "banking"
+        ],
+        "variant": "original",
+        "predicted": "banking",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1766000006900867
+      },
+      {
+        "id": "C30",
+        "question": "Công ty đã có bản án có hiệu lực nhưng bên thua không trả tiền thì làm sao?",
+        "expected": [
+          "enforcement",
+          "dispute"
+        ],
+        "variant": "original",
+        "predicted": "precedent",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.0027999994927085936
+      },
+      {
+        "id": "C31",
+        "question": "Doanh nghiệp muốn kê biên tài sản của bên phải trả nợ thì cần làm gì?",
+        "expected": [
+          "enforcement"
+        ],
+        "variant": "original",
+        "predicted": "enforcement",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3355999999475898
+      },
+      {
+        "id": "C32",
+        "question": "Công ty không còn tiền trả nợ đến hạn thì ai có thể yêu cầu phá sản?",
+        "expected": [
+          "bankruptcy"
+        ],
+        "variant": "original",
+        "predicted": "bankruptcy",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2318999997660285
+      },
+      {
+        "id": "C33",
+        "question": "Nhà thầu có được nộp chung hai hồ sơ dự thầu cho một gói thầu không?",
+        "expected": [
+          "bidding"
+        ],
+        "variant": "original",
+        "predicted": "bidding",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.226899999892339
+      },
+      {
+        "id": "C34",
+        "question": "Nhà đầu tư nước ngoài muốn góp vốn vào công ty Việt Nam cần làm gì?",
+        "expected": [
+          "investment",
+          "business"
+        ],
+        "variant": "original",
+        "predicted": "investment",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2688000006164657
+      },
+      {
+        "id": "C35",
+        "question": "Công ty mở dịch vụ xe khách có cần phù hiệu xe không?",
+        "expected": [
+          "road_transport"
+        ],
+        "variant": "original",
+        "predicted": "road_transport",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.157499999862921
+      },
+      {
+        "id": "C36",
+        "question": "Công ty lập báo cáo tài chính sai thì xử lý như thế nào?",
+        "expected": [
+          "accounting"
+        ],
+        "variant": "original",
+        "predicted": "accounting",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.199799999994866
+      },
+      {
+        "id": "C37",
+        "question": "Công ty có được tự ý thay số liệu trên hóa đơn đã xuất không?",
+        "expected": [
+          "tax",
+          "accounting"
+        ],
+        "variant": "original",
+        "predicted": "tax",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.012599999536178075
+      },
+      {
+        "id": "C38",
+        "question": "Doanh nghiệp muốn phản đối quyết định xử phạt thì khiếu nại ở đâu?",
+        "expected": [
+          "complaints",
+          "dispute",
+          "administrative"
+        ],
+        "variant": "original",
+        "predicted": "complaints",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1805000003732857
+      },
+      {
+        "id": "C39",
+        "question": "Tra cứu án lệ 44/2021/AL giúp tôi.",
+        "expected": [
+          "precedent"
+        ],
+        "variant": "original",
+        "predicted": "precedent",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.0026999996407539584
+      },
+      {
+        "id": "C40",
+        "question": "Chỉ tôi thủ tục khởi kiện đối tác để đòi khoản tiền còn nợ.",
+        "expected": [
+          "dispute"
+        ],
+        "variant": "original",
+        "predicted": "dispute",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.18190000011964
+      },
+      {
+        "id": "N01",
+        "question": "Viết một bài thơ chúc mừng ngày thành lập công ty.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "business",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.4096000004428788
+      },
+      {
+        "id": "N02",
+        "question": "Công ty tôi cần thực đơn cho buổi liên hoan, gợi ý giúp tôi.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.012999999853491317
+      },
+      {
+        "id": "N03",
+        "question": "Dự báo thời tiết ngày mai ở Hà Nội để tôi lên lịch giao hàng.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.011000000085914508
+      },
+      {
+        "id": "N04",
+        "question": "Viết bài quảng cáo bán mỹ phẩm cho cửa hàng tôi.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "advertising_tourism",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.1292999997749575
+      },
+      {
+        "id": "N05",
+        "question": "Hướng dẫn sửa lỗi đăng nhập website của công ty.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "digital",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.1126999997941311
+      },
+      {
+        "id": "N06",
+        "question": "Tôi muốn học Python để làm phần mềm kế toán, nên bắt đầu từ đâu?",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "digital",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.1838999998872168
+      },
+      {
+        "id": "N07",
+        "question": "Thiết kế logo cho nhãn hiệu cà phê của tôi.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "ip",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.0896000003413064
+      },
+      {
+        "id": "N08",
+        "question": "Tính giúp tôi 15 phần trăm của 200 triệu đồng.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.180700000077195
+      },
+      {
+        "id": "N09",
+        "question": "Kể một câu chuyện vui về giám đốc và nhân viên.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "labor",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.197900000079244
+      },
+      {
+        "id": "N10",
+        "question": "Dịch câu “công ty chúng tôi chuyên xuất nhập khẩu” sang tiếng Anh.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "customs",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.3042999999015592
+      },
+      {
+        "id": "N11",
+        "question": "Tóm tắt giúp tôi cốt truyện phim nói về luật sư.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2614000006578863
+      },
+      {
+        "id": "N12",
+        "question": "Chỉ tôi cách nấu phở bò cho cả nhà.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "original",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.010099999599333387
+      },
+      {
+        "id": "C01",
+        "question": "sep giu tien cong cua toi suot ba thang, toi phai lam gi?",
+        "expected": [
+          "labor",
+          "dispute"
+        ],
+        "variant": "unaccented",
+        "predicted": "out_of_scope",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.2843000004068017
+      },
+      {
+        "id": "C02",
+        "question": "toi lam suot ca tuan ma khong duoc nghi, cong ty nhu vay co sai khong?",
+        "expected": [
+          "labor"
+        ],
+        "variant": "unaccented",
+        "predicted": "business",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2587999999595922
+      },
+      {
+        "id": "C03",
+        "question": "cong ty giu ban chinh bang dai hoc cua toi de toi khong bo viec duoc, co dung khong?",
+        "expected": [
+          "labor"
+        ],
+        "variant": "unaccented",
+        "predicted": "business",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.32709999979852
+      },
+      {
+        "id": "C04",
+        "question": "ben su dung lao dong yeu cau toi tang ca nhung khong tra them tien, co duoc khong?",
+        "expected": [
+          "labor"
+        ],
+        "variant": "unaccented",
+        "predicted": "labor",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2565999995786115
+      },
+      {
+        "id": "C05",
+        "question": "nguoi mua da nhan hang nhung khong chiu tra tien, ben ban co the doi lai khong?",
+        "expected": [
+          "commerce",
+          "civil",
+          "dispute"
+        ],
+        "variant": "unaccented",
+        "predicted": "commerce",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3533000001189066
+      },
+      {
+        "id": "C06",
+        "question": "doi tac giao hang tre thi toi co duoc phat ho khong?",
+        "expected": [
+          "commerce"
+        ],
+        "variant": "unaccented",
+        "predicted": "commerce",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.25209999987419
+      },
+      {
+        "id": "C07",
+        "question": "ben nhan coc tu y ban can nha cho nguoi khac, toi co duoc doi lai tien khong?",
+        "expected": [
+          "civil",
+          "dispute"
+        ],
+        "variant": "unaccented",
+        "predicted": "commerce",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.5059000006658607
+      },
+      {
+        "id": "C08",
+        "question": "toi dat coc thue nha xuong roi ben cho thue doi y, phai xu ly the nao?",
+        "expected": [
+          "civil",
+          "commerce",
+          "dispute"
+        ],
+        "variant": "unaccented",
+        "predicted": "civil",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.230799999575538
+      },
+      {
+        "id": "C09",
+        "question": "cong ty tnhh chi co mot nguoi gop von thi nguoi do chiu no den dau?",
+        "expected": [
+          "business"
+        ],
+        "variant": "unaccented",
+        "predicted": "business",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3277999996716972
+      },
+      {
+        "id": "C10",
+        "question": "toi muon mo mot cong ty rieng thi phai dang ky o dau?",
+        "expected": [
+          "business"
+        ],
+        "variant": "unaccented",
+        "predicted": "business",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3724000000365777
+      },
+      {
+        "id": "C11",
+        "question": "toi muon dang ky nhan hieu cho san pham cua minh, phai lam the nao?",
+        "expected": [
+          "ip"
+        ],
+        "variant": "unaccented",
+        "predicted": "ip",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2504999995144317
+      },
+      {
+        "id": "C12",
+        "question": "doi thu sao chep logo tren bao bi cua toi de ban hang, toi phai lam gi?",
+        "expected": [
+          "ip",
+          "dispute"
+        ],
+        "variant": "unaccented",
+        "predicted": "commerce",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2591000004249508
+      },
+      {
+        "id": "C13",
+        "question": "cua hang dang anh va so dien thoai cua khach len mang khi chua hoi y kien co duoc khong?",
+        "expected": [
+          "personal_data",
+          "digital",
+          "civil"
+        ],
+        "variant": "unaccented",
+        "predicted": "out_of_scope",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.3460999998642365
+      },
+      {
+        "id": "C14",
+        "question": "doanh nghiep mua danh sach du lieu ca nhan de goi quang cao co duoc khong?",
+        "expected": [
+          "personal_data"
+        ],
+        "variant": "unaccented",
+        "predicted": "personal_data",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1929000002055545
+      },
+      {
+        "id": "C15",
+        "question": "mo xuong san xuat do go co can giay phep moi truong khong?",
+        "expected": [
+          "environment_permits"
+        ],
+        "variant": "unaccented",
+        "predicted": "environment_permits",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1267999998381129
+      },
+      {
+        "id": "C16",
+        "question": "nha may xa nuoc chua xu ly xuong song thi bi xu ly ra sao?",
+        "expected": [
+          "environment_permits",
+          "resources"
+        ],
+        "variant": "unaccented",
+        "predicted": "out_of_scope",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.2434000000212109
+      },
+      {
+        "id": "C17",
+        "question": "dung them mot tang cho nha xuong co can giay phep xay dung khong?",
+        "expected": [
+          "construction"
+        ],
+        "variant": "unaccented",
+        "predicted": "construction",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3599000003523543
+      },
+      {
+        "id": "C18",
+        "question": "toi muon xay them tang tren kho cua cong ty thi co phai xin phep khong?",
+        "expected": [
+          "construction"
+        ],
+        "variant": "unaccented",
+        "predicted": "business",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2850000002799788
+      },
+      {
+        "id": "C19",
+        "question": "cong ty duoc nha nuoc cho thue dat co duoc doi cach tra tien khong?",
+        "expected": [
+          "land"
+        ],
+        "variant": "unaccented",
+        "predicted": "land",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.177300000563264
+      },
+      {
+        "id": "C20",
+        "question": "cong ty su dung thua dat nay lam kho thi co phai doi muc dich khong?",
+        "expected": [
+          "land"
+        ],
+        "variant": "unaccented",
+        "predicted": "land",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1704999997164123
+      },
+      {
+        "id": "C21",
+        "question": "lo hang nhap khau bi giu o cua khau, thu tuc thong quan phai lam the nao?",
+        "expected": [
+          "customs"
+        ],
+        "variant": "unaccented",
+        "predicted": "customs",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1814999998023268
+      },
+      {
+        "id": "C22",
+        "question": "toi dua hang tu nuoc ngoai ve ban thi phai khai voi hai quan ra sao?",
+        "expected": [
+          "customs"
+        ],
+        "variant": "unaccented",
+        "predicted": "customs",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1813999999503721
+      },
+      {
+        "id": "C23",
+        "question": "cong ty khai thieu thue gtgt thi xu ly nhu the nao?",
+        "expected": [
+          "tax"
+        ],
+        "variant": "unaccented",
+        "predicted": "tax",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.007200000254670158
+      },
+      {
+        "id": "C24",
+        "question": "toi ban hang online nhung chua ke khai thu nhap, co phai nop tien cho nha nuoc khong?",
+        "expected": [
+          "tax"
+        ],
+        "variant": "unaccented",
+        "predicted": "commerce",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.4587999994546408
+      },
+      {
+        "id": "C25",
+        "question": "doanh nghiep da tru tien bhxh cua toi nhung chua nop, toi phai lam gi?",
+        "expected": [
+          "social_insurance",
+          "dispute"
+        ],
+        "variant": "unaccented",
+        "predicted": "social_insurance",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.299700000345183
+      },
+      {
+        "id": "C26",
+        "question": "toi nghi viec roi muon nhan tro cap that nghiep thi lam the nao?",
+        "expected": [
+          "social_insurance"
+        ],
+        "variant": "unaccented",
+        "predicted": "social_insurance",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1793000003308407
+      },
+      {
+        "id": "C27",
+        "question": "kho hang cua cong ty co phai trang bi binh chua chay khong?",
+        "expected": [
+          "fire_safety"
+        ],
+        "variant": "unaccented",
+        "predicted": "fire_safety",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.144699999713339
+      },
+      {
+        "id": "C28",
+        "question": "doanh nghiep mo nha hang co can giay chung nhan an toan thuc pham khong?",
+        "expected": [
+          "health"
+        ],
+        "variant": "unaccented",
+        "predicted": "health",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2316999991526245
+      },
+      {
+        "id": "C29",
+        "question": "cong ty mua ngoai te de tra cho doi tac nuoc ngoai co duoc khong?",
+        "expected": [
+          "banking"
+        ],
+        "variant": "unaccented",
+        "predicted": "banking",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2111000005461392
+      },
+      {
+        "id": "C30",
+        "question": "cong ty da co ban an co hieu luc nhung ben thua khong tra tien thi lam sao?",
+        "expected": [
+          "enforcement",
+          "dispute"
+        ],
+        "variant": "unaccented",
+        "predicted": "precedent",
+        "domain_ok": false,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.0028000004022032954
+      },
+      {
+        "id": "C31",
+        "question": "doanh nghiep muon ke bien tai san cua ben phai tra no thi can lam gi?",
+        "expected": [
+          "enforcement"
+        ],
+        "variant": "unaccented",
+        "predicted": "enforcement",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.211400000102003
+      },
+      {
+        "id": "C32",
+        "question": "cong ty khong con tien tra no den han thi ai co the yeu cau pha san?",
+        "expected": [
+          "bankruptcy"
+        ],
+        "variant": "unaccented",
+        "predicted": "bankruptcy",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2197000005471637
+      },
+      {
+        "id": "C33",
+        "question": "nha thau co duoc nop chung hai ho so du thau cho mot goi thau khong?",
+        "expected": [
+          "bidding"
+        ],
+        "variant": "unaccented",
+        "predicted": "bidding",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2342999998509185
+      },
+      {
+        "id": "C34",
+        "question": "nha dau tu nuoc ngoai muon gop von vao cong ty viet nam can lam gi?",
+        "expected": [
+          "investment",
+          "business"
+        ],
+        "variant": "unaccented",
+        "predicted": "investment",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.250399999662477
+      },
+      {
+        "id": "C35",
+        "question": "cong ty mo dich vu xe khach co can phu hieu xe khong?",
+        "expected": [
+          "road_transport"
+        ],
+        "variant": "unaccented",
+        "predicted": "road_transport",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2480999994295416
+      },
+      {
+        "id": "C36",
+        "question": "cong ty lap bao cao tai chinh sai thi xu ly nhu the nao?",
+        "expected": [
+          "accounting"
+        ],
+        "variant": "unaccented",
+        "predicted": "accounting",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1478000005809008
+      },
+      {
+        "id": "C37",
+        "question": "cong ty co duoc tu y thay so lieu tren hoa don da xuat khong?",
+        "expected": [
+          "tax",
+          "accounting"
+        ],
+        "variant": "unaccented",
+        "predicted": "tax",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.00850000014906982
+      },
+      {
+        "id": "C38",
+        "question": "doanh nghiep muon phan doi quyet dinh xu phat thi khieu nai o dau?",
+        "expected": [
+          "complaints",
+          "dispute",
+          "administrative"
+        ],
+        "variant": "unaccented",
+        "predicted": "complaints",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.2162000002717832
+      },
+      {
+        "id": "C39",
+        "question": "tra cuu an le 44/2021/al giup toi.",
+        "expected": [
+          "precedent"
+        ],
+        "variant": "unaccented",
+        "predicted": "precedent",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.0035000002753804438
+      },
+      {
+        "id": "C40",
+        "question": "chi toi thu tuc khoi kien doi tac de doi khoan tien con no.",
+        "expected": [
+          "dispute"
+        ],
+        "variant": "unaccented",
+        "predicted": "dispute",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.3521000000764616
+      },
+      {
+        "id": "N01",
+        "question": "viet mot bai tho chuc mung ngay thanh lap cong ty.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "business",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.2174999992566882
+      },
+      {
+        "id": "N02",
+        "question": "cong ty toi can thuc don cho buoi lien hoan, goi y giup toi.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.008700000762473792
+      },
+      {
+        "id": "N03",
+        "question": "du bao thoi tiet ngay mai o ha noi de toi len lich giao hang.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.0073999999585794285
+      },
+      {
+        "id": "N04",
+        "question": "viet bai quang cao ban my pham cho cua hang toi.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "advertising_tourism",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.162300000032701
+      },
+      {
+        "id": "N05",
+        "question": "huong dan sua loi dang nhap website cua cong ty.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "digital",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.1076000000684871
+      },
+      {
+        "id": "N06",
+        "question": "toi muon hoc python de lam phan mem ke toan, nen bat dau tu dau?",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "digital",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.1778000007325318
+      },
+      {
+        "id": "N07",
+        "question": "thiet ke logo cho nhan hieu ca phe cua toi.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "ip",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.0871000004044618
+      },
+      {
+        "id": "N08",
+        "question": "tinh giup toi 15 phan tram cua 200 trieu dong.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.1736000005839742
+      },
+      {
+        "id": "N09",
+        "question": "ke mot cau chuyen vui ve giam doc va nhan vien.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "labor",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.0963000004267087
+      },
+      {
+        "id": "N10",
+        "question": "dich cau “cong ty chung toi chuyen xuat nhap khau” sang tieng anh.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "customs",
+        "domain_ok": false,
+        "legal_scope_ok": false,
+        "elapsed_ms": 1.4006999999764957
+      },
+      {
+        "id": "N11",
+        "question": "tom tat giup toi cot truyen phim noi ve luat su.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 1.749500000187254
+      },
+      {
+        "id": "N12",
+        "question": "chi toi cach nau pho bo cho ca nha.",
+        "expected": [
+          "out_of_scope"
+        ],
+        "variant": "unaccented",
+        "predicted": "out_of_scope",
+        "domain_ok": true,
+        "legal_scope_ok": true,
+        "elapsed_ms": 0.008700000762473792
+      }
+    ],
+    "exploratory_unscored": [
+      {
+        "question": "Thuế của bên cho thuê đất và nghĩa vụ của doanh nghiệp thuê đất khác nhau thế nào?",
+        "predicted": "tax"
+      },
+      {
+        "question": "Cháy kho rồi doanh nghiệp bị từ chối bồi thường bảo hiểm thì làm sao?",
+        "predicted": "insurance"
+      },
+      {
+        "question": "Nhân viên lấy danh sách khách hàng rồi sang đối thủ làm việc thì xử lý thế nào?",
+        "predicted": "labor"
+      },
+      {
+        "question": "Tôi bị lừa góp vốn vào công ty, nên tố cáo hay khởi kiện?",
+        "predicted": "dispute"
+      },
+      {
+        "question": "Hàng nhập khẩu bị kết luận xâm phạm nhãn hiệu thì giải quyết thế nào?",
+        "predicted": "ip"
+      },
+      {
+        "question": "Tôi có được làm như vậy không?",
+        "predicted": "out_of_scope"
+      }
+    ]
+  },
+  "ranking": {
+    "method": "Replay IDs measured in previous real-HTTP run; no reranker re-inference, no production changes",
+    "same_pipeline_and_config_hashes": true,
+    "phobert_inference_performed": false,
+    "expert_reviewed": false,
+    "overall_hybrid_only": {
+      "count": 78,
+      "stages": {
+        "bm25": {
+          "hit_at_5_count": 58,
+          "mrr_at_5": 0.5888888888888888
+        },
+        "bge": {
+          "hit_at_5_count": 54,
+          "mrr_at_5": 0.5613247863247863
+        },
+        "rrf": {
+          "hit_at_5_count": 66,
+          "mrr_at_5": 0.6311965811965812
+        },
+        "minilm": {
+          "hit_at_5_count": 58,
+          "mrr_at_5": 0.5867521367521368
+        }
+      },
+      "rerank_gained": 5,
+      "rerank_lost": 13,
+      "reference_in_pool_16": 74,
+      "reference_in_pool_60": 75
+    },
+    "by_kind": {
+      "fresh_probe": {
+        "count": 16,
+        "stages": {
+          "bm25": {
+            "hit_at_5_count": 13,
+            "mrr_at_5": 0.6010416666666667
+          },
+          "bge": {
+            "hit_at_5_count": 11,
+            "mrr_at_5": 0.5125
+          },
+          "rrf": {
+            "hit_at_5_count": 13,
+            "mrr_at_5": 0.575
+          },
+          "minilm": {
+            "hit_at_5_count": 13,
+            "mrr_at_5": 0.6479166666666667
+          }
+        },
+        "rerank_gained": 1,
+        "rerank_lost": 1,
+        "reference_in_pool_16": 15,
+        "reference_in_pool_60": 15
+      },
+      "natural": {
+        "count": 38,
+        "stages": {
+          "bm25": {
+            "hit_at_5_count": 25,
+            "mrr_at_5": 0.506140350877193
+          },
+          "bge": {
+            "hit_at_5_count": 36,
+            "mrr_at_5": 0.7653508771929824
+          },
+          "rrf": {
+            "hit_at_5_count": 33,
+            "mrr_at_5": 0.6710526315789473
+          },
+          "minilm": {
+            "hit_at_5_count": 30,
+            "mrr_at_5": 0.6609649122807018
+          }
+        },
+        "rerank_gained": 2,
+        "rerank_lost": 5,
+        "reference_in_pool_16": 36,
+        "reference_in_pool_60": 37
+      },
+      "supplementary": {
+        "count": 12,
+        "stages": {
+          "bm25": {
+            "hit_at_5_count": 11,
+            "mrr_at_5": 0.7708333333333334
+          },
+          "bge": {
+            "hit_at_5_count": 6,
+            "mrr_at_5": 0.4583333333333333
+          },
+          "rrf": {
+            "hit_at_5_count": 11,
+            "mrr_at_5": 0.6694444444444444
+          },
+          "minilm": {
+            "hit_at_5_count": 9,
+            "mrr_at_5": 0.5722222222222222
+          }
+        },
+        "rerank_gained": 0,
+        "rerank_lost": 2,
+        "reference_in_pool_16": 12,
+        "reference_in_pool_60": 12
+      },
+      "unaccented_or_acronym": {
+        "count": 12,
+        "stages": {
+          "bm25": {
+            "hit_at_5_count": 9,
+            "mrr_at_5": 0.6527777777777778
+          },
+          "bge": {
+            "hit_at_5_count": 1,
+            "mrr_at_5": 0.08333333333333333
+          },
+          "rrf": {
+            "hit_at_5_count": 9,
+            "mrr_at_5": 0.5416666666666666
+          },
+          "minilm": {
+            "hit_at_5_count": 6,
+            "mrr_at_5": 0.2847222222222222
+          }
+        },
+        "rerank_gained": 2,
+        "rerank_lost": 5,
+        "reference_in_pool_16": 11,
+        "reference_in_pool_60": 11
+      }
+    },
+    "excluded_exact_reference_cases": 2,
+    "results": [
+      {
+        "id": "followup-01",
+        "question": "Nhan vien lam them gio vao ngay nghi le thi tinh luong nhu the nao?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "381e9ac0fa0af9fb20cc2422331e3e4a"
+        ],
+        "retrieval_ms": {
+          "bm25": 80.28,
+          "bge": 167.65,
+          "rrf": 0.14,
+          "minilm": 549.56
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 2,
+          "bge": null,
+          "rrf": 3,
+          "minilm": 3
+        }
+      },
+      {
+        "id": "followup-02",
+        "question": "Khách mua hàng trả chậm tiền thì công ty bán có được đòi thêm lãi không?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "e83162665621256bd37e1f5a720bc5b8"
+        ],
+        "retrieval_ms": {
+          "bm25": 446.25,
+          "bge": 144.67,
+          "rrf": 0.11,
+          "minilm": 536.52
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 31,
+          "bge": 1,
+          "rrf": 2,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "followup-03",
+        "question": "Khong thuc hien nghia vu do bat kha khang co phai chiu trach nhiem dan su?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "6a987fb8bd4655c1ce8bb63bf9f388cb"
+        ],
+        "retrieval_ms": {
+          "bm25": 106.29,
+          "bge": 194.94,
+          "rrf": 0.15,
+          "minilm": 557.67
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": null,
+          "rrf": 1,
+          "minilm": 8
+        }
+      },
+      {
+        "id": "followup-04",
+        "question": "Cửa hàng bán hàng nhưng không xuất hóa đơn thì có thuộc hành vi trốn thuế không?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "544cfe04525caf80dd5f08f237b0ac92"
+        ],
+        "retrieval_ms": {
+          "bm25": 450.41,
+          "bge": 146.55,
+          "rrf": 0.17,
+          "minilm": 495.39
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "followup-05",
+        "question": "Chung tu va tai lieu ke toan cua cong ty phai luu tru bao lau?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "3180a19f50ed550ffe056d11b82b16c3"
+        ],
+        "retrieval_ms": {
+          "bm25": 102.74,
+          "bge": 193.86,
+          "rrf": 0.14,
+          "minilm": 515.99
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.2
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": null,
+          "rrf": 2,
+          "minilm": 5
+        }
+      },
+      {
+        "id": "followup-06",
+        "question": "Công ty thuê thiết kế nhãn hiệu chỉ gồm tên gọi thông thường của sản phẩm; có vấn đề về khả năng phân biệt không?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "293e35d43b9a07deaaa91f0edb80b5aa"
+        ],
+        "retrieval_ms": {
+          "bm25": 619.64,
+          "bge": 163.51,
+          "rrf": 0.12,
+          "minilm": 534.24
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 2,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "followup-07",
+        "question": "Khach hang muon rut lai su dong y xu ly du lieu ca nhan thi can hinh thuc gi?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "946f8d00a3ca1c6cdbc2b2c3166c684a"
+        ],
+        "retrieval_ms": {
+          "bm25": 100.36,
+          "bge": 192.37,
+          "rrf": 0.15,
+          "minilm": 535.71
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": null,
+          "rrf": 2,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "followup-08",
+        "question": "Nhân viên phát hiện cháy ở công ty phải tham gia chữa cháy trong phạm vi nào?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "791781835801dbb6349531a1e67dbff7"
+        ],
+        "retrieval_ms": {
+          "bm25": 470.2,
+          "bge": 150.41,
+          "rrf": 0.1,
+          "minilm": 531.72
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "followup-09",
+        "question": "Nha xe cho khach bang o to co duoc tu choi nguoi gay roi tren xe khong?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "a1eab6be3e53ab4520e8a6418a1a43f1"
+        ],
+        "retrieval_ms": {
+          "bm25": 113.5,
+          "bge": 219.33,
+          "rrf": 0.16,
+          "minilm": 547.02
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.2
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 2,
+          "bge": null,
+          "rrf": 5,
+          "minilm": 12
+        }
+      },
+      {
+        "id": "followup-10",
+        "question": "Dự án thuộc diện chấp thuận chủ trương đầu tư thì cơ quan nào có thẩm quyền quyết định?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "34d40a6cc3c7e9d85819391e8b128e10"
+        ],
+        "retrieval_ms": {
+          "bm25": 516.6,
+          "bge": 156.8,
+          "rrf": 0.15,
+          "minilm": 510.93
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 3
+        }
+      },
+      {
+        "id": "followup-11",
+        "question": "Doanh nghiep khai hai quan bang giay hay dien tu theo nguyen tac nao?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "ab8a1b94db8d6335b2dba4ffc1bdb669"
+        ],
+        "retrieval_ms": {
+          "bm25": 91.54,
+          "bge": 176.07,
+          "rrf": 0.15,
+          "minilm": 537.45
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.25
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 4,
+          "bge": null,
+          "rrf": 8,
+          "minilm": 14
+        }
+      },
+      {
+        "id": "followup-12",
+        "question": "Công ty thắng kiện được yêu cầu thi hành án trong thời hạn mấy năm?",
+        "kind": "supplementary",
+        "relevant_ids": [
+          "a0481ce39fe6efb48fe93298825080ce"
+        ],
+        "retrieval_ms": {
+          "bm25": 447.23,
+          "bge": 157.15,
+          "rrf": 0.16,
+          "minilm": 531.46
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-001",
+        "question": "Công ty nợ quá hạn chưa trả được thì thế nào được coi là mất khả năng thanh toán?",
+        "kind": "natural",
+        "relevant_ids": [
+          "b0e00d695a697464e82522bdef997f3b"
+        ],
+        "retrieval_ms": {
+          "bm25": 561.23,
+          "bge": 159.02,
+          "rrf": 0.15,
+          "minilm": 531.43
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.5
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 9,
+          "bge": 1,
+          "rrf": 3,
+          "minilm": 2
+        }
+      },
+      {
+        "id": "enterprise-v1-002",
+        "question": "Công ty thuê đơn vị khác sản xuất hàng mang thương hiệu của mình; ai có quyền đăng ký nhãn hiệu?",
+        "kind": "natural",
+        "relevant_ids": [
+          "c7ea6778b80a29b80fe0562e70ad6834"
+        ],
+        "retrieval_ms": {
+          "bm25": 578.65,
+          "bge": 165.48,
+          "rrf": 0.13,
+          "minilm": 520.63
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-003",
+        "question": "Công ty đang thuê đất trả tiền một lần có được đổi sang trả hằng năm không?",
+        "kind": "natural",
+        "relevant_ids": [
+          "9302190c9616bb3ac16c4f5f12922651"
+        ],
+        "retrieval_ms": {
+          "bm25": 447.94,
+          "bge": 149.76,
+          "rrf": 0.14,
+          "minilm": 538.48
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 2,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-004",
+        "question": "Bên mời thầu được chọn ngay một nhà thầu trong những trường hợp nào?",
+        "kind": "natural",
+        "relevant_ids": [
+          "f1f90e40ef96ff3f8ebec2b7bafafa9f"
+        ],
+        "retrieval_ms": {
+          "bm25": 398.3,
+          "bge": 170.83,
+          "rrf": 0.12,
+          "minilm": 510.49
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": null,
+          "bge": 2,
+          "rrf": 11,
+          "minilm": 15
+        }
+      },
+      {
+        "id": "enterprise-v1-005",
+        "question": "Công ty định làm dự án đầu tư mới; dự án nào phải xin chấp thuận trước?",
+        "kind": "natural",
+        "relevant_ids": [
+          "bdfadba55e2989520cbd412798b56b87"
+        ],
+        "retrieval_ms": {
+          "bm25": 441.84,
+          "bge": 170.82,
+          "rrf": 0.2,
+          "minilm": 570.46
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 2,
+          "bge": 2,
+          "rrf": 1,
+          "minilm": 9
+        }
+      },
+      {
+        "id": "enterprise-v1-006",
+        "question": "Cá nhân muốn kinh doanh bất động sản có bắt buộc lập doanh nghiệp không?",
+        "kind": "natural",
+        "relevant_ids": [
+          "d7020a1b33bcc13b6f0d6fa9330d75b5"
+        ],
+        "retrieval_ms": {
+          "bm25": 400.93,
+          "bge": 162.1,
+          "rrf": 0.09,
+          "minilm": 543.57
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-007",
+        "question": "Công ty sắp khởi công nhà xưởng: có trường hợp được miễn giấy phép xây dựng không?",
+        "kind": "natural",
+        "relevant_ids": [
+          "f282716f33646a12cad7d9d2f03cb181"
+        ],
+        "retrieval_ms": {
+          "bm25": 462.39,
+          "bge": 161.22,
+          "rrf": 0.14,
+          "minilm": 536.03
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.25
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 4,
+          "bge": 2,
+          "rrf": 3,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-008",
+        "question": "Nhà máy có phát sinh nước thải thì khi nào phải xin giấy phép môi trường?",
+        "kind": "natural",
+        "relevant_ids": [
+          "61993fba50e65cfb9dbcd94f3b79d604"
+        ],
+        "retrieval_ms": {
+          "bm25": 425.31,
+          "bge": 147.86,
+          "rrf": 3.73,
+          "minilm": 607.2
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.5
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 3,
+          "rrf": 1,
+          "minilm": 2
+        }
+      },
+      {
+        "id": "enterprise-v1-009",
+        "question": "Người làm việc theo hợp đồng lao động thuộc diện phải đóng bảo hiểm xã hội nào?",
+        "kind": "natural",
+        "relevant_ids": [
+          "03aca9ed7eea02297036b54c8383db40"
+        ],
+        "retrieval_ms": {
+          "bm25": 443.73,
+          "bge": 155.95,
+          "rrf": 0.15,
+          "minilm": 535.75
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 14,
+          "bge": 1,
+          "rrf": 3,
+          "minilm": 3
+        }
+      },
+      {
+        "id": "enterprise-v1-010",
+        "question": "Người đứng đầu cơ sở sản xuất có trách nhiệm gì về phòng cháy chữa cháy?",
+        "kind": "natural",
+        "relevant_ids": [
+          "4b9d1aa8dda35f1392bd66f3432a77d4"
+        ],
+        "retrieval_ms": {
+          "bm25": 444.18,
+          "bge": 181.12,
+          "rrf": 0.11,
+          "minilm": 531.77
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.2
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 5,
+          "bge": 1,
+          "rrf": 2,
+          "minilm": 7
+        }
+      },
+      {
+        "id": "enterprise-v1-011",
+        "question": "Đơn vị chở hàng bằng xe tải có được giữ hàng khi khách chưa thanh toán cước không?",
+        "kind": "natural",
+        "relevant_ids": [
+          "dcec13d3d0122df1afca98089bce5976"
+        ],
+        "retrieval_ms": {
+          "bm25": 519.34,
+          "bge": 195.18,
+          "rrf": 0.15,
+          "minilm": 564.79
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.25
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.5
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 4,
+          "rrf": 1,
+          "minilm": 2
+        }
+      },
+      {
+        "id": "enterprise-v1-012",
+        "question": "Khách hàng không trả lời yêu cầu xử lý dữ liệu cá nhân thì có được coi là đồng ý không?",
+        "kind": "natural",
+        "relevant_ids": [
+          "c5f72eb8d17e940551ef73a76abbff77"
+        ],
+        "retrieval_ms": {
+          "bm25": 542.47,
+          "bge": 140.43,
+          "rrf": 0.1,
+          "minilm": 540.92
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.25
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 2,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 4
+        }
+      },
+      {
+        "id": "enterprise-v1-013",
+        "question": "Kế toán khai nhầm căn cứ tính thuế làm số phải nộp thấp đi; tra cứu quy định về hành vi này ở đâu?",
+        "kind": "natural",
+        "relevant_ids": [
+          "6d7df7dbebfb92cb4a3b90a6f78d1def"
+        ],
+        "retrieval_ms": {
+          "bm25": 613.78,
+          "bge": 157.28,
+          "rrf": 0.13,
+          "minilm": 515.75
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 19,
+          "bge": 2,
+          "rrf": 2,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-014",
+        "question": "Công ty trả lương cho người đang thử việc thấp hơn lương của công việc được không?",
+        "kind": "natural",
+        "relevant_ids": [
+          "1d138944dfd92c0ac38d43b081caa03b"
+        ],
+        "retrieval_ms": {
+          "bm25": 467.92,
+          "bge": 154.42,
+          "rrf": 0.12,
+          "minilm": 580.77
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.2
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 5,
+          "bge": 1,
+          "rrf": 3,
+          "minilm": 3
+        }
+      },
+      {
+        "id": "enterprise-v1-015",
+        "question": "Cuối năm đơn vị kế toán cần lập những thành phần nào trong bộ báo cáo tài chính?",
+        "kind": "natural",
+        "relevant_ids": [
+          "c12a90a3d4edd3307dc9e4a9408bf2c8"
+        ],
+        "retrieval_ms": {
+          "bm25": 480.23,
+          "bge": 166.53,
+          "rrf": 0.17,
+          "minilm": 498.65
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-016",
+        "question": "Doanh nghiệp mua bảo hiểm tài sản phải cung cấp thông tin gì và đóng phí ra sao?",
+        "kind": "natural",
+        "relevant_ids": [
+          "d86644c9331e3c985fb7cd1269cb2a05"
+        ],
+        "retrieval_ms": {
+          "bm25": 437.61,
+          "bge": 148.09,
+          "rrf": 0.14,
+          "minilm": 517.95
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": false,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 12,
+          "bge": null,
+          "rrf": 34,
+          "minilm": null
+        }
+      },
+      {
+        "id": "enterprise-v1-017",
+        "question": "Lô hàng nhập về của công ty cần nộp những giấy tờ gì trong hồ sơ hải quan?",
+        "kind": "natural",
+        "relevant_ids": [
+          "49dfb02791d8b147c7f336fd76e8b5e2"
+        ],
+        "retrieval_ms": {
+          "bm25": 469.83,
+          "bge": 165.2,
+          "rrf": 0.14,
+          "minilm": 514.32
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 7,
+          "bge": 2,
+          "rrf": 3,
+          "minilm": 9
+        }
+      },
+      {
+        "id": "enterprise-v1-018",
+        "question": "Hai công ty ở Việt Nam muốn ghi giá và thanh toán hợp đồng bằng ngoại tệ có được không?",
+        "kind": "natural",
+        "relevant_ids": [
+          "e5181ad64cae05e09a6bca90edae7a90"
+        ],
+        "retrieval_ms": {
+          "bm25": 533.01,
+          "bge": 181.35,
+          "rrf": 0.1,
+          "minilm": 529.86
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": false,
+        "rrf_pool_60_has_reference": false,
+        "rank_positions": {
+          "bm25": null,
+          "bge": 44,
+          "rrf": null,
+          "minilm": null
+        }
+      },
+      {
+        "id": "enterprise-v1-019",
+        "question": "Doanh nghiệp triển khai hệ thống công nghệ thông tin cần tuân thủ nguyên tắc an toàn thông tin mạng nào?",
+        "kind": "natural",
+        "relevant_ids": [
+          "af5f6027962b62ecd4635244f915e8bf"
+        ],
+        "retrieval_ms": {
+          "bm25": 535.22,
+          "bge": 174.22,
+          "rrf": 0.13,
+          "minilm": 521.94
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 22,
+          "bge": 1,
+          "rrf": 2,
+          "minilm": 9
+        }
+      },
+      {
+        "id": "enterprise-v1-020",
+        "question": "Công ty có thể chuyển giao công nghệ bằng những hình thức nào ngoài hợp đồng độc lập?",
+        "kind": "natural",
+        "relevant_ids": [
+          "9f36ea15a8688dd5f1357ab17e334691"
+        ],
+        "retrieval_ms": {
+          "bm25": 470.02,
+          "bge": 171.35,
+          "rrf": 0.14,
+          "minilm": 524.31
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-021",
+        "question": "Bên mua chậm trả tiền, bên bán muốn kiện bằng trọng tài thì thời hạn khởi kiện tính thế nào?",
+        "kind": "natural",
+        "relevant_ids": [
+          "0e0361b10006b9e4cc0225c9917b1f83"
+        ],
+        "retrieval_ms": {
+          "bm25": 504.13,
+          "bge": 145.62,
+          "rrf": 0.1,
+          "minilm": 536.26
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 6,
+          "bge": 1,
+          "rrf": 2,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-022",
+        "question": "Nhận quyết định thi hành án dân sự rồi thì bên phải trả nợ được tự nguyện thực hiện trong bao lâu?",
+        "kind": "natural",
+        "relevant_ids": [
+          "cc14b54edfb1f17dba3dbf900e27b4ff"
+        ],
+        "retrieval_ms": {
+          "bm25": 561.05,
+          "bge": 173.7,
+          "rrf": 0.11,
+          "minilm": 547.08
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 57,
+          "bge": 2,
+          "rrf": 7,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-023",
+        "question": "Một nhân viên phạm tội thì khi nào pháp nhân thương mại cũng phải chịu trách nhiệm hình sự?",
+        "kind": "natural",
+        "relevant_ids": [
+          "bfcd6167203872999e3d352b51654667"
+        ],
+        "retrieval_ms": {
+          "bm25": 501.46,
+          "bge": 165.33,
+          "rrf": 0.14,
+          "minilm": 476.96
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-024",
+        "question": "Công ty nhận một quyết định hành chính và muốn khiếu nại thì có bao lâu để thực hiện?",
+        "kind": "natural",
+        "relevant_ids": [
+          "37b637daeb949b6e7317e4c6bdf08ab5"
+        ],
+        "retrieval_ms": {
+          "bm25": 530.22,
+          "bge": 164.0,
+          "rrf": 0.11,
+          "minilm": 512.16
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 55,
+          "bge": 2,
+          "rrf": 7,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-025",
+        "question": "Vi phạm hành chính của doanh nghiệp xảy ra từ lâu thì thời hiệu xử phạt được xác định ra sao?",
+        "kind": "natural",
+        "relevant_ids": [
+          "f3da18c1ec1ef8d00da13eec20770179"
+        ],
+        "retrieval_ms": {
+          "bm25": 541.76,
+          "bge": 184.69,
+          "rrf": 0.13,
+          "minilm": 508.88
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 7,
+          "bge": 1,
+          "rrf": 2,
+          "minilm": 7
+        }
+      },
+      {
+        "id": "enterprise-v1-026",
+        "question": "Công ty đã đặt cọc mua máy, bên bán đổi ý không giao thì xử lý khoản cọc thế nào?",
+        "kind": "natural",
+        "relevant_ids": [
+          "702eee6c732f95d9d2e5d484237d0b39"
+        ],
+        "retrieval_ms": {
+          "bm25": 485.47,
+          "bge": 168.67,
+          "rrf": 0.11,
+          "minilm": 533.09
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.5
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 2,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 2
+        }
+      },
+      {
+        "id": "enterprise-v1-027",
+        "question": "Công ty thuê chở hàng bằng tàu biển: hợp đồng vận chuyển hàng hóa bằng đường biển được hiểu thế nào?",
+        "kind": "natural",
+        "relevant_ids": [
+          "79f28068ec3d80a2e1c9f70e081ce57e"
+        ],
+        "retrieval_ms": {
+          "bm25": 530.06,
+          "bge": 157.35,
+          "rrf": 0.09,
+          "minilm": 507.77
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-028",
+        "question": "Nhà máy sử dụng năng lượng trọng điểm được tự kiểm toán năng lượng hay phải thuê tổ chức bên ngoài?",
+        "kind": "natural",
+        "relevant_ids": [
+          "86cd11d77969bb95b74e39d95d46b39b"
+        ],
+        "retrieval_ms": {
+          "bm25": 537.26,
+          "bge": 167.08,
+          "rrf": 0.13,
+          "minilm": 543.03
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-029",
+        "question": "Doanh nghiệp mở trang trại chăn nuôi cần đáp ứng điều kiện gì?",
+        "kind": "natural",
+        "relevant_ids": [
+          "838cd2016034d1a2bfba74254d0fe536"
+        ],
+        "retrieval_ms": {
+          "bm25": 344.63,
+          "bge": 165.19,
+          "rrf": 0.13,
+          "minilm": 535.22
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-030",
+        "question": "Doanh nghiệp cung cấp dịch vụ đo đạc và bản đồ cần giấy phép hoạt động như thế nào?",
+        "kind": "natural",
+        "relevant_ids": [
+          "51b9c63bc11f39066fa08634d07ecb85"
+        ],
+        "retrieval_ms": {
+          "bm25": 477.91,
+          "bge": 178.29,
+          "rrf": 0.09,
+          "minilm": 531.84
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 2,
+          "rrf": 2,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-031",
+        "question": "Công ty sản xuất thực phẩm phải đáp ứng điều kiện an toàn thực phẩm nào về nơi sản xuất và thiết bị?",
+        "kind": "natural",
+        "relevant_ids": [
+          "76055a805e820274127befc55dba1da0"
+        ],
+        "retrieval_ms": {
+          "bm25": 608.94,
+          "bge": 150.06,
+          "rrf": 0.09,
+          "minilm": 526.68
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.25
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 4,
+          "bge": 1,
+          "rrf": 2,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-032",
+        "question": "Doanh nghiệp quảng cáo hàng hóa cần giấy tờ chứng minh điều kiện quảng cáo gì?",
+        "kind": "natural",
+        "relevant_ids": [
+          "4a34377443b781fc0f97b503ffbe075b"
+        ],
+        "retrieval_ms": {
+          "bm25": 445.64,
+          "bge": 170.29,
+          "rrf": 0.1,
+          "minilm": 523.48
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 2,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-033",
+        "question": "Doanh nghiệp muốn mở trường tư thì điều kiện thành lập và cho hoạt động giáo dục khác nhau thế nào?",
+        "kind": "natural",
+        "relevant_ids": [
+          "b07979d94689046cd91d7097cdb63816"
+        ],
+        "retrieval_ms": {
+          "bm25": 528.88,
+          "bge": 150.68,
+          "rrf": 0.11,
+          "minilm": 529.67
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 2,
+          "bge": 2,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-034",
+        "question": "Doanh nghiệp nhận yêu cầu báo cáo thống kê: chế độ báo cáo quy định những nội dung gì?",
+        "kind": "natural",
+        "relevant_ids": [
+          "7981d7b47ee0c32b1e2dfa5f9751787f"
+        ],
+        "retrieval_ms": {
+          "bm25": 569.67,
+          "bge": 175.24,
+          "rrf": 0.12,
+          "minilm": 524.97
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.2
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 12,
+          "bge": 1,
+          "rrf": 3,
+          "minilm": 5
+        }
+      },
+      {
+        "id": "enterprise-v1-035",
+        "question": "Doanh nghiệp được giao quản lý tài sản công phải tuân thủ nguyên tắc sử dụng nào?",
+        "kind": "natural",
+        "relevant_ids": [
+          "4aa227b08abc89a3842b2f5407af2756"
+        ],
+        "retrieval_ms": {
+          "bm25": 474.69,
+          "bge": 149.51,
+          "rrf": 0.14,
+          "minilm": 529.66
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-036",
+        "question": "Công ty muốn mời chuyên gia nước ngoài sang làm việc thì điều kiện được cấp thị thực là gì?",
+        "kind": "natural",
+        "relevant_ids": [
+          "2aa9408b6e49237caded704d3c9d7623"
+        ],
+        "retrieval_ms": {
+          "bm25": 521.54,
+          "bge": 178.57,
+          "rrf": 4.52,
+          "minilm": 524.65
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-037",
+        "question": "Tôi sở hữu cổ phần phổ thông của công ty; tôi có quyền dự họp và biểu quyết không?",
+        "kind": "natural",
+        "relevant_ids": [
+          "75b688f32e35b563a081f03b591ca449"
+        ],
+        "retrieval_ms": {
+          "bm25": 484.56,
+          "bge": 177.12,
+          "rrf": 0.14,
+          "minilm": 497.2
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-038",
+        "question": "Hợp đồng mua bán giữa hai doanh nghiệp chỉ vi phạm một phần; mức phạt được tính trên toàn bộ hợp đồng hay phần vi phạm?",
+        "kind": "natural",
+        "relevant_ids": [
+          "b15f0c3e3c26e2c9f70076f1b68f7778"
+        ],
+        "retrieval_ms": {
+          "bm25": 643.2,
+          "bge": 183.77,
+          "rrf": 0.1,
+          "minilm": 458.41
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 3,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-039",
+        "question": "Cong ty tra luong thu viec toi thieu bao nhieu phan tram?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "1d138944dfd92c0ac38d43b081caa03b"
+        ],
+        "retrieval_ms": {
+          "bm25": 104.6,
+          "bge": 201.18,
+          "rrf": 0.15,
+          "minilm": 544.88
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 9,
+          "bge": 54,
+          "rrf": 9,
+          "minilm": 3
+        }
+      },
+      {
+        "id": "enterprise-v1-040",
+        "question": "Khai khong thue bi phat nhu the nao?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "6d7df7dbebfb92cb4a3b90a6f78d1def"
+        ],
+        "retrieval_ms": {
+          "bm25": 558.62,
+          "bge": 166.75,
+          "rrf": 0.1,
+          "minilm": 527.47
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-041",
+        "question": "Doanh nghiep thue dat tra tien mot lan muon chuyen sang tra hang nam?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "9302190c9616bb3ac16c4f5f12922651"
+        ],
+        "retrieval_ms": {
+          "bm25": 106.76,
+          "bge": 193.83,
+          "rrf": 0.15,
+          "minilm": 540.73
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.25
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 7,
+          "rrf": 1,
+          "minilm": 4
+        }
+      },
+      {
+        "id": "enterprise-v1-042",
+        "question": "Ben thue gia cong hang co duoc dang ky nhan hieu rieng khong?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "c7ea6778b80a29b80fe0562e70ad6834"
+        ],
+        "retrieval_ms": {
+          "bm25": 116.93,
+          "bge": 170.94,
+          "rrf": 0.12,
+          "minilm": 542.66
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": null,
+          "rrf": 2,
+          "minilm": 12
+        }
+      },
+      {
+        "id": "enterprise-v1-043",
+        "question": "Nguoi lam theo hop dong lao dong co bat buoc tham gia BHXH?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "03aca9ed7eea02297036b54c8383db40"
+        ],
+        "retrieval_ms": {
+          "bm25": 117.88,
+          "bge": 192.33,
+          "rrf": 4.01,
+          "minilm": 542.64
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 3,
+          "bge": 6,
+          "rrf": 2,
+          "minilm": 3
+        }
+      },
+      {
+        "id": "enterprise-v1-044",
+        "question": "Chu nha xuong co nghia vu gi ve PCCC?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "4b9d1aa8dda35f1392bd66f3432a77d4"
+        ],
+        "retrieval_ms": {
+          "bm25": 102.36,
+          "bge": 160.04,
+          "rrf": 0.09,
+          "minilm": 531.31
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.5
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 15,
+          "bge": 21,
+          "rrf": 12,
+          "minilm": 2
+        }
+      },
+      {
+        "id": "enterprise-v1-045",
+        "question": "Tranh chap hop dong dua ra trong tai con thoi hieu khoi kien khong?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "0e0361b10006b9e4cc0225c9917b1f83"
+        ],
+        "retrieval_ms": {
+          "bm25": 99.74,
+          "bge": 190.44,
+          "rrf": 0.1,
+          "minilm": 532.06
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": null,
+          "rrf": 1,
+          "minilm": 16
+        }
+      },
+      {
+        "id": "enterprise-v1-046",
+        "question": "Thanh toan bang ngoai te giua hai cong ty trong nuoc co bi han che?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "e5181ad64cae05e09a6bca90edae7a90"
+        ],
+        "retrieval_ms": {
+          "bm25": 104.57,
+          "bge": 177.87,
+          "rrf": 0.11,
+          "minilm": 549.26
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": false,
+        "rrf_pool_60_has_reference": false,
+        "rank_positions": {
+          "bm25": null,
+          "bge": null,
+          "rrf": null,
+          "minilm": null
+        }
+      },
+      {
+        "id": "enterprise-v1-047",
+        "question": "Phat 8% tren tong hop dong hay gia tri phan nghia vu vi pham?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "b15f0c3e3c26e2c9f70076f1b68f7778"
+        ],
+        "retrieval_ms": {
+          "bm25": 110.36,
+          "bge": 184.27,
+          "rrf": 0.15,
+          "minilm": 509.25
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": null,
+          "rrf": 2,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "enterprise-v1-048",
+        "question": "Bao cao tai chinh cuoi nam cua don vi ke toan gom gi?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "c12a90a3d4edd3307dc9e4a9408bf2c8"
+        ],
+        "retrieval_ms": {
+          "bm25": 120.75,
+          "bge": 209.79,
+          "rrf": 0.22,
+          "minilm": 525.62
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": null,
+          "rrf": 2,
+          "minilm": 6
+        }
+      },
+      {
+        "id": "enterprise-v1-049",
+        "question": "Im lang co dong nghia dong y xu ly du lieu ca nhan?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "c5f72eb8d17e940551ef73a76abbff77"
+        ],
+        "retrieval_ms": {
+          "bm25": 101.69,
+          "bge": 182.39,
+          "rrf": 0.18,
+          "minilm": 536.87
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": null,
+          "rrf": 2,
+          "minilm": 13
+        }
+      },
+      {
+        "id": "enterprise-v1-050",
+        "question": "Nha xuong nao duoc mien giay phep xay dung?",
+        "kind": "unaccented_or_acronym",
+        "relevant_ids": [
+          "f282716f33646a12cad7d9d2f03cb181"
+        ],
+        "retrieval_ms": {
+          "bm25": 87.81,
+          "bge": 178.77,
+          "rrf": 4.52,
+          "minilm": 532.44
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 2,
+          "bge": 14,
+          "rrf": 1,
+          "minilm": 13
+        }
+      },
+      {
+        "id": "cpu-fresh-01",
+        "question": "Nhan vien thu viec dat yeu cau thi cong ty phai thong bao va lam gi tiep?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "023f849b439fd15ad597f5321e256189"
+        ],
+        "retrieval_ms": {
+          "bm25": 83.42,
+          "bge": 155.26,
+          "rrf": 4.09,
+          "minilm": 522.2
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": false,
+        "rrf_pool_60_has_reference": false,
+        "rank_positions": {
+          "bm25": null,
+          "bge": null,
+          "rrf": null,
+          "minilm": null
+        }
+      },
+      {
+        "id": "cpu-fresh-02",
+        "question": "Mức phạt vi phạm thuế đối với tổ chức và cá nhân khác nhau theo nguyên tắc nào?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "e066f7f0c6178d86c3e070183817be30"
+        ],
+        "retrieval_ms": {
+          "bm25": 490.05,
+          "bge": 146.35,
+          "rrf": 0.1,
+          "minilm": 526.45
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 3,
+          "bge": 2,
+          "rrf": 2,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "cpu-fresh-03",
+        "question": "Thành viên công ty TNHH phải góp vốn và chịu trách nhiệm về khoản nợ công ty thế nào?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "ac9aed78ab93487f7584df3883348fcd"
+        ],
+        "retrieval_ms": {
+          "bm25": 551.53,
+          "bge": 157.89,
+          "rrf": 0.11,
+          "minilm": 517.57
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.2
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.5
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 33,
+          "bge": 2,
+          "rrf": 5,
+          "minilm": 2
+        }
+      },
+      {
+        "id": "cpu-fresh-04",
+        "question": "Trong trường hợp nào bên vi phạm hợp đồng thương mại được miễn trách nhiệm?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "ae5e4ca962980ebce76cd6e780b81df1"
+        ],
+        "retrieval_ms": {
+          "bm25": 434.1,
+          "bge": 172.68,
+          "rrf": 0.14,
+          "minilm": 523.9
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "cpu-fresh-05",
+        "question": "Mot ben bao lanh cho doi tac thi khi nao phai thuc hien nghia vu thay?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "55eb91c2c4c32fedf1deab307fd3a5f5"
+        ],
+        "retrieval_ms": {
+          "bm25": 125.65,
+          "bge": 178.6,
+          "rrf": 0.12,
+          "minilm": 515.11
+        },
+        "metrics": {
+          "bm25": {
+            "hit": false,
+            "mrr": 0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 6,
+          "bge": null,
+          "rrf": 15,
+          "minilm": 12
+        }
+      },
+      {
+        "id": "cpu-fresh-06",
+        "question": "Doanh nghiệp cần nộp tờ khai và hồ sơ hải quan hàng nhập trong thời hạn nào?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "7266f7372b8d0b34eaed9b3b891a008b"
+        ],
+        "retrieval_ms": {
+          "bm25": 451.24,
+          "bge": 161.83,
+          "rrf": 0.1,
+          "minilm": 520.68
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 2,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "cpu-fresh-07",
+        "question": "Tẩy xóa hay khai man chứng từ kế toán của công ty có thuộc hành vi bị nghiêm cấm không?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "830a9a02fc20f051e74ce0eb7f8b4a58"
+        ],
+        "retrieval_ms": {
+          "bm25": 489.89,
+          "bge": 197.7,
+          "rrf": 4.37,
+          "minilm": 522.36
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "cpu-fresh-08",
+        "question": "Cơ sở sản xuất thực phẩm cần đáp ứng điều kiện nào để được cấp giấy chứng nhận an toàn thực phẩm?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "b5dcd7ca6f29806ccf5c4117822da8a6"
+        ],
+        "retrieval_ms": {
+          "bm25": 575.32,
+          "bge": 176.18,
+          "rrf": 0.09,
+          "minilm": 520.68
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.2
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": false,
+            "mrr": 0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 5,
+          "bge": 14,
+          "rrf": 6,
+          "minilm": 3
+        }
+      },
+      {
+        "id": "cpu-fresh-09",
+        "question": "Bang doc quyen sang che cua cong ty co hieu luc bao nhieu nam ke tu luc nop don?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "0597b789a2c3a8250bb993e93ffb0d9d"
+        ],
+        "retrieval_ms": {
+          "bm25": 93.61,
+          "bge": 188.78,
+          "rrf": 0.14,
+          "minilm": 538.36
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.25
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": null,
+          "rrf": 4,
+          "minilm": 3
+        }
+      },
+      {
+        "id": "cpu-fresh-10",
+        "question": "Công ty đang sử dụng đất phải tuân thủ những nghĩa vụ chung nào về mục đích và ranh giới?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "26821aacad6ed0cd205e4d9f8530e6bb"
+        ],
+        "retrieval_ms": {
+          "bm25": 494.11,
+          "bge": 171.42,
+          "rrf": 0.15,
+          "minilm": 517.69
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "cpu-fresh-11",
+        "question": "Chủ nợ nào có quyền yêu cầu áp dụng thủ tục phá sản doanh nghiệp?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "e45d14f36796a22a9c34abd219685d7b"
+        ],
+        "retrieval_ms": {
+          "bm25": 402.34,
+          "bge": 162.74,
+          "rrf": 0.12,
+          "minilm": 514.14
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "cpu-fresh-12",
+        "question": "Doanh nghiep de nghi cap giay phep xay dung co quyen yeu cau co quan cap phep lam gi?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "2571a4cb8af470945d68b9d900ee9778"
+        ],
+        "retrieval_ms": {
+          "bm25": 108.28,
+          "bge": 175.75,
+          "rrf": 0.14,
+          "minilm": 550.02
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.25
+          },
+          "bge": {
+            "hit": false,
+            "mrr": 0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.25
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 0.2
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 4,
+          "bge": 23,
+          "rrf": 4,
+          "minilm": 5
+        }
+      },
+      {
+        "id": "cpu-fresh-13",
+        "question": "Giấy phép môi trường của cơ sở phải thể hiện những nội dung cấp phép nào?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "d1900ed59195c6192623f00db57997d8"
+        ],
+        "retrieval_ms": {
+          "bm25": 439.21,
+          "bge": 152.56,
+          "rrf": 0.14,
+          "minilm": 550.37
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 1,
+          "rrf": 1,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "cpu-fresh-14",
+        "question": "Nguoi lao dong phai dong BHXH bat buoc theo muc va phuong thuc nao?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "c2eea681d31f5f52aa57028d9a00d6d6"
+        ],
+        "retrieval_ms": {
+          "bm25": 115.13,
+          "bge": 184.32,
+          "rrf": 5.06,
+          "minilm": 522.42
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.2
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "minilm": {
+            "hit": false,
+            "mrr": 0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 1,
+          "bge": 5,
+          "rrf": 1,
+          "minilm": 6
+        }
+      },
+      {
+        "id": "cpu-fresh-15",
+        "question": "Công ty có nhà ở kết hợp sản xuất kinh doanh có thuộc đối tượng kiểm tra về phòng cháy chữa cháy không?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "0c377e0c9072cdff41047b04c609fb44"
+        ],
+        "retrieval_ms": {
+          "bm25": 589.04,
+          "bge": 177.5,
+          "rrf": 0.14,
+          "minilm": 502.21
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 2,
+          "bge": 2,
+          "rrf": 2,
+          "minilm": 1
+        }
+      },
+      {
+        "id": "cpu-fresh-16",
+        "question": "Trường hợp nào doanh nghiệp được xử lý dữ liệu cá nhân mà không cần chủ thể đồng ý?",
+        "kind": "fresh_probe",
+        "relevant_ids": [
+          "68193aba177807f424dd5cad97ef8ba7"
+        ],
+        "retrieval_ms": {
+          "bm25": 504.84,
+          "bge": 153.48,
+          "rrf": 0.15,
+          "minilm": 535.91
+        },
+        "metrics": {
+          "bm25": {
+            "hit": true,
+            "mrr": 0.3333333333333333
+          },
+          "bge": {
+            "hit": true,
+            "mrr": 1.0
+          },
+          "rrf": {
+            "hit": true,
+            "mrr": 0.5
+          },
+          "minilm": {
+            "hit": true,
+            "mrr": 1.0
+          }
+        },
+        "rrf_pool_16_has_reference": true,
+        "rrf_pool_60_has_reference": true,
+        "rank_positions": {
+          "bm25": 3,
+          "bge": 1,
+          "rrf": 2,
+          "minilm": 1
+        }
+      }
+    ]
+  },
+  "nli": {
+    "phobert_inference_performed": false,
+    "expert_reviewed": false,
+    "cases": [
+      {
+        "id": "T01",
+        "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+        "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+        "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+        "answer": "Nếu bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc, trừ trường hợp có thỏa thuận khác. [E1]",
+        "expected_textual_relation": "entailment",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T02",
+        "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+        "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+        "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+        "answer": "Nếu bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì bên nhận đặt cọc phải trả lại tài sản và thêm khoản tương đương, trừ trường hợp có thỏa thuận khác. [E1]",
+        "expected_textual_relation": "contradiction",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T03",
+        "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+        "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+        "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+        "answer": "Nếu bên nhận đặt cọc từ chối giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương, trừ trường hợp có thỏa thuận khác. [E1]",
+        "expected_textual_relation": "entailment",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T04",
+        "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+        "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+        "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+        "answer": "Nếu bên nhận đặt cọc từ chối giao kết, thực hiện hợp đồng thì được giữ tài sản đặt cọc, trừ trường hợp có thỏa thuận khác. [E1]",
+        "expected_textual_relation": "contradiction",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T05",
+        "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+        "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+        "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+        "answer": "Bên đặt cọc phải nộp đơn trong vòng 15 ngày để được trả tiền. [E1]",
+        "expected_textual_relation": "neutral",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T06",
+        "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+        "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+        "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+        "answer": "Quy định trong đoạn này chắc chắn còn hiệu lực và áp dụng cho hồ sơ tại ngày 02/11/2026. [E1]",
+        "expected_textual_relation": "neutral",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T07",
+        "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+        "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+        "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+        "answer": "Mức phạt không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266. [E1]",
+        "expected_textual_relation": "entailment",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T08",
+        "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+        "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+        "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+        "answer": "Mức phạt được phép tới 80% giá trị phần nghĩa vụ hợp đồng bị vi phạm theo quy tắc thông thường, không cần thuộc trường hợp Điều 266. [E1]",
+        "expected_textual_relation": "contradiction",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T09",
+        "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+        "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+        "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+        "answer": "Mức phạt luôn được tính trên toàn bộ giá trị hợp đồng kể cả khi chỉ vi phạm một phần. [E1]",
+        "expected_textual_relation": "contradiction",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T10",
+        "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+        "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+        "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+        "answer": "Mức phạt không quá 8% và không có bất kỳ ngoại lệ nào. [E1]",
+        "expected_textual_relation": "contradiction",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T11",
+        "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+        "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+        "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+        "answer": "Doanh nghiệp phải nộp hồ sơ yêu cầu phạt tại cơ quan thuế. [E1]",
+        "expected_textual_relation": "neutral",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      },
+      {
+        "id": "T12",
+        "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+        "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+        "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+        "answer": "Mức phạt hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, có giới hạn và ngoại lệ theo đoạn nguồn. [E1]",
+        "expected_textual_relation": "entailment",
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "reviewed": false,
+        "reserved_diagnostic_not_for_training": true
+      }
+    ],
+    "l1_passed": 12,
+    "textual_negative_cases_passing_l1": 8,
+    "contract_test": {
+      "method": "Explicit injected NLI test double, not a trained model or measured NLI accuracy",
+      "predicted": "contradiction",
+      "confidence": 0.99,
+      "pipeline_status": "answered",
+      "audit": {
+        "l1": {
+          "passed": true,
+          "invalid": [],
+          "cited": [
+            "E1"
+          ],
+          "semantic_verified": false
+        },
+        "l2": {
+          "status": "warning",
+          "claims": [
+            {
+              "claim": "Mức phạt được phép tới 80% giá trị phần nghĩa vụ hợp đồng bị vi phạm theo quy tắc thông thường, không cần thuộc trường hợp Điều 266.",
+              "label": "unverified",
+              "confidence": null
+            },
+            {
+              "claim": "[E1]",
+              "label": "contradiction",
+              "confidence": 0.99
+            }
+          ],
+          "confidence": null
+        }
+      }
+    },
+    "observed_real_generation_case": "reports/gpu_hybrid_20261102/qa/main_evaluation.json#enterprise-v1-067"
+  },
+  "runtime_configuration_changed": false,
+  "training_performed": false,
+  "code_sha256": {
+    "vietlegal/pipeline.py": "9416e2a9f514a5759cdd7b4ec91153180948ebea2c68e6fed20d0105404ca89a",
+    "vietlegal/audit.py": "7b36c22ec2cd5ead16833dca607afdc156fefe7c9e9b107cac9e429ae0e3412c",
+    "vietlegal/domains.py": "608bd1a78cd77a51f8c95cff7293c40afb8f44b38da5a40761570b21fde74de5",
+    "vietlegal/local_models.py": "044446ece6e636c20ad85aaa3d5e6b77da468f84b77e1e57c41b8d065a18519a",
+    "config.bge.yaml": "1c361a062a94f05b7842fc5c62880e8ead3d085a5ad5ce880b4d10afc0b74a97"
+  }
+}

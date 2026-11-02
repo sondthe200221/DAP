@@ -37,6 +37,15 @@ def test_validation_rejects_changed_source_and_question_file(tmp_path,monkeypatc
            'official_laws_sha256':file_hash(tmp_path/'official/enterprise_laws.jsonl')}
  path.with_suffix('.manifest.json').write_text(json.dumps(manifest))
  assert validate_suite(path,[case],[source])==manifest
+ imported=tmp_path/'imported.jsonl';imported.write_text('different serving snapshot bytes')
+ with pytest.raises(ValueError,match='Corpus changed'):
+  validate_suite(path,[case],[source],corpus_path=imported)
+ rebound=validate_suite(path,[case],[source],corpus_path=imported,allow_rebound_corpus=True)
+ assert validate_suite(path,[case],[source],corpus_path=str(imported),allow_rebound_corpus=True)==rebound
+ assert rebound['evaluation_corpus_binding']['reference_hashes_verified'] is True
+ assert rebound['evaluation_corpus_binding']['records_sha256']==file_hash(imported)
+ with pytest.raises(ValueError,match='Reference text changed'):
+  validate_suite(path,[case],[{**source,'content':'Changed text'}],corpus_path=imported,allow_rebound_corpus=True)
  with pytest.raises(ValueError,match='Reference text changed'):
   validate_suite(path,[case],[{**source,'content':'Changed text'}])
  path.write_text(path.read_text()+'\n')

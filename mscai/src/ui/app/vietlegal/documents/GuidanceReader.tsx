@@ -18,15 +18,15 @@ async function read(url:string,signal:AbortSignal){const r=await fetch(url,{sign
 function Evidence({proof,label}:{proof:Proof;label:string}){
  return <details className="guidance-evidence"><summary>{label} · {proof.article}</summary><blockquote>{proof.anchor}</blockquote>
   <p>{proof.reader_reference&&<a href={link(proof.reader_reference)} target="_blank" rel="noopener noreferrer">Đọc điều dẫn chứng ↗</a>} · <a href={proof.source_url} target="_blank" rel="noopener noreferrer">Trang nguồn ↗</a></p>
-  {proof.reader_reference?.corrected_from&&<p className="reader-muted">Liên kết đọc mở bản nhập đã sửa ranh giới; trích dẫn và hash giữ theo bản nguồn kiểm toán.</p>}
-  <p className="guidance-hash">SHA256 chứng cứ: {proof.content_sha256}</p>
+  {proof.reader_reference?.corrected_from&&<p className="reader-muted">Liên kết đọc mở bản nhập đã sửa ranh giới; trích dẫn và mã đối chiếu giữ theo bản gốc đã kiểm tra.</p>}
+  <p className="guidance-hash">Mã đối chiếu chứng cứ: {proof.content_sha256}</p>
  </details>;
 }
 function Text({section,documentId}:{section:Section;documentId:string}){
  return <><h4>{section.article}</h4><p><a href={link({document_id:documentId,record_id:section.id})} target="_blank" rel="noopener noreferrer">Mở mục trong thư viện ↗</a>{section.source_url&&<> · <a href={section.source_url} target="_blank" rel="noopener noreferrer">Bản gốc ↗</a></>}</p>
   {section.metadata?.legal_status?.note&&<p className="reader-muted">{section.metadata.legal_status.note}</p>}
   {section.metadata?.provision_date_rules?.map((rule,i)=><p className="reader-warning" key={i}>{rule.note}{rule.not_before?' Mốc riêng: '+rule.not_before:''}</p>)}
-  <pre className="guidance-source-text">{section.content}</pre><details><summary>Danh tính phần nguồn</summary><p className="guidance-hash">SHA256: {section.content_sha256}</p></details></>;
+  <pre className="guidance-source-text">{section.content}</pre><details><summary>Thông tin đối chiếu văn bản</summary><p className="guidance-hash">Mã đối chiếu: {section.content_sha256}</p></details></>;
 }
 export default function GuidanceReader({document,initialRecord,initialAsOf}:{document:Doc;initialRecord:string;initialAsOf?:string}){
  const [left,setLeft]=useState(initialRecord||document.toc[0]?.record_id||'');

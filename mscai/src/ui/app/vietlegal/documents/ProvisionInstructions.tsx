@@ -27,7 +27,7 @@ export default function ProvisionInstruction({annotation:a,documentId,asOf,onCom
    <p><a href={`/vietlegal/documents?document=${documentId}&record=${encodeURIComponent(a.record_id)}#change-${a.id}`} target="_blank" rel="noopener noreferrer">Liên kết tới chỉ dẫn này ↗</a></p>
    {a.amending_reference?<p><a href={`/vietlegal/documents?document=${a.amending_reference.document_id}&record=${encodeURIComponent(a.amending_reference.record_id)}`} target="_blank" rel="noopener noreferrer">Đọc điều khoản tác động · {a.amending_article} ↗</a></p>:<p className="reader-muted">Chưa có một nguồn đọc duy nhất cho điều khoản tác động trong thư viện. Hãy đối chiếu số hiệu và điều khoản trên bản gốc.</p>}
    <button onClick={onCompare}>Chọn bản để so sánh mục này</button>
-   <details className="instruction-proof"><summary>Danh tính chứng cứ</summary><p>{a.evidence.footnote_label} · ID {a.evidence.record_id}</p><p>SHA256 chú thích: {a.evidence.content_sha256}</p><p>SHA256 mục được gắn: {a.content_sha256}</p></details>
+   <details className="instruction-proof"><summary>Thông tin đối chiếu nguồn</summary><p>{a.evidence.footnote_label} · Mã lưu trữ {a.evidence.record_id}</p><p>Mã đối chiếu chú thích: {a.evidence.content_sha256}</p><p>Mã đối chiếu mục được gắn: {a.content_sha256}</p></details>
   </div>
  </details>;
 }

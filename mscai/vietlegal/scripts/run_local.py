@@ -44,6 +44,12 @@ def preflight(config_path):
         assets.append(Path(retrieval['cpu_reranker']['model_path'])/'artifact_manifest.json')
     if any(not (config_path.parent/asset).is_file() for asset in assets):
         raise RuntimeError('CPU model/index missing. Run setup.ps1; assets are prepared once before local-only runtime.')
+    nli=config.get('nli',{})
+    if nli.get('enabled') and nli.get('backend')=='onnx_cpu':
+        artifact=config_path.parent/nli['model_path']/'artifact_manifest.json'
+        if not artifact.is_file():raise RuntimeError('NLI artifact missing. Run scripts/prepare_nli_assets.py for the configured precision and directory.')
+        if hashlib.sha256(artifact.read_bytes()).hexdigest()!=nli.get('artifact_sha256'):
+            raise RuntimeError('NLI manifest does not match the pinned config.')
     node = shutil.which('node')
     if not node:
         raise RuntimeError('Node.js is missing. Install Node.js LTS, then reopen the terminal.')

@@ -28,14 +28,14 @@ export default function SupplementSearch(){
     }catch{setError('Không mở được trích đoạn đầy đủ. Bạn vẫn có thể mở tệp gốc.');}
   }
   return <details style={{marginBottom:18,padding:16,border:'1px solid #334155',borderRadius:10,color:'#cbd5e1',fontSize:13}}>
-    <summary style={{cursor:'pointer',fontWeight:600}}>Tra cứu phụ lục, biểu mẫu và chú thích nguồn{total!==null?` · ${total.toLocaleString('vi-VN')} trích đoạn`:''}</summary>
-    <p style={{color:'#94a3b8',lineHeight:1.7}}>Tìm riêng phần phụ lục/biểu mẫu và chú thích đã trích từ bản gốc có hash. Chú thích là thông tin biên tập, không phải điều luật độc lập. Bố cục bảng và ô điền cần xem trong tệp gốc.</p>
+    <summary style={{cursor:'pointer',fontWeight:600}}>Tìm biểu mẫu và phụ lục{total!==null?` · ${total.toLocaleString('vi-VN')} trích đoạn`:''}</summary>
+    <p style={{color:'#94a3b8',lineHeight:1.7}}>Tìm riêng phần phụ lục/biểu mẫu và chú thích đã trích từ bản gốc có mã kiểm tra nội dung. Chú thích là thông tin biên tập, không phải điều luật độc lập. Bố cục bảng và ô điền cần xem trong tệp gốc.</p>
     <form onSubmit={search} style={{display:'flex',gap:10,flexWrap:'wrap'}}>
       <input disabled={busy} aria-label="Tìm nội dung phụ lục hoặc biểu mẫu" maxLength={4000} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ví dụ: đơn đề nghị hưởng trợ cấp thất nghiệp" style={{flex:'1 1 280px',background:'#090d16',color:'#f1f5f9',border:'1px solid #475569',borderRadius:8,padding:10}}/>
       <input disabled={busy} aria-label="Số hiệu văn bản chứa phụ lục (tùy chọn)" maxLength={100} value={law} onChange={e=>setLaw(e.target.value)} placeholder="Số hiệu, ví dụ 374/2025/NĐ-CP" style={{flex:'1 1 220px',background:'#090d16',color:'#f1f5f9',border:'1px solid #475569',borderRadius:8,padding:10}}/>
       <select disabled={busy} aria-label="Loại trích đoạn bổ sung" value={kind} onChange={e=>setKind(e.target.value)} style={{background:'#090d16',color:'#f1f5f9',border:'1px solid #475569',borderRadius:8,padding:10}}>
         <option value="">Biểu mẫu và phụ lục</option>{Object.entries(LABELS).map(([value,label])=><option key={value} value={value}>{label}</option>)}
-      </select><button className="vl-button" disabled={busy||query.trim().length<2}>{busy?'Đang tìm…':'Tìm phần bổ sung'}</button>
+      </select><button className="vl-button" disabled={busy||query.trim().length<2}>{busy?'Đang tìm…':'Tìm biểu mẫu, phụ lục'}</button>
     </form>
     {busy&&<button type="button" className="vl-button" style={{marginTop:10}} onClick={()=>request.current?.abort()}>Dừng tìm phụ lục</button>}
     {error&&<p role="alert" style={{color:'#fca5a5'}}>{error}</p>}

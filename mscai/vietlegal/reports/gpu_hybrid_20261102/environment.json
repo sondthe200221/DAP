@@ -1,0 +1,186 @@
+{
+  "base_commit": "b50154aecbb0d6782fe9ec8c22c4936ba8c3ba66",
+  "python": "3.12.13 (main, May  4 2026, 21:19:41) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "fastapi": "0.143.2",
+    "numpy": "2.5.4",
+    "fastembed": "0.9.1",
+    "onnxruntime": "1.31.1",
+    "httpx": "0.28.1"
+  },
+  "gpu": "name, memory.total [MiB], memory.free [MiB]\nNVIDIA GeForce RTX 3050, 6144 MiB, 1780 MiB\n",
+  "corpus_sha256": "045338cc6721ffe8e47db3921da5c531fb7deb073a3a7dacbeffcb7175cac41c",
+  "corpus_record_count": 70428,
+  "index_reused": true,
+  "index_manifest": {
+    "snapshot_sha256": "e897b2a0a262b077a3f02621d468e3a0c8a9ca5de794d4f480ed57cb4d79149e",
+    "model_id": "BAAI/bge-m3",
+    "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "dimension": 1024,
+    "model_artifact_sha256": "6ede4912bf257a43fb2fbe5b290b470cea3a280d63fba3ff27f29a3265cbe3d1",
+    "input_view": {
+      "header_tokens": 64,
+      "body_tokens": 256,
+      "overlap_tokens": 32,
+      "max_model_tokens": 512
+    },
+    "records": 70428,
+    "eligible_records": 70417,
+    "passages": 184914,
+    "prefix": "none",
+    "training_performed": false,
+    "embedding_seconds": 5361.620788711356,
+    "build_num_gpu": 99,
+    "files": {
+      "passages.jsonl": "3db3679b58e7a1b007660208f7a4582d72a4f58c57aef58d8779d03a26f02062",
+      "vectors.npy": "e3ebeabee15a0c0ea3d9d2a7b2b62dbd7eb2497b7980b7b9722ae96c9ab64f57"
+    }
+  },
+  "index_files": {
+    "passages.jsonl": {
+      "sha256": "3db3679b58e7a1b007660208f7a4582d72a4f58c57aef58d8779d03a26f02062",
+      "mtime_ns": 1793289132343821700
+    },
+    "vectors.npy": {
+      "sha256": "e3ebeabee15a0c0ea3d9d2a7b2b62dbd7eb2497b7980b7b9722ae96c9ab64f57",
+      "mtime_ns": 1793289132371443000
+    }
+  },
+  "bge_artifact": {
+    "model_id": "BAAI/bge-m3",
+    "ollama_model": "bge-m3:567m",
+    "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "revision_kind": "ollama_content_sha256",
+    "tokenizer_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "dimension": 1024,
+    "prefix": "none",
+    "pooling": "Ollama BGE-M3 dense embedding; L2 normalized",
+    "files": [
+      {
+        "name": "tokenizer.json",
+        "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+      }
+    ]
+  },
+  "minilm_artifact_sha256": "6fd6b7116295d679dca81ff5e31c48ef4b96784538e13ffd7e1853a4c038bd26",
+  "ollama_models": [
+    {
+      "name": "bge-m3:567m",
+      "model": "bge-m3:567m",
+      "modified_at": "2026-10-29T22:46:42.167919+07:00",
+      "size": 1157672605,
+      "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "bert",
+        "families": [
+          "bert"
+        ],
+        "parameter_size": "566.70M",
+        "quantization_level": "F16",
+        "context_length": 8192,
+        "embedding_length": 1024
+      },
+      "capabilities": [
+        "embedding"
+      ]
+    },
+    {
+      "name": "qwen2.5:3b",
+      "model": "qwen2.5:3b",
+      "modified_at": "2026-10-24T15:10:00.1792116+07:00",
+      "size": 1929912432,
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    {
+      "name": "qwen2.5:7b",
+      "model": "qwen2.5:7b",
+      "modified_at": "2026-09-12T00:25:08.3408811+07:00",
+      "size": 4683087332,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    }
+  ],
+  "running_models": {
+    "models": [
+      {
+        "name": "bge-m3:567m",
+        "model": "bge-m3:567m",
+        "size": 1167054600,
+        "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "bert",
+          "families": [
+            "bert"
+          ],
+          "parameter_size": "566.70M",
+          "quantization_level": "F16"
+        },
+        "expires_at": "2026-11-02T18:40:58.7732864+07:00",
+        "size_vram": 0,
+        "context_length": 8192
+      },
+      {
+        "name": "qwen2.5:7b",
+        "model": "qwen2.5:7b",
+        "size": 5123835164,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-11-02T18:36:03.2042187+07:00",
+        "size_vram": 4325281627,
+        "context_length": 4096
+      }
+    ]
+  },
+  "config_sha256": "1c361a062a94f05b7842fc5c62880e8ead3d085a5ad5ce880b4d10afc0b74a97",
+  "snapshot_and_artifact_checks": "passed",
+  "source_code_sha256": {
+    "vietlegal\\pipeline.py": "9416e2a9f514a5759cdd7b4ec91153180948ebea2c68e6fed20d0105404ca89a",
+    "vietlegal\\local_models.py": "044446ece6e636c20ad85aaa3d5e6b77da468f84b77e1e57c41b8d065a18519a",
+    "vietlegal\\bge.py": "feda48ee5b7a719ff403240a8a27728f6e9d3bfe9bd04703baf3c410e2e5c027",
+    "vietlegal\\cpu_dense.py": "1fc03f477ae54370d60c315db8803c7845f9235df6023dbba22d25c6d86489ff"
+  }
+}

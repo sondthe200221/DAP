@@ -16,12 +16,14 @@ from vietlegal.retrieval import read_records
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def validate_suite(path,rows,records):
+def validate_suite(path,rows,records,corpus_path=None,allow_rebound_corpus=False):
  manifest=json.loads(path.with_suffix('.manifest.json').read_text(encoding='utf-8'))
  digest=file_hash(path)
  if manifest.get('rejected_before_evaluation'):raise ValueError('Rejected suite must not be evaluated')
  if path.with_suffix('.sha256').read_text().strip()!=digest or manifest['question_sha256']!=digest:raise ValueError('Frozen question hash changed')
- if manifest['corpus_sha256']!=file_hash(ROOT/'data/processed/records.jsonl'):raise ValueError('Corpus changed; results require a new corpus-specific manifest')
+ actual_corpus_hash=file_hash(Path(corpus_path) if corpus_path else ROOT/'data/processed/records.jsonl')
+ rebound=manifest['corpus_sha256']!=actual_corpus_hash
+ if rebound and not allow_rebound_corpus:raise ValueError('Corpus changed; results require an explicit reference-verified rebind')
  if manifest['official_laws_sha256']!=file_hash(ROOT/'official/enterprise_laws.jsonl'):raise ValueError('Supplemental corpus changed')
  known={r['id']:r for r in records};ids=set();questions=set()
  for case in rows:
@@ -37,6 +39,10 @@ def validate_suite(path,rows,records):
    if sha256(source['content'].encode()).hexdigest()!=reference['content_sha256']:raise ValueError('Reference text changed')
    if reference['reference_excerpt'] not in source['content']:raise ValueError('Reference excerpt is not verbatim')
    if case.get('support_anchor') and fold(case['support_anchor']) not in fold(source['content']):raise ValueError('Supporting anchor absent')
+ if rebound:
+  return {**manifest,'evaluation_corpus_binding':{'original_dataset_sha256':manifest['corpus_sha256'],
+    'records_sha256':actual_corpus_hash,'reference_hashes_verified':True,
+    'equivalent_full_corpus_claimed':False,'frozen_questions_modified':False}}
  return manifest
 
 
@@ -65,11 +71,12 @@ def summarize(results):
  'failures':dict(Counter(issue for r in results for issue in r['issues']))}
 
 
-def run(path,output,engine=None,measure_raw=True,config_path=None):
+def run(path,output,engine=None,measure_raw=True,config_path=None,allow_rebound_corpus=False):
  path=Path(path).resolve();output=Path(output).resolve()
  if output.exists():raise FileExistsError('Result exists; choose a new --output to preserve the baseline')
  start=perf_counter();engine=engine or load_pipeline();startup=1000*(perf_counter()-start)
- cases=read_records(path);manifest=validate_suite(path,cases,engine.records)
+ cases=read_records(path);manifest=validate_suite(path,cases,engine.records,
+  corpus_path=engine.config.get('data',{}).get('records'),allow_rebound_corpus=allow_rebound_corpus)
  results=[]
  for c in cases:
   start=perf_counter();raw=engine.search(c['question'],5,c['filters']) if measure_raw else [];raw_ms=1000*(perf_counter()-start) if measure_raw else None
@@ -80,17 +87,27 @@ def run(path,output,engine=None,measure_raw=True,config_path=None):
   presented=any(r['id'] in relevant and fold(c.get('support_anchor','')) in fold(r['excerpt']) for r in hits) if c.get('support_anchor') else None
   issues=[]
   if answer['scope']!=c['scope']:issues.append('scope_mismatch')
-  if c['expected_status'] and answer['status']!=c['expected_status']:issues.append('status_mismatch')
+  expected_status='answered' if c['expected_status']=='evidence_only' and engine.config.get('generation',{}).get('mode')=='ollama' else c['expected_status']
+  if expected_status and answer['status']!=expected_status:issues.append('status_mismatch')
   if relevant and not routed_metrics['recall']:
    issues.append('routing_lost_anchor' if raw_metrics and raw_metrics['recall'] else 'anchor_not_in_top5')
   if relevant and routed_metrics['recall'] and presented is False:issues.append('support_anchor_not_in_excerpt')
   if c['kind']=='negative_control' and hits:issues.append('nonlegal_question_received_evidence')
   def concise(rows):return [{'id':r['id'],'title':r['article_title'],'law_name':r['law_name'],'source_url':r.get('source_url')} for r in rows]
   results.append({'id':c['id'],'question':c['question'],'kind':c['kind'],'expected_scope':c['scope'],'scope':answer['scope'],
-   'expected_status':c['expected_status'],'status':answer['status'],'filters':c['filters'],'relevant_ids':c['relevant_ids'],
+   'expected_status':expected_status,'source_expected_status':c['expected_status'],'status':answer['status'],'filters':c['filters'],'relevant_ids':c['relevant_ids'],
    'references':c['references'],'support_anchor':c.get('support_anchor'),'raw':raw_metrics,'routed':routed_metrics,
    'presented_anchor':presented,'raw_hits':concise(raw),'routed_hits':concise(hits),
-   'raw_latency_ms':raw_ms,'routed_latency_ms':routed_ms,'issues':issues,'missing_facts':c.get('missing_facts')})
+   'raw_latency_ms':raw_ms,'routed_latency_ms':routed_ms,'issues':issues,'missing_facts':c.get('missing_facts'),
+   'answer':answer['answer'],'audit':answer['audit'],'retrieval_trace':answer.get('retrieval_trace'),
+   'temporal_context':answer.get('temporal_context'),
+   'evidence_excerpts':[{'id':r['id'],'excerpt':r['excerpt'],'is_excerpt':r.get('is_excerpt'),
+     'legal_status':r.get('metadata',{}).get('legal_status'),
+     'temporal_assessment':r.get('metadata',{}).get('temporal_assessment')} for r in hits]})
+  # Preserve progress even if a later request fails or the process is interrupted.
+  output.parent.mkdir(parents=True,exist_ok=True)
+  with output.with_suffix('.progress.jsonl').open('a',encoding='utf-8') as progress:
+   progress.write(json.dumps(results[-1],ensure_ascii=False)+'\n')
   print(c['id']+': '+(', '.join(issues) or 'checked'),flush=True)
  result={'suite':str(path.relative_to(ROOT)),'suite_manifest':manifest,'config_sha256':file_hash(config_path or ROOT/'config.yaml'),
   'retrieval_code_sha256':file_hash(ROOT/'vietlegal/retrieval.py'),'pipeline_code_sha256':file_hash(ROOT/'vietlegal/pipeline.py'),

@@ -1,5 +1,6 @@
 """Request-scoped evidence -> local generation -> citation gate -> advisory NLI."""
 import re
+from contextvars import ContextVar
 from time import perf_counter
 from .audit import audit_citations, audit_claims, normalize_citations
 from .retrieval import BM25Retriever, DenseRetriever, rrf, tokenize, matches
@@ -8,8 +9,24 @@ from .domains import BY_KEY, detect_domain, domain_coverage, fold, clearly_nonle
 from .cpu_dense import CpuDenseRetriever
 from .bge import BgeDenseRetriever
 from .cpu_reranker import CpuCrossEncoder
+from .cpu_nli import CpuNliAuditor
 from .temporal import temporal_context,assess_temporal
 from .source_selection import prefer_sources
+
+_retrieval_trace=ContextVar('vietlegal_retrieval_trace',default=None)
+
+
+def traced_retrieval(stage,action):
+    trace=_retrieval_trace.get()
+    if trace is None:return action()
+    started=perf_counter()
+    rows=action()
+    entry={'stage':stage,'elapsed_ms':round((perf_counter()-started)*1000,2),
+           'count':len(rows),'ids':[r['id'] for r in rows]}
+    statuses=sorted({r['rerank_status'] for r in rows if r.get('rerank_status')})
+    if statuses:entry['rerank_status']=statuses
+    trace['stages'].append(entry)
+    return rows
 
 
 def eligible_evidence(row):
@@ -88,6 +105,8 @@ class Pipeline:
 
     def _model(self, name):
         config=self.config.get(name,{})
+        if name=='nli' and config.get('enabled') and config.get('backend')=='onnx_cpu':
+            return CpuNliAuditor(config)
         return LocalSequenceModel(config['model_path'],name) if config.get('enabled') else None
 
     def search(self, question, top_k, filters=None):
@@ -96,21 +115,25 @@ class Pipeline:
             # Structured identifiers must not dissolve into generic year/number tokens.
             exact=[r for r in self.records if r.get('doc_type')=='precedent'
                    and eligible_evidence(r) and r.get('article','').upper() in precedent_refs and matches(r,filters)]
-            return [{**r,'score':1.0,'retrieval_source':'exact_reference'}
-                    for r in sorted(exact,key=lambda r:r['id'])[:top_k]]
+            return traced_retrieval('exact_reference',lambda:[{**r,'score':1.0,'retrieval_source':'exact_reference'}
+                    for r in sorted(exact,key=lambda r:r['id'])[:top_k]])
         k=self.config['retrieval'].get('candidate_k',15)
         k=max(k,top_k)
         if self.cpu_reranker and not self.cpu_reranker.applies(question):
-            return self.bm25.search(question,top_k,filters)
+            trace=_retrieval_trace.get()
+            if trace is not None:trace['bypass_reason']='unaccented_bm25_policy'
+            return traced_retrieval('bm25',lambda:self.bm25.search(question,top_k,filters))
         if self.cpu_reranker:k=max(k,self.cpu_reranker.candidate_k)
-        sparse=self.bm25.search(question,k,filters) if self.mode not in {'dense','cpu_dense'} else []
-        dense=self.dense.search(question,k,filters) if self.dense else self.cpu_dense.search(question,k,filters) if self.cpu_dense else []
+        sparse=traced_retrieval('bm25',lambda:self.bm25.search(question,k,filters)) if self.mode not in {'dense','cpu_dense'} else []
+        dense=traced_retrieval('dense',lambda:self.dense.search(question,k,filters)) if self.dense else traced_retrieval(
+            'bge' if self.cpu_dense.manifest.get('model_id')=='BAAI/bge-m3' else 'cpu_dense',
+            lambda:self.cpu_dense.search(question,k,filters)) if self.cpu_dense else []
         dense=[r for r in dense if eligible_evidence(r)]
-        results=rrf([sparse,dense],self.config['retrieval'].get('rrf_k',60),k) if self.mode in {'hybrid','cpu_hybrid'} else (dense if self.mode in {'dense','cpu_dense'} else sparse)
+        results=traced_retrieval('rrf',lambda:rrf([sparse,dense],self.config['retrieval'].get('rrf_k',60),k)) if self.mode in {'hybrid','cpu_hybrid'} else (dense if self.mode in {'dense','cpu_dense'} else sparse)
         if self.cpu_reranker:
             candidates=results[:self.cpu_reranker.candidate_k]
             texts=[r.get('article_title','')+'\n'+excerpt(r['content'],question,1400)[0] for r in candidates]
-            results=self.cpu_reranker.rerank(question,candidates,texts)
+            results=traced_retrieval('minilm',lambda:self.cpu_reranker.rerank(question,candidates,texts))
         if self.reranker:
             results=[{**r,'rerank_score':self.reranker.predict(question,excerpt(r['content'],question,1600)[0])['score']} for r in results]
             results.sort(key=lambda r:(-r['rerank_score'],r['id']))
@@ -131,7 +154,8 @@ class Pipeline:
             except (RuntimeError, ValueError, OSError):
                 confidence=None
         stage('scope')
-        result={'question':question,'answer':'','status':'','scope':scope,'evidence':{},
+        trace={'mode':self.mode,'stages':[]}
+        result={'question':question,'answer':'','status':'','scope':scope,'evidence':{},'retrieval_trace':trace,
                 'audit':{},'timings_ms':timings,'classifier':{'mode':classifier_status,'confidence':confidence}}
         date_preference=self.config['retrieval'].get('source_policy')=='reviewed_date_preference' and prefer_by_date is True
         comparison_date=as_of or (self.config.get('data_quality',{}).get('as_of') if self.config['retrieval'].get('source_policy')=='reviewed_date_preference' else None)
@@ -188,7 +212,11 @@ class Pipeline:
             # expands recall and does not decide which violation occurred.
             retrieval_query+=' Hành vi khai sai dẫn đến thiếu số tiền thuế phải nộp, hành vi trốn thuế'
             result['query_expansion']={'original':question,'retrieval_query':retrieval_query}
-        hits=self.search(retrieval_query,max(top_k,16) if date_preference else top_k,search_filters)
+        token=_retrieval_trace.set(trace)
+        try:
+            hits=self.search(retrieval_query,max(top_k,16) if date_preference else top_k,search_filters)
+        finally:
+            _retrieval_trace.reset(token)
         if date_preference and comparison_date:
             explicit=bool((filters or {}).get('law_id')) or any(r.get('law_id') and fold(r['law_id']) in fold(question) for r in hits)
             hits=prefer_sources(hits,top_k,result['temporal_context'],explicit)
@@ -224,9 +252,39 @@ class Pipeline:
         else:
             result['answer']=answer
             try:
-                result['audit']['l2']=audit_claims(answer,evidence,self.nli)
-            except (RuntimeError, ValueError, OSError):
+                result['audit']['l2']=audit_claims(answer,evidence,self.nli,self.config.get('nli'))
+            except Exception:
                 result['audit']['l2']={'status':'unavailable','confidence':None,'claims':[],
+                                     'decision':'block' if self.config.get('nli',{}).get('policy')=='enforce' else 'advisory',
                                      'warning':'NLI không khả dụng; chưa xác minh hỗ trợ ngữ nghĩa.'}
+            if self.generator and result['audit']['l2'].get('decision')=='block':
+                # One bounded rewrite, using the same request-scoped sources.
+                # Every retry goes through both gates again; errors keep the draft hidden.
+                nli_config=self.config.get('nli',{})
+                retry=nli_config.get('repair_attempts',0)==1 and hasattr(self.generator,'repair') and result['audit']['l2']['status']=='warning'
+                if retry:
+                    initial_audit=result['audit']
+                    result['audit']={**initial_audit,'repair':{'attempted':True,'accepted':False,
+                        'initial_l1':initial_audit['l1'],'initial_l2':initial_audit['l2']}}
+                    try:
+                        revised=normalize_citations(self.generator.repair(question,evidence,initial_audit))
+                        revised_l1=audit_citations(revised,set(evidence))
+                        if revised_l1['passed']:
+                            revised_l2=audit_claims(revised,evidence,self.nli,nli_config)
+                            result['audit'].update(l1=revised_l1,l2=revised_l2)
+                            if revised_l2.get('decision')=='pass':
+                                result['answer']=revised
+                                result['audit']['repair']['accepted']=True
+                        else:
+                            result['audit']['repair']['rejected_l1']=revised_l1
+                    except Exception:
+                        result['audit']['repair']['error']='repair_unavailable'
+                if result['audit']['l2'].get('decision')=='pass':
+                    stage('audit');timings['total']=round((perf_counter()-started)*1000,2)
+                    return result
+                unavailable=result['audit']['l2']['status'] in {'disabled','unavailable'}
+                result.update(status='grounding_unavailable' if unavailable else 'grounding_blocked',
+                    answer='Chưa hoàn tất kiểm tra nội dung câu trả lời với nguồn.' if unavailable else
+                    'Chưa xác nhận được đầy đủ nội dung câu trả lời từ các đoạn nguồn. Vui lòng bổ sung tình tiết hoặc kiểm tra các nguồn bên dưới.')
         stage('audit'); timings['total']=round((perf_counter()-started)*1000,2)
         return result

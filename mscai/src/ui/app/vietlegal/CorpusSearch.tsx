@@ -9,7 +9,7 @@ type Group={id:string;title:string;number:string;source:string;doc_type:string;p
 type Results={query:string;mode:string;total_groups:number;total_sections:number;offset:number;limit:number;results:Group[];note:string};
 type Options={indexed_records:number;dated_records:number;undated_records:number;sources:string[];areas:{key:string;label:string}[];note:string};
 const initial:Criteria={q:'',mode:'phrase',source:'',doc_type:'',area:'',article:'',published_from:'',published_to:'',document_id:'',offset:0,section_offset:0};
-const sourceNames:Record<string,string>={official_gazette_law:'Công báo',phapdien:'Pháp điển',anle:'Bản án từ dataset',official_court:'Nguồn Tòa án',official_gazette:'Nguồn án lệ đã đối chiếu'};
+const sourceNames:Record<string,string>={official_gazette_law:'Công báo',phapdien:'Pháp điển',anle:'Bản án đã nhập',official_court:'Nguồn Tòa án',official_gazette:'Nguồn án lệ đã đối chiếu'};
 const types:Record<string,string>={law:'Văn bản pháp luật',judgment:'Bản án',precedent:'Án lệ đã xác minh'};
 const API='/backend-api/api/v1/legal/search';
 async function json(url:string,signal:AbortSignal){const response=await fetch(url,{signal});const value=await response.json();if(!response.ok)throw new Error(typeof value.detail==='string'?value.detail:'Thông số tìm kiếm không hợp lệ hoặc dịch vụ chưa sẵn sàng.');return value;}
@@ -34,15 +34,15 @@ export default function CorpusSearch({onOpen,onSearch}:{onOpen:(record:string,tr
  function submit(event:FormEvent){event.preventDefault();void search({...form,document_id:'',offset:0,section_offset:0});}
  return <div className="corpus-search">
   <h2>Tìm trong nội dung văn bản</h2>
-  <p className="corpus-muted">Tìm cụm từ hoặc mã điều, xem đoạn khớp và mở đúng vị trí nguồn. Không cần mô hình AI.</p>
+  <p className="corpus-muted">Nhập vài từ trong quy định bạn cần tìm. Kết quả đưa bạn đến đúng đoạn trong văn bản.</p>
   {!options&&!optionsError&&<p role="status">Đang chuẩn bị chỉ mục văn bản…</p>}
   {optionsError&&<p role="alert">{optionsError} <button type="button" onClick={()=>setAttempt(v=>v+1)}>Tải lại bộ lọc</button></p>}
-  {options&&<p className="corpus-muted">{options.indexed_records.toLocaleString('vi-VN')} bản ghi chính có thể tìm · phụ lục/biểu mẫu tra tại mục riêng.</p>}
+  {options&&<p className="corpus-muted">{options.indexed_records.toLocaleString('vi-VN')} đoạn văn bản có thể tìm · phụ lục/biểu mẫu tra tại mục riêng.</p>}
   <form onSubmit={submit}>
    <label>Cụm từ hoặc nội dung quy định<input maxLength={300} value={form.q} onChange={e=>field('q',e.target.value)} placeholder="Ví dụ: chi phí được trừ, thanh toán không dùng tiền mặt"/></label>
    <div className="corpus-filters">
     <label>Cách khớp<select value={form.mode} onChange={e=>field('mode',e.target.value)}><option value="phrase">Cụm từ liên tiếp</option><option value="all">Có tất cả các từ</option></select></label>
-    <label>Mã điều chính xác<input maxLength={100} value={form.article} onChange={e=>field('article',e.target.value)} placeholder="Điều 9 hoặc Điều 33.4.LQ.142"/></label>
+    <label>Số hoặc mã điều cần tìm<input maxLength={100} value={form.article} onChange={e=>field('article',e.target.value)} placeholder="Điều 9 hoặc Điều 33.4.LQ.142"/></label>
     <label>Nguồn tìm kiếm<select value={form.source} onChange={e=>field('source',e.target.value)}><option value="">Tất cả nguồn</option>{options?.sources.map(s=><option key={s} value={s}>{sourceNames[s]||s}</option>)}</select></label>
     <label>Loại nguồn tìm kiếm<select value={form.doc_type} onChange={e=>field('doc_type',e.target.value)}><option value="">Tất cả loại</option>{Object.entries(types).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
     <label>Lĩnh vực theo nguồn<select value={form.area} onChange={e=>field('area',e.target.value)}><option value="">Tất cả lĩnh vực</option>{options?.areas.map(a=><option key={a.key} value={a.key}>{a.label}</option>)}</select></label>
@@ -64,7 +64,7 @@ export default function CorpusSearch({onOpen,onSearch}:{onOpen:(record:string,tr
     <p className="corpus-muted">Ngày bản công bố: {group.publication_date||'Chưa xác định'} · {group.matching_sections.toLocaleString('vi-VN')} mục khớp{group.identity_scope!=='dated_official_publication'?' · Nhóm cùng nguồn/đề mục, chưa xác nhận cùng phiên bản':''}</p>
     {group.sections.map(hit=><div className="corpus-hit" key={hit.record_id}><h4>{hit.title}</h4><p>{hit.snippet.prefix_omitted?'…':''}{hit.snippet.segments.map((segment,i)=>segment.match?<mark key={i}>{segment.text}</mark>:segment.text)}{hit.snippet.suffix_omitted?'…':''}</p>
      {!hit.snippet.body_match&&<small>Khớp ở tên, số hiệu hoặc mã điều; đoạn trên là phần đầu nội dung.</small>}
-     <button onClick={event=>onOpen(hit.record_id,event.currentTarget,'#'+hit.snippet.anchor,results.mode==='phrase'?results.query:'')}>Đọc đúng vị trí khớp →</button>
+     <button onClick={event=>onOpen(hit.record_id,event.currentTarget,'#'+hit.snippet.anchor,results.mode==='phrase'?results.query:'')}>Mở đoạn tìm thấy →</button>
     </div>)}
     {!criteria.document_id&&group.matching_sections>group.sections.length&&<button onClick={()=>search({...criteria,document_id:group.id,offset:0,section_offset:0})}>Xem tất cả {group.matching_sections} mục khớp trong bản này</button>}
     {!!criteria.document_id&&<nav className="corpus-actions" aria-label="Trang các mục khớp"><button disabled={!group.section_offset} onClick={()=>search({...criteria,section_offset:Math.max(0,group.section_offset-group.section_limit)})}>Mục khớp trước</button><span>{group.section_offset+1}–{Math.min(group.matching_sections,group.section_offset+group.sections.length)} / {group.matching_sections}</span><button disabled={group.section_offset+group.section_limit>=group.matching_sections} onClick={()=>search({...criteria,section_offset:group.section_offset+group.section_limit})}>Mục khớp sau</button></nav>}

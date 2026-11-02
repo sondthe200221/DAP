@@ -1,0 +1,413 @@
+[
+  {
+    "id": "QA-01",
+    "priority": "P1",
+    "area": "generation_grounding",
+    "case": "enterprise-v1-067",
+    "question": "Tôi có lấy lại được tiền đặt cọc không?",
+    "answer": "Theo đoạn trích, bạn có thể lấy lại tiền đặt cọc nếu thỏa thuận giữa các bên cho phép. Cụ thể, nếu bạn từ chối giao kết hoặc thực hiện hợp đồng, bên nhận đặt cọc phải trả lại cho bạn tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác. [E2]",
+    "audit": {
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E2"
+        ],
+        "semantic_verified": false
+      },
+      "l2": {
+        "status": "disabled",
+        "confidence": null,
+        "claims": [],
+        "warning": "NLI chưa được kiểm chứng; mã trích dẫn đúng không chứng minh kết luận đúng."
+      }
+    },
+    "sources": [
+      {
+        "id": "702eee6c732f95d9d2e5d484237d0b39",
+        "title": "Điều 9.1.LQ.328. Đặt cọc",
+        "law_name": "(Điều 328 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000"
+      },
+      {
+        "id": "df348677535dc9a91913fafab5f3ec5e",
+        "title": "Điều 9.3.NĐ.37. Trường hợp không xác định rõ là tiền đặt cọc hoặc tiền trả trước",
+        "law_name": "(Điều 37 Nghị định số 21/2021/NĐ-CP, có hiệu lực thi hành kể từ ngày 15/05/2021)",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=9fbd9627-0235-4d28-92c7-e4b4c6e96577&mapc=1#09003000000000003000001000000000000000000040000000000000000003700000000000000000"
+      },
+      {
+        "id": "8646aad70bcfa0b16b0486da6479a94f",
+        "title": "Điều 9.1.LQ.329. Ký cược",
+        "law_name": "(Điều 329 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032900000000000000000"
+      },
+      {
+        "id": "5f2f9935d689e559cb373033b2851d81",
+        "title": "Điều 9.1.LQ.552. Trả tiền công",
+        "law_name": "(Điều 552 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001600000000000000000011000000000000000055200000000000000000"
+      },
+      {
+        "id": "ed6de698a3c24d44fbaad92172a7779b",
+        "title": "Điều 9.1.LQ.316. Trả lại tài sản cầm cố",
+        "law_name": "(Điều 316 Bộ luật số 91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017)",
+        "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000031600000000000000000"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "702eee6c732f95d9d2e5d484237d0b39",
+        "excerpt": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+        "is_excerpt": false,
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Bộ luật Dân sự."
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2017-01-01",
+              "number": "91/2015/QH13",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+                "article": "Điều 9.1.LQ.328",
+                "anchor": "91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      {
+        "id": "df348677535dc9a91913fafab5f3ec5e",
+        "excerpt": "Trường hợp một bên trong hợp đồng giao cho bên kia một khoản tiền mà các bên không xác định rõ là tiền đặt cọc hoặc tiền trả trước thì số tiền này được coi là tiền trả trước.",
+        "is_excerpt": false,
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức."
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2021-05-15",
+              "number": "21/2021/NĐ-CP",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=9fbd9627-0235-4d28-92c7-e4b4c6e96577&mapc=1#09003000000000003000001000000000000000000040000000000000000003700000000000000000",
+                "article": "Điều 9.3.NĐ.37",
+                "anchor": "21/2021/NĐ-CP, có hiệu lực thi hành kể từ ngày 15/05/2021"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      {
+        "id": "8646aad70bcfa0b16b0486da6479a94f",
+        "excerpt": "1. Ký cược là việc bên thuê tài sản là động sản giao cho bên cho thuê một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản ký cược) trong một thời hạn để bảo đảm việc trả lại tài sản thuê.\n2. Trường hợp tài sản thuê được trả lại thì bên thuê được nhận lại tài sản ký cược sau khi trả tiền thuê; nếu bên thuê không trả lại tài sản thuê thì bên cho thuê có quyền đòi lại tài sản thuê; nếu tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về bên cho thuê.",
+        "is_excerpt": false,
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Bộ luật Dân sự."
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2017-01-01",
+              "number": "91/2015/QH13",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032900000000000000000",
+                "article": "Điều 9.1.LQ.329",
+                "anchor": "91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      {
+        "id": "5f2f9935d689e559cb373033b2851d81",
+        "excerpt": "1. Bên đặt gia công phải trả đủ tiền công vào thời điểm nhận sản phẩm, trừ trường hợp có thoả thuận khác.\n2. Trường hợp không có thoả thuận về mức tiền công thì áp dụng mức tiền công trung bình đối với việc tạo ra sản phẩm cùng loại tại địa điểm gia công và vào thời điểm trả tiền.\n3. Bên đặt gia công không có quyền giảm tiền công, nếu sản phẩm không bảo đảm chất lượng do nguyên vật liệu mà mình đã cung cấp hoặc do sự chỉ dẫn không hợp lý của mình.",
+        "is_excerpt": false,
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Bộ luật Dân sự."
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2017-01-01",
+              "number": "91/2015/QH13",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001600000000000000000011000000000000000055200000000000000000",
+                "article": "Điều 9.1.LQ.552",
+                "anchor": "91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      },
+      {
+        "id": "ed6de698a3c24d44fbaad92172a7779b",
+        "excerpt": "Khi việc cầm cố tài sản chấm dứt theo quy định tại khoản 1 và khoản 2 Điều 315 của Bộ luật này hoặc theo thỏa thuận của các bên thì tài sản cầm cố, giấy tờ liên quan đến tài sản cầm cố được trả lại cho bên cầm cố. Hoa lợi, lợi tức thu được từ tài sản cầm cố cũng được trả lại cho bên cầm cố, trừ trường hợp có thoả thuận khác.",
+        "is_excerpt": false,
+        "legal_status": {
+          "review_status": "unverified",
+          "relationship_status": "unverified",
+          "current_validity": "not_fully_verified",
+          "effective_from": null,
+          "effective_to": null,
+          "publication_date": null,
+          "date_scope": "unknown",
+          "date_evidence": null,
+          "version_cautions": [],
+          "applicability_notes": [],
+          "document_affected_by_repeal": false,
+          "relations_in": [],
+          "relations_out": [],
+          "checked_on": null,
+          "note": "Chưa đối chiếu đầy đủ hiệu lực và lịch sử sửa đổi từ nguồn chính thức. Tên văn bản đã đối chiếu: Bộ luật Dân sự."
+        },
+        "temporal_assessment": {
+          "as_of": "2026-10-28",
+          "current_validity": "not_fully_verified",
+          "observations": [
+            {
+              "code": "general_date_unknown",
+              "note": "Chưa có mốc hiệu lực chung được đối chiếu cho nguồn này.",
+              "date": null,
+              "number": null,
+              "evidence": null
+            },
+            {
+              "code": "source_note_start_reached",
+              "note": "Mốc của điều được trích từ ghi chú Pháp điển; chưa đối chiếu độc lập với bản công bố gốc.",
+              "date": "2017-01-01",
+              "number": "91/2015/QH13",
+              "evidence": {
+                "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000031600000000000000000",
+                "article": "Điều 9.1.LQ.316",
+                "anchor": "91/2015/QH13, có hiệu lực thi hành kể từ ngày 01/01/2017"
+              }
+            }
+          ],
+          "applicability_determined": false,
+          "ranking_changed": false
+        }
+      }
+    ],
+    "finding": "Đảo bên từ chối giao kết/thực hiện hợp đồng trong câu trả lời về đặt cọc; dẫn E2 là quy định về khoản tiền không xác định rõ là đặt cọc hay trả trước, không hỗ trợ kết luận. L1 chỉ kiểm tra mã tồn tại nên vẫn qua.",
+    "next_action": "Tách nhận định và đối chiếu đúng đoạn hỗ trợ; yêu cầu bổ sung bên vi phạm/thỏa thuận; kiểm thử ngữ nghĩa trước khi mở kết luận cho hồ sơ."
+  },
+  {
+    "id": "QA-02",
+    "priority": "P1",
+    "area": "temporal_generation",
+    "proof": "temporal_probes.json",
+    "finding": "Ba ngày 2025-06-30, 2026-07-23 và 2026-11-02 đều answered. Metadata có general_date_not_reached/beyond_review_cutoff nhưng câu trả lời không nêu cảnh báo tương ứng. Generator chỉ nhận tiêu đề và excerpt, không nhận as_of/legal_status/temporal_context.",
+    "next_action": "Truyền metadata có chứng cứ vào generation; phân biệt giải thích văn bản với kết luận áp dụng; kiểm tra điều bị sửa và chuyển tiếp, không suy luật áp dụng từ ngày chung."
+  },
+  {
+    "id": "QA-03",
+    "priority": "P1",
+    "area": "insufficient_facts",
+    "cases": [
+      "enterprise-v1-065",
+      "enterprise-v1-066",
+      "enterprise-v1-067",
+      "enterprise-v1-068"
+    ],
+    "finding": "Bốn câu thiếu tình tiết: ba answered, một citation_blocked. Câu sa thải thêm điều kiện ngoại lệ không có căn cứ; câu thuế hỏi thêm nhưng tiếp tục nêu khoảng phạt chưa đủ điều kiện; câu đặt cọc sai vai trò.",
+    "next_action": "Thiết kế bước hỏi bổ sung tình tiết thiết yếu, không chỉ dựa prompt chung; kiểm thử trường hợp thiếu chứng cứ và điều kiện ngoại lệ."
+  },
+  {
+    "id": "QA-04",
+    "priority": "P1",
+    "area": "reranking",
+    "examples": [
+      {
+        "case": "enterprise-v1-004",
+        "reference_ranks": {
+          "bm25": null,
+          "bge": 2,
+          "rrf": 11,
+          "minilm": 15
+        }
+      },
+      {
+        "case": "enterprise-v1-005",
+        "reference_ranks": {
+          "bm25": 2,
+          "bge": 2,
+          "rrf": 1,
+          "minilm": 9
+        }
+      },
+      {
+        "case": "enterprise-v1-010",
+        "reference_ranks": {
+          "bm25": 5,
+          "bge": 1,
+          "rrf": 2,
+          "minilm": 7
+        }
+      },
+      {
+        "case": "enterprise-v1-017",
+        "reference_ranks": {
+          "bm25": 7,
+          "bge": 2,
+          "rrf": 3,
+          "minilm": 9
+        }
+      },
+      {
+        "case": "enterprise-v1-019",
+        "reference_ranks": {
+          "bm25": 22,
+          "bge": 1,
+          "rrf": 2,
+          "minilm": 9
+        }
+      }
+    ],
+    "finding": "MiniLM có ca đẩy đúng nguồn từ RRF top 1–3 ra ngoài top 5; có ca đúng nguồn nằm ngoài 16 ứng viên rerank. Câu không dấu/viết tắt đạt 6/12 trên bộ chính.",
+    "next_action": "Đánh giá candidate pool, ngữ cảnh rerank và kết hợp điểm RRF/MiniLM trên bộ mới độc lập. Không thay ranking chỉ để khớp bộ hiện tại."
+  },
+  {
+    "id": "QA-05",
+    "priority": "P2",
+    "area": "excerpt_selection",
+    "cases": [
+      "followup-04",
+      "enterprise-v1-040"
+    ],
+    "finding": "Hai ca đã tìm đúng bản ghi nhưng excerpt cấp cho LLM không chứa support anchor; giới hạn 1000 ký tự có thể bỏ điều kiện/ngoại lệ.",
+    "next_action": "Chọn đoạn theo khoản/điểm và giữ điều kiện, ngoại lệ cùng đoạn; kiểm soát ngân sách context bằng token."
+  },
+  {
+    "id": "QA-06",
+    "priority": "P2",
+    "area": "citation_generation",
+    "cases": [
+      "followup-06",
+      "followup-09",
+      "enterprise-v1-018",
+      "enterprise-v1-038",
+      "enterprise-v1-039",
+      "enterprise-v1-042",
+      "enterprise-v1-052",
+      "enterprise-v1-068",
+      "cpu-fresh-14"
+    ],
+    "finding": "Chín đầu ra bị chặn do không có mã hoặc dùng mã ngoài tập được cấp; tám ca lệch expected_status, một ca thiếu tình tiết không có expected_status.",
+    "next_action": "Cải thiện generation/repair có giới hạn rồi chạy lại L1; giữ chặn mã sai, không gắn nguồn giả để vượt kiểm tra."
+  },
+  {
+    "id": "QA-07",
+    "priority": "P2",
+    "area": "coverage",
+    "finding": "Bộ 110 câu do AI soạn, không có chuyên gia pháp lý độc lập; phần lớn corpus chưa xác minh đầy đủ hiệu lực. UI MIX nhánh dương chưa hoàn tất do browser.user unavailable, trong khi 72 kiểm tra API MIX đạt.",
+    "next_action": "Bổ sung bộ gold chuyên gia gồm phiên bản/ngoại lệ/tình huống thiếu dữ kiện; hoàn tất thao tác MIX trên trình duyệt khi công cụ truy cập lại được."
+  }
+]

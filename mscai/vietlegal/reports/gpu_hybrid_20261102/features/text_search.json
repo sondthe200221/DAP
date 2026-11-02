@@ -1,0 +1,86 @@
+{
+  "name": "text_search",
+  "passed": true,
+  "elapsed_seconds": 19.06,
+  "result": {
+    "checks_passed": 511,
+    "transport": "http://127.0.0.1:5173/backend-api",
+    "indexed_records": 70417,
+    "distinct_source_sections_verified": 87,
+    "samples": [
+      {
+        "params": {
+          "q": "chi phí được trừ",
+          "source": "official_gazette_law",
+          "article": "Điều 9",
+          "area": "tax"
+        },
+        "total_sections": 3,
+        "total_groups": 3,
+        "elapsed_ms": 25.25
+      },
+      {
+        "params": {
+          "q": "chi phi duoc tru",
+          "source": "official_gazette_law",
+          "article": "Điều 9",
+          "area": "tax"
+        },
+        "total_sections": 3,
+        "total_groups": 3,
+        "elapsed_ms": 21.71
+      },
+      {
+        "params": {
+          "q": "thanh toán không dùng tiền mặt",
+          "source": "official_gazette_law",
+          "area": "tax"
+        },
+        "total_sections": 14,
+        "total_groups": 4,
+        "elapsed_ms": 88.72
+      },
+      {
+        "params": {
+          "article": "Điều 33.4.LQ.142",
+          "source": "phapdien"
+        },
+        "total_sections": 1,
+        "total_groups": 1,
+        "elapsed_ms": 12.33
+      },
+      {
+        "params": {
+          "q": "ngân hàng",
+          "published_from": "2026-09-01",
+          "published_to": "2026-09-30"
+        },
+        "total_sections": 192,
+        "total_groups": 4,
+        "elapsed_ms": 21.78
+      },
+      {
+        "params": {
+          "q": "hợp đồng",
+          "mode": "all",
+          "doc_type": "law"
+        },
+        "total_sections": 25899,
+        "total_groups": 3874,
+        "elapsed_ms": 112.25
+      },
+      {
+        "params": {
+          "q": "doanh nghiệp",
+          "limit": 2
+        },
+        "total_sections": 8454,
+        "total_groups": 1538,
+        "elapsed_ms": 30.3
+      }
+    ],
+    "load_probe": null,
+    "models_required": false,
+    "legal_correctness_certified": false
+  }
+}

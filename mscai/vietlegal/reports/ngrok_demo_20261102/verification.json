@@ -1,0 +1,20 @@
+{
+  "url": "https://moving-frosty-glowworm.ngrok-free.dev/vietlegal",
+  "verified_at": "2026-11-02T14:01:13.620696+00:00",
+  "checks": {
+    "anonymous_denied": true,
+    "wrong_password_denied": true,
+    "ui_loaded": true,
+    "friendly_interface_served": true,
+    "static_assets_loaded": true,
+    "correct_snapshot_and_models": true,
+    "other_routes_denied": true,
+    "live_answer_generated_and_verified": true,
+    "streaming_proxy_passed": true
+  },
+  "live_answer_ms": 10637,
+  "answer_status": "answered",
+  "record_count": 70428,
+  "searchable": 70417,
+  "no_secrets_in_report": true
+}

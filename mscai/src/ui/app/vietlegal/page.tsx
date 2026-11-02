@@ -8,6 +8,9 @@ import LegalStatusBadge, { LegalStatus, relationText } from "./LegalStatusBadge"
 import TemporalNotice, { TemporalAssessment, TemporalContext, temporalExport } from "./TemporalNotice";
 import CorpusSearch from "./CorpusSearch";
 import SupplementSearch from './SupplementSearch';
+import AnswerReview from './AnswerReview';
+import {sourceName,readableCitations} from './friendly-language';
+import './friendly-interface.css';
 import { 
   Scale, 
   BookOpen, 
@@ -47,7 +50,7 @@ type Answer = {
   evidence: Record<string, Evidence>; 
   audit: { 
     l1?: { passed: boolean; cited?: string[]; invalid?: string[] }; 
-    l2?: { status: string; warning?: string; confidence?: number | null; claims?: { claim: string; label: string; confidence: number | null }[] } 
+    l2?: { status: string; decision?: string; warning?: string; confidence?: number | null; claim_count?: number; claims?: { claim: string; label: string; confidence: number | null; reason?: string; accepted?: boolean }[] }
   }; 
   timings_ms: Record<string, number>;
   coverage?: CoverageArea;
@@ -65,12 +68,14 @@ const SUGGESTIONS = [
 type HistoryEntry = { id: string; question: string; answer: Answer; date: string; asOf?: string; preferByDate?: boolean };
 const HISTORY_KEY = "vietlegal.history.v1";
 const STATUS_LABELS: Record<string, string> = {
-  evidence_only: "Chế độ tra cứu: đang hiển thị đoạn nguồn, chưa có mô hình tổng hợp câu trả lời.",
+  evidence_only: "Bạn đang xem các đoạn văn bản tìm được. Chế độ này chưa viết câu trả lời tổng hợp.",
   no_evidence: "Chưa tìm thấy căn cứ. Thử bỏ bộ lọc hoặc bổ sung số hiệu, nội dung cần tra cứu.",
-  model_unavailable: "Mô hình trả lời chưa sẵn sàng. Bạn vẫn có thể đọc các nguồn bên dưới.",
-  citation_blocked: "Câu trả lời có mã trích dẫn không hợp lệ đã bị ẩn. Hãy kiểm tra trực tiếp các nguồn.",
+  model_unavailable: "Trợ lý chưa viết được câu trả lời lúc này. Bạn vẫn có thể đọc các văn bản tìm được bên dưới.",
+  citation_blocked: "Chưa xác định được đầy đủ nguồn trích dẫn nên bản trả lời chưa được hiển thị. Bạn có thể kiểm tra các văn bản bên dưới.",
+  grounding_blocked: "Chưa tìm được căn cứ hỗ trợ đầy đủ cho bản trả lời nên trợ lý chưa đưa ra kết luận. Bạn có thể bổ sung tình tiết hoặc đọc các văn bản bên dưới.",
+  grounding_unavailable: "Chưa hoàn tất kiểm tra nội dung nên bản trả lời chưa được hiển thị. Các văn bản tìm được vẫn có thể đọc bên dưới.",
 };
-const STAGES: Record<string, string> = { scope: "Đã xác định phạm vi", retrieval: "Đã tra cứu nguồn — đang chuẩn bị kết quả", generation: "Đã chuẩn bị câu trả lời", audit: "Đã kiểm tra mã trích dẫn" };
+const STAGES: Record<string, string> = { scope: "Đã xác định nội dung cần tra cứu", retrieval: "Đã tìm văn bản liên quan — đang soạn trả lời", generation: "Đang kiểm tra câu trả lời với văn bản nguồn", audit: "Đã hoàn tất kiểm tra nguồn và nội dung" };
 
 export default function VietLegal() {
   const [searchMode,setSearchMode]=useState('situation');
@@ -126,10 +131,10 @@ export default function VietLegal() {
 
   function outputText() {
     if (!answer) return "";
-    return `# VietLegal — kết quả tra cứu\n\n${resultQuestion}\n\n${STATUS_LABELS[answer.status] || answer.status}\n\n`
-      + (answer.temporal_context ? `${answer.temporal_context.date_origin === 'review_snapshot' ? 'Ngày đối chiếu của snapshot' : 'Ngày tình huống đã chọn'}: ${answer.temporal_context.as_of}\nMốc rà soát dữ liệu: ${answer.temporal_context.review_cutoff || 'chưa xác định'}\n${answer.temporal_context.note}\n\n` : "")
-      + (answer.status === "answered" ? answer.answer + "\n\n" : "")
-      + Object.entries(answer.evidence).map(([id, item]) => `## [${id}] ${item.article_title}\n${item.law_name}\n${item.source_url || ""}\n${item.metadata?.legal_status ? `\nHiệu lực: ${item.metadata.legal_status.note}\nMốc hiệu lực chung đã đối chiếu: ${item.metadata.legal_status.effective_from || 'chưa xác định / bản hợp nhất'}\n${(item.metadata.legal_status.relations_in || []).map(relation => `${relationText(relation)}\n${relation.evidence.source_url}\n${relation.note}`).join('\n\n')}\n` : ''}${temporalExport(item.metadata?.temporal_assessment)}\n${item.excerpt}`).join("\n\n");
+    return `# VietLegal — kết quả tra cứu\n\n${resultQuestion}\n\n${STATUS_LABELS[answer.status] || 'Đã hoàn tất tra cứu'}\n\n`
+      + (answer.temporal_context ? `${answer.temporal_context.date_origin === 'review_snapshot' ? 'Ngày dữ liệu được rà soát' : 'Ngày tình huống đã chọn'}: ${answer.temporal_context.as_of}\nMốc rà soát dữ liệu: ${answer.temporal_context.review_cutoff || 'chưa xác định'}\n${answer.temporal_context.note}\n\n` : "")
+      + (answer.status === "answered" ? readableCitations(answer.answer) + "\n\n" : "")
+      + Object.entries(answer.evidence).map(([id, item]) => `## ${sourceName(id)} · ${item.article_title}\n${item.law_name}\n${item.source_url || ""}\n${item.metadata?.legal_status ? `\nHiệu lực: ${item.metadata.legal_status.note}\nMốc hiệu lực chung đã đối chiếu: ${item.metadata.legal_status.effective_from || 'chưa xác định / bản hợp nhất'}\n${(item.metadata.legal_status.relations_in || []).map(relation => `${relationText(relation)}\n${relation.evidence.source_url}\n${relation.note}`).join('\n\n')}\n` : ''}${temporalExport(item.metadata?.temporal_assessment)}\n${item.excerpt}`).join("\n\n");
   }
 
   async function copyResult() {
@@ -302,53 +307,53 @@ export default function VietLegal() {
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <h1 style={{ fontSize: 20, fontWeight: 800, letterSpacing: -0.5, margin: 0 }}>VietLegal AI</h1>
-                  <span style={{ fontSize: 11, background: "#0284c7", color: "#fff", padding: "2px 8px", borderRadius: 12, fontWeight: 700 }}>TRA CỨU LOCAL</span>
+                  <span style={{ fontSize: 11, background: "#1e3a4c", color: "#cae6ed", padding: "2px 8px", borderRadius: 12, fontWeight: 600 }}>Tra cứu có nguồn</span>
                 </div>
                 <p style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>Pháp lý doanh nghiệp và các lĩnh vực liên quan</p>
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#10b981", background: "#064e3b40", padding: "6px 14px", borderRadius: 20, border: "1px solid #05966950" }}>
               <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#10b981", display: "inline-block", boxShadow: "0 0 8px #10b981" }}></span>
-              <span style={{ fontWeight: 600 }}>{runtime ? `${runtime.searchable_record_count.toLocaleString("vi-VN")} nguồn có thể tra cứu` : "Chưa xác nhận kết nối dữ liệu"}</span>
+              <span style={{ fontWeight: 600 }}>{runtime ? 'Đã kết nối thư viện' : "Đang kết nối thư viện…"}</span>
             </div>
           </div>
         </header>
 
         {/* Main Content Area */}
         <main className="vl-query-main" style={{ maxWidth: 1160, margin: "0 auto", padding: "32px 20px" }}>
+          <div className="vl-start"><h2>Bạn cần tìm hiểu vấn đề pháp lý nào?</h2><p>Hãy kể ngắn gọn tình huống. Trợ lý sẽ tìm căn cứ, soạn trả lời và giúp bạn mở văn bản để kiểm tra.</p><nav className="vl-quick-paths" aria-label="Đi nhanh"><a href="#legal-question">Hỏi trợ lý ↓</a><a href="/vietlegal/documents">Đọc thư viện văn bản →</a></nav></div>
           <details style={{ marginBottom:18, color:'#94a3b8', fontSize:13 }}>
-            <summary style={{ cursor:'pointer' }}>Lịch sử tra cứu ({history.length}) — lưu trên trình duyệt này</summary>
+            <summary style={{ cursor:'pointer' }}>Xem lại câu hỏi đã tra cứu ({history.length})</summary>
             <div style={{ display:'grid', gap:8, marginTop:12, maxHeight:230, overflowY:'auto' }}>
               {history.map(entry => <button className="vl-button" style={{ textAlign:'left' }} disabled={busy} key={entry.id} onClick={() => {
                 setSearchMode('situation');setQuestion(entry.question); setAsOf(entry.asOf !== undefined ? entry.asOf : entry.answer.temporal_context?.date_origin === 'review_snapshot' ? '' : entry.answer.temporal_context?.as_of || ''); setPreferByDate(entry.preferByDate ?? false); setResultQuestion(entry.question); setAnswer(entry.answer); setActiveTab('all'); setError(''); setNotice('Đây là kết quả đã lưu; bấm Tra cứu để cập nhật theo dữ liệu hiện tại.'); setReaderTarget(null);
-              }}>{entry.question}{entry.answer.temporal_context?.date_origin === 'review_snapshot' ? <span style={{ color:'#94a3b8' }}> · Snapshot {entry.answer.temporal_context.as_of}</span> : (entry.asOf || entry.answer.temporal_context?.as_of) && <span style={{ color:'#7dd3fc' }}> · Ngày tình huống: {entry.asOf || entry.answer.temporal_context?.as_of}</span>}</button>)}
+              }}>{entry.question}{entry.answer.temporal_context?.date_origin === 'review_snapshot' ? <span style={{ color:'#94a3b8' }}> · Bản dữ liệu {entry.answer.temporal_context.as_of}</span> : (entry.asOf || entry.answer.temporal_context?.as_of) && <span style={{ color:'#7dd3fc' }}> · Ngày tình huống: {entry.asOf || entry.answer.temporal_context?.as_of}</span>}</button>)}
               {history.length === 0 && <p>Chưa có lượt tra cứu. Tối đa 20 lượt gần nhất được lưu tại đây.</p>}
             </div>
             {history.length > 0 && <button className="vl-button" style={{ marginTop:10 }} disabled={busy} onClick={() => { saveHistory([]); setNotice('Đã xóa lịch sử trên trình duyệt này.'); }}>Xóa lịch sử</button>}
           </details>
           {runtime?.coverage && <details style={{ marginBottom:18, padding:16, border:'1px solid #334155', borderRadius:10, color:'#cbd5e1', fontSize:13 }}>
-            <summary style={{ cursor:'pointer', fontWeight:600 }}>Độ phủ lĩnh vực: {runtime.coverage.filter(area => area.available).length} nhóm có nguồn · đang rà soát độ đầy đủ và hiệu lực</summary>
+            <summary style={{ cursor:'pointer', fontWeight:600 }}>Những lĩnh vực có thể tra cứu: {runtime.coverage.filter(area => area.available).length} nhóm có nguồn · đang rà soát độ đầy đủ và hiệu lực</summary>
             <p style={{ color:'#94a3b8', lineHeight:1.7 }}>Có nguồn không có nghĩa mọi quy định đều đầy đủ hoặc còn hiệu lực. Một văn bản có thể hỗ trợ nhiều lĩnh vực; số lượng giữa các nhóm không cộng trực tiếp với nhau.</p>
             <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(240px,1fr))', gap:10, maxHeight:430, overflowY:'auto' }}>
               {runtime.coverage.map(area => <div key={area.key} style={{ background:'#111827', border:'1px solid #334155', borderRadius:8, padding:12 }}>
                 <strong>{area.label}</strong>
-                <p style={{ margin:'7px 0', color:area.available ? '#6ee7b7' : '#fcd34d' }}>{area.status === 'missing' ? 'Chưa có đề mục chuyên ngành' : area.status === 'partial' ? 'Nguồn một phần' : 'Có nguồn'}{area.available ? ` · ${area.record_count.toLocaleString('vi-VN')} bản ghi nền` : ''}</p>
+                <p style={{ margin:'7px 0', color:area.available ? '#6ee7b7' : '#fcd34d' }}>{area.status === 'missing' ? 'Chưa có đề mục chuyên ngành' : area.status === 'partial' ? 'Nguồn một phần' : 'Có nguồn'}{area.available ? ` · ${area.record_count.toLocaleString('vi-VN')} đoạn văn bản` : ''}</p>
                 {area.note && <p style={{ margin:0, color:'#94a3b8', lineHeight:1.6 }}>{area.note}</p>}
               </div>)}
             </div>
           </details>}
-          <p style={{marginBottom:16}}><a href="/vietlegal/documents" style={{color:'#6ee7b7'}}>Mở thư viện và đọc văn bản theo mục lục →</a></p>
           <OfficialPublications onRead={openSource} />
           <SupplementSearch />
           {/* Search Box Card */}
-          <section style={{ background: "#111827", borderRadius: 16, border: "1px solid #1f2937", padding: "24px 28px", boxShadow: "0 10px 30px -10px rgba(0,0,0,0.5)" }}>
-            <nav className="vl-search-modes" aria-label="Cách tra cứu"><button aria-pressed={searchMode==='situation'} onClick={()=>{setSearchMode('situation');setReaderTarget(null);}}>Hỏi tình huống pháp lý</button><button aria-pressed={searchMode==='text'} onClick={()=>{setTextSearchVisited(true);setSearchMode('text');setReaderTarget(null);}}>Tìm trong văn bản</button></nav>
+          <section id="legal-question" style={{ background: "#111827", borderRadius: 16, border: "1px solid #1f2937", padding: "24px 28px" }}>
+            <nav className="vl-search-modes" aria-label="Cách tra cứu"><button aria-pressed={searchMode==='situation'} onClick={()=>{setSearchMode('situation');setReaderTarget(null);}}>Hỏi trợ lý</button><button aria-pressed={searchMode==='text'} onClick={()=>{setTextSearchVisited(true);setSearchMode('text');setReaderTarget(null);}}>Tìm trong văn bản</button></nav>
             {textSearchVisited&&<div hidden={searchMode!=='text'}><CorpusSearch onOpen={(record,trigger,anchor,find)=>openSource(record,trigger,anchor,find,false)} onSearch={()=>setReaderTarget(null)}/></div>}
             <form hidden={searchMode!=='situation'} onSubmit={e => submit(e)}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
                 <Search size={19} color="#38bdf8" />
                 <label htmlFor="question" style={{ fontSize: 15, fontWeight: 700, color: "#f3f4f6" }}>
-                  Nhập câu hỏi hoặc tình huống pháp lý cần tra cứu:
+                  Câu hỏi của bạn
                 </label>
               </div>
 
@@ -412,59 +417,19 @@ export default function VietLegal() {
                 ))}
               </div>
 
-              <div style={{ marginTop:18, color:"#cbd5e1", fontSize:13 }}>
-                <label htmlFor="as-of" style={{ marginRight:12 }}>Ngày của tình huống (tùy chọn)</label>
-                <input id="as-of" type="date" disabled={busy} value={asOf} onInput={event => setAsOf(event.currentTarget.value)} onChange={event => setAsOf(event.target.value)} style={{ background:"#090d16", color:"#e5e7eb", colorScheme:"dark", border:"1px solid #475569", borderRadius:8, padding:8 }} />
-                {asOf && <button type="button" className="vl-button" disabled={busy} style={{ marginLeft:10 }} onClick={() => setAsOf("")}>Bỏ ngày</button>}
-                <label style={{ display:'block', marginTop:10 }}><input type="checkbox" checked={preferByDate} disabled={busy} onChange={event => setPreferByDate(event.target.checked)} /> Ưu tiên nguồn theo các mốc đã đối chiếu</label>
-                <p style={{ color:"#94a3b8", lineHeight:1.6, marginBottom:0 }}>Để trống ngày sẽ dùng mốc rà soát snapshot khi ưu tiên nguồn. Giữ nguồn chưa rõ ngày và chuyển tiếp để kiểm tra; chưa tự kết luận luật áp dụng.</p>
-              </div>
-              {/* Controls */}
-              <div className="vl-controls" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 20, paddingTop: 16, borderTop: "1px solid #1f2937" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <Layers size={16} color="#9ca3af" />
-                  <select
-                    aria-label="Lọc nguồn"
-                    disabled={busy}
-                    value={kind}
-                    onChange={e => setKind(e.target.value)}
-                    style={{
-                      background: "#090d16",
-                      color: "#e5e7eb",
-                      border: "1px solid #374151",
-                      borderRadius: 8,
-                      padding: "8px 14px",
-                      fontSize: 13,
-                      cursor: "pointer"
-                    }}
-                  >
-                    <option value="">Tất cả nguồn</option>
-                    <option value="law">Văn bản quy phạm pháp luật</option>
-                    <option value="precedent">Án lệ TANDTC</option>
-                    <option value="judgment">Bản án xét xử thực tế</option>
-                  </select>
+              <details className="vl-options">
+                <summary>Thêm ngày và chọn loại tài liệu (không bắt buộc){(asOf||kind||preferByDate)&&' · Đang có điều kiện lọc'}</summary>
+                <div className="vl-options-body">
+                  <label>Ngày xảy ra tình huống<input type="date" disabled={busy} value={asOf} onInput={event=>setAsOf(event.currentTarget.value)} onChange={event=>setAsOf(event.target.value)}/></label>
+                  {asOf&&<button type="button" className="vl-button" disabled={busy} onClick={()=>setAsOf('')}>Bỏ ngày</button>}
+                  <label>Loại tài liệu<select aria-label="Lọc nguồn" disabled={busy} value={kind} onChange={e=>setKind(e.target.value)}><option value="">Tất cả tài liệu</option><option value="law">Văn bản pháp luật</option><option value="precedent">Án lệ đã xác minh</option><option value="judgment">Bản án</option></select></label>
                 </div>
-
-                <button
-                  type="submit"
-                  disabled={busy || !question.trim()}
-                  style={{
-                    background: busy ? "#4b5563" : "linear-gradient(135deg, #10b981, #059669)",
-                    color: "#ffffff",
-                    padding: "11px 30px",
-                    borderRadius: 10,
-                    fontWeight: 700,
-                    fontSize: 14,
-                    border: "none",
-                    cursor: busy ? "not-allowed" : "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                    boxShadow: "0 4px 14px rgba(16, 185, 129, 0.35)"
-                  }}
-                >
-                  {busy ? "Đang tra cứu cơ sở..." : "Tra cứu căn cứ pháp lý ↗"}
-                </button>
+                <label style={{display:'block',marginTop:16,fontSize:13,color:'#b8c9d8'}}><input type="checkbox" checked={preferByDate} disabled={busy} onChange={event=>setPreferByDate(event.target.checked)}/> Ưu tiên văn bản theo ngày đã chọn</label>
+                <p className="review-note">Để trống nếu bạn chỉ muốn tìm hiểu quy định. Khi chọn ngày, vẫn cần đọc hiệu lực, ngoại lệ và quy định chuyển tiếp để xác định điều áp dụng cho hồ sơ.</p>
+              </details>
+              <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:20,marginTop:22,flexWrap:'wrap'}}>
+                <span style={{color:'#a9b9ca',fontSize:13}}>Nhập có dấu hoặc không dấu đều được.</span>
+                <button className="vl-button" style={{background:'#087f69',color:'#fff',fontWeight:700,fontSize:15,padding:'12px 26px',borderColor:'#159b83'}} type="submit" disabled={busy||!question.trim()}>{busy?'Đang tìm và kiểm tra…':'Tìm căn cứ và trả lời →'}</button>
               </div>
             </form>
           </section>
@@ -497,12 +462,10 @@ export default function VietLegal() {
                 <button className="vl-button" onClick={exportResult}>Tải kết quả</button>
               </div>
               {STATUS_LABELS[answer.status] && <div role="status" style={{ padding:16, marginBottom:18, border:'1px solid #475569', borderRadius:10, background:'#1e293b', color:'#cbd5e1', lineHeight:1.7 }}>{answer.status === 'no_evidence' ? answer.answer || STATUS_LABELS[answer.status] : STATUS_LABELS[answer.status]}</div>}
-              {answer.temporal_context && <div style={{ padding:16, marginBottom:18, border:"1px solid #155e75", borderRadius:10, color:"#cbd5e1", lineHeight:1.7, fontSize:13 }}>
-                <strong>{answer.temporal_context.date_origin === 'review_snapshot' ? 'Ngày đối chiếu snapshot' : 'Ngày tình huống'}: {answer.temporal_context.as_of}</strong>
-                <p style={{ margin:'5px 0' }}>Mốc rà soát dữ liệu: {answer.temporal_context.review_cutoff || 'chưa xác định'}.</p>
-                <p style={{ margin:"5px 0" }}>{answer.temporal_context.note}</p>
-                {answer.temporal_context.beyond_review_cutoff && <p style={{ color:"#fcd34d", margin:"5px 0" }}>Ngày đã chọn sau mốc rà soát {answer.temporal_context.review_cutoff}; dữ liệu chưa kiểm tra đầy đủ thay đổi phát sinh sau mốc này.</p>}
-              </div>}
+              {answer.temporal_context&&<>
+                {answer.temporal_context.beyond_review_cutoff&&<p className="vl-date-warning">Ngày bạn chọn sau ngày rà soát {answer.temporal_context.review_cutoff}. Chưa kiểm tra đầy đủ các thay đổi phát sinh sau đó.</p>}
+                <details className="vl-date-context"><summary>Ngày và hiệu lực cần đối chiếu · {answer.temporal_context.as_of}</summary><p>{answer.temporal_context.date_origin==='review_snapshot'?'Lượt này dùng ngày dữ liệu được rà soát':'Ngày xảy ra tình huống do bạn chọn'}: {answer.temporal_context.as_of}.</p><p>Dữ liệu được rà soát đến: {answer.temporal_context.review_cutoff||'chưa xác định'}.</p><p>{answer.temporal_context.note}</p></details>
+              </>}
               {answer.coverage?.status === 'partial' && <p style={{ color:'#fcd34d', fontSize:13, lineHeight:1.7 }}>Phạm vi nguồn {answer.coverage.label}: {answer.coverage.note}</p>}
               {answer.status === "out_of_scope" ? (
                 <div style={{ padding: "24px 28px", background: "#18181b", borderRadius: 16, border: "1px solid #3f3f46", display: "flex", gap: 18, alignItems: "flex-start" }}>
@@ -516,64 +479,7 @@ export default function VietLegal() {
                 </div>
               ) : (
                 <div>
-                  {/* Results Top Bar & View Mode Toggle */}
-                  {evidenceEntries.length > 0 && <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 14, background: "#111827", padding: "14px 20px", borderRadius: 12, border: "1px solid #1f2937" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <BookOpen size={24} color="#38bdf8" />
-                      <div>
-                        <h2 style={{ fontSize: 17, fontWeight: 800, margin: 0, color: "#f9fafb" }}>
-                          {evidenceEntries.length} nguồn tìm được — cần đối chiếu với tình huống
-                        </h2>
-                        <span style={{ fontSize: 12, color: "#9ca3af" }}>
-                          Thời gian xử lý: <b style={{ color: "#38bdf8" }}>{typeof answer.timings_ms?.total === 'number' ? `${(answer.timings_ms.total / 1000).toFixed(2)} giây` : "Chưa có số đo"}</b>
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Tabs / Filter by Evidence */}
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, background: "#090d16", padding: 4, borderRadius: 8, border: "1px solid #374151" }}>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("all")}
-                        style={{
-                          fontSize: 12,
-                          padding: "6px 12px",
-                          borderRadius: 6,
-                          fontWeight: 600,
-                          cursor: "pointer",
-                          background: activeTab === "all" ? "#1e293b" : "transparent",
-                          color: activeTab === "all" ? "#38bdf8" : "#9ca3af",
-                          border: "none",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 6
-                        }}
-                      >
-                        <LayoutList size={14} /> Tất cả ({evidenceEntries.length})
-                      </button>
-
-                      {evidenceEntries.map(([id]) => (
-                        <button
-                          key={id}
-                          type="button"
-                          onClick={() => setActiveTab(id)}
-                          style={{
-                            fontSize: 12,
-                            padding: "6px 10px",
-                            borderRadius: 6,
-                            fontWeight: 600,
-                            cursor: "pointer",
-                            background: activeTab === id ? "#38bdf8" : "transparent",
-                            color: activeTab === id ? "#0f172a" : "#9ca3af",
-                            border: "none"
-                          }}
-                        >
-                          {id}
-                        </button>
-                      ))}
-                    </div>
-                  </div>}
-
+                  {evidenceEntries.length>0&&<AnswerReview audit={answer.audit} status={answer.status}/>}
                   {/* Hộp Lời giải tư vấn tổng hợp từ AI (khi bật mô hình sinh) */}
                   {answer.status === "answered" && answer.answer && (
                     <div style={{ 
@@ -587,16 +493,17 @@ export default function VietLegal() {
                       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
                         <Sparkles size={22} color="#38bdf8" />
                         <h3 style={{ fontSize: 17, fontWeight: 800, margin: 0, color: "#38bdf8" }}>
-                          Câu trả lời tổng hợp có dẫn nguồn
+                          Trả lời của trợ lý
                         </h3>
                       </div>
                       <div style={{ fontSize: 15.5, lineHeight: 1.85, color: "#f8fafc", whiteSpace: "pre-wrap" }}>
                         {answer.answer.split(/(\[E\d+\])/g).map((part,index) => /^\[E\d+\]$/.test(part) && answer.evidence[part.slice(1,-1)]
-                          ? <a key={index} href={`/vietlegal/documents?record=${encodeURIComponent(answer.evidence[part.slice(1,-1)].id)}`} target="_blank" rel="noopener noreferrer" onClick={event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openSource(answer.evidence[part.slice(1,-1)].id,event.currentTarget);}}} title="Đọc và kiểm tra nguồn ngay tại đây" style={{ color:'#38bdf8' }}>{part}</a> : <span key={index}>{part}</span>)}
+                          ? <a key={index} href={`/vietlegal/documents?record=${encodeURIComponent(answer.evidence[part.slice(1,-1)].id)}`} target="_blank" rel="noopener noreferrer" onClick={event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openSource(answer.evidence[part.slice(1,-1)].id,event.currentTarget);}}} className="vl-source-inline" title="Mở văn bản hỗ trợ nhận định này">{sourceName(part.slice(1,-1))}</a> : <span key={index}>{part}</span>)}
                       </div>
                     </div>
                   )}
 
+                  {evidenceEntries.length>0&&<div className="vl-source-tools"><div><h2>Văn bản tham khảo · {evidenceEntries.length} nguồn</h2><p>Bấm tên nguồn để đọc đầy đủ và đối chiếu.</p></div><nav className="vl-source-tabs" aria-label="Chọn nguồn tham khảo"><button aria-pressed={activeTab==='all'} onClick={()=>setActiveTab('all')}>Xem tất cả</button>{evidenceEntries.map(([id])=><button key={id} aria-pressed={activeTab===id} onClick={()=>setActiveTab(id)}>{sourceName(id)}</button>)}</nav></div>}
                   {/* Evidence Cards: Trải rộng toàn trang, chữ to rõ ràng, không bị ô cuộn nhỏ gò bó */}
                   <div style={{ display: "grid", gap: 24 }}>
                     {displayedEntries.map(([id, item], index) => {
@@ -623,7 +530,7 @@ export default function VietLegal() {
                                   {badge.label}
                                 </span>
                                 <span style={{ fontSize: 13, color: "#9ca3af", fontWeight: 700 }}>
-                                  Căn cứ #{index + 1} • Mã trích dẫn <button className="vl-citation" aria-controls="source-workspace" onClick={event=>openSource(item.id,event.currentTarget)} title="Đọc và kiểm tra nguồn">[{id}]</button>
+                                  <button className="vl-citation" aria-controls="source-workspace" onClick={event=>openSource(item.id,event.currentTarget)} title="Đọc và kiểm tra nguồn">{sourceName(id)}</button>
                                 </span>
                               </div>
                               <h3 style={{ fontSize: 18, fontWeight: 800, color: "#38bdf8", margin: "4px 0", lineHeight: 1.4 }}>
@@ -660,7 +567,7 @@ export default function VietLegal() {
                             )}
                           </div>
 
-                          <p><button className="vl-button vl-read-source" aria-controls="source-workspace" aria-expanded={readerTarget?.recordId===item.id} onClick={event=>openSource(item.id,event.currentTarget)}>Đọc và kiểm tra nguồn →</button></p>
+                          <p><button className="vl-button vl-read-source" aria-controls="source-workspace" aria-expanded={readerTarget?.recordId===item.id} onClick={event=>openSource(item.id,event.currentTarget)}>Đọc đầy đủ và đối chiếu →</button></p>
                           <LegalStatusBadge status={item.metadata?.legal_status} />
                           <TemporalNotice value={item.metadata?.temporal_assessment} />
                           {/* Card Full Content: Trải dài thoáng đãng, font size 15px, line-height 1.8 chuẩn văn bản pháp luật */}
@@ -678,7 +585,7 @@ export default function VietLegal() {
                             {item.excerpt}
                             {item.is_excerpt && (
                               <span style={{ color: "#94a3b8", fontStyle: "italic" }}>
-                                {" "}[...Bấm Đọc và kiểm tra nguồn để xem toàn bộ mục đã nhập...]
+                                {" "}[… Đang hiển thị một đoạn. Bấm Đọc đầy đủ và đối chiếu để xem cả mục.]
                               </span>
                             )}
                           </div>
@@ -697,14 +604,8 @@ export default function VietLegal() {
                     })}
                   </div>
 
-                  {/* Bottom Footer Notice */}
-                  {evidenceEntries.length > 0 && <div style={{ marginTop: 32, padding: "16px 22px", background: "#111827", borderRadius: 12, border: "1px dashed #374151", display: "flex", alignItems: "center", gap: 12, fontSize: 13, color: "#9ca3af" }}>
-                    <ShieldCheck size={20} color="#10b981" style={{ flexShrink: 0 }} />
-                    <span>
-                      {answer.audit?.l1?.passed ? 'Mã trích dẫn khớp với nguồn trong lượt tra cứu này. ' : 'Chưa xác nhận được mã trích dẫn của câu trả lời. '}
-                      Mã trích dẫn hợp lệ không chứng minh kết luận đúng hoặc văn bản còn hiệu lực. Hãy đối chiếu nguồn trước khi áp dụng.
-                    </span>
-                  </div>}
+                  {evidenceEntries.length>0&&<p className="review-note">Mở văn bản để đọc đầy đủ điều kiện, ngoại lệ và các thay đổi trước khi áp dụng.</p>}
+
                 </div>
               )}
             </section>

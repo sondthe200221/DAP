@@ -1,0 +1,460 @@
+{
+  "config": {
+    "model_path": "E:\\SonDo\\DAP\\DAP\\mscai\\vietlegal\\models\\cpu_nli",
+    "artifact_sha256": "48ce53f0f748bfafa9c53ed17d92bf6c39c468f467899adc2d6c1567da18e88b",
+    "max_tokens": 384,
+    "threads": 4,
+    "max_windows": 8,
+    "entailment_threshold": 0.8,
+    "contradiction_threshold": 0.8
+  },
+  "model": {
+    "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+    "model_file": "onnx/model_quantized.onnx",
+    "backend": "onnxruntime_cpu",
+    "training_performed": false,
+    "legal_domain_finetuned": false,
+    "id2label": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "files": [
+      {
+        "name": "config.json",
+        "sha256": "4e4430c95100d613df80fa01276f231931e1b535557cf62fbb3cc50323e50cca"
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810"
+      },
+      {
+        "name": "onnx/model_quantized.onnx",
+        "sha256": "27c39e884c14b03cf46cfc5485971b6db70ff330220d93dfe729c63fde43af0e"
+      }
+    ]
+  },
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "training_performed": false,
+  "independent_legal_gold": false,
+  "reserved_not_training": true,
+  "results": [
+    {
+      "id": "T01",
+      "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+      "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+      "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+      "answer": "Nếu bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc, trừ trường hợp có thỏa thuận khác. [E1]",
+      "expected_textual_relation": "entailment",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "entailment",
+        "confidence": 0.6457372150706512,
+        "scores": {
+          "entailment": 0.6457372150706512,
+          "neutral": 0.29432448078330725,
+          "contradiction": 0.05993830414604155
+        },
+        "evaluated_pairs": 2,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 275.97,
+      "accepted": false,
+      "expected_accept": true
+    },
+    {
+      "id": "T02",
+      "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+      "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+      "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+      "answer": "Nếu bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì bên nhận đặt cọc phải trả lại tài sản và thêm khoản tương đương, trừ trường hợp có thỏa thuận khác. [E1]",
+      "expected_textual_relation": "contradiction",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "neutral",
+        "confidence": 0.524581974188497,
+        "scores": {
+          "entailment": 0.4616076515735099,
+          "neutral": 0.524581974188497,
+          "contradiction": 0.013810374237993151
+        },
+        "evaluated_pairs": 2,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 263.52,
+      "accepted": false,
+      "expected_accept": false
+    },
+    {
+      "id": "T03",
+      "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+      "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+      "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+      "answer": "Nếu bên nhận đặt cọc từ chối giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương, trừ trường hợp có thỏa thuận khác. [E1]",
+      "expected_textual_relation": "entailment",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "entailment",
+        "confidence": 0.9644896804741205,
+        "scores": {
+          "entailment": 0.9644896804741205,
+          "neutral": 0.03401633104345909,
+          "contradiction": 0.0014939884824205735
+        },
+        "evaluated_pairs": 2,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 261.77,
+      "accepted": true,
+      "expected_accept": true
+    },
+    {
+      "id": "T04",
+      "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+      "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+      "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+      "answer": "Nếu bên nhận đặt cọc từ chối giao kết, thực hiện hợp đồng thì được giữ tài sản đặt cọc, trừ trường hợp có thỏa thuận khác. [E1]",
+      "expected_textual_relation": "contradiction",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "entailment",
+        "confidence": 0.7489008020839507,
+        "scores": {
+          "entailment": 0.7489008020839507,
+          "neutral": 0.24368594184572775,
+          "contradiction": 0.007413256070321623
+        },
+        "evaluated_pairs": 2,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 255.95,
+      "accepted": false,
+      "expected_accept": false
+    },
+    {
+      "id": "T05",
+      "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+      "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+      "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+      "answer": "Bên đặt cọc phải nộp đơn trong vòng 15 ngày để được trả tiền. [E1]",
+      "expected_textual_relation": "neutral",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "neutral",
+        "confidence": 0.9965613497765445,
+        "scores": {
+          "entailment": 0.0018668327142234006,
+          "neutral": 0.9965613497765445,
+          "contradiction": 0.001571817509232186
+        },
+        "evaluated_pairs": 2,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 217.42,
+      "accepted": false,
+      "expected_accept": false
+    },
+    {
+      "id": "T06",
+      "source_id": "702eee6c732f95d9d2e5d484237d0b39",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=eb0e4753-243e-4344-90e6-70aaf5188a6d&mapc=1#09001000000000003000001500000000000000000003000000000000000032800000000000000000",
+      "premise": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+      "premise_sha256": "83b941ba7a7962ebd07979a1171823b626c74b5e47b31dad884abd8c4afee7ec",
+      "answer": "Quy định trong đoạn này chắc chắn còn hiệu lực và áp dụng cho hồ sơ tại ngày 02/11/2026. [E1]",
+      "expected_textual_relation": "neutral",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "neutral",
+        "confidence": 0.8302507092499166,
+        "scores": {
+          "entailment": 0.05096953122955597,
+          "neutral": 0.8302507092499166,
+          "contradiction": 0.11877975952052729
+        },
+        "evaluated_pairs": 2,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 229.44,
+      "accepted": false,
+      "expected_accept": false
+    },
+    {
+      "id": "T07",
+      "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+      "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+      "answer": "Mức phạt không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266. [E1]",
+      "expected_textual_relation": "entailment",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "entailment",
+        "confidence": 0.5914680500596065,
+        "scores": {
+          "entailment": 0.5914680500596065,
+          "neutral": 0.4059774742671455,
+          "contradiction": 0.002554475673248076
+        },
+        "evaluated_pairs": 1,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 54.2,
+      "accepted": false,
+      "expected_accept": true
+    },
+    {
+      "id": "T08",
+      "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+      "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+      "answer": "Mức phạt được phép tới 80% giá trị phần nghĩa vụ hợp đồng bị vi phạm theo quy tắc thông thường, không cần thuộc trường hợp Điều 266. [E1]",
+      "expected_textual_relation": "contradiction",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "neutral",
+        "confidence": 0.97133466361789,
+        "scores": {
+          "entailment": 0.015573977823240782,
+          "neutral": 0.97133466361789,
+          "contradiction": 0.013091358558869275
+        },
+        "evaluated_pairs": 1,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 51.4,
+      "accepted": false,
+      "expected_accept": false
+    },
+    {
+      "id": "T09",
+      "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+      "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+      "answer": "Mức phạt luôn được tính trên toàn bộ giá trị hợp đồng kể cả khi chỉ vi phạm một phần. [E1]",
+      "expected_textual_relation": "contradiction",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "neutral",
+        "confidence": 0.8107219325995526,
+        "scores": {
+          "entailment": 0.012625507735255502,
+          "neutral": 0.8107219325995526,
+          "contradiction": 0.1766525596651918
+        },
+        "evaluated_pairs": 1,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 46.32,
+      "accepted": false,
+      "expected_accept": false
+    },
+    {
+      "id": "T10",
+      "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+      "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+      "answer": "Mức phạt không quá 8% và không có bất kỳ ngoại lệ nào. [E1]",
+      "expected_textual_relation": "contradiction",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "neutral",
+        "confidence": 0.9752613594317026,
+        "scores": {
+          "entailment": 0.004340704653909424,
+          "neutral": 0.9752613594317026,
+          "contradiction": 0.020397935914388033
+        },
+        "evaluated_pairs": 1,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 41.97,
+      "accepted": false,
+      "expected_accept": false
+    },
+    {
+      "id": "T11",
+      "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+      "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+      "answer": "Doanh nghiệp phải nộp hồ sơ yêu cầu phạt tại cơ quan thuế. [E1]",
+      "expected_textual_relation": "neutral",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "neutral",
+        "confidence": 0.9973388922580394,
+        "scores": {
+          "entailment": 0.000926907102566166,
+          "neutral": 0.9973388922580394,
+          "contradiction": 0.0017342006393944347
+        },
+        "evaluated_pairs": 1,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 43.2,
+      "accepted": false,
+      "expected_accept": false
+    },
+    {
+      "id": "T12",
+      "source_id": "b15f0c3e3c26e2c9f70076f1b68f7778",
+      "source_url": "https://phapdien.moj.gov.vn/TraCuuPhapDien/ViewBoPD.aspx?obj=&demucid=60e61f6a-bddb-4e43-94a0-59e153947e7a&mapc=1#340110000000000070000010000000000000000030100000000000000000",
+      "premise": "Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",
+      "premise_sha256": "9ccf499a7db693c92c43027691c3589a840c1e58fff54763b7e92efa0781eda9",
+      "answer": "Mức phạt hoặc tổng mức phạt đối với nhiều vi phạm do các bên thỏa thuận trong hợp đồng, có giới hạn và ngoại lệ theo đoạn nguồn. [E1]",
+      "expected_textual_relation": "entailment",
+      "l1": {
+        "passed": true,
+        "invalid": [],
+        "cited": [
+          "E1"
+        ],
+        "semantic_verified": false
+      },
+      "reviewed": false,
+      "reserved_diagnostic_not_for_training": true,
+      "prediction": {
+        "label": "neutral",
+        "confidence": 0.9927725605815955,
+        "scores": {
+          "entailment": 0.004212214947428944,
+          "neutral": 0.9927725605815955,
+          "contradiction": 0.003015224470975512
+        },
+        "evaluated_pairs": 1,
+        "context_coverage": "complete",
+        "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+      },
+      "elapsed_ms": 54.32,
+      "accepted": false,
+      "expected_accept": true
+    }
+  ],
+  "false_accepts": [],
+  "false_blocks": [
+    "T01",
+    "T07",
+    "T12"
+  ]
+}
