@@ -1,7 +1,7 @@
 """Load curated statutory articles only after checking their provenance manifest."""
 from hashlib import sha256
 import json
-from pathlib import Path
+from .db_assets import asset_path as Path
 from urllib.parse import urlparse
 
 

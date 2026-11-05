@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "records": 70428,
+  "passages": 184914,
+  "supplements": 1746,
+  "mix_scopes": 4,
+  "legacy_corpus_catalog_index_reads": "forbidden during cold startup"
+}

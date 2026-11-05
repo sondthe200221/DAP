@@ -1,0 +1,22 @@
+{
+  "id": "sondthe200221/vietlegal-demo",
+  "private": false,
+  "sdk": "gradio",
+  "runtime": {
+    "stage": "NO_APP_FILE",
+    "hardware": {
+      "current": null,
+      "requested": "zero-a10g"
+    },
+    "gcTimeout": 172800,
+    "replicas": {
+      "requested": 1
+    },
+    "domains": [
+      {
+        "domain": "sondthe200221-vietlegal-demo.hf.space",
+        "stage": "READY"
+      }
+    ]
+  }
+}

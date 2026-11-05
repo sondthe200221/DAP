@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": {
+    "record_count": true,
+    "all_record_bodies": true,
+    "all_catalog_bytes": true,
+    "manifest": true,
+    "cloud_release_active": true
+  },
+  "cloud_database_bytes": 291722931,
+  "records": 70428,
+  "catalogs": 18,
+  "canonical_body_md5": "b6ccd1a194bc8a88dd3f3f3d608f8109",
+  "credential_values_printed": false
+}

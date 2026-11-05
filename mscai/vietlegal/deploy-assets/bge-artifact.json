@@ -1,0 +1,16 @@
+{
+  "model_id": "BAAI/bge-m3",
+  "ollama_model": "bge-m3:567m",
+  "revision": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "revision_kind": "ollama_content_sha256",
+  "tokenizer_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "dimension": 1024,
+  "prefix": "none",
+  "pooling": "Ollama BGE-M3 dense embedding; L2 normalized",
+  "files": [
+    {
+      "name": "tokenizer.json",
+      "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+    }
+  ]
+}

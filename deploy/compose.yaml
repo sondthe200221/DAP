@@ -1,0 +1,17 @@
+name: vietlegal-upgrade
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_DB: vietlegal
+      POSTGRES_USER: vietlegal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a private password}
+    ports: ["127.0.0.1:25433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  qdrant:
+    image: qdrant/qdrant:v1.19.1
+    ports: ["127.0.0.1:6335:6333"]
+    volumes: ["qdrantdata:/qdrant/storage"]
+volumes:
+  pgdata:
+  qdrantdata:

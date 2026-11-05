@@ -17,3 +17,6 @@ phapdien-moj-gov-vn/
 *.safetensors
 *.gguf
 *.sqlite
+
+.uv-cache/
+*.egg-info/

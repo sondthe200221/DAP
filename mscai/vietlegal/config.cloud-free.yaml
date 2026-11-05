@@ -1,0 +1,79 @@
+# Isolated free cloud profile; config.upgrade.yaml stays local.
+data:
+  backend: postgres
+  release_id: bge-20261029
+retrieval:
+  # Disposable full-text cache is rebuilt from PostgreSQL; no JSONL authority or vector files.
+  # Avoids a second ~197MB copy of the text-search index in Supabase Free.
+  text_search_backend: ephemeral_cache
+  source_policy: reviewed_date_preference
+  mode: cpu_hybrid
+  tokenizer: vietnamese
+  candidate_k: 60
+  rrf_k: 10
+  cpu_dense:
+    backend: bge_m3
+    model_path: models/bge_m3
+    base_url: http://127.0.0.1:11434
+    storage: qdrant
+    release_id: bge-20261029
+    collection: vietlegal_bge_20261029
+    url: http://127.0.0.1:6335
+    exact: true
+  cpu_reranker:
+    enabled: true
+    model_path: models/cpu_minilm_reranker
+    artifact_sha256: 6fd6b7116295d679dca81ff5e31c48ef4b96784538e13ffd7e1853a4c038bd26
+    candidate_k: 16
+    max_tokens: 256
+    threads: 4
+    accented_only: false
+generation:
+  mode: hf_space
+  model: Qwen/Qwen2.5-7B-Instruct
+  num_ctx: 8192
+  num_predict: 1800
+  max_evidence_chars: 1000
+  timeout_seconds: 180
+classifier:
+  enabled: false
+  model_path: models/phobert_classifier
+  confidence_threshold: 0.6
+reranker:
+  enabled: false
+  model_path: models/phobert_reranker
+nli:
+  enabled: false
+  backend: onnx_cpu
+  model_path: models/cpu_nli_fp32
+  artifact_sha256: f8cf1ba1eae2374e0fc600326360b27e03e0642bd3937afce917638fb95df118
+  policy: enforce
+  entailment_threshold: 0.8
+  contradiction_threshold: 0.8
+  max_tokens: 384
+  max_claim_tokens: 160
+  overlap_tokens: 32
+  max_windows: 8
+  max_claims: 12
+  max_pairs: 24
+  repair_attempts: 1
+  threads: 4
+conversation:
+  enabled: true
+  context_tokens: 8192
+  max_repair_attempts: 1
+  judge_policy: enforce_per_claim
+orchestrator:
+  mode: hf_space
+  model: Qwen/Qwen2.5-7B-Instruct
+  num_ctx: 8192
+  num_predict: 1000
+  max_evidence_chars: 1000
+  timeout_seconds: 180
+judge:
+  mode: hf_space
+  model: Qwen/Qwen2.5-7B-Instruct
+  num_ctx: 8192
+  num_predict: 1800
+  max_evidence_chars: 1000
+  timeout_seconds: 180

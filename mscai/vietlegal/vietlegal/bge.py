@@ -1,5 +1,6 @@
 """Pinned BGE-M3 through local Ollama. CPU queries leave VRAM for Qwen."""
 import json
+import os
 from pathlib import Path
 import httpx
 import numpy as np
@@ -25,19 +26,23 @@ def verified_bge(path):
 
 class BgeEncoder:
     def __init__(self,artifact,base_url='http://127.0.0.1:11434',num_gpu=0):
-        validate_local_url(base_url)
+        from .model_gateway import allowed_service_url
+        base_url=os.environ.get('VIETLEGAL_EMBEDDING_URL',os.environ.get('VIETLEGAL_MODEL_URL',base_url))
+        allowed_service_url(base_url)
         self.artifact=artifact; self.base_url=base_url.rstrip('/'); self.num_gpu=num_gpu
 
     def embed(self,texts,batch_size=16,num_ctx=512):
         texts=list(texts)
         with httpx.Client(trust_env=False,follow_redirects=False,timeout=180) as client:
-            response=client.get(self.base_url+'/api/tags'); response.raise_for_status()
+            key=os.environ.get('VIETLEGAL_EMBEDDING_API_KEY',os.environ.get('VIETLEGAL_MODEL_API_KEY'))
+            headers={'Authorization':'Bearer '+key} if key else {}
+            response=client.get(self.base_url+'/api/tags',headers=headers); response.raise_for_status()
             models=response.json()['models']
             if not any(m['name']==self.artifact['ollama_model'] and m['digest']==self.artifact['revision'] for m in models):
                 raise ValueError('BGE model digest differs from the index artifact')
             for first in range(0,len(texts),batch_size):
                 batch=texts[first:first+batch_size]
-                response=client.post(self.base_url+'/api/embed',json={
+                response=client.post(self.base_url+'/api/embed',headers=headers,json={
                     'model':self.artifact['ollama_model'],'input':batch,'truncate':False,
                     'keep_alive':'10m','options':{'num_gpu':self.num_gpu,'num_ctx':num_ctx,'num_batch':512}})
                 response.raise_for_status()

@@ -1,0 +1,86 @@
+{
+  "name": "text_search",
+  "passed": true,
+  "seconds": 20.09,
+  "result": {
+    "checks_passed": 511,
+    "transport": "thin API ASGI -> signed loopback RPC -> real source worker; HF not deployed",
+    "indexed_records": 70417,
+    "distinct_source_sections_verified": 87,
+    "samples": [
+      {
+        "params": {
+          "q": "chi phí được trừ",
+          "source": "official_gazette_law",
+          "article": "Điều 9",
+          "area": "tax"
+        },
+        "total_sections": 3,
+        "total_groups": 3,
+        "elapsed_ms": 24.7
+      },
+      {
+        "params": {
+          "q": "chi phi duoc tru",
+          "source": "official_gazette_law",
+          "article": "Điều 9",
+          "area": "tax"
+        },
+        "total_sections": 3,
+        "total_groups": 3,
+        "elapsed_ms": 23.81
+      },
+      {
+        "params": {
+          "q": "thanh toán không dùng tiền mặt",
+          "source": "official_gazette_law",
+          "area": "tax"
+        },
+        "total_sections": 14,
+        "total_groups": 4,
+        "elapsed_ms": 87.54
+      },
+      {
+        "params": {
+          "article": "Điều 33.4.LQ.142",
+          "source": "phapdien"
+        },
+        "total_sections": 1,
+        "total_groups": 1,
+        "elapsed_ms": 13.66
+      },
+      {
+        "params": {
+          "q": "ngân hàng",
+          "published_from": "2026-09-01",
+          "published_to": "2026-09-30"
+        },
+        "total_sections": 192,
+        "total_groups": 4,
+        "elapsed_ms": 23.68
+      },
+      {
+        "params": {
+          "q": "hợp đồng",
+          "mode": "all",
+          "doc_type": "law"
+        },
+        "total_sections": 25899,
+        "total_groups": 3874,
+        "elapsed_ms": 114.2
+      },
+      {
+        "params": {
+          "q": "doanh nghiệp",
+          "limit": 2
+        },
+        "total_sections": 8454,
+        "total_groups": 1538,
+        "elapsed_ms": 33.02
+      }
+    ],
+    "load_probe": null,
+    "models_required": false,
+    "legal_correctness_certified": false
+  }
+}

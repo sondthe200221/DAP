@@ -1,0 +1,25 @@
+# Inactive reference only. User budget is zero; do not deploy this blueprint.
+services:
+  - type: web
+    name: vietlegal-api
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile.api
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: vietlegal-private
+  - type: worker
+    name: vietlegal-upload-worker
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile.api
+    dockerCommand: python scripts/upload_worker.py --config config.upgrade.yaml
+    envVars:
+      - fromGroup: vietlegal-private
+  - type: web
+    name: vietlegal-ui
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile.ui
+    envVars:
+      - key: BACKEND_BASE_URL
+        sync: false
+      - key: BACKEND_ALLOWED_HOSTS
+        sync: false

@@ -1,3 +1,6 @@
+> **Đây là bản nâng cấp độc lập.** Xem [README_UPGRADE.md](README_UPGRADE.md) và chạy `Start-VietLegal-Upgrade.cmd`.
+> Bản gốc vẫn nằm tại `E:/SonDo/DAP/DAP`. Hướng dẫn cũ bên dưới được giữ để tham khảo lịch sử.
+
 # DAP - VietLegal AI: Trợ lý Cố vấn & Tra cứu Pháp lý Doanh nghiệp
 
 **02/11/2026 — bản dùng hoàn toàn trên CPU:** thêm **Tìm trong văn bản** (cụm từ/mã điều, bộ lọc, đoạn khớp, gom theo bản công bố và mở đúng vị trí trong reader), launcher `Start-VietLegal-CPU.cmd`, sao lưu/khôi phục/so sánh gói dữ liệu. Giữ nguyên cấu hình BGE/Qwen. [Cách dùng và bàn giao CPU](mscai/vietlegal/docs/CPU_PRODUCT_RELEASE.md).

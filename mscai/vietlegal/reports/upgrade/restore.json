@@ -1,0 +1,12 @@
+{
+  "postgresql": {
+    "records": 70428,
+    "active_releases": 1,
+    "users_present": true
+  },
+  "qdrant": {
+    "points": 184914,
+    "verified_vector_payload_samples": 5
+  },
+  "passed": true
+}

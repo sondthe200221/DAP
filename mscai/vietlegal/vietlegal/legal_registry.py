@@ -3,7 +3,7 @@ from collections import Counter
 from datetime import date
 from hashlib import sha256
 import json
-from pathlib import Path
+from .db_assets import asset_path as Path
 from urllib.parse import urlparse
 
 

@@ -1,0 +1,52 @@
+# Zero-budget demo. Heavy retrieval/embedding/reranking/Qwen run in the HF ZeroGPU Space.
+# Do not replace api-free with the full-memory API Dockerfile on a 512MB plan.
+services:
+  - type: web
+    name: vietlegal-api
+    runtime: docker
+    plan: free
+    autoDeployTrigger: 'off'
+    dockerfilePath: ./deploy/Dockerfile.api-free
+    healthCheckPath: /healthz
+    envVars:
+      - key: VIETLEGAL_DATABASE_URL
+        sync: false
+      - key: VIETLEGAL_QDRANT_URL
+        sync: false
+      - key: VIETLEGAL_QDRANT_API_KEY
+        sync: false
+      - key: VIETLEGAL_SERVICE_HOSTS
+        sync: false
+      - key: VIETLEGAL_HF_SPACE
+        sync: false
+      - key: VIETLEGAL_HF_TOKEN
+        sync: false
+      - key: VIETLEGAL_SPACE_SECRET
+        sync: false
+      - key: VIETLEGAL_PUBLIC_ORIGINS
+        sync: false
+      - key: VIETLEGAL_COOKIE_SECURE
+        value: 'true'
+      - key: VIETLEGAL_ALLOW_REGISTRATION
+        value: 'false'
+      - key: VIETLEGAL_S3_ENDPOINT
+        sync: false
+      - key: VIETLEGAL_S3_BUCKET
+        sync: false
+      - key: VIETLEGAL_S3_REGION
+        sync: false
+      - key: VIETLEGAL_S3_ACCESS_KEY
+        sync: false
+      - key: VIETLEGAL_S3_SECRET_KEY
+        sync: false
+  - type: web
+    name: vietlegal-ui
+    runtime: docker
+    plan: free
+    autoDeployTrigger: 'off'
+    dockerfilePath: ./deploy/Dockerfile.ui
+    envVars:
+      - key: BACKEND_BASE_URL
+        sync: false
+      - key: BACKEND_ALLOWED_HOSTS
+        sync: false

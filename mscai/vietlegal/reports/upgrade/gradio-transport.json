@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "gradio_version": "6.31.0",
+  "real_local_gradio_queue": true,
+  "signature_and_replay_verified": true,
+  "hidden_components_api_accessible": true,
+  "generated_response": "test_double",
+  "gpu_tested": false,
+  "huggingface_host_tested": false
+}

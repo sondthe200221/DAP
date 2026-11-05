@@ -86,12 +86,23 @@ class CompareRequest(BaseModel):
 
 def load_snapshot():
     path=Path(os.environ.get('VIETLEGAL_CONFIG',ROOT/'config.yaml')).resolve()
+    from .settings import load_environment
+    load_environment()
     config=yaml.safe_load(path.read_text(encoding='utf-8'))
+    if config.get('data',{}).get('backend')=='postgres':
+        from .database import load_release
+        for group in ('cpu_dense','cpu_reranker'):
+            if config['retrieval'].get(group,{}).get('model_path'):
+                config['retrieval'][group]['model_path']=str((path.parent/config['retrieval'][group]['model_path']).resolve())
+        if config.get('nli',{}).get('model_path'):
+            config['nli']['model_path']=str((path.parent/config['nli']['model_path']).resolve())
+        return load_release(config)
     for group,fields in [('data',['records','manifest']),('classifier',['model_path']),('reranker',['model_path']),('nli',['model_path'])]:
         for field in fields:
             config[group][field]=str((path.parent/config[group][field]).resolve())
     for field in ['path','model_path','compatibility_report']:
-        config['retrieval']['dense'][field]=str((path.parent/config['retrieval']['dense'][field]).resolve())
+        if field in config['retrieval'].get('dense',{}):
+            config['retrieval']['dense'][field]=str((path.parent/config['retrieval']['dense'][field]).resolve())
     for field in ('model_path','index_path'):
         if field in config['retrieval'].get('cpu_dense',{}):
             config['retrieval']['cpu_dense'][field]=str((path.parent/config['retrieval']['cpu_dense'][field]).resolve())
@@ -202,7 +213,12 @@ def create_app(pipeline=None):
         lib=library()
         with search_lock:
             if app.state.text_search is None:
-                app.state.text_search=TextSearch(lib,ROOT/'data/runtime/text-search')
+                if (engine().config.get('data',{}).get('backend')=='postgres'
+                        and engine().config.get('retrieval',{}).get('text_search_backend')!='ephemeral_cache'):
+                    from .postgres_search import PostgresTextSearch
+                    app.state.text_search=PostgresTextSearch(lib,engine().config['data']['release_id'])
+                else:
+                    app.state.text_search=TextSearch(lib,ROOT/'data/runtime/text-search')
         return app.state.text_search
 
     @app.get('/api/v1/legal/search/options')
@@ -283,7 +299,7 @@ def create_app(pipeline=None):
                            for source in sorted({r.get('source','unknown') for r in eligible})},
                 'retrieval_mode':p.mode, 'generation_mode':p.config['generation']['mode'],
                 'tokenizer':p.config['retrieval'].get('tokenizer','regex'),
-                'semantic_index':{'model_id':p.cpu_dense.manifest['model_id'],
+                'semantic_index':{'storage':p.config['retrieval'].get('cpu_dense',{}).get('storage','numpy'),'model_id':p.cpu_dense.manifest['model_id'],
                                   'revision':p.cpu_dense.manifest['revision'],
                                   'dimension':p.cpu_dense.dimension,'passages':len(p.cpu_dense.passages)} if p.cpu_dense else None,
                 'cpu_reranker':{'model_id':'cross-encoder/mmarco-mMiniLMv2-L12-H384-v1',
@@ -348,6 +364,8 @@ def create_app(pipeline=None):
 
     @app.post('/api/v1/legal/chat')
     def chat(request:ChatRequest):
+        if engine().config.get('conversation',{}).get('enabled'):
+            raise HTTPException(409,'Mở /vietlegal để hỏi trong cuộc hội thoại có kiểm tra nguồn.')
         kwargs={'as_of':request.as_of.isoformat()} if request.as_of else {}
         if request.prefer_by_date:kwargs['prefer_by_date']=True
         return compatible(engine().answer(request.message,request.top_k,request.filters,**kwargs),request)
@@ -355,6 +373,8 @@ def create_app(pipeline=None):
     @app.post('/api/v1/legal/chat/stream')
     async def chat_stream(request:ChatRequest):
         p=engine()
+        if p.config.get('conversation',{}).get('enabled'):
+            raise HTTPException(409,'Mở /vietlegal để hỏi trong cuộc hội thoại có kiểm tra nguồn.')
         async def events():
             queue=asyncio.Queue(); loop=asyncio.get_running_loop()
             def progress(item): loop.call_soon_threadsafe(queue.put_nowait,item)
@@ -375,6 +395,8 @@ def create_app(pipeline=None):
             finally:
                 if not task.done(): task.cancel()
         return StreamingResponse(events(),media_type='text/event-stream',headers={'Cache-Control':'no-cache','X-Accel-Buffering':'no'})
+    from .conversation_api import router as conversation_router
+    app.include_router(conversation_router(engine))
     return app
 
 app=create_app()

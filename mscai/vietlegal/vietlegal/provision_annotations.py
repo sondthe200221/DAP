@@ -6,7 +6,7 @@ from collections import defaultdict
 from datetime import date
 from hashlib import sha256
 import json
-from pathlib import Path
+from .db_assets import asset_path as Path
 import re
 
 CLAIM=re.compile(r'^(?:(Điều|Khoản|Điểm) này được (sửa đổi, bổ sung|sửa đổi|bổ sung|bãi bỏ)|Cụm từ [“\"].+?[”\"] được (thay thế|thay|bãi bỏ))')

@@ -1,0 +1,15 @@
+{
+  "stage": "awaiting_render",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gemini_configured": false,
+  "hf_space": "sondthe200221/vietlegal-demo",
+  "source_bundle": "VietLegal-HF-ZeroGPU-v8.zip",
+  "source_sha256": "0d8c047131527f6d4f61e1d9e382c77557c2b7a6c15e4be111f2d60f61ba0dde",
+  "automated_tests_passed": 445,
+  "render_host_tested": false,
+  "missing_manual_configuration": [
+    "GitHub upgrade branch publication",
+    "Render API and UI services",
+    "UI public origin after Render assigns URL"
+  ]
+}

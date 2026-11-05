@@ -1,0 +1,18 @@
+{
+  "postgres": {
+    "ok": true,
+    "database_bytes_before_import": 10942131,
+    "existing_app_table_names": [],
+    "target_bucket": []
+  },
+  "huggingface_token": {
+    "ok": true,
+    "http": 200,
+    "token_account_matches_space_owner": true
+  },
+  "storage": {
+    "ok": false,
+    "error_type": "ClientError",
+    "code": "404"
+  }
+}

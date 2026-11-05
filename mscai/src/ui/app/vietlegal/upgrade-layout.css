@@ -1,0 +1,2 @@
+html:has(.vietlegal-upgrade-root),body:has(.vietlegal-upgrade-root){height:auto;min-height:100%;overflow-y:auto;overflow-x:hidden;background:#0b1220}
+.vietlegal-upgrade-root{min-height:100vh}

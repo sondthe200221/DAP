@@ -7,8 +7,9 @@ export const dynamic = "force-dynamic";
 async function backendBaseUrl() {
   if (process.env.BACKEND_BASE_URL) {
     const target = new URL(process.env.BACKEND_BASE_URL);
-    if (target.protocol !== "http:" || !["127.0.0.1", "localhost", "backend"].includes(target.hostname)) {
-      throw new Error("BACKEND_BASE_URL phải trỏ tới backend local");
+    const allowed=(process.env.BACKEND_ALLOWED_HOSTS||"127.0.0.1,localhost,backend").split(",");
+    if (!["http:","https:"].includes(target.protocol) || !allowed.includes(target.hostname) || (target.protocol!=="https:" && !["127.0.0.1","localhost","backend"].includes(target.hostname))) {
+      throw new Error("BACKEND_BASE_URL không thuộc danh sách máy chủ được phép");
     }
     return target.origin;
   }

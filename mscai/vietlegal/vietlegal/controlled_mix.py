@@ -1,7 +1,7 @@
 """Scoped, reproducible source composition. No general applicability inference."""
 from hashlib import sha256
 import json
-from pathlib import Path
+from .db_assets import asset_path as Path
 from .temporal import checked_date
 from .guidance import reference_articles
 

@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "name": "database_runtime",
+      "passed": true
+    },
+    {
+      "name": "mix_scopes",
+      "passed": true
+    },
+    {
+      "name": "greeting",
+      "passed": true,
+      "status": "conversation",
+      "seconds": 3.33,
+      "query": null,
+      "answer": "Chào bạn. Bạn có thể kể tình huống cần tìm hiểu, hỏi tiếp hoặc đính kèm hồ sơ. Tôi sẽ tìm nguồn khi trao đổi nội dung pháp lý.",
+      "source_count": 0
+    },
+    {
+      "name": "clarify",
+      "passed": true,
+      "status": "clarification",
+      "seconds": 7.05,
+      "query": null,
+      "answer": "Bạn đang gặp vấn đề cụ thể nào giữa hai công ty?\nBạn muốn tìm hiểu về hợp đồng hay vấn đề pháp lý cụ thể nào?",
+      "source_count": 0
+    },
+    {
+      "name": "retrieval",
+      "passed": true,
+      "status": "answered",
+      "seconds": 57.72,
+      "query": "Cổ đông phổ thông của công ty cổ phần có những quyền gì?",
+      "answer": "Cổ đông phổ thông có quyền tham dự, phát biểu trong cuộc họp Đại hội đồng cổ đông và thực hiện quyền biểu quyết trực tiếp hoặc thông qua người đại diện theo ủy quyền. [E1]\n\nCổ đông phổ thông có quyền nhận cổ tức với mức theo quyết định của Đại hội đồng cổ đông. [E1]\n\nCổ đông phổ thông có quyền ưu tiên mua cổ phần mới tương ứng với tỷ lệ sở hữu cổ phần phổ thông của từng cổ đông trong công ty. [E1]\n\nCổ đông phổ thông có quyền tự do chuyển nhượng cổ phần của mình cho người khác, trừ trường hợp quy định tại khoản 3 Điều 120, khoản 1 Điều 127 của Luật này và quy định khác của pháp luật có liên quan. [E1]\n\nCổ đông phổ thông có quyền xem xét, tra cứu và trích lục thông tin về tên và địa chỉ liên lạc trong danh sách cổ đông có quyền biểu quyết; yêu cầu sửa đổi thông tin không chính xác của mình. [E1]\n\nCổ đông phổ thông có quyền xem xét, tra cứu, trích lục hoặc sao chụp Điều lệ công ty, biên bản họp Đại hội đồng cổ đông và nghị quyết Đại hội đồng cổ đông. [E1]\n\nCổ đông phổ thông có quyền nhận một phần tài sản còn lại tương ứng với tỷ lệ sở hữu cổ phần tại công ty khi công ty giải thể hoặc phá sản. [E1]",
+      "source_count": 5
+    },
+    {
+      "name": "retrieval_hybrid_trace",
+      "passed": true,
+      "stages": [
+        "bm25",
+        "bge",
+        "rrf",
+        "minilm"
+      ],
+      "timings_ms": {
+        "understanding": 12388,
+        "retrieval": 1495,
+        "generation": 25107,
+        "review": 18589
+      }
+    },
+    {
+      "name": "followup",
+      "passed": true,
+      "status": "answered",
+      "seconds": 34.67,
+      "query": "Cổ đông phổ thông có quyền nhận cổ tức với mức theo quyết định của Đại hội đồng cổ đông.",
+      "answer": "Cổ đông phổ thông có quyền nhận cổ tức với mức theo quyết định của Đại hội đồng cổ đông. [E1]",
+      "source_count": 5
+    },
+    {
+      "name": "followup_hybrid_trace",
+      "passed": true,
+      "stages": [
+        "bm25",
+        "bge",
+        "rrf",
+        "minilm"
+      ],
+      "timings_ms": {
+        "understanding": 13773,
+        "retrieval": 1867,
+        "generation": 6819,
+        "review": 12032
+      }
+    },
+    {
+      "name": "persistent_history",
+      "passed": true
+    },
+    {
+      "name": "upload_indexed",
+      "passed": true,
+      "state": "ready",
+      "error": null
+    },
+    {
+      "name": "uploaded_text_readable",
+      "passed": true
+    },
+    {
+      "name": "deleted_file_inaccessible",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

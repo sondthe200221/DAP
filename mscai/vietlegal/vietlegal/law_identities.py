@@ -1,7 +1,7 @@
 """Title identity proofs support inventory only, never certify a source's contents."""
 from hashlib import sha256
 import json
-from pathlib import Path
+from .db_assets import asset_path as Path
 import re
 from urllib.parse import urlparse
 from .domains import fold

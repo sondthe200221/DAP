@@ -1,0 +1,733 @@
+{
+  "name": "changes",
+  "passed": true,
+  "elapsed_seconds": 0.67,
+  "result": {
+    "transport": "production Next.js proxy",
+    "checks_passed": 165,
+    "checks": [
+      {
+        "check": "snapshot_scope_9f42befb134cfc9f03d7d720",
+        "passed": true
+      },
+      {
+        "check": "ordered_9f42befb134cfc9f03d7d720",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_3e3b15bcda8faae37073bcee",
+        "passed": true
+      },
+      {
+        "check": "ordered_3e3b15bcda8faae37073bcee",
+        "passed": true
+      },
+      {
+        "check": "source_proof_3e3b15bcda8faae37073bcee_repeals_with_transitional_exceptions",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_cf56c7cde882e94d307987a9",
+        "passed": true
+      },
+      {
+        "check": "ordered_cf56c7cde882e94d307987a9",
+        "passed": true
+      },
+      {
+        "check": "source_proof_cf56c7cde882e94d307987a9_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_cf56c7cde882e94d307987a9_repeals_with_transitional_exceptions",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_0f6b9c72f3b35d61d166d698",
+        "passed": true
+      },
+      {
+        "check": "ordered_0f6b9c72f3b35d61d166d698",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_b3793fabc7c374b22c2592e8",
+        "passed": true
+      },
+      {
+        "check": "ordered_b3793fabc7c374b22c2592e8",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b3793fabc7c374b22c2592e8_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b3793fabc7c374b22c2592e8_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b3793fabc7c374b22c2592e8_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b3793fabc7c374b22c2592e8_repeals",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b3793fabc7c374b22c2592e8_repeals",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_a0903b09853ded9008592c4a",
+        "passed": true
+      },
+      {
+        "check": "ordered_a0903b09853ded9008592c4a",
+        "passed": true
+      },
+      {
+        "check": "source_proof_a0903b09853ded9008592c4a_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_a0903b09853ded9008592c4a_repeals_with_transitional_exceptions",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_a886e93f62ff30a663ee6934",
+        "passed": true
+      },
+      {
+        "check": "ordered_a886e93f62ff30a663ee6934",
+        "passed": true
+      },
+      {
+        "check": "source_proof_a886e93f62ff30a663ee6934_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_a886e93f62ff30a663ee6934_repeals",
+        "passed": true
+      },
+      {
+        "check": "source_proof_a886e93f62ff30a663ee6934_amends",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_87459f0a3597dda7a40aeb46",
+        "passed": true
+      },
+      {
+        "check": "ordered_87459f0a3597dda7a40aeb46",
+        "passed": true
+      },
+      {
+        "check": "source_proof_87459f0a3597dda7a40aeb46_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_87459f0a3597dda7a40aeb46_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_87459f0a3597dda7a40aeb46_general_effective",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_2f07956f4ae0bb3d9e8194d0",
+        "passed": true
+      },
+      {
+        "check": "ordered_2f07956f4ae0bb3d9e8194d0",
+        "passed": true
+      },
+      {
+        "check": "source_proof_2f07956f4ae0bb3d9e8194d0_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_2f07956f4ae0bb3d9e8194d0_repeals_with_transitional_exceptions",
+        "passed": true
+      },
+      {
+        "check": "source_proof_2f07956f4ae0bb3d9e8194d0_applicability_note",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_046bab98d38bbee691181b7e",
+        "passed": true
+      },
+      {
+        "check": "ordered_046bab98d38bbee691181b7e",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_575fc208da335878b03257d0",
+        "passed": true
+      },
+      {
+        "check": "ordered_575fc208da335878b03257d0",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_0744611aa083be1bada0e48f",
+        "passed": true
+      },
+      {
+        "check": "ordered_0744611aa083be1bada0e48f",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_34c75096d9e028871a29acdc",
+        "passed": true
+      },
+      {
+        "check": "ordered_34c75096d9e028871a29acdc",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_393ccd388156417cbd9a9f98",
+        "passed": true
+      },
+      {
+        "check": "ordered_393ccd388156417cbd9a9f98",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_b82dcffc4bdfab821586ea57",
+        "passed": true
+      },
+      {
+        "check": "ordered_b82dcffc4bdfab821586ea57",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_b37bad60c9e3a01f74616cd8",
+        "passed": true
+      },
+      {
+        "check": "ordered_b37bad60c9e3a01f74616cd8",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_60233932c837e9dd7092d6ee",
+        "passed": true
+      },
+      {
+        "check": "ordered_60233932c837e9dd7092d6ee",
+        "passed": true
+      },
+      {
+        "check": "source_proof_60233932c837e9dd7092d6ee_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_60233932c837e9dd7092d6ee_guides",
+        "passed": true
+      },
+      {
+        "check": "source_proof_60233932c837e9dd7092d6ee_amends",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_5ea1d2316940b8514fbe8bf9",
+        "passed": true
+      },
+      {
+        "check": "ordered_5ea1d2316940b8514fbe8bf9",
+        "passed": true
+      },
+      {
+        "check": "source_proof_5ea1d2316940b8514fbe8bf9_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_5ea1d2316940b8514fbe8bf9_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_5ea1d2316940b8514fbe8bf9_replaces",
+        "passed": true
+      },
+      {
+        "check": "source_proof_5ea1d2316940b8514fbe8bf9_replaces",
+        "passed": true
+      },
+      {
+        "check": "source_proof_5ea1d2316940b8514fbe8bf9_amends",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_283de2063c3908420a99b309",
+        "passed": true
+      },
+      {
+        "check": "ordered_283de2063c3908420a99b309",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_1f4ef2d54f88c046343777ec",
+        "passed": true
+      },
+      {
+        "check": "ordered_1f4ef2d54f88c046343777ec",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_dab837ad5f60aaa2a942f8eb",
+        "passed": true
+      },
+      {
+        "check": "ordered_dab837ad5f60aaa2a942f8eb",
+        "passed": true
+      },
+      {
+        "check": "source_proof_dab837ad5f60aaa2a942f8eb_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_dab837ad5f60aaa2a942f8eb_repeals_with_transitional_exceptions",
+        "passed": true
+      },
+      {
+        "check": "source_proof_dab837ad5f60aaa2a942f8eb_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_dab837ad5f60aaa2a942f8eb_amends",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_918c30b235cae7b583fa6a3a",
+        "passed": true
+      },
+      {
+        "check": "ordered_918c30b235cae7b583fa6a3a",
+        "passed": true
+      },
+      {
+        "check": "source_proof_918c30b235cae7b583fa6a3a_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_918c30b235cae7b583fa6a3a_guides",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_7871a711efe21b8d5018eff4",
+        "passed": true
+      },
+      {
+        "check": "ordered_7871a711efe21b8d5018eff4",
+        "passed": true
+      },
+      {
+        "check": "source_proof_7871a711efe21b8d5018eff4_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_7871a711efe21b8d5018eff4_general_effective",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_b0de223ed0c46cc2f5f7b759",
+        "passed": true
+      },
+      {
+        "check": "ordered_b0de223ed0c46cc2f5f7b759",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b0de223ed0c46cc2f5f7b759_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b0de223ed0c46cc2f5f7b759_guides",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b0de223ed0c46cc2f5f7b759_applicability_note",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_3a879b03218b268c0a5eb748",
+        "passed": true
+      },
+      {
+        "check": "ordered_3a879b03218b268c0a5eb748",
+        "passed": true
+      },
+      {
+        "check": "source_proof_3a879b03218b268c0a5eb748_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_3a879b03218b268c0a5eb748_guides",
+        "passed": true
+      },
+      {
+        "check": "source_proof_3a879b03218b268c0a5eb748_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_3a879b03218b268c0a5eb748_guides",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_ad35e1dbf53b60f2209d9756",
+        "passed": true
+      },
+      {
+        "check": "ordered_ad35e1dbf53b60f2209d9756",
+        "passed": true
+      },
+      {
+        "check": "source_proof_ad35e1dbf53b60f2209d9756_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_ad35e1dbf53b60f2209d9756_guides",
+        "passed": true
+      },
+      {
+        "check": "source_proof_ad35e1dbf53b60f2209d9756_repeals",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_b6f7a235af5a113a2fbde773",
+        "passed": true
+      },
+      {
+        "check": "ordered_b6f7a235af5a113a2fbde773",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b6f7a235af5a113a2fbde773_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b6f7a235af5a113a2fbde773_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_b6f7a235af5a113a2fbde773_repeals",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_0c0319ab4da5f9ba18c92c42",
+        "passed": true
+      },
+      {
+        "check": "ordered_0c0319ab4da5f9ba18c92c42",
+        "passed": true
+      },
+      {
+        "check": "source_proof_0c0319ab4da5f9ba18c92c42_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_0c0319ab4da5f9ba18c92c42_guides",
+        "passed": true
+      },
+      {
+        "check": "source_proof_0c0319ab4da5f9ba18c92c42_repeals",
+        "passed": true
+      },
+      {
+        "check": "source_proof_0c0319ab4da5f9ba18c92c42_repeals",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_15e01abc9f4b627df101b9bb",
+        "passed": true
+      },
+      {
+        "check": "ordered_15e01abc9f4b627df101b9bb",
+        "passed": true
+      },
+      {
+        "check": "source_proof_15e01abc9f4b627df101b9bb_amends",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_6c8d87d7edcde27cb872f34e",
+        "passed": true
+      },
+      {
+        "check": "ordered_6c8d87d7edcde27cb872f34e",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_5d13decfdfab60e70b49ad23",
+        "passed": true
+      },
+      {
+        "check": "ordered_5d13decfdfab60e70b49ad23",
+        "passed": true
+      },
+      {
+        "check": "source_proof_5d13decfdfab60e70b49ad23_repeals_with_transitional_exceptions",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_89c1ab222ad67ee80c9822ab",
+        "passed": true
+      },
+      {
+        "check": "ordered_89c1ab222ad67ee80c9822ab",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_6cbcd01572361b95744d73c9",
+        "passed": true
+      },
+      {
+        "check": "ordered_6cbcd01572361b95744d73c9",
+        "passed": true
+      },
+      {
+        "check": "source_proof_6cbcd01572361b95744d73c9_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_6cbcd01572361b95744d73c9_repeals",
+        "passed": true
+      },
+      {
+        "check": "source_proof_6cbcd01572361b95744d73c9_guides",
+        "passed": true
+      },
+      {
+        "check": "source_proof_6cbcd01572361b95744d73c9_amends",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_cea89bb193a287c1ec836f8b",
+        "passed": true
+      },
+      {
+        "check": "ordered_cea89bb193a287c1ec836f8b",
+        "passed": true
+      },
+      {
+        "check": "source_proof_cea89bb193a287c1ec836f8b_general_effective",
+        "passed": true
+      },
+      {
+        "check": "source_proof_cea89bb193a287c1ec836f8b_guides",
+        "passed": true
+      },
+      {
+        "check": "source_proof_cea89bb193a287c1ec836f8b_guides",
+        "passed": true
+      },
+      {
+        "check": "source_proof_cea89bb193a287c1ec836f8b_guides",
+        "passed": true
+      },
+      {
+        "check": "source_proof_cea89bb193a287c1ec836f8b_repeals_with_transitional_exceptions",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_e53a4ec4e45ab1ed355c1eaa",
+        "passed": true
+      },
+      {
+        "check": "ordered_e53a4ec4e45ab1ed355c1eaa",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_f623b643f0265020a7d1b193",
+        "passed": true
+      },
+      {
+        "check": "ordered_f623b643f0265020a7d1b193",
+        "passed": true
+      },
+      {
+        "check": "source_proof_f623b643f0265020a7d1b193_amends",
+        "passed": true
+      },
+      {
+        "check": "source_proof_f623b643f0265020a7d1b193_general_effective",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_30806a4d659899d94e86310f",
+        "passed": true
+      },
+      {
+        "check": "ordered_30806a4d659899d94e86310f",
+        "passed": true
+      },
+      {
+        "check": "source_proof_30806a4d659899d94e86310f_repeals_with_transitional_exceptions",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_5915645ab6f3051fe0999435",
+        "passed": true
+      },
+      {
+        "check": "ordered_5915645ab6f3051fe0999435",
+        "passed": true
+      },
+      {
+        "check": "source_proof_5915645ab6f3051fe0999435_general_effective",
+        "passed": true
+      },
+      {
+        "check": "snapshot_scope_11ac546e411622166a4f54f6",
+        "passed": true
+      },
+      {
+        "check": "ordered_11ac546e411622166a4f54f6",
+        "passed": true
+      },
+      {
+        "check": "diff_A_32/2024/QH15",
+        "passed": true
+      },
+      {
+        "check": "diff_B_32/2024/QH15",
+        "passed": true
+      },
+      {
+        "check": "diff_metadata_32/2024/QH15",
+        "passed": true
+      },
+      {
+        "check": "anchor_32/2024/QH15_left",
+        "passed": true
+      },
+      {
+        "check": "anchor_32/2024/QH15_right",
+        "passed": true
+      },
+      {
+        "check": "diff_A_54/2024/QH15",
+        "passed": true
+      },
+      {
+        "check": "diff_B_54/2024/QH15",
+        "passed": true
+      },
+      {
+        "check": "diff_metadata_54/2024/QH15",
+        "passed": true
+      },
+      {
+        "check": "anchor_54/2024/QH15_left",
+        "passed": true
+      },
+      {
+        "check": "anchor_54/2024/QH15_right",
+        "passed": true
+      },
+      {
+        "check": "diff_A_28/2023/QH15",
+        "passed": true
+      },
+      {
+        "check": "diff_B_28/2023/QH15",
+        "passed": true
+      },
+      {
+        "check": "diff_metadata_28/2023/QH15",
+        "passed": true
+      },
+      {
+        "check": "anchor_28/2023/QH15_left",
+        "passed": true
+      },
+      {
+        "check": "anchor_28/2023/QH15_right",
+        "passed": true
+      },
+      {
+        "check": "three_snapshot_families_compared",
+        "passed": true
+      },
+      {
+        "check": "cross_publication_membership_rejected",
+        "passed": true
+      },
+      {
+        "check": "missing_anchor_rejected",
+        "passed": true
+      },
+      {
+        "check": "malformed_request_rejected",
+        "passed": true
+      },
+      {
+        "check": "future_provision_rule_not_hidden",
+        "passed": true
+      }
+    ],
+    "comparison_samples": [
+      {
+        "family": "32/2024/QH15",
+        "left_number": "100/VBHN-VPQH",
+        "right_number": "143/2026/VBHN-LQ-VPQH",
+        "article": "Điều 114",
+        "request": {
+          "left": {
+            "document_id": "3e3b15bcda8faae37073bcee",
+            "record_id": "856da7f54a0c070556440cf38436f9e8"
+          },
+          "right": {
+            "document_id": "575fc208da335878b03257d0",
+            "record_id": "e59fae2e44731173333588ac1c518f73"
+          }
+        },
+        "left_label": "Điều 114. Các hoạt động kinh doanh khác của ngân hàng thương mại",
+        "right_label": "Điều 114. Các hoạt động kinh doanh khác của ngân hàng thương mại",
+        "changed_regions": 1
+      },
+      {
+        "family": "54/2024/QH15",
+        "left_number": "53/VBHN-VPQH",
+        "right_number": "149/2026/VBHN-LQ-VPQH",
+        "article": "Điều 4",
+        "request": {
+          "left": {
+            "document_id": "5d13decfdfab60e70b49ad23",
+            "record_id": "7236374365ba6bada1e6bd32c39bbb29"
+          },
+          "right": {
+            "document_id": "393ccd388156417cbd9a9f98",
+            "record_id": "7a8c2aa74df66533228c2f35ddb2d10a"
+          }
+        },
+        "left_label": "Điều 4. Nguyên tắc điều tra cơ bản địa chất, điều tra địa chất về khoáng sản và hoạt động khoáng sản",
+        "right_label": "Điều 4. Nguyên tắc điều tra cơ bản địa chất, điều tra địa chất về khoáng sản và hoạt động khoáng sản",
+        "changed_regions": 1
+      },
+      {
+        "family": "28/2023/QH15",
+        "left_number": "86/VBHN-VPQH",
+        "right_number": "150/2026/VBHN-LQ-VPQH",
+        "article": "Điều 19",
+        "request": {
+          "left": {
+            "document_id": "30806a4d659899d94e86310f",
+            "record_id": "33ca8646029b856023d067029d0ae2fe"
+          },
+          "right": {
+            "document_id": "b82dcffc4bdfab821586ea57",
+            "record_id": "9179b95005b522552c86fc0d4a4a188e"
+          }
+        },
+        "left_label": "Điều 19. Rà soát, điều chỉnh quy hoạch tổng hợp tài nguyên nước và hạ tầng thủy lợi lưu vực sông liên tỉnh",
+        "right_label": "Điều 19. Rà soát, điều chỉnh quy hoạch tổng hợp tài nguyên nước và hạ tầng thủy lợi lưu vực sông liên tỉnh",
+        "changed_regions": 1
+      }
+    ],
+    "realtime": false,
+    "legal_equivalence_verified": false,
+    "automatic_consolidation": false
+  }
+}

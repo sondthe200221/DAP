@@ -1,0 +1,11 @@
+{
+  "serving_consistent": true,
+  "base_points": 184914,
+  "expected_base_points": 184914,
+  "ready_or_review_uploads": 0,
+  "upload_count_mismatches": 0,
+  "invalid_active_chunk_mappings": 0,
+  "vectors_without_manifest": 0,
+  "inactive_vectors_pending_cleanup": 0,
+  "policy": "Report only; never delete unrecognized vectors or infer legal repeal from absent files."
+}

@@ -1,0 +1,74 @@
+{
+  "name": "mix",
+  "passed": true,
+  "seconds": 0.31,
+  "result": {
+    "transport": "thin API ASGI -> signed loopback RPC -> real source worker; HF not deployed",
+    "checks_passed": 72,
+    "scopes_verified": 4,
+    "operations_verified": 5,
+    "reviewed_through": "2026-10-28",
+    "samples": [
+      {
+        "reference": {
+          "document_id": "5ea1d2316940b8514fbe8bf9",
+          "record_id": "21271d5f534e0f73011255f6c6fb2ba3",
+          "corrected_from": null
+        },
+        "article": "Điều 4",
+        "result_sha256": "452869e94b276440c540c89e6427df662e14858a6dbf500b70f6184ea38a9600",
+        "result_characters": 3829,
+        "before_date": "2026-07-22",
+        "after_date": "2026-07-23",
+        "procedure": "received_since_amendment",
+        "status": "mixed_draft"
+      },
+      {
+        "reference": {
+          "document_id": "5ea1d2316940b8514fbe8bf9",
+          "record_id": "c17b0150d42777e010b8bea6dcad1c39",
+          "corrected_from": null
+        },
+        "article": "Điều 12",
+        "result_sha256": "4a1743b5819dc2ccaa9a3a9796ec2436fd6fbd6849df8741500048b246e87748",
+        "result_characters": 2722,
+        "before_date": "2026-07-22",
+        "after_date": "2026-07-23",
+        "procedure": "received_since_amendment",
+        "status": "mixed_draft"
+      },
+      {
+        "reference": {
+          "document_id": "5ea1d2316940b8514fbe8bf9",
+          "record_id": "b2597c0e4df888e5f9e9438e453bef99",
+          "corrected_from": null
+        },
+        "article": "Điều 17",
+        "result_sha256": "faf2a12af63fae27e9f08afb3bfe28adb373b18b545e7edcf5c92a063b7c711f",
+        "result_characters": 2373,
+        "before_date": "2026-07-22",
+        "after_date": "2026-07-23",
+        "procedure": "received_since_amendment",
+        "status": "mixed_draft"
+      },
+      {
+        "reference": {
+          "document_id": "5ea1d2316940b8514fbe8bf9",
+          "record_id": "4de2256e8d157c5b21e68f822cb094a2",
+          "corrected_from": null
+        },
+        "article": "Điều 37",
+        "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result_characters": 0,
+        "before_date": "2026-07-22",
+        "after_date": "2026-07-23",
+        "procedure": "received_since_amendment",
+        "status": "repealed_draft"
+      }
+    ],
+    "source_text_modified": false,
+    "applicability_certified": false,
+    "complete_legal_history_verified": false,
+    "model_required": false
+  }
+}

@@ -1,7 +1,7 @@
 """Separate retrieval of forms/annexes/editorial notes, never mixed into legal answers."""
 import json
 import re
-from pathlib import Path
+from .db_assets import asset_path as Path
 from .official import read_official_laws
 from .legal_registry import load_registry,annotate_records
 from .editions import read_editions,annotate_editions

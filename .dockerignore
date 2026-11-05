@@ -1,0 +1,17 @@
+.git
+**/.venv
+.uv-cache
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.*
+**/data
+**/models
+**/*.log
+**/*.docx
+**/*.zip
+**/*.pdf
+**/*.tsbuildinfo
+**/reports

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "search_signature": {
+    "rows": 70417,
+    "signature": "3ded235c78827b3f06bd1fba06553b37"
+  },
+  "table_bytes": {
+    "vl_text_entries_v2": 197443584,
+    "vl_text_entries": 288096256
+  },
+  "old_table_preserved": true,
+  "local_database_bytes_with_both_tables": 774696083,
+  "estimated_fresh_database_bytes": 486599827
+}

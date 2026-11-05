@@ -1,0 +1,79 @@
+{
+  "name": "instructions",
+  "passed": true,
+  "seconds": 3.03,
+  "result": {
+    "transport": "thin API ASGI -> signed loopback RPC -> real source worker; HF not deployed",
+    "checks_passed": 5390,
+    "annotations_verified": 1358,
+    "annotated_articles": 602,
+    "annotated_publications": 17,
+    "actions": {
+      "phrase_replaced": 609,
+      "repealed": 152,
+      "amended": 441,
+      "added": 156
+    },
+    "direct_cited_article_links": 27,
+    "samples": {
+      "phrase_replaced": {
+        "document_id": "3e3b15bcda8faae37073bcee",
+        "record_id": "5b505334c926edcd993ddbf17659826c",
+        "annotation_id": "31db639e25aa57509c3b0f04",
+        "publication": "100/VBHN-VPQH",
+        "article": "Điều 103",
+        "effective_from": "2026-03-01",
+        "action": "phrase_replaced"
+      },
+      "cited_article": {
+        "document_id": "3e3b15bcda8faae37073bcee",
+        "record_id": "5b505334c926edcd993ddbf17659826c",
+        "annotation_id": "31db639e25aa57509c3b0f04",
+        "publication": "100/VBHN-VPQH",
+        "article": "Điều 103",
+        "effective_from": "2026-03-01",
+        "action": "phrase_replaced"
+      },
+      "repealed": {
+        "document_id": "3e3b15bcda8faae37073bcee",
+        "record_id": "5202e025993a7ccec0ed01908abae46f",
+        "annotation_id": "cbc3db7a841a9873336206db",
+        "publication": "100/VBHN-VPQH",
+        "article": "Điều 169",
+        "effective_from": "2025-10-15",
+        "action": "repealed"
+      },
+      "amended": {
+        "document_id": "3e3b15bcda8faae37073bcee",
+        "record_id": "ff36c52137609bb7d4e4150db1d5471e",
+        "annotation_id": "a262ab999a5326661729ca06",
+        "publication": "100/VBHN-VPQH",
+        "article": "Điều 193",
+        "effective_from": "2025-10-15",
+        "action": "amended"
+      },
+      "added": {
+        "document_id": "3e3b15bcda8faae37073bcee",
+        "record_id": "c29620474949780561b1dab84b70c481",
+        "annotation_id": "9ab27d4c3683650e4e9f2bb2",
+        "publication": "100/VBHN-VPQH",
+        "article": "Điều 198a",
+        "effective_from": "2025-10-15",
+        "action": "added"
+      },
+      "future_addition": {
+        "document_id": "575fc208da335878b03257d0",
+        "record_id": "e59fae2e44731173333588ac1c518f73",
+        "annotation_id": "a9d8489357c3a224c4d60ef1",
+        "publication": "143/2026/VBHN-LQ-VPQH",
+        "article": "Điều 114",
+        "effective_from": "2026-12-01",
+        "action": "added"
+      }
+    },
+    "source_text_modified": false,
+    "review_level": "pinned_publication_editorial_note_not_independent_legal_review",
+    "applicability_certified": false,
+    "automatic_consolidation": false
+  }
+}

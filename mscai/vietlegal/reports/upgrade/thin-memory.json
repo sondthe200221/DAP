@@ -1,0 +1,12 @@
+{
+  "platform": "win32",
+  "tokenizer_executed": true,
+  "peak_import_and_tokenizer_bytes": 166703104,
+  "under_512_mib_at_this_stage": true,
+  "gpu_library_absent": {
+    "torch": true,
+    "onnxruntime": true,
+    "fastembed": true
+  },
+  "not_a_linux_container_or_full_load_test": true
+}

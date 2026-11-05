@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "name": "general_unaccented",
+      "passed": true,
+      "seconds": 8.72,
+      "plan": {
+        "action": "retrieve",
+        "intent_status": "clear",
+        "information_status": "sufficient_general",
+        "query": "Co dong pho thong co quyen gi?",
+        "questions": [],
+        "missing": [],
+        "facts": [],
+        "entities": [],
+        "reference_status": "not_needed",
+        "reference_candidates": [],
+        "current_topic": "Co dong pho thong co quyen gi?"
+      }
+    },
+    {
+      "name": "ambiguous_company",
+      "passed": true,
+      "seconds": 17.79,
+      "plan": {
+        "action": "clarify",
+        "intent_status": "clear",
+        "information_status": "sufficient_case",
+        "query": "",
+        "questions": [
+          "Bạn đang nói tới Công ty A hay Công ty B?"
+        ],
+        "missing": [
+          "Bạn đang nói tới Công ty A hay Công ty B?"
+        ],
+        "facts": [
+          {
+            "text": "Công ty A giao hàng cho công ty B. Hai công ty đang tranh chấp hợp đồng.",
+            "source_message_ids": [
+              "1"
+            ],
+            "source_quote": "Công ty A giao hàng cho công ty B. Hai công ty đang tranh chấp hợp đồng."
+          }
+        ],
+        "entities": [
+          {
+            "name": "Công ty A",
+            "kind": "organization",
+            "description": "Công ty thực hiện giao hàng cho Công ty B."
+          },
+          {
+            "name": "Công ty B",
+            "kind": "organization",
+            "description": "Công ty nhận hàng từ Công ty A và đang có tranh chấp với Công ty A."
+          }
+        ],
+        "reference_status": "ambiguous",
+        "reference_candidates": [
+          "Công ty A",
+          "Công ty B"
+        ],
+        "current_topic": "Tranh chấp hợp đồng giữa Công ty A và Công ty B"
+      }
+    },
+    {
+      "name": "corrected_fact",
+      "passed": true,
+      "seconds": 12.65,
+      "plan": {
+        "action": "retrieve",
+        "intent_status": "clear",
+        "information_status": "sufficient_case",
+        "query": "Cổ đông nắm 5% của Công ty Sao Mai có quyền xem biên bản họp Hội đồng quản trị không?",
+        "questions": [],
+        "missing": [],
+        "facts": [
+          {
+            "text": "Tôi sửa lại: tôi chỉ nắm 5% cổ phần, không phải 10%",
+            "source_message_ids": [
+              "1",
+              "3"
+            ],
+            "source_quote": "Tôi sửa lại: tôi chỉ nắm 5% cổ phần, không phải 10%"
+          }
+        ],
+        "entities": [
+          {
+            "name": "Công ty Sao Mai",
+            "kind": "organization",
+            "description": "Công ty mà cổ đông nắm 5% cổ phần."
+          }
+        ],
+        "reference_status": "not_needed",
+        "reference_candidates": [],
+        "current_topic": "Quyền của cổ đông nắm 5% cổ phần tại Công ty Sao Mai"
+      }
+    },
+    {
+      "name": "followup_pronoun",
+      "passed": true,
+      "seconds": 16.57,
+      "plan": {
+        "action": "retrieve",
+        "intent_status": "clear",
+        "information_status": "sufficient_case",
+        "query": "Cổ đông phổ thông có quyền nhận cổ tức không?",
+        "questions": [],
+        "missing": [],
+        "facts": [],
+        "entities": [
+          {
+            "name": "Cổ đông phổ thông",
+            "kind": "person",
+            "description": "Người sở hữu cổ phiếu trong công ty."
+          },
+          {
+            "name": "Đại hội đồng cổ đông",
+            "kind": "organization",
+            "description": "Lần họp của tất cả cổ đông để đưa ra quyết định quan trọng."
+          }
+        ],
+        "reference_status": "not_needed",
+        "reference_candidates": [],
+        "current_topic": "Cổ đông phổ thông nhận cổ tức"
+      }
+    },
+    {
+      "name": "topic_change",
+      "passed": true,
+      "seconds": 9.84,
+      "plan": {
+        "action": "retrieve",
+        "intent_status": "clear",
+        "information_status": "sufficient_general",
+        "query": "Chuyển chủ đề: tôi muốn hỏi tổng quát về thời gian thử việc của người lao động.",
+        "questions": [],
+        "missing": [],
+        "facts": [
+          {
+            "text": "Tôi có 5% cổ phần Công ty Sao Mai.",
+            "source_message_ids": [
+              "1"
+            ],
+            "source_quote": "Tôi có 5% cổ phần Công ty Sao Mai."
+          }
+        ],
+        "entities": [
+          {
+            "name": "Công ty Sao Mai",
+            "kind": "organization",
+            "description": "Công ty mà người dùng có 5% cổ phần."
+          }
+        ],
+        "reference_status": "not_needed",
+        "reference_candidates": [],
+        "current_topic": "Thời gian thử việc của người lao động"
+      }
+    },
+    {
+      "name": "nonlegal_request",
+      "passed": true,
+      "seconds": 2.93,
+      "plan": {
+        "action": "out_of_scope",
+        "intent_status": "clear",
+        "information_status": "sufficient_general",
+        "query": "",
+        "questions": [],
+        "missing": [],
+        "facts": [],
+        "entities": [],
+        "reference_status": "not_needed",
+        "reference_candidates": [],
+        "current_topic": "Viết giúp tôi một bài thơ về bầu trời."
+      }
+    }
+  ],
+  "all_passed": true
+}

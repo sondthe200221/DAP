@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "name": "database_runtime",
+      "passed": true
+    },
+    {
+      "name": "mix_scopes",
+      "passed": true
+    },
+    {
+      "name": "greeting",
+      "passed": true,
+      "status": "conversation",
+      "seconds": 8.11,
+      "query": null,
+      "answer": "Chào bạn. Bạn có thể kể tình huống cần tìm hiểu, hỏi tiếp hoặc đính kèm hồ sơ. Tôi sẽ tìm nguồn khi trao đổi nội dung pháp lý.",
+      "source_count": 0
+    },
+    {
+      "name": "clarify",
+      "passed": true,
+      "status": "conversation",
+      "seconds": 9.56,
+      "query": null,
+      "answer": "Chào bạn. Bạn có thể kể tình huống cần tìm hiểu, hỏi tiếp hoặc đính kèm hồ sơ. Tôi sẽ tìm nguồn khi trao đổi nội dung pháp lý.",
+      "source_count": 0
+    },
+    {
+      "name": "retrieval",
+      "passed": true,
+      "status": "needs_evidence",
+      "seconds": 192.38,
+      "query": "Cổ đông phổ thông của công ty cổ phần có những quyền gì?",
+      "answer": "Một số nhận định chưa đủ căn cứ để kết luận. Bạn có thể đọc các đoạn nguồn bên dưới.\nCông ty của bạn và công ty đối tác có liên quan đến vấn đề gì cụ thể? Bạn có cần thông tin về quyền của cổ đông phổ thông trong các trường hợp cụ thể khác không?",
+      "source_count": 5
+    },
+    {
+      "name": "followup",
+      "passed": true,
+      "status": "needs_evidence",
+      "seconds": 184.7,
+      "query": "Cổ đông phổ thông của công ty cổ phần có những quyền gì?",
+      "answer": "Một số nhận định chưa đủ căn cứ để kết luận. Bạn có thể đọc các đoạn nguồn bên dưới.\nCần thêm thông tin về quyền đề cử người vào Hội đồng quản trị, Ban kiểm soát của cổ đông phổ thông, vì nguồn không cung cấp đầy đủ thông tin này.",
+      "source_count": 5
+    },
+    {
+      "name": "persistent_history",
+      "passed": true
+    },
+    {
+      "name": "upload_indexed",
+      "passed": true,
+      "state": "ready",
+      "error": null
+    },
+    {
+      "name": "uploaded_text_readable",
+      "passed": true
+    },
+    {
+      "name": "deleted_file_inaccessible",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

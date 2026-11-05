@@ -1,7 +1,7 @@
 """Verify edition/preamble/page evidence and retain old extraction records for audit."""
 from hashlib import sha256
 import json
-from pathlib import Path
+from .db_assets import asset_path as Path
 import re
 import unicodedata
 from datetime import date

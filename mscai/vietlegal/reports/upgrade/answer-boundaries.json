@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "missing_precedent",
+      "passed": true,
+      "status": "no_evidence"
+    },
+    {
+      "name": "nonlegal",
+      "passed": true,
+      "status": "out_of_scope"
+    },
+    {
+      "name": "irrelevant_source",
+      "passed": true,
+      "label": "needs_context",
+      "reason": "Tài liệu không cung cấp thông tin về miễn thuế cho doanh nghiệp."
+    },
+    {
+      "name": "case_file_is_not_law",
+      "passed": true,
+      "label": "needs_context",
+      "reason": "Chỉ có ý kiến cá nhân, không có chứng cứ pháp lý cụ thể."
+    },
+    {
+      "name": "case_fact_can_be_reported",
+      "passed": true,
+      "label": "supported",
+      "reason": ""
+    }
+  ],
+  "all_passed": true
+}

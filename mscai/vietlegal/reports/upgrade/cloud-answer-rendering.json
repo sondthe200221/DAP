@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "passed": true,
+      "status": "answered",
+      "published_claims": 7,
+      "answer": "Cổ đông phổ thông có quyền tham dự, phát biểu trong cuộc họp Đại hội đồng cổ đông và thực hiện quyền biểu quyết trực tiếp hoặc thông qua người đại diện theo ủy quyền hoặc hình thức khác do Điều lệ công ty, pháp luật quy định. Mỗi cổ phần phổ thông có một phiếu biểu quyết [E1]\n\nCổ đông phổ thông có quyền nhận cổ tức với mức theo quyết định của Đại hội đồng cổ đông [E1]\n\nCổ đông phổ thông có quyền ưu tiên mua cổ phần mới tương ứng với tỷ lệ sở hữu cổ phần phổ thông của từng cổ đông trong công ty [E1]\n\nCổ đông phổ thông có quyền tự do chuyển nhượng cổ phần của mình cho người khác, trừ trường hợp quy định tại khoản 3 Điều 120, khoản 1 Điều 127 của Luật này và quy định khác của pháp luật có liên quan [E1]\n\nCổ đông phổ thông có quyền xem xét, tra cứu và trích lục thông tin về tên và địa chỉ liên lạc trong danh sách cổ đông có quyền biểu quyết; yêu cầu sửa đổi thông tin không chính xác của mình [E1]\n\nCổ đông phổ thông có quyền xem xét, tra cứu, trích lục hoặc sao chụp Điều lệ công ty, biên bản họp Đại hội đồng cổ đông và nghị quyết Đại hội đồng cổ đông [E1]\n\nTrong trường hợp công ty giải thể hoặc phá sản, cổ đông phổ thông có quyền nhận một phần tài sản còn lại tương ứng với tỷ lệ sở hữu cổ phần tại công ty [E1]",
+      "unreviewed_note_present_in_draft": true,
+      "capture_sha256": [
+        "02a1d8a939353fb31cce6130819c2e0e8502c8853bd351429031bfad5762f882",
+        "dd8fe475df7876284c988ffcd9a1774dd85d557e5573259438567475de8455f8"
+      ]
+    },
+    {
+      "passed": true,
+      "status": "answered",
+      "published_claims": 1,
+      "answer": "Cổ đông phổ thông có quyền nhận cổ tức với mức theo quyết định của Đại hội đồng cổ đông [E1]",
+      "unreviewed_note_present_in_draft": false,
+      "capture_sha256": [
+        "d4f1b5e5d08054996ec8fb8a42925c769f9bc5305edce319702640ae48cdbf96",
+        "51ce7c29653c7dd09df2283a14f5123ce7250744fc7cbdbd0bca3c517e4d6f60"
+      ]
+    }
+  ],
+  "real_hf_outputs_replayed": true,
+  "new_inference_performed": false,
+  "render_host_tested": false
+}

@@ -1,0 +1,12 @@
+{
+  "records": 70428,
+  "release_state": "staging",
+  "database_bytes": 291698355,
+  "cloud_vectors_so_far": 47616,
+  "strict_mode": {
+    "enabled": true,
+    "unindexed_filtering_retrieve": false,
+    "unindexed_filtering_update": false,
+    "max_payload_index_count": 100
+  }
+}

@@ -3,7 +3,7 @@ import re
 from contextvars import ContextVar
 from time import perf_counter
 from .audit import audit_citations, audit_claims, normalize_citations
-from .retrieval import BM25Retriever, DenseRetriever, rrf, tokenize, matches
+from .retrieval import BM25Retriever, rrf, tokenize, matches
 from .local_models import LocalSequenceModel, OllamaGenerator
 from .domains import BY_KEY, detect_domain, domain_coverage, fold, clearly_nonlegal, insurance_subject
 from .cpu_dense import CpuDenseRetriever
@@ -92,15 +92,20 @@ class Pipeline:
                      if r.get('doc_type')=='law' and str(r.get('metadata',{}).get('topic_number','')).isdigit()}
         self.bm25=BM25Retriever([r for r in records if eligible_evidence(r)],config['retrieval'].get('tokenizer','regex'))
         self.mode=config['retrieval'].get('mode','bm25')
-        if self.mode not in {'bm25','dense','hybrid','cpu_dense','cpu_hybrid'}: raise ValueError('Invalid retrieval mode')
-        self.dense=DenseRetriever(records,config['retrieval']['dense'],manifest or {}) if self.mode in {'dense','hybrid'} else None
+        if self.mode not in {'bm25','cpu_dense','cpu_hybrid'}: raise ValueError('Invalid retrieval mode')
+        self.dense=None  # Legacy Nemotron path removed; BGE is selected below.
         cpu_class=BgeDenseRetriever if config['retrieval'].get('cpu_dense',{}).get('backend')=='bge_m3' else CpuDenseRetriever
+        if config['retrieval'].get('cpu_dense',{}).get('storage')=='qdrant':
+            from .qdrant_bge import QdrantBgeRetriever
+            cpu_class=QdrantBgeRetriever
         self.cpu_dense=cpu_class(records,config['retrieval']['cpu_dense']) if self.mode in {'cpu_dense','cpu_hybrid'} else None
         use_minilm=config['retrieval'].get('cpu_reranker',{}).get('enabled') and not config.get('reranker',{}).get('enabled')
         self.cpu_reranker=CpuCrossEncoder(config['retrieval']['cpu_reranker']) if use_minilm else None
         self.classifier=self._model('classifier'); self.reranker=self._model('reranker'); self.nli=self._model('nli')
         mode=config['generation'].get('mode','extractive')
-        if mode not in {'extractive','ollama'}: raise ValueError('Invalid generation mode')
+        if mode not in {'extractive','ollama','hf_space'}: raise ValueError('Invalid generation mode')
+        if mode=='hf_space' and not config.get('conversation',{}).get('enabled'):
+            raise ValueError('HF generation requires the reviewed conversation flow')
         self.generator=generator or (OllamaGenerator(config['generation']) if mode=='ollama' else None)
 
     def _model(self, name):
@@ -139,13 +144,14 @@ class Pipeline:
             results.sort(key=lambda r:(-r['rerank_score'],r['id']))
         return results[:top_k]
 
-    def answer(self, question, top_k=5, filters=None, progress=None, as_of=None, prefer_by_date=False):
+    def answer(self, question, top_k=5, filters=None, progress=None, as_of=None, prefer_by_date=False, retrieve_only=False, force_legal=False):
         started=perf_counter(); timings={}; previous=started
         def stage(name):
             nonlocal previous
             now=perf_counter(); timings[name]=round((now-previous)*1000,2); previous=now
             if progress: progress({'stage':name,'status':'completed','message':name,'elapsed_ms':timings[name]})
         scope=rule_scope(question); classifier_status='rule_fallback'; confidence=None
+        if force_legal and scope=='out_of_scope':scope='business'
         if self.classifier and scope in {'business','commerce','precedent','out_of_scope'}:
             try:
                 prediction=self.classifier.predict(question); confidence=prediction['confidence']
@@ -228,6 +234,9 @@ class Pipeline:
                 row={**row,'metadata':{**row.get('metadata',{}),'temporal_assessment':assess_temporal(row,result['temporal_context'])}}
             evidence[f'E{i}']={**row,'excerpt':text,'excerpt_start':start,'excerpt_end':end,'is_excerpt':start>0 or end<len(row['content'])}
         result['evidence']=evidence
+        if retrieve_only:
+            result['status']='sources_found' if evidence else 'no_evidence'
+            return result
         if not evidence:
             result.update(status='no_evidence',answer='Không tìm thấy căn cứ phù hợp trong phạm vi lọc hiện tại. Vui lòng bổ sung số hiệu hoặc nội dung cần tra cứu.')
             return result

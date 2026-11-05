@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "checks_passed": 6462,
+  "outcomes": [
+    {
+      "name": "documents",
+      "passed": true,
+      "seconds": 4.59
+    },
+    {
+      "name": "changes",
+      "passed": true,
+      "seconds": 0.76
+    },
+    {
+      "name": "instructions",
+      "passed": true,
+      "seconds": 3.03
+    },
+    {
+      "name": "guidance",
+      "passed": true,
+      "seconds": 0.91
+    },
+    {
+      "name": "mix",
+      "passed": true,
+      "seconds": 0.31
+    },
+    {
+      "name": "text_search",
+      "passed": true,
+      "seconds": 20.09
+    }
+  ],
+  "rpc_counts": {
+    "source_http": 1376
+  },
+  "thin_backend_contains_corpus": false,
+  "cloud_gpu_tested": false,
+  "gradio_network_tested": false,
+  "source_store": "local isolated PostgreSQL/Qdrant",
+  "text_search": "rebuildable ephemeral cache; PostgreSQL remains authoritative"
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import './upgrade-layout.css';
 
 export const metadata: Metadata = {
   title: "VietLegal — Tra cứu pháp lý có nguồn",
@@ -6,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function VietLegalLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <div className="vietlegal-upgrade-root">{children}</div>;
 }

@@ -1,0 +1,14 @@
+{
+  "core_tables_bytes": {
+    "vl_records": 279035904,
+    "vl_releases": 49152,
+    "vl_assets": 1204224
+  },
+  "core_bytes": 280289280,
+  "local_database_baseline_estimate": 8440979,
+  "fresh_database_estimate_before_cloud_platform_and_growth": 288730259,
+  "pg_text_search_duplicate_imported": false,
+  "existing_tables_modified": false,
+  "supabase_actual_size_verified": false,
+  "note": "Cloud platform tables/growth must be measured after import."
+}

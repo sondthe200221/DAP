@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "name": "ui_serves_conversation",
+      "passed": true
+    },
+    {
+      "name": "proxy_cookie_session",
+      "passed": true
+    },
+    {
+      "name": "duplicate_upload_is_idempotent",
+      "passed": true
+    },
+    {
+      "name": "worker_embeds_private_file",
+      "passed": true
+    },
+    {
+      "name": "docx_reuses_exact_text_embedding",
+      "passed": true
+    },
+    {
+      "name": "admin_cannot_read_other_private_file",
+      "passed": true
+    },
+    {
+      "name": "private_retrieval_scoped_to_conversation",
+      "passed": true
+    },
+    {
+      "name": "shared_document_hidden_until_review",
+      "passed": true
+    },
+    {
+      "name": "ordinary_user_cannot_publish",
+      "passed": true
+    },
+    {
+      "name": "publication_requires_extraction_review",
+      "passed": true
+    },
+    {
+      "name": "published_shared_file_retrievable",
+      "passed": true
+    },
+    {
+      "name": "deleted_source_removed_immediately",
+      "passed": true
+    },
+    {
+      "name": "worker_purges_deleted_vectors_and_text",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

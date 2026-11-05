@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "name": "database_runtime",
+      "passed": true
+    },
+    {
+      "name": "mix_scopes",
+      "passed": true
+    },
+    {
+      "name": "greeting",
+      "passed": true,
+      "status": "conversation",
+      "seconds": 12.16,
+      "query": null,
+      "answer": "Chào bạn! Tôi có thể giúp gì cho bạn hôm nay?",
+      "source_count": 0
+    },
+    {
+      "name": "clarify",
+      "passed": true,
+      "status": "conversation",
+      "seconds": 7.31,
+      "query": null,
+      "answer": "Bạn đang gặp vấn đề gì với công ty đối tác của mình? Có thể bạn muốn thảo luận về hợp đồng, hợp tác kinh doanh, hay vấn đề khác?",
+      "source_count": 0
+    },
+    {
+      "name": "retrieval",
+      "passed": true,
+      "status": "conversation",
+      "seconds": 11.14,
+      "query": null,
+      "answer": "Cổ đông phổ thông của công ty cổ phần có một số quyền cơ bản như quyền tham dự và biểu quyết tại Đại hội đồng cổ đông, quyền nhận cổ tức, quyền chuyển nhượng cổ phần, và quyền yêu cầu công ty công bố thông tin theo quy định. Bạn có muốn biết thêm về quyền cụ thể nào không?",
+      "source_count": 0
+    },
+    {
+      "name": "followup",
+      "passed": true,
+      "status": "conversation",
+      "seconds": 14.14,
+      "query": null,
+      "answer": "Quyền nhận cổ tức của cổ đông phổ thông là quyền được nhận một phần lợi nhuận của công ty được phân chia theo tỷ lệ sở hữu cổ phần. Cổ đông có quyền tham gia quyết định về việc phân chia lợi nhuận của công ty tại Đại hội đồng cổ đông. Bạn có cần thêm thông tin về quyền này không?",
+      "source_count": 0
+    },
+    {
+      "name": "persistent_history",
+      "passed": true
+    },
+    {
+      "name": "upload_indexed",
+      "passed": true,
+      "state": "ready",
+      "error": null
+    },
+    {
+      "name": "uploaded_text_readable",
+      "passed": true
+    },
+    {
+      "name": "deleted_file_inaccessible",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

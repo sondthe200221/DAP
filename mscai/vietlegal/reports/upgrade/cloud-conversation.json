@@ -1,0 +1,159 @@
+{
+  "checks": [
+    {
+      "name": "cloud_login",
+      "passed": true
+    },
+    {
+      "name": "create_conversation",
+      "passed": true
+    },
+    {
+      "name": "accented_http",
+      "passed": true,
+      "http": 200,
+      "seconds": 211.5
+    },
+    {
+      "name": "accented_grounded_answer",
+      "passed": true,
+      "status": "answered",
+      "query": "Cổ đông phổ thông của công ty cổ phần có những quyền gì?",
+      "answer": "Cổ đông phổ thông có quyền tham dự, phát biểu trong cuộc họp Đại hội đồng cổ đông và thực hiện quyền biểu quyết trực tiếp hoặc thông qua người đại diện theo ủy quyền hoặc hình thức khác do Điều lệ công ty, pháp luật quy định. Mỗi cổ phần phổ thông có một phiếu biểu quyết [E1]\n\nCổ đông phổ thông có quyền nhận cổ tức với mức theo quyết định của Đại hội đồng cổ đông [E1]\n\nCổ đông phổ thông có quyền ưu tiên mua cổ phần mới tương ứng với tỷ lệ sở hữu cổ phần phổ thông của từng cổ đông trong công ty [E1]\n\nCổ đông phổ thông có quyền tự do chuyển nhượng cổ phần của mình cho người khác, trừ trường hợp quy định tại khoản 3 Điều 120, khoản 1 Điều 127 của Luật này và quy định khác của pháp luật có liên quan [E1]\n\nCổ đông phổ thông có quyền xem xét, tra cứu và trích lục thông tin về tên và địa chỉ liên lạc trong danh sách cổ đông có quyền biểu quyết; yêu cầu sửa đổi thông tin không chính xác của mình [E1]\n\nCổ đông phổ thông có quyền xem xét, tra cứu, trích lục hoặc sao chụp Điều lệ công ty, biên bản họp Đại hội đồng cổ đông và nghị quyết Đại hội đồng cổ đông [E1]\n\nTrong trường hợp công ty giải thể hoặc phá sản, cổ đông phổ thông có quyền nhận một phần tài sản còn lại tương ứng với tỷ lệ sở hữu cổ phần tại công ty [E1]\n\nCổ đông hoặc nhóm cổ đông sở hữu từ 05% tổng số cổ phần phổ thông trở lên hoặc một tỷ lệ khác nhỏ hơn theo quy định tại Điều lệ công ty có thêm quyền xem xét, tra cứu, trích lục sổ biên bản và nghị quyết, quyết định của Hội đồng quản trị, báo cáo tài chính giữa năm và hằng năm, báo cáo của Ban kiểm soát, hợp đồng, giao dịch phải thông qua Hội đồng quản trị và tài liệu khác, trừ tài liệu liên quan đến bí mật thương mại, bí mật kinh doanh của công ty.",
+      "sources": [
+        {
+          "id": "E1",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.115"
+        },
+        {
+          "id": "E2",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.166"
+        },
+        {
+          "id": "E3",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.119"
+        },
+        {
+          "id": "E4",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.120"
+        },
+        {
+          "id": "E5",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.114"
+        }
+      ],
+      "seconds": 211.5,
+      "timings_ms": {
+        "understanding": 22494,
+        "retrieval": 80994,
+        "generation": 32082,
+        "review": 18593,
+        "repair": 45352
+      }
+    },
+    {
+      "name": "accented_hybrid_trace",
+      "passed": true,
+      "stages": [
+        "bm25",
+        "bge",
+        "rrf",
+        "minilm"
+      ]
+    },
+    {
+      "name": "accented_citation_integrity",
+      "passed": true
+    },
+    {
+      "name": "unaccented_followup_http",
+      "passed": true,
+      "http": 200,
+      "seconds": 44.25
+    },
+    {
+      "name": "unaccented_followup_grounded_answer",
+      "passed": true,
+      "status": "answered",
+      "query": "Cổ đông phổ thông có quyền nhận cổ tức với mức theo quyết định của Đại hội đồng cổ đông.",
+      "answer": "Cổ đông phổ thông có quyền nhận cổ tức với mức theo quyết định của Đại hội đồng cổ đông [E1]",
+      "sources": [
+        {
+          "id": "E1",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.115"
+        },
+        {
+          "id": "E2",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.138"
+        },
+        {
+          "id": "E3",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.133"
+        },
+        {
+          "id": "E4",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.117"
+        },
+        {
+          "id": "E5",
+          "law_id": "59/2020/QH14",
+          "article": "Điều 12.1.LQ.135"
+        }
+      ],
+      "seconds": 44.25,
+      "timings_ms": {
+        "understanding": 15153,
+        "retrieval": 8104,
+        "generation": 7746,
+        "review": 3565
+      }
+    },
+    {
+      "name": "unaccented_followup_hybrid_trace",
+      "passed": true,
+      "stages": [
+        "bm25",
+        "bge",
+        "rrf",
+        "minilm"
+      ]
+    },
+    {
+      "name": "unaccented_followup_citation_integrity",
+      "passed": true
+    },
+    {
+      "name": "cloud_history_persistent",
+      "passed": true
+    },
+    {
+      "name": "private_upload",
+      "passed": true
+    },
+    {
+      "name": "remote_worker_embedded_upload",
+      "passed": true,
+      "state": "ready"
+    },
+    {
+      "name": "private_file_isolation",
+      "passed": true
+    },
+    {
+      "name": "private_delete_access_removed",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "render_host_tested": false,
+  "all_data_services_and_llm_remote": true
+}

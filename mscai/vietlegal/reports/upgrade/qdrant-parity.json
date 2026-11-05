@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "question": "Cổ đông phổ thông có quyền gì?",
+      "filters": null,
+      "expected": [
+        "75b688f32e35b563a081f03b591ca449",
+        "dfda70c5d4c84724f8459f05d7d634ae",
+        "2f0b78fcd41113a2702cc6911668c08d",
+        "d1f81585b74f91fbf9ecea092b170895",
+        "981e33db989486c21eea71811dbc7b9f"
+      ],
+      "actual": [
+        "75b688f32e35b563a081f03b591ca449",
+        "dfda70c5d4c84724f8459f05d7d634ae",
+        "2f0b78fcd41113a2702cc6911668c08d",
+        "d1f81585b74f91fbf9ecea092b170895",
+        "981e33db989486c21eea71811dbc7b9f"
+      ],
+      "passed": true,
+      "max_score_difference": 1.1444305414443079e-07
+    },
+    {
+      "question": "Co dong pho thong co quyen gi?",
+      "filters": null,
+      "expected": [
+        "d8ffe26b9cf03bf7e2c6cf484ce6c184",
+        "09f9c9c04122a75feb02aa4fd6314d55",
+        "bb7f0e2fca820b6da7d6b7842cc24e22",
+        "2f6e1e9936211b639dfcf36dd616bcd5",
+        "3985a55c9770f0ca4f67f83c7113d675"
+      ],
+      "actual": [
+        "d8ffe26b9cf03bf7e2c6cf484ce6c184",
+        "09f9c9c04122a75feb02aa4fd6314d55",
+        "bb7f0e2fca820b6da7d6b7842cc24e22",
+        "2f6e1e9936211b639dfcf36dd616bcd5",
+        "3985a55c9770f0ca4f67f83c7113d675"
+      ],
+      "passed": true,
+      "max_score_difference": 6.045104977703275e-08
+    },
+    {
+      "question": "Người lao động làm thêm giờ được trả lương thế nào?",
+      "filters": {
+        "topic_number": 20
+      },
+      "expected": [
+        "d7751ed1af9799a59f28022f53618389",
+        "381e9ac0fa0af9fb20cc2422331e3e4a",
+        "7f4077309b94bec257368888728bfe2f",
+        "520ba3020166f5fb82552c0f72da725b",
+        "bafdd343fc2e852a3a7dcd66148a8e4f"
+      ],
+      "actual": [
+        "d7751ed1af9799a59f28022f53618389",
+        "381e9ac0fa0af9fb20cc2422331e3e4a",
+        "7f4077309b94bec257368888728bfe2f",
+        "520ba3020166f5fb82552c0f72da725b",
+        "bafdd343fc2e852a3a7dcd66148a8e4f"
+      ],
+      "passed": true,
+      "max_score_difference": 1.2411529537459387e-07
+    },
+    {
+      "question": "Quyền cổ đông",
+      "filters": {
+        "topic_number": 12
+      },
+      "expected": [
+        "75b688f32e35b563a081f03b591ca449",
+        "612eb6e4817843ee3041a4b42c8a5546",
+        "9f5c97a58834da753760df3a56b85b10",
+        "991ee0d566899154dcd14d260955e2a8",
+        "3a13592768cff52bfca36a9efa31d592"
+      ],
+      "actual": [
+        "75b688f32e35b563a081f03b591ca449",
+        "612eb6e4817843ee3041a4b42c8a5546",
+        "9f5c97a58834da753760df3a56b85b10",
+        "991ee0d566899154dcd14d260955e2a8",
+        "3a13592768cff52bfca36a9efa31d592"
+      ],
+      "passed": true,
+      "max_score_difference": 6.14189148429034e-08
+    },
+    {
+      "question": "Căn cứ nào?",
+      "filters": {
+        "law_id": "does-not-exist"
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "max_score_difference": 0
+    }
+  ],
+  "passed": true
+}

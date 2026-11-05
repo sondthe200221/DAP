@@ -140,32 +140,6 @@ def validate_dense_gate(manifest, report):
         raise ValueError('Dense blocked: insufficient positive/negative compatibility measurements')
 
 
-class DenseRetriever:
-    def __init__(self, records, config, corpus_manifest):
-        from qdrant_client import QdrantClient
-        report = json.loads(Path(config['compatibility_report']).read_text(encoding='utf-8'))
-        validate_dense_gate(corpus_manifest, report)
-        index_manifest = json.loads((Path(config['path']) / 'index_manifest.json').read_text())
-        if index_manifest['records_sha256'] != corpus_manifest['records_sha256']:
-            raise ValueError('Stale Qdrant index')
-        from sentence_transformers import SentenceTransformer
-        self.encoder = SentenceTransformer(config['model_path'], device='cpu', local_files_only=True, trust_remote_code=False,
-                                           model_kwargs={'attn_implementation':'sdpa'})
-        self.client = QdrantClient(path=config['path'])
-        self.rows = {r['id']:r for r in records}
-        self.prefix = corpus_manifest['query_prefix']
-        self.collection = 'vietlegal'
-
-    def search(self, question, top_k=5, filters=None):
-        from qdrant_client import models
-        vector = self.encoder.encode(question, prompt=self.prefix, normalize_embeddings=True).tolist()
-        if len(vector) != 4096 or not np.isfinite(vector).all():
-            raise ValueError('Invalid query vector')
-        conditions = [models.FieldCondition(key=k, match=models.MatchAny(any=list(v)) if isinstance(v,(list,tuple,set)) else models.MatchValue(value=v)) for k,v in (filters or {}).items()]
-        hits = self.client.query_points(collection_name=self.collection, query=vector, limit=top_k,
-                                       query_filter=models.Filter(must=conditions) if conditions else None).points
-        return [{**self.rows[h.payload['record_id']], 'score':h.score, 'retrieval_source':'dense'} for h in hits]
-
 
 def read_records(path):
     with Path(path).open(encoding='utf-8') as stream:
