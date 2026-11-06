@@ -1,6 +1,8 @@
 """Heavy HF worker behind authenticated Gradio RPC; testable without a GPU."""
 import asyncio
 import traceback
+import json
+import re
 from functools import cached_property
 from urllib.parse import unquote
 import httpx
@@ -19,6 +21,27 @@ def source_request_allowed(method, path):
         return False
     return ((method == 'GET' and path.startswith('/api/v1/legal/'))
             or (method == 'POST' and path in SOURCE_POSTS))
+
+
+def gpu_quota_response(error):
+    """Recognize scheduler errors by trusted class/title; return no exception text."""
+    if not type(error).__module__.startswith(('gradio.', 'spaces.zero.')):
+        return None
+    if getattr(error, 'title', None) not in {'ZeroGPU quota exceeded', 'ZeroGPU pending credits exceeded'}:
+        return None
+    message = str(getattr(error, 'message', ''))
+    details = {'tier': 'pro' if 'Pro ZeroGPU quota' in message else
+               'free' if 'free ZeroGPU quota' in message else 'unspecified',
+               'authentication_required': 'Authenticate with a Hugging Face token' in message,
+               'pending_tasks': error.title == 'ZeroGPU pending credits exceeded'}
+    match = re.search(r'\((\d{1,8})s requested vs\. (\d{1,8})s left\)', message)
+    if match:
+        details.update(requested_seconds=int(match[1]), remaining_seconds=int(match[2]))
+    wait = re.search(r'Try again in ((?:\d{1,3} days?, )?\d{1,3}:\d{2}:\d{2}(?:\.\d{1,6})?)\.', message)
+    if wait:
+        details['retry_in'] = wait[1]
+    print('Space GPU quota: ' + json.dumps(details, sort_keys=True), flush=True)
+    return {'ok': False, 'code': 'gpu_quota_exceeded', 'quota': details}
 
 
 class RetrievalRequest(BaseModel):
@@ -105,6 +128,9 @@ class SpaceWorker:
             operation, payload = self.verifier.unpack(wire, signature, key=self.key)
             return {'ok': True, 'result': self.dispatch(operation, payload)}
         except (ValueError, PermissionError) as error:
+            quota = gpu_quota_response(error) if operation == 'generate' else None
+            if quota is not None:
+                return quota
             # Exception text and tracebacks can contain prompts, DSNs or signed payloads.
             # Emit only code locations and the exception class, never message/locals.
             frames = traceback.extract_tb(error.__traceback__)
@@ -116,6 +142,9 @@ class SpaceWorker:
         except CloudCapacityError:
             return {'ok': False, 'code': 'capacity'}
         except Exception as error:
+            quota = gpu_quota_response(error) if operation == 'generate' else None
+            if quota is not None:
+                return quota
             # Never send prompt/DSN/key text in a public Gradio exception.
             print('Space worker failure:', type(error).__name__, flush=True)
             return {'ok': False, 'code': 'unavailable'}

@@ -95,6 +95,20 @@ def call(operation, payload, timeout=180, client=None):
                                  'Hãy đợi rồi thử lại; hội thoại đã lưu được giữ lại.') from None
     if not isinstance(response, dict) or response.get('ok') is not True:
         code = response.get('code') if isinstance(response, dict) else 'invalid_response'
+        if code == 'gpu_quota_exceeded':
+            details = response.get('quota')
+            details = details if isinstance(details, dict) else {}
+            message = 'Hugging Face chưa cấp GPU vì lượt gọi chạm hạn mức ZeroGPU.'
+            requested, remaining = details.get('requested_seconds'), details.get('remaining_seconds')
+            if all(type(n) is int and 0 <= n <= 100000000 for n in (requested, remaining)):
+                message += f' Yêu cầu {requested} giây, còn {remaining} giây.'
+            retry = details.get('retry_in')
+            if isinstance(retry, str) and re.fullmatch(r'(?:\d{1,3} days?, )?\d{1,3}:\d{2}:\d{2}(?:\.\d{1,6})?', retry):
+                message += ' HF báo có thể thử lại sau ' + retry + '.'
+            if details.get('authentication_required') is True:
+                message += ' Cần kiểm tra xác thực HF token từ backend.'
+            message += ' Hội thoại đã được lưu; thử lại liên tục không tăng hạn mức.'
+            raise CloudCapacityError(message)
         if code == 'invalid_request':
             raise ValueError('Cloud service rejected the bounded request')
         raise CloudCapacityError('Dịch vụ Hugging Face chưa sẵn sàng. Hãy kiểm tra trạng thái Space và hạn mức GPU.')
