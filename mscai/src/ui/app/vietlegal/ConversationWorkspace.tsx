@@ -1,6 +1,7 @@
 "use client";
 import {FormEvent,useEffect,useState} from 'react';
 import './conversation.css';
+import {waitForBackend} from './backend-ready';
 
 const API='/backend-api/api/v2';
 type Profile={id:string;username:string;role:string};
@@ -17,7 +18,7 @@ const stages:Record<string,string>={understanding:'Đang hiểu tình huống v�
 const uploadStates:Record<string,string>={queued:'Chờ xử lý',processing:'Đang đọc và lập chỉ mục',ready:'Sẵn sàng',review:'Chờ quản trị viên kiểm tra',failed:'Xử lý chưa thành công',deleted:'Đã xóa'};
 async function request(path:string,options:RequestInit={}){
  const r=await fetch(API+path,{...options,credentials:'same-origin',cache:'no-store'});
- if(!r.ok){const v=await r.json().catch(()=>({}));throw new Error(typeof v.detail==='string'?v.detail:'Không hoàn tất yêu cầu. Vui lòng thử lại.');}
+ if(!r.ok){const v=await r.json().catch(()=>({}));const unavailable=[502,503,504].includes(r.status);throw new Error(typeof v.detail==='string'?v.detail:unavailable?'Máy chủ đang khởi động hoặc tạm thời chưa kết nối được. Vui lòng đợi rồi thử lại.':'Không hoàn tất yêu cầu. Vui lòng thử lại.');}
  return r.json();
 }
 const json=(value:unknown)=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});
@@ -36,7 +37,7 @@ export default function ConversationWorkspace(){
  async function files(cid=selected){setUploads(await request('/uploads'+(cid?'?conversation_id='+cid:'')));}
  useEffect(()=>{request('/auth/me').then(async u=>{setProfile(u);setConversations(await request('/conversations'));}).catch(()=>{}).finally(()=>setChecking(false));},[]);
  useEffect(()=>{if(!profile)return;files().catch(()=>{});const timer=setInterval(()=>files().catch(()=>{}),5000);return()=>clearInterval(timer);},[profile,selected]);
- async function login(e:FormEvent){e.preventDefault();setNotice('');setBusy(true);try{setProfile(await request('/auth/login',json({username,password})));setPassword('');await list();}catch(e){setNotice((e as Error).message);}finally{setBusy(false);}}
+ async function login(e:FormEvent){e.preventDefault();setNotice('');setBusy(true);try{await waitForBackend({onWaiting:()=>setNotice('Đang chờ máy chủ khởi động. Yêu cầu đăng nhập sẽ được gửi khi kết nối sẵn sàng…')});setNotice('');setProfile(await request('/auth/login',json({username,password})));setPassword('');await list();}catch(e){setNotice((e as Error).message);}finally{setBusy(false);}}
  async function create(){const c=await request('/conversations',json({title:'Cuộc trao đổi mới'}));setSelected(c.id);setMessages([]);setQuestion('');setPending(null);await list();return c.id as string;}
  async function open(cid:string){setNotice('');try{const c=await request('/conversations/'+cid);setSelected(cid);setMessages(c.messages);setQuestion('');const last:Message|undefined=c.messages.at(-1);setPending(last?.role==='user'&&last.detail?.request_id?{cid,text:last.content,requestId:last.detail.request_id}:null);}catch(e){setNotice((e as Error).message);}}
  async function send(e:FormEvent){
@@ -78,7 +79,7 @@ export default function ConversationWorkspace(){
  return <main className="vl-chat">
   <header className="chat-header"><div><a href="/vietlegal" className="chat-brand">VietLegal</a><p>Trao đổi tình huống và kiểm tra căn cứ pháp lý</p></div><nav><a href="/vietlegal/lookup">Tìm và đọc văn bản</a>{profile&&<button onClick={async()=>{await request('/auth/logout',json({}));setProfile(null);setMessages([]);setSelected('');}}>Đăng xuất · {profile.username}</button>}</nav></header>
   {notice&&<p role="status" className="chat-notice">{notice}</p>}
-  {!profile?<section className="chat-login"><h1>Đăng nhập để bắt đầu cuộc trao đổi</h1><p>Hội thoại và tài liệu được lưu riêng theo tài khoản. Liên hệ quản trị viên để nhận tài khoản thử nghiệm.</p><form onSubmit={login}><label>Tên tài khoản<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required/></label><label>Mật khẩu<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button disabled={busy}>Đăng nhập</button></form><p><a href="/vietlegal/lookup">Mở thư viện văn bản chung →</a></p></section>:<div className="chat-layout">
+  {!profile?<section className="chat-login"><h1>Đăng nhập để bắt đầu cuộc trao đổi</h1><p>Hội thoại và tài liệu được lưu riêng theo tài khoản. Liên hệ quản trị viên để nhận tài khoản thử nghiệm.</p><form onSubmit={login}><label>Tên tài khoản<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required/></label><label>Mật khẩu<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button disabled={busy}>{busy?'Đang kết nối…':'Đăng nhập'}</button></form><p><a href="/vietlegal/lookup">Mở thư viện văn bản chung →</a></p></section>:<div className="chat-layout">
    <aside className="chat-sidebar"><button disabled={busy} onClick={()=>create().catch(e=>setNotice(e.message))}>＋ Cuộc trao đổi mới</button><h2>Cuộc trao đổi của bạn</h2>{conversations.map(c=><button disabled={busy} className={selected===c.id?'chat-selected':''} key={c.id} onClick={()=>open(c.id)}>{c.title}</button>)}
     <h2>Tài liệu liên quan</h2><p>PDF có chữ, DOCX hoặc TXT, tối đa 25 MiB. Bản scan cần OCR trước.</p>{profile.role==='admin'&&<label>Phạm vi tải lên<select value={uploadScope} onChange={e=>setUploadScope(e.target.value)}><option value="private">Hồ sơ riêng của cuộc trao đổi</option><option value="shared">Văn bản pháp luật chung — cần duyệt</option></select></label>}
     <label className="upload-button">＋ Tải tài liệu<input type="file" accept=".pdf,.docx,.txt" onChange={e=>{const f=e.target.files?.[0];if(f)upload(f);e.target.value='';}}/></label>

@@ -1,5 +1,6 @@
 """Heavy HF worker behind authenticated Gradio RPC; testable without a GPU."""
 import asyncio
+import traceback
 from functools import cached_property
 from urllib.parse import unquote
 import httpx
@@ -99,10 +100,18 @@ class SpaceWorker:
         raise ValueError('Unsupported operation')
 
     def handle(self, wire, signature):
+        operation = 'unverified'
         try:
             operation, payload = self.verifier.unpack(wire, signature, key=self.key)
             return {'ok': True, 'result': self.dispatch(operation, payload)}
-        except (ValueError, PermissionError):
+        except (ValueError, PermissionError) as error:
+            # Exception text and tracebacks can contain prompts, DSNs or signed payloads.
+            # Emit only code locations and the exception class, never message/locals.
+            frames = traceback.extract_tb(error.__traceback__)
+            frame = frames[-1] if frames else None
+            location = (frame.name + ':' + str(frame.lineno)) if frame else 'unknown'
+            print('Space worker rejected: operation=' + operation +
+                  ' type=' + type(error).__name__ + ' origin=' + location, flush=True)
             return {'ok': False, 'code': 'invalid_request'}
         except CloudCapacityError:
             return {'ok': False, 'code': 'capacity'}
