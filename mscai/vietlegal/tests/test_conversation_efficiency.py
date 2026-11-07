@@ -88,8 +88,9 @@ def test_conversation_defers_upload_vector_and_keeps_retrieval_trace(monkeypatch
 def test_blocked_review_explains_failure_without_publishing_rejected_claim():
     draft=Draft(claims=[{'id':1,'text':'Unsupported conclusion','source_ids':['E1']}],clarification='')
     review=Review(claims=[{'claim_id':1,'label':'needs_context','source_ids':['E1'],
-        'supporting_passages':[],'reason':'Essential exception was not established.'}],
-        answer_complete=True,critical_missing=[],partial_safe=False)
+        'supporting_passages':[],'reason':'Essential exception was not established.',
+        'depends_on_claim_ids':[],'missing_context':'Essential exception was not established.'}],
+        answer_complete=True,critical_missing=[])
     status,answer,accepted=render_reviewed_answer(draft,review)
     assert status=='needs_evidence' and accepted==set()
     assert 'Essential exception was not established.' in answer and 'Unsupported conclusion' not in answer

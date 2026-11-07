@@ -9,6 +9,7 @@ type Conversation={id:string;title:string};
 type Evidence={id:string;article_title:string;law_name:string;article:string;source:string;source_url?:string;excerpt:string};
 type Result={status:string;answer:string;evidence:Record<string,Evidence>;elapsed_ms?:number;repair_attempted?:boolean;
  review?:{answer_complete:boolean;critical_missing:string[];claims:{claim_id:number;label:string;reason:string}[]};
+ publication?:{published_claim_ids:number[];withheld_claims:{claim_id:number;reason:string}[];coverage_missing:string[]};
  verified_claims?:{id:number;text:string;source_ids:string[]}[];
  plan?:{intent_status:string;information_status:string;missing:string[];reference_status:string}};
 type Message={id:string;role:string;content:string;detail?:{result?:Result;request_id?:string}};
@@ -97,7 +98,10 @@ export default function ConversationWorkspace(){
 function AnswerDetail({result}:{result:Result}){
  const entries=Object.entries(result.evidence||{});
  return <div className="chat-result">{result.plan?.missing?.length?<p>Thông tin cần làm rõ: {result.plan.missing.join('; ')}</p>:null}
-  {result.review&&<details><summary>Đối chiếu nội dung với nguồn</summary><p>Đánh giá tự động hỗ trợ đọc nguồn, chưa chứng nhận tính đúng pháp lý.</p>{result.review.claims.map(c=><p key={c.claim_id}>Ý {c.claim_id}: {{supported:'Có nguồn hỗ trợ',unsupported:'Chưa đủ nguồn',contradicted:'Có dấu hiệu mâu thuẫn',needs_context:'Cần thêm ngữ cảnh'}[c.label]||c.label} — {c.reason}</p>)}{result.verified_claims&&result.status!=='answered'&&<p>Các phần đã đối chiếu cần được đọc cùng điều kiện và giới hạn của toàn bộ câu trả lời.</p>}</details>}
+  {result.review&&<details><summary>Đối chiếu nội dung với nguồn</summary><p>Đánh giá tự động hỗ trợ đọc nguồn, chưa chứng nhận tính đúng pháp lý.</p>{result.review.claims.map(c=>{
+   const withheld=result.publication?.withheld_claims.find(w=>w.claim_id===c.claim_id);
+   return <div key={c.claim_id}><p>Ý {c.claim_id}: {{supported:'Có nguồn hỗ trợ',unsupported:'Chưa đủ nguồn',contradicted:'Có dấu hiệu mâu thuẫn',needs_context:'Cần thêm ngữ cảnh'}[c.label]||c.label} — {c.reason}</p>{withheld&&<p>Chưa đưa ý này vào câu trả lời: {withheld.reason}</p>}</div>;
+  })}{result.verified_claims&&result.status!=='answered'&&<p>Các phần đã đối chiếu cần được đọc cùng điều kiện và giới hạn của toàn bộ câu trả lời.</p>}</details>}
   {!!entries.length&&<details open={result.status!=='answered'}><summary>Các nguồn dùng trong lượt trả lời ({entries.length})</summary>{entries.map(([id,r])=><article className="chat-source" key={id}><span>{id.replace('E','Nguồn ')} · {r.source==='case_document'?'Hồ sơ bạn cung cấp':'Tài liệu pháp luật'}</span><h3>{r.article_title}</h3><p>{r.law_name}</p><pre>{r.excerpt}</pre>{r.source==='case_document'||r.source==='uploaded_law'?<a href={r.source_url} target="_blank" rel="noopener noreferrer">Tải tài liệu nguồn ↗</a>:<a href={'/vietlegal/documents?record='+encodeURIComponent(r.id)} target="_blank" rel="noopener noreferrer">Đọc và kiểm tra nguồn ↗</a>}</article>)}</details>}
  </div>;
 }

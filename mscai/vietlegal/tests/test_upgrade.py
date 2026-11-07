@@ -88,21 +88,21 @@ def test_judge_cannot_invent_quote_or_omit_claims():
     p=ConversationService(SimpleNamespace(config={}))
     draft=Draft(claims=[{'id':1,'text':'Có quyền X','source_ids':['E1']}],clarification='')
     evidence={'E1':{'source':'law','excerpt':'Văn bản nói về điều kiện Y.'}}
-    p.gateway=SimpleNamespace(chat=lambda *a,**k:{'claims':[{'claim_id':1,'label':'supported','source_ids':['E1'],'supporting_passages':['E99.P1'],'reason':''}],'answer_complete':True,'critical_missing':[],'partial_safe':False})
+    p.gateway=SimpleNamespace(chat=lambda *a,**k:{'claims':[{'claim_id':1,'label':'supported','source_ids':['E1'],'supporting_passages':['E99.P1'],'reason':'', 'depends_on_claim_ids':[], 'missing_context':''}],'answer_complete':True,'critical_missing':[]})
     assert p.judge(draft,evidence,'quyền X').claims[0].label=='unsupported'
-    p.gateway=SimpleNamespace(chat=lambda *a,**k:{'claims':[],'answer_complete':True,'critical_missing':[],'partial_safe':False})
+    p.gateway=SimpleNamespace(chat=lambda *a,**k:{'claims':[],'answer_complete':True,'critical_missing':[]})
     with pytest.raises(ValueError,match='omitted'):p.judge(draft,evidence,'quyền X')
     with pytest.raises(ValueError,match='Duplicate'):
         Draft(claims=[{'id':1,'text':'Ý A','source_ids':['E1']},{'id':1,'text':'Ý B','source_ids':['E1']}],clarification='')
 
-@pytest.mark.parametrize('complete,partial,status',[
-    (True,False,'answered'),(False,True,'partial_answer'),(False,False,'needs_evidence')])
-def test_unreviewed_draft_note_cannot_bypass_source_review(complete,partial,status):
+@pytest.mark.parametrize('complete,missing,status',[
+    (True,[],'answered'),(False,[],'partial_answer'),(True,['Khía cạnh chưa được nguồn bao quát.'],'partial_answer')])
+def test_unreviewed_draft_note_cannot_bypass_source_review(complete,missing,status):
     draft=Draft(claims=[{'id':1,'text':'Có quyền X trong điều kiện Y.','source_ids':['E1']}],
         clarification='Nhận định pháp lý bổ sung không được kiểm tra và không có nguồn.')
     review=Review(claims=[{'claim_id':1,'label':'supported','source_ids':['E1'],
-        'supporting_passages':['E1.P1'],'reason':''}],answer_complete=complete,
-        critical_missing=[],partial_safe=partial)
+        'supporting_passages':['E1.P1'],'reason':'','depends_on_claim_ids':[],'missing_context':''}],answer_complete=complete,
+        critical_missing=missing)
     actual,answer,accepted=render_reviewed_answer(draft,review)
     assert actual==status and accepted=={1}
     assert draft.clarification not in answer

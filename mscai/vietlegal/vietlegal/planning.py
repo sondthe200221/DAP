@@ -43,6 +43,7 @@ def plan_turn(gateway,history,memory,plan_type):
       'otherwise give mention and those candidates, and ask which one. Missing legal knowledge is NOT referential ambiguity. '
       'Do not guess a party from its role in an event: after Company X delivers to Company Y, "that company" could refer to either X or Y. '
       'General legal questions do not need personal case details: sufficient_general, no clarification questions. '
+      'A broad request about a legal right can receive an overview grouped by actors and actions; breadth alone is not missing case information. '
       'Ask at most two specific questions only for actual ambiguity, conflicting facts, missing essential case details, or a user still exploring. '
       'intent_status=confirmed only if the person explicitly confirms a previous interpretation. '
       'An attached ready document is available to search; do not demand its text be retyped. '
