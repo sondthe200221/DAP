@@ -98,7 +98,12 @@ def plan_turn(gateway,history,memory,plan_type):
         else:
             action='clarify';questions=['Bạn muốn làm rõ câu hỏi chính nào trong tình huống vừa mô tả?']
     extracted={'facts':[],'entities':[],'current_topic':route.request_summary}
-    if action in {'retrieve','clarify'}:
+    # The first general question has no established case memory to summarize.
+    # Its full text remains in vl_messages; later turns still extract/correct facts.
+    first_general=(len(history)==1 and not memory.get('facts') and not memory.get('entities')
+                   and not memory.get('attached_documents') and action=='retrieve'
+                   and route.information_status=='sufficient_general')
+    if action in {'retrieve','clarify'} and not first_general:
         template=plan_type.model_json_schema()
         schema={'type':'object','additionalProperties':False,'$defs':template['$defs'],
                 'properties':{k:template['properties'][k] for k in ('facts','entities','current_topic')},

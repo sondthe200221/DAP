@@ -4,6 +4,7 @@ import os
 from urllib.parse import urlparse
 import httpx
 from functools import lru_cache
+from time import perf_counter
 
 @lru_cache(maxsize=1)
 def qwen_tokenizer():
@@ -29,12 +30,30 @@ def allowed_service_url(url,kind='model'):
     raise ValueError('Service hostname is not explicitly allowed: '+str(parsed.hostname))
 
 class ModelGateway:
-    def __init__(self,config):self.config=config
+    def __init__(self,config):self.config=config;self.call_metrics=[]
     def fits(self,messages,role='generation',max_tokens=None):
         cfg=self.config.get(role,self.config.get('generation',self.config))
         text=''.join('<|im_start|>'+m['role']+'\n'+m['content']+'<|im_end|>\n' for m in messages)+'<|im_start|>assistant\n'
         return token_count(text)+(max_tokens or cfg.get('num_predict',1400))+256<=cfg.get('num_ctx',8192)
     def chat(self,messages,schema=None,role='generation',max_tokens=None):
+        started=perf_counter()
+        cfg=self.config.get(role,self.config.get('generation',self.config))
+        metric={'role':role,'provider':cfg.get('mode','ollama'),
+                'max_output_tokens':max_tokens or cfg.get('num_predict',1400)}
+        try:
+            value=self._chat(messages,schema,role,max_tokens)
+        except Exception:
+            metric['status']='failed'
+            raise
+        else:
+            metric['status']='ok'
+            return value
+        finally:
+            # Metadata only: never persist prompts, private documents or credentials here.
+            metric['elapsed_ms']=round((perf_counter()-started)*1000)
+            self.call_metrics.append(metric)
+
+    def _chat(self,messages,schema=None,role='generation',max_tokens=None):
         cfg=self.config.get(role,self.config.get('generation',self.config))
         if cfg.get('mode')=='hf_space':
             from .space_rpc import call

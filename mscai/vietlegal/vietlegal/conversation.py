@@ -91,7 +91,8 @@ def render_reviewed_answer(draft,review):
     # available instead of publishing an unsafe subset. Clarification is handled
     # by the planning stage; draft.clarification may itself contain unreviewed law.
     answer='Một số nhận định chưa đủ căn cứ để kết luận. Bạn có thể đọc các đoạn nguồn bên dưới.'
-    if review.critical_missing:answer+='\nThông tin/căn cứ còn thiếu: '+'; '.join(review.critical_missing)
+    missing=review.critical_missing or list(dict.fromkeys(c.reason for c in review.claims if c.label!='supported' and c.reason))
+    if missing:answer+='\nLý do bộ kiểm chứng chưa chấp nhận: '+'; '.join(missing)
     return 'needs_evidence',answer,accepted
 
 class ConversationService:
@@ -104,12 +105,22 @@ class ConversationService:
 
     def evidence(self,user,cid,query):
         # Existing source selection/reranking is retained; semantic provider is Qdrant.
+        started=perf_counter()
         routed=self.pipeline.answer(query,5,retrieve_only=True,force_legal=True)
         self.retrieval_trace=routed.get('retrieval_trace',{})
+        timings={'source_request':round((perf_counter()-started)*1000)}
         rows=list(routed.get('evidence',{}).values())
-        vector=next(self.pipeline.cpu_dense.model.query_embed(query))
-        uploaded=search_uploads(self.config,user,cid,vector,3)
+        started=perf_counter()
+        # Resolve permissions/index eligibility before paying for a second BGE call.
+        def upload_vector():
+            before=perf_counter()
+            vector=next(self.pipeline.cpu_dense.model.query_embed(query))
+            timings['upload_embedding']=round((perf_counter()-before)*1000)
+            return vector
+        uploaded=search_uploads(self.config,user,cid,upload_vector,3)
+        timings['upload_search']=round((perf_counter()-started)*1000)
         self.retrieval_trace['uploaded_sources']=len(uploaded)
+        started=perf_counter()
         rows=rrf([rows,uploaded],k=10,top_k=6) if uploaded else rows
         evidence={};budget=3500
         for row in rows:
@@ -119,6 +130,8 @@ class ConversationService:
             if cost>budget:continue
             budget-=cost
             evidence[f'E{len(evidence)+1}']={**row,**selected}
+        timings['context_selection']=round((perf_counter()-started)*1000)
+        self.retrieval_trace['conversation_timings_ms']=timings
         return evidence
 
     def draft(self,query,facts,evidence,feedback=None):
@@ -253,6 +266,7 @@ class ConversationService:
                                 'evaluation_policy':'experimental_llm_review_not_legal_certification'}
                 if active:phases[active]=round((perf_counter()-phase_started)*1000)
                 result['timings_ms']=phases
+                result['model_calls']=getattr(self.gateway,'call_metrics',[])
                 if plan.action=='retrieve':result['retrieval_trace']=getattr(self,'retrieval_trace',{})
                 result['elapsed_ms']=round((perf_counter()-started)*1000);result['conversation_id']=str(cid)
                 with connect() as db:

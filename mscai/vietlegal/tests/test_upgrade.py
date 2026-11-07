@@ -60,7 +60,8 @@ def test_planner_rejects_invented_memory_provenance():
     memory={'facts':[{'text':'Tình tiết giả','source_message_ids':['invented'],'source_quote':'trích dẫn giả'}],
             'entities':[],'current_topic':'cổ đông'}
     p=planner_stub(route_fixture(),memory)
-    assert p.plan([{'id':'real','role':'user','content':'Cổ đông có quyền gì?'}],{}).facts==[]
+    assert p.plan([{'id':'old','role':'user','content':'Tôi hỏi về một công ty.'},
+                   {'id':'real','role':'user','content':'Cổ đông có quyền gì?'}],{}).facts==[]
 
 def test_ambiguous_reference_forces_clarification():
     p=planner_stub(route_fixture(ambiguity={'mention':'Điều đó','candidates':['Điều 1','Điều 2']}))

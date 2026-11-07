@@ -206,6 +206,8 @@ def search_uploads(config,user,conversation_id,vector,k=5):
         for ids,key,value in ((current_ids,'index_fingerprint',fingerprint),(legacy_ids,'embedding_revision',revision)):
             if ids:branches.append(models.Filter(must=[models.FieldCondition(key='upload_id',match=models.MatchAny(any=ids)),
                                                        models.FieldCondition(key=key,match=models.MatchValue(value=value))]))
+        # A callable delays embedding until there are authorized, compatible uploads.
+        if callable(vector):vector=vector()
         hits=q.query_points_groups(COLLECTION,query=vector.tolist(),group_by='upload_id',group_size=1,limit=k,
             query_filter=models.Filter(should=branches),
             search_params=models.SearchParams(exact=True)).groups

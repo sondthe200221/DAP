@@ -4,6 +4,7 @@ import traceback
 import json
 import re
 from functools import cached_property
+from time import perf_counter
 from urllib.parse import unquote
 import httpx
 import numpy as np
@@ -90,8 +91,16 @@ class SpaceWorker:
             allowed = {'source', 'doc_type', 'law_id', 'topic_number', 'category', 'is_precedent'}
             if set(value.filters) - allowed:
                 raise ValueError('Invalid metadata filter')
-            return self.pipeline.answer(value.question, value.top_k, value.filters,
-                                        retrieve_only=True, force_legal=value.force_legal)
+            started=perf_counter()
+            cold='pipeline' not in self.__dict__
+            pipeline=self.pipeline
+            loaded=perf_counter()
+            result=pipeline.answer(value.question, value.top_k, value.filters,
+                                   retrieve_only=True, force_legal=value.force_legal)
+            result.setdefault('retrieval_trace',{})['worker_timings_ms']={
+                'cold_pipeline':cold,'pipeline_load':round((loaded-started)*1000),
+                'answer':round((perf_counter()-loaded)*1000)}
+            return result
         if operation == 'embed':
             question = payload.get('question')
             if not isinstance(question, str) or not 1 <= len(question) <= 6000:
